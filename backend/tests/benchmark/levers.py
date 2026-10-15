@@ -49,6 +49,7 @@ LEVERS = (
     Lever("EXTRACTION_CTX", "extract", "set", None, (32768, 81920), "extraction server context per slot; unset = LLAMA_N_CTX"),
     Lever("EXTRACTION_SLOTS", "extract", "set", None, (1, 2, 8), "extraction server slots; unset = by RAM"),
     Lever("EXTRACTION_SWA_FULL", "extract", "set", False, (False, True), "extraction server --swa-full: reuse a cached document across passes"),
+    Lever("EXTRACTION_SUMMARY_OVER", "extract", "set", None, (20000,), "notes over this many tokens: graph a summary only (the attachment route)"),
     Lever("LLAMA_N_CTX", "extract", "set", 16384, (8192, 16384, 32768), "local context window (per extraction slot): memory against how much fits in one call"),
     Lever("communities", "index", "flag", False, (False, True), "build community summaries (one model call per cluster)"),
     Lever("RERANKER_TOP_K", "retrieve", "set", 10, (5, 10, 20), "candidates kept after reranking"),

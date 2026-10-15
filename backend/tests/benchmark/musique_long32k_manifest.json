@@ -1,0 +1,1014 @@
+{
+  "dataset": "musique_long32k",
+  "notes_dir": "musique_long32k_notes",
+  "source": "musique",
+  "seed": 7,
+  "target_tokens": 32000,
+  "chars_per_token": 4,
+  "documents": [
+    {
+      "file": "musique_long32k_doc001.md",
+      "passages": 20,
+      "tokens_est": 29261
+    },
+    {
+      "file": "musique_long32k_doc002.md",
+      "passages": 23,
+      "tokens_est": 30639
+    },
+    {
+      "file": "musique_long32k_doc003.md",
+      "passages": 13,
+      "tokens_est": 24693
+    },
+    {
+      "file": "musique_long32k_doc004.md",
+      "passages": 27,
+      "tokens_est": 31677
+    },
+    {
+      "file": "musique_long32k_doc005.md",
+      "passages": 16,
+      "tokens_est": 29468
+    },
+    {
+      "file": "musique_long32k_doc006.md",
+      "passages": 23,
+      "tokens_est": 29774
+    },
+    {
+      "file": "musique_long32k_doc007.md",
+      "passages": 16,
+      "tokens_est": 30723
+    },
+    {
+      "file": "musique_long32k_doc008.md",
+      "passages": 28,
+      "tokens_est": 31512
+    },
+    {
+      "file": "musique_long32k_doc009.md",
+      "passages": 17,
+      "tokens_est": 28615
+    },
+    {
+      "file": "musique_long32k_doc010.md",
+      "passages": 18,
+      "tokens_est": 29284
+    },
+    {
+      "file": "musique_long32k_doc011.md",
+      "passages": 18,
+      "tokens_est": 31468
+    },
+    {
+      "file": "musique_long32k_doc012.md",
+      "passages": 11,
+      "tokens_est": 31254
+    },
+    {
+      "file": "musique_long32k_doc013.md",
+      "passages": 14,
+      "tokens_est": 29476
+    },
+    {
+      "file": "musique_long32k_doc014.md",
+      "passages": 19,
+      "tokens_est": 28337
+    },
+    {
+      "file": "musique_long32k_doc015.md",
+      "passages": 24,
+      "tokens_est": 33159
+    }
+  ],
+  "test_cases": [
+    {
+      "id": "musique_0",
+      "question": "Who plays the wife of the producer of Here Comes the Boom in Grown Ups?",
+      "answer": "Maria Bello",
+      "notes": [
+        "musique_long32k_doc001.md",
+        "musique_long32k_doc004.md",
+        "musique_long32k_doc005.md",
+        "musique_long32k_doc006.md",
+        "musique_long32k_doc007.md",
+        "musique_long32k_doc009.md",
+        "musique_long32k_doc010.md"
+      ],
+      "supporting_notes": [
+        [
+          "musique_long32k_doc005.md"
+        ],
+        [
+          "musique_long32k_doc001.md"
+        ]
+      ],
+      "gold_positions": [
+        {
+          "passage": "q000_p00_Grown Ups _film_ _Passage 0_.md",
+          "document": "musique_long32k_doc005.md",
+          "position": 0.287
+        },
+        {
+          "passage": "q000_p02_Here Comes the Boom _Passage 2_.md",
+          "document": "musique_long32k_doc001.md",
+          "position": 0.368
+        }
+      ]
+    },
+    {
+      "id": "musique_1",
+      "question": "What was the person who provided evidence to suggest the existence of the neutron a participant of?",
+      "answer": "Manhattan Project",
+      "notes": [
+        "musique_long32k_doc005.md",
+        "musique_long32k_doc013.md"
+      ],
+      "supporting_notes": [
+        [
+          "musique_long32k_doc005.md"
+        ],
+        [
+          "musique_long32k_doc013.md"
+        ]
+      ],
+      "gold_positions": [
+        {
+          "passage": "q001_p00_James Chadwick _Passage 0_.md",
+          "document": "musique_long32k_doc005.md",
+          "position": 0.64
+        },
+        {
+          "passage": "q001_p02_Discovery of the neutron _Passage 2_.md",
+          "document": "musique_long32k_doc013.md",
+          "position": 0.605
+        }
+      ]
+    },
+    {
+      "id": "musique_2",
+      "question": "In which borough was Callum McManaman born?",
+      "answer": "Knowsley",
+      "notes": [
+        "musique_long32k_doc002.md",
+        "musique_long32k_doc008.md",
+        "musique_long32k_doc010.md",
+        "musique_long32k_doc011.md",
+        "musique_long32k_doc014.md",
+        "musique_long32k_doc015.md"
+      ],
+      "supporting_notes": [
+        [
+          "musique_long32k_doc002.md"
+        ],
+        [
+          "musique_long32k_doc014.md"
+        ]
+      ],
+      "gold_positions": [
+        {
+          "passage": "q002_p05_Callum McManaman _Passage 5_.md",
+          "document": "musique_long32k_doc002.md",
+          "position": 0.81
+        },
+        {
+          "passage": "q002_p08_Whiston_ Merseyside _Passage 8_.md",
+          "document": "musique_long32k_doc014.md",
+          "position": 0.97
+        }
+      ]
+    },
+    {
+      "id": "musique_3",
+      "question": "Who is the child of the Italian navigator who sailed for England and explored the eastern coast of the continent Francisco Bojado's birthplace is located?",
+      "answer": "Sebastian Cabot",
+      "notes": [
+        "musique_long32k_doc001.md",
+        "musique_long32k_doc003.md",
+        "musique_long32k_doc004.md",
+        "musique_long32k_doc007.md",
+        "musique_long32k_doc008.md",
+        "musique_long32k_doc010.md",
+        "musique_long32k_doc015.md"
+      ],
+      "supporting_notes": [
+        [
+          "musique_long32k_doc015.md"
+        ],
+        [
+          "musique_long32k_doc015.md"
+        ],
+        [
+          "musique_long32k_doc003.md"
+        ],
+        [
+          "musique_long32k_doc007.md"
+        ]
+      ],
+      "gold_positions": [
+        {
+          "passage": "q003_p01_Francisco Bojado _Passage 1_.md",
+          "document": "musique_long32k_doc015.md",
+          "position": 0.188
+        },
+        {
+          "passage": "q003_p00_Paula Santiago _Passage 0_.md",
+          "document": "musique_long32k_doc015.md",
+          "position": 0.298
+        },
+        {
+          "passage": "q003_p04_John Cabot _Passage 4_.md",
+          "document": "musique_long32k_doc003.md",
+          "position": 0.502
+        },
+        {
+          "passage": "q003_p10_Sebastian Cabot _explorer_ _Passage 10_.md",
+          "document": "musique_long32k_doc007.md",
+          "position": 0.07
+        }
+      ]
+    },
+    {
+      "id": "musique_4",
+      "question": "Who is the spouse of the actor who played hannibal smith in the a team?",
+      "answer": "Sherry Boucher",
+      "notes": [
+        "musique_long32k_doc002.md",
+        "musique_long32k_doc006.md",
+        "musique_long32k_doc007.md",
+        "musique_long32k_doc008.md",
+        "musique_long32k_doc009.md",
+        "musique_long32k_doc011.md",
+        "musique_long32k_doc013.md",
+        "musique_long32k_doc015.md"
+      ],
+      "supporting_notes": [
+        [
+          "musique_long32k_doc007.md"
+        ],
+        [
+          "musique_long32k_doc008.md"
+        ]
+      ],
+      "gold_positions": [
+        {
+          "passage": "q004_p06_Five Days from Home _Passage 6_.md",
+          "document": "musique_long32k_doc007.md",
+          "position": 0.273
+        },
+        {
+          "passage": "q004_p04_John _Hannibal_ Smith _Passage 4_.md",
+          "document": "musique_long32k_doc008.md",
+          "position": 0.035
+        }
+      ]
+    },
+    {
+      "id": "musique_5",
+      "question": "When was the last time Peter Till's sports team beat the winner of the 1894-95 FA Cup?",
+      "answer": "1 December 2010",
+      "notes": [
+        "musique_long32k_doc001.md",
+        "musique_long32k_doc002.md",
+        "musique_long32k_doc004.md",
+        "musique_long32k_doc005.md",
+        "musique_long32k_doc006.md",
+        "musique_long32k_doc008.md"
+      ],
+      "supporting_notes": [
+        [
+          "musique_long32k_doc001.md"
+        ],
+        [
+          "musique_long32k_doc005.md"
+        ],
+        [
+          "musique_long32k_doc006.md"
+        ]
+      ],
+      "gold_positions": [
+        {
+          "passage": "q005_p04_Second City derby _Passage 4_.md",
+          "document": "musique_long32k_doc001.md",
+          "position": 0.131
+        },
+        {
+          "passage": "q005_p03_Peter Till _Passage 3_.md",
+          "document": "musique_long32k_doc005.md",
+          "position": 0.902
+        },
+        {
+          "passage": "q005_p05_1894_95 FA Cup _Passage 5_.md",
+          "document": "musique_long32k_doc006.md",
+          "position": 0.483
+        }
+      ]
+    },
+    {
+      "id": "musique_6",
+      "question": "Who is the child of the cast member of Green Ice?",
+      "answer": "Tatum O'Neal",
+      "notes": [
+        "musique_long32k_doc002.md",
+        "musique_long32k_doc003.md",
+        "musique_long32k_doc004.md",
+        "musique_long32k_doc006.md",
+        "musique_long32k_doc007.md",
+        "musique_long32k_doc008.md",
+        "musique_long32k_doc009.md",
+        "musique_long32k_doc011.md",
+        "musique_long32k_doc014.md",
+        "musique_long32k_doc015.md"
+      ],
+      "supporting_notes": [
+        [
+          "musique_long32k_doc002.md"
+        ],
+        [
+          "musique_long32k_doc008.md"
+        ]
+      ],
+      "gold_positions": [
+        {
+          "passage": "q006_p16_Green Ice _soundtrack_ _Passage 16_.md",
+          "document": "musique_long32k_doc002.md",
+          "position": 0.654
+        },
+        {
+          "passage": "q006_p00_Nickelodeon _film_ _Passage 0_.md",
+          "document": "musique_long32k_doc008.md",
+          "position": 0.313
+        }
+      ]
+    },
+    {
+      "id": "musique_7",
+      "question": "How many times did plague occur in the birthplace of La Silvia's composer?",
+      "answer": "22",
+      "notes": [
+        "musique_long32k_doc002.md",
+        "musique_long32k_doc004.md",
+        "musique_long32k_doc006.md",
+        "musique_long32k_doc009.md",
+        "musique_long32k_doc012.md",
+        "musique_long32k_doc014.md",
+        "musique_long32k_doc015.md"
+      ],
+      "supporting_notes": [
+        [
+          "musique_long32k_doc009.md"
+        ],
+        [
+          "musique_long32k_doc012.md"
+        ],
+        [
+          "musique_long32k_doc002.md"
+        ]
+      ],
+      "gold_positions": [
+        {
+          "passage": "q007_p03_Orlando furioso _Vivaldi_ 1714_ _Passage 3_.md",
+          "document": "musique_long32k_doc009.md",
+          "position": 0.905
+        },
+        {
+          "passage": "q007_p00_Black Death _Passage 0_.md",
+          "document": "musique_long32k_doc012.md",
+          "position": 0.611
+        },
+        {
+          "passage": "q007_p08_La Silvia _Passage 8_.md",
+          "document": "musique_long32k_doc002.md",
+          "position": 0.858
+        }
+      ]
+    },
+    {
+      "id": "musique_8",
+      "question": "When did military instruction start at the place where Larry Alcala was educated?",
+      "answer": "1912",
+      "notes": [
+        "musique_long32k_doc001.md",
+        "musique_long32k_doc006.md",
+        "musique_long32k_doc008.md",
+        "musique_long32k_doc009.md",
+        "musique_long32k_doc010.md",
+        "musique_long32k_doc011.md",
+        "musique_long32k_doc012.md",
+        "musique_long32k_doc013.md"
+      ],
+      "supporting_notes": [
+        [
+          "musique_long32k_doc010.md"
+        ],
+        [
+          "musique_long32k_doc011.md"
+        ]
+      ],
+      "gold_positions": [
+        {
+          "passage": "q008_p03_Reserve Officers_ Training Corps _Passage 3_.md",
+          "document": "musique_long32k_doc010.md",
+          "position": 0.59
+        },
+        {
+          "passage": "q008_p01_Larry Alcala _Passage 1_.md",
+          "document": "musique_long32k_doc011.md",
+          "position": 0.837
+        }
+      ]
+    },
+    {
+      "id": "musique_9",
+      "question": "What is the experimental satellite being forerunner to communication satellite of INSAT-4CR's manufacturer called?",
+      "answer": "ATS - 6 (Applications Technology Satellite - 6)",
+      "notes": [
+        "musique_long32k_doc003.md",
+        "musique_long32k_doc006.md",
+        "musique_long32k_doc008.md",
+        "musique_long32k_doc009.md"
+      ],
+      "supporting_notes": [
+        [
+          "musique_long32k_doc003.md"
+        ],
+        [
+          "musique_long32k_doc006.md"
+        ]
+      ],
+      "gold_positions": [
+        {
+          "passage": "q009_p06_ATS-6 _Passage 6_.md",
+          "document": "musique_long32k_doc003.md",
+          "position": 0.188
+        },
+        {
+          "passage": "q009_p02_INSAT-4CR _Passage 2_.md",
+          "document": "musique_long32k_doc006.md",
+          "position": 0.457
+        }
+      ]
+    },
+    {
+      "id": "musique_10",
+      "question": "Who was the first African American student at the university Robert Khayat was educated at?",
+      "answer": "James Howard Meredith",
+      "notes": [
+        "musique_long32k_doc001.md",
+        "musique_long32k_doc002.md",
+        "musique_long32k_doc005.md",
+        "musique_long32k_doc008.md",
+        "musique_long32k_doc009.md",
+        "musique_long32k_doc011.md",
+        "musique_long32k_doc012.md",
+        "musique_long32k_doc014.md",
+        "musique_long32k_doc015.md"
+      ],
+      "supporting_notes": [
+        [
+          "musique_long32k_doc012.md"
+        ],
+        [
+          "musique_long32k_doc012.md"
+        ]
+      ],
+      "gold_positions": [
+        {
+          "passage": "q010_p12_James Meredith _Passage 12_.md",
+          "document": "musique_long32k_doc012.md",
+          "position": 0.899
+        },
+        {
+          "passage": "q010_p09_Robert Khayat _Passage 9_.md",
+          "document": "musique_long32k_doc012.md",
+          "position": 0.806
+        }
+      ]
+    },
+    {
+      "id": "musique_11",
+      "question": "Who gives out the prize named after the author of Lectures on Jurisprudence?",
+      "answer": "University of Cambridge",
+      "notes": [
+        "musique_long32k_doc001.md",
+        "musique_long32k_doc002.md",
+        "musique_long32k_doc003.md",
+        "musique_long32k_doc004.md",
+        "musique_long32k_doc007.md",
+        "musique_long32k_doc009.md",
+        "musique_long32k_doc010.md",
+        "musique_long32k_doc011.md",
+        "musique_long32k_doc013.md",
+        "musique_long32k_doc015.md"
+      ],
+      "supporting_notes": [
+        [
+          "musique_long32k_doc015.md"
+        ],
+        [
+          "musique_long32k_doc011.md"
+        ]
+      ],
+      "gold_positions": [
+        {
+          "passage": "q011_p03_Lectures on Jurisprudence _Passage 3_.md",
+          "document": "musique_long32k_doc015.md",
+          "position": 0.549
+        },
+        {
+          "passage": "q011_p06_Adam Smith Prize _Passage 6_.md",
+          "document": "musique_long32k_doc011.md",
+          "position": 0.888
+        }
+      ]
+    },
+    {
+      "id": "musique_12",
+      "question": "Who is Frances Freeling Broderip's sibling?",
+      "answer": "Tom Hood",
+      "notes": [
+        "musique_long32k_doc001.md",
+        "musique_long32k_doc004.md",
+        "musique_long32k_doc006.md",
+        "musique_long32k_doc007.md",
+        "musique_long32k_doc010.md",
+        "musique_long32k_doc011.md",
+        "musique_long32k_doc012.md",
+        "musique_long32k_doc013.md",
+        "musique_long32k_doc014.md"
+      ],
+      "supporting_notes": [
+        [
+          "musique_long32k_doc004.md"
+        ],
+        [
+          "musique_long32k_doc014.md"
+        ]
+      ],
+      "gold_positions": [
+        {
+          "passage": "q012_p03_Frances Freeling Broderip _Passage 3_.md",
+          "document": "musique_long32k_doc004.md",
+          "position": 0.347
+        },
+        {
+          "passage": "q012_p12_Tom Hood _Passage 12_.md",
+          "document": "musique_long32k_doc014.md",
+          "position": 0.845
+        }
+      ]
+    },
+    {
+      "id": "musique_13",
+      "question": "Who is the spouse of the person who voices Jarvis in Iron Man?",
+      "answer": "Jennifer Connelly",
+      "notes": [
+        "musique_long32k_doc001.md",
+        "musique_long32k_doc004.md",
+        "musique_long32k_doc005.md",
+        "musique_long32k_doc006.md",
+        "musique_long32k_doc008.md",
+        "musique_long32k_doc010.md",
+        "musique_long32k_doc011.md",
+        "musique_long32k_doc013.md"
+      ],
+      "supporting_notes": [
+        [
+          "musique_long32k_doc001.md"
+        ],
+        [
+          "musique_long32k_doc011.md"
+        ]
+      ],
+      "gold_positions": [
+        {
+          "passage": "q013_p03_Paul Bettany _Passage 3_.md",
+          "document": "musique_long32k_doc001.md",
+          "position": 0.47
+        },
+        {
+          "passage": "q013_p05_A Beautiful Mind _soundtrack_ _Passage 5_.md",
+          "document": "musique_long32k_doc011.md",
+          "position": 0.717
+        }
+      ]
+    },
+    {
+      "id": "musique_14",
+      "question": "What is the source of the river that is the mouth of the Caledon River?",
+      "answer": "Thaba Putsoa",
+      "notes": [
+        "musique_long32k_doc001.md",
+        "musique_long32k_doc002.md",
+        "musique_long32k_doc003.md",
+        "musique_long32k_doc004.md",
+        "musique_long32k_doc005.md",
+        "musique_long32k_doc006.md",
+        "musique_long32k_doc007.md",
+        "musique_long32k_doc008.md",
+        "musique_long32k_doc009.md",
+        "musique_long32k_doc010.md",
+        "musique_long32k_doc012.md",
+        "musique_long32k_doc014.md",
+        "musique_long32k_doc015.md"
+      ],
+      "supporting_notes": [
+        [
+          "musique_long32k_doc003.md"
+        ],
+        [
+          "musique_long32k_doc005.md"
+        ]
+      ],
+      "gold_positions": [
+        {
+          "passage": "q014_p08_Orange River _Passage 8_.md",
+          "document": "musique_long32k_doc003.md",
+          "position": 0.066
+        },
+        {
+          "passage": "q014_p07_Upper Orange Water Management _Passage 7_.md",
+          "document": "musique_long32k_doc005.md",
+          "position": 0.502
+        }
+      ]
+    },
+    {
+      "id": "musique_15",
+      "question": "What is the name of the famous bridge located in the birthplace of the composer of Nulla in mundo pax sincera?",
+      "answer": "Rialto Bridge",
+      "notes": [
+        "musique_long32k_doc001.md",
+        "musique_long32k_doc002.md",
+        "musique_long32k_doc003.md",
+        "musique_long32k_doc004.md",
+        "musique_long32k_doc006.md",
+        "musique_long32k_doc008.md",
+        "musique_long32k_doc011.md",
+        "musique_long32k_doc013.md",
+        "musique_long32k_doc015.md"
+      ],
+      "supporting_notes": [
+        [
+          "musique_long32k_doc004.md"
+        ],
+        [
+          "musique_long32k_doc011.md"
+        ],
+        [
+          "musique_long32k_doc001.md"
+        ]
+      ],
+      "gold_positions": [
+        {
+          "passage": "q015_p10_Nulla in mundo pax _Passage 10_.md",
+          "document": "musique_long32k_doc004.md",
+          "position": 0.365
+        },
+        {
+          "passage": "q015_p07_Rialto Bridge _Passage 7_.md",
+          "document": "musique_long32k_doc011.md",
+          "position": 0.781
+        },
+        {
+          "passage": "q015_p05_Orlando furioso _Vivaldi_ 1714_ _Passage 5_.md",
+          "document": "musique_long32k_doc001.md",
+          "position": 0.81
+        }
+      ]
+    },
+    {
+      "id": "musique_16",
+      "question": "When did the party that gained control of Congress in the midterm elections in 1946 take control of the government branch that determines the rules of the US House?",
+      "answer": "January 2015",
+      "notes": [
+        "musique_long32k_doc001.md",
+        "musique_long32k_doc002.md",
+        "musique_long32k_doc004.md",
+        "musique_long32k_doc005.md",
+        "musique_long32k_doc011.md",
+        "musique_long32k_doc012.md",
+        "musique_long32k_doc013.md"
+      ],
+      "supporting_notes": [
+        [
+          "musique_long32k_doc011.md"
+        ],
+        [
+          "musique_long32k_doc002.md"
+        ],
+        [
+          "musique_long32k_doc013.md"
+        ]
+      ],
+      "gold_positions": [
+        {
+          "passage": "q016_p01_Standing Rules of the _Passage 1_.md",
+          "document": "musique_long32k_doc011.md",
+          "position": 0.383
+        },
+        {
+          "passage": "q016_p04_1946 United States House _Passage 4_.md",
+          "document": "musique_long32k_doc002.md",
+          "position": 0.257
+        },
+        {
+          "passage": "q016_p06_2014 United States Senate _Passage 6_.md",
+          "document": "musique_long32k_doc013.md",
+          "position": 0.119
+        }
+      ]
+    },
+    {
+      "id": "musique_17",
+      "question": "Where did the producer of Julius Caesar study or work?",
+      "answer": "Clifton College",
+      "notes": [
+        "musique_long32k_doc004.md",
+        "musique_long32k_doc008.md",
+        "musique_long32k_doc010.md",
+        "musique_long32k_doc015.md"
+      ],
+      "supporting_notes": [
+        [
+          "musique_long32k_doc008.md"
+        ],
+        [
+          "musique_long32k_doc010.md"
+        ]
+      ],
+      "gold_positions": [
+        {
+          "passage": "q017_p00_John Houseman _Passage 0_.md",
+          "document": "musique_long32k_doc008.md",
+          "position": 0.163
+        },
+        {
+          "passage": "q017_p04_Julius Caesar _1953 film_ _Passage 4_.md",
+          "document": "musique_long32k_doc010.md",
+          "position": 0.917
+        }
+      ]
+    },
+    {
+      "id": "musique_18",
+      "question": "Mehmet Hayri Tarhan's birthplace is the capital of what municipality?",
+      "answer": "Malko Tarnovo Municipality",
+      "notes": [
+        "musique_long32k_doc002.md",
+        "musique_long32k_doc004.md",
+        "musique_long32k_doc005.md",
+        "musique_long32k_doc007.md",
+        "musique_long32k_doc008.md",
+        "musique_long32k_doc009.md",
+        "musique_long32k_doc011.md",
+        "musique_long32k_doc014.md",
+        "musique_long32k_doc015.md"
+      ],
+      "supporting_notes": [
+        [
+          "musique_long32k_doc008.md"
+        ],
+        [
+          "musique_long32k_doc008.md"
+        ]
+      ],
+      "gold_positions": [
+        {
+          "passage": "q018_p01_Mehmet Hayri Tarhan _Passage 1_.md",
+          "document": "musique_long32k_doc008.md",
+          "position": 0.909
+        },
+        {
+          "passage": "q018_p05_Malko Tarnovo Municipality _Passage 5_.md",
+          "document": "musique_long32k_doc008.md",
+          "position": 0.932
+        }
+      ]
+    },
+    {
+      "id": "musique_19",
+      "question": "What is the performer of Heartbeat named after?",
+      "answer": "Natalie Albino",
+      "notes": [
+        "musique_long32k_doc001.md",
+        "musique_long32k_doc003.md",
+        "musique_long32k_doc004.md",
+        "musique_long32k_doc006.md",
+        "musique_long32k_doc007.md",
+        "musique_long32k_doc008.md",
+        "musique_long32k_doc009.md",
+        "musique_long32k_doc010.md",
+        "musique_long32k_doc011.md"
+      ],
+      "supporting_notes": [
+        [
+          "musique_long32k_doc010.md"
+        ],
+        [
+          "musique_long32k_doc006.md"
+        ]
+      ],
+      "gold_positions": [
+        {
+          "passage": "q019_p05_Heartbeat _Nina Sky song_ _Passage 5_.md",
+          "document": "musique_long32k_doc010.md",
+          "position": 0.716
+        },
+        {
+          "passage": "q019_p07_Nina Sky _Passage 7_.md",
+          "document": "musique_long32k_doc006.md",
+          "position": 0.694
+        }
+      ]
+    },
+    {
+      "id": "musique_20",
+      "question": "The author of Elizabeth and After attended which university?",
+      "answer": "University of Toronto",
+      "notes": [
+        "musique_long32k_doc001.md",
+        "musique_long32k_doc002.md",
+        "musique_long32k_doc004.md",
+        "musique_long32k_doc005.md",
+        "musique_long32k_doc007.md",
+        "musique_long32k_doc008.md",
+        "musique_long32k_doc009.md",
+        "musique_long32k_doc010.md",
+        "musique_long32k_doc012.md",
+        "musique_long32k_doc013.md"
+      ],
+      "supporting_notes": [
+        [
+          "musique_long32k_doc008.md"
+        ],
+        [
+          "musique_long32k_doc005.md"
+        ]
+      ],
+      "gold_positions": [
+        {
+          "passage": "q020_p02_Elizabeth and After _Passage 2_.md",
+          "document": "musique_long32k_doc008.md",
+          "position": 0.682
+        },
+        {
+          "passage": "q020_p03_Matt Cohen _writer_ _Passage 3_.md",
+          "document": "musique_long32k_doc005.md",
+          "position": 0.971
+        }
+      ]
+    },
+    {
+      "id": "musique_21",
+      "question": "What year did the publisher of Labyrinth end?",
+      "answer": "1986",
+      "notes": [
+        "musique_long32k_doc001.md",
+        "musique_long32k_doc002.md",
+        "musique_long32k_doc003.md",
+        "musique_long32k_doc004.md",
+        "musique_long32k_doc010.md",
+        "musique_long32k_doc011.md",
+        "musique_long32k_doc012.md",
+        "musique_long32k_doc014.md",
+        "musique_long32k_doc015.md"
+      ],
+      "supporting_notes": [
+        [
+          "musique_long32k_doc002.md"
+        ],
+        [
+          "musique_long32k_doc014.md"
+        ]
+      ],
+      "gold_positions": [
+        {
+          "passage": "q021_p08_Acornsoft _Passage 8_.md",
+          "document": "musique_long32k_doc002.md",
+          "position": 0.557
+        },
+        {
+          "passage": "q021_p00_Labyrinth _1984 video game_ _Passage 0_.md",
+          "document": "musique_long32k_doc014.md",
+          "position": 0.397
+        }
+      ]
+    },
+    {
+      "id": "musique_22",
+      "question": "The food safety system of the agency that has the authority to decide if a drug is marketed otc or prescription is known as?",
+      "answer": "Food Safety Modernization Act (FSMA)",
+      "notes": [
+        "musique_long32k_doc005.md",
+        "musique_long32k_doc008.md",
+        "musique_long32k_doc011.md",
+        "musique_long32k_doc012.md",
+        "musique_long32k_doc014.md"
+      ],
+      "supporting_notes": [
+        [
+          "musique_long32k_doc008.md"
+        ],
+        [
+          "musique_long32k_doc014.md"
+        ]
+      ],
+      "gold_positions": [
+        {
+          "passage": "q022_p02_Over-the-counter drug _Passage 2_.md",
+          "document": "musique_long32k_doc008.md",
+          "position": 0.784
+        },
+        {
+          "passage": "q022_p03_FDA Food Safety Modernization _Passage 3_.md",
+          "document": "musique_long32k_doc014.md",
+          "position": 0.565
+        }
+      ]
+    },
+    {
+      "id": "musique_23",
+      "question": "Who is the president of the newly declared independent country that has a Commission of Truth and Friendship with the country where Ambelau is located?",
+      "answer": "Francisco Guterres",
+      "notes": [
+        "musique_long32k_doc007.md",
+        "musique_long32k_doc008.md",
+        "musique_long32k_doc010.md",
+        "musique_long32k_doc013.md",
+        "musique_long32k_doc014.md",
+        "musique_long32k_doc015.md"
+      ],
+      "supporting_notes": [
+        [
+          "musique_long32k_doc010.md"
+        ],
+        [
+          "musique_long32k_doc007.md"
+        ],
+        [
+          "musique_long32k_doc008.md"
+        ]
+      ],
+      "gold_positions": [
+        {
+          "passage": "q023_p03_Indonesia_Timor Leste Commission of _Passage 3_.md",
+          "document": "musique_long32k_doc010.md",
+          "position": 0.817
+        },
+        {
+          "passage": "q023_p05_East Timor _Passage 5_.md",
+          "document": "musique_long32k_doc007.md",
+          "position": 0.489
+        },
+        {
+          "passage": "q023_p06_Ambelau _Passage 6_.md",
+          "document": "musique_long32k_doc008.md",
+          "position": 0.961
+        }
+      ]
+    },
+    {
+      "id": "musique_24",
+      "question": "Who was the British general in the battle named after the birth city of the person who recorded Mother-in-Law?",
+      "answer": "General Edward Pakenham",
+      "notes": [
+        "musique_long32k_doc001.md",
+        "musique_long32k_doc004.md",
+        "musique_long32k_doc007.md",
+        "musique_long32k_doc009.md",
+        "musique_long32k_doc013.md",
+        "musique_long32k_doc014.md"
+      ],
+      "supporting_notes": [
+        [
+          "musique_long32k_doc014.md"
+        ],
+        [
+          "musique_long32k_doc004.md"
+        ],
+        [
+          "musique_long32k_doc007.md"
+        ]
+      ],
+      "gold_positions": [
+        {
+          "passage": "q024_p00_Battle of New Orleans _Passage 0_.md",
+          "document": "musique_long32k_doc014.md",
+          "position": 0.192
+        },
+        {
+          "passage": "q024_p01_Mother-in-Law _song_ _Passage 1_.md",
+          "document": "musique_long32k_doc004.md",
+          "position": 0.825
+        },
+        {
+          "passage": "q024_p04_Mother-in-Law Lounge _Passage 4_.md",
+          "document": "musique_long32k_doc007.md",
+          "position": 0.995
+        }
+      ]
+    }
+  ]
+}

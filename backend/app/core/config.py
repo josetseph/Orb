@@ -110,6 +110,8 @@ class Settings(BaseSettings):
     EXTRACTION_SLOTS: int | None = None
     # extraction server: --swa-full, so later passes reuse the cached document (large memory on Gemma)
     EXTRACTION_SWA_FULL: bool = False
+    # notes longer than this many tokens are summarized and only the summary is graphed (the attachment route)
+    EXTRACTION_SUMMARY_OVER: int | None = None
     # An attachment whose extracted text is larger than this is parked until
     # the user picks: graph it, summarise it, or index it for search only.
     LARGE_ATTACHMENT_TOKENS: int = 20000

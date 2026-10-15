@@ -122,7 +122,7 @@ def main() -> None:
     stop_on_signal()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("name", help="run name; results go to Results/<name>/")
-    ap.add_argument("--dataset", choices=["hotpotqa", "musique"])
+    ap.add_argument("--dataset", choices=sorted(p.name.removesuffix("_manifest.json") for p in Path(__file__).resolve().parent.glob("*_manifest.json")))
     ap.add_argument("--questions", type=int, help="N questions (and, with --ingest, only their notes)")
     ap.add_argument("--offset", type=int, default=0, help="...starting at this question (held-out slices)")
     ap.add_argument("--evaluator", choices=["full", "retrieval", "oracle-gold", "oracle-all"], default="full",

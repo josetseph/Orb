@@ -477,7 +477,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Ingest benchmark notes into Orb")
     parser.add_argument(
         "--dataset",
-        choices=["hotpotqa", "musique"],
+        choices=sorted(p.name.removesuffix("_manifest.json") for p in Path(__file__).resolve().parent.glob("*_manifest.json")),
         required=True,
     )
     parser.add_argument(

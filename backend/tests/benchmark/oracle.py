@@ -35,7 +35,7 @@ def evidence(test_case: dict, mode: str) -> list[str]:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--dataset", required=True, choices=["hotpotqa", "musique"])
+    ap.add_argument("--dataset", required=True, choices=sorted(p.name.removesuffix("_manifest.json") for p in Path(__file__).resolve().parent.glob("*_manifest.json")))
     ap.add_argument("--offset", type=int, default=0)
     ap.add_argument("--limit", type=int, default=50)
     ap.add_argument("--mode", required=True, choices=["gold", "all"])

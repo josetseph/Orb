@@ -1393,6 +1393,12 @@ async def extraction_node(
     extraction_content = graph_text(state["content"])
     if state["input"].title:
         extraction_content = f"# {state['input'].title}\n\n{extraction_content}"
+    if (settings.EXTRACTION_SUMMARY_OVER
+            and _llm.ingestion_count_tokens(extraction_content) > settings.EXTRACTION_SUMMARY_OVER):
+        # Benchmark switch: a long note takes the large-attachment route (finish_attachment): its summary is
+        # graphed, and its full text stays searchable through the note's passages.
+        extraction_content = (await _llm.summarize_document(state["input"].title or "note", extraction_content)).strip()
+        logs.append(f"[{datetime.now().strftime('%H:%M:%S')}] [Extraction] Summary route: graphing the summary")
 
     try:
         extraction, n_chunks = await _extract_with_chunking(_llm, extraction_content, logs)

@@ -44,7 +44,7 @@ def query_bank(cases: list[dict], past_runs: list[str]) -> list[tuple[dict, str]
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--dataset", choices=["hotpotqa", "musique"], required=True)
+    ap.add_argument("--dataset", choices=sorted(p.name.removesuffix("_manifest.json") for p in Path(__file__).resolve().parent.glob("*_manifest.json")), required=True)
     ap.add_argument("--offset", type=int, default=0)
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--queries-from", nargs="*", default=[], metavar="RESULTS.json")
