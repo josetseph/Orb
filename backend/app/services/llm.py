@@ -3,11 +3,18 @@
 # pylint: disable=wrong-import-order,import-outside-toplevel
 import asyncio
 import functools
+import hashlib
+import json
+import os
 import re
+import threading
+import time
+from pathlib import Path
 from typing import Optional
 
 from app.core.config import settings
 from app.core.log import get_logger
+from app.services import model_output, trace
 from app.services.credentials import (
     InvalidEndpointError,
     credentials,
@@ -48,6 +55,25 @@ def describe_call_failure(exc: Exception) -> str:
 # their own limit. Anthropic is the one API that refuses a request without
 # ``max_tokens``, so it gets this single high value everywhere.
 ANTHROPIC_MAX_OUTPUT_TOKENS = 16384
+
+
+#: Settings that change what a model generates for the same messages. All of them are part of the
+#: experiment cache key; leaving one out makes a variant that flips it silently replay another's replies.
+_REPLY_SHAPING_SETTINGS = (
+    "LLAMA_FLASH_ATTN", "LLAMA_SWA_FULL", "LLAMA_N_CTX", "LLAMA_PROMPT_RESERVE", "LLAMA_REPEAT_PENALTY", "LLAMA_MAX_TOKENS",
+)
+
+
+def extraction_server_fingerprint() -> str:
+    """What about the extraction llama-server shapes a reply (not its slot count): it joins the cache key of
+    ingestion calls, so a new llama.cpp build or launch flag never replays replies recorded under the old one.
+    The EXTRACTION_* names are read when present (getattr), so settings added later join the key on their own."""
+    from app.services import extraction_server
+
+    flags = {name: getattr(settings, name, None) for name in (
+        "LLAMA_N_CTX", "LLAMA_FLASH_ATTN", "LLAMA_REPEAT_PENALTY", "EXTRACTION_CTX", "EXTRACTION_SWA_FULL")}
+    # pylint: disable-next=protected-access
+    return json.dumps([extraction_server.BUILD, extraction_server._TEMPLATE_KWARGS, flags], sort_keys=True)
 
 
 def edges_order(docs: list[dict]) -> list[dict]:
@@ -245,7 +271,44 @@ class LLMService:
 
         raise ValueError(f"Unsupported LLM provider: {provider}")
 
-    def _chat(  # pylint: disable=too-many-locals,too-many-branches
+    def _chat(self, messages: list[dict], **kwargs) -> tuple[str, dict]:
+        """``_chat_provider`` behind the experiment cache (``LLM_CALL_CACHE_DIR``; off when unset).
+
+        The key is everything that decides the reply: provider, endpoint, model, the exact
+        messages and the generation parameters. Change a prompt, a model or a note and the key
+        changes with it, so there are no versions to maintain, and a stage whose inputs did not
+        change costs nothing to run again. The reply is stored as the model wrote it.
+        """
+        started = time.perf_counter()
+        ingestion = kwargs.get("ingestion", False)
+        model = kwargs.get("model") or (self.get_ingestion_model() if ingestion else self.get_chat_model())
+        path = None
+        if settings.LLM_CALL_CACHE_DIR:
+            from app.services.extraction_server import ServerChatClient
+
+            server = extraction_server_fingerprint() if ingestion and isinstance(self.i_chat_client, ServerChatClient) else None
+            key = hashlib.sha256(json.dumps([
+                self.ingestion_provider if ingestion else self.provider, self.get_base_url(), model, messages,
+                kwargs.get("temperature"), kwargs.get("max_tokens"), kwargs.get("json_mode", False),
+                *(getattr(settings, name) for name in _REPLY_SHAPING_SETTINGS),
+                *(["server", server] if server else []),
+            ], sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+            path = Path(settings.LLM_CALL_CACHE_DIR) / key[:2] / f"{key}.json"
+            if path.is_file():
+                hit = json.loads(path.read_text(encoding="utf-8"))
+                trace.record("llm_call", model=model, ingestion=ingestion, cached=True, seconds=0.0)
+                return hit["text"], hit["meta"]
+        text, meta = self._chat_provider(messages, **kwargs)
+        trace.record("llm_call", model=model, ingestion=ingestion, cached=False,
+                     seconds=round(time.perf_counter() - started, 2))
+        if path is not None:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            tmp = path.with_suffix(f".{os.getpid()}.{threading.get_ident()}.tmp")  # lanes share the cache
+            tmp.write_text(json.dumps({"model": model, "text": text, "meta": meta}, ensure_ascii=False), encoding="utf-8")
+            tmp.replace(path)
+        return text, meta
+
+    def _chat_provider(  # pylint: disable=too-many-locals,too-many-branches
         self,
         messages: list[dict],
         *,
@@ -568,7 +631,7 @@ class LLMService:
         # resolution ("yesterday") depends on today; failures raise, so only
         # successful analyses are cached.
         try:
-            return dict(self._analyze_query_cached(query, date.today().isoformat()))
+            return dict(self._analyze_query_cached(query, settings.BENCHMARK_TODAY or date.today().isoformat()))
         except Exception as e:  # pylint: disable=broad-exception-caught
             logger.error(f"Query analysis failed: {e}")
             return {
@@ -675,7 +738,7 @@ class LLMService:
         raw, _ = self._chat([{"role": "user", "content": prompt}], temperature=0, json_mode=True)
         if not raw:
             raise ValueError("Empty extraction result")
-        return QueryAnalysis.model_validate_json(raw or "").model_dump()
+        return model_output.parse(raw, QueryAnalysis, stage="query analysis", model=self.get_chat_model()).model_dump()
 
     async def generate(
         self,
@@ -774,18 +837,24 @@ class LLMService:
             )
 
         # ── Build task instructions ───────────────────────────────────────────
+        if settings.BENCHMARK_MODE:
+            answer_desc = "the specific fact the ORIGINAL QUESTION asks for"
+            reasoning_rules, output_rules = self._REASONING_RULES, self._OUTPUT_RULES
+        else:
+            answer_desc = ("a complete, natural-language answer to the ORIGINAL QUESTION covering everything "
+                           "relevant you found")
+            reasoning_rules, output_rules = self._REASONING_RULES_GENERAL, self._OUTPUT_RULES_GENERAL
         if search_query and docs:
             task_instructions = (
                 "Assess the current results and reply with one JSON object with exactly these keys:\n"
                 '{"reasoning": "how these documents relate to the question and what you have found so far",\n'
                 ' "finding": "what is relevant in these documents — key facts, entities, relationships. '
                 "Always write something; 'Not found' only if truly nothing here is relevant\",\n"
-                ' "answer": "a complete, natural-language answer to the ORIGINAL QUESTION covering everything '
-                'relevant you found — see output rules below — or null if you need more information",\n'
+                f' "answer": "{answer_desc} — see output rules below — or null if you need more information",\n'
                 ' "next_query": "one specific search query, different from all prior ones, or null if you answered"}\n'
                 "Set exactly one of answer / next_query.\n\n"
-                f"{self._REASONING_RULES_GENERAL}\n"
-                f"{self._OUTPUT_RULES_GENERAL}"
+                f"{reasoning_rules}\n"
+                f"{output_rules}"
             )
         else:
             task_instructions = (
@@ -810,8 +879,8 @@ class LLMService:
         raw, step_thinking = await asyncio.to_thread(self._reason_step, prompt, json_mode=True)
         logger.info(f"[LLM] iterative_step raw response:\n{raw}")
         try:
-            step = _ResearchStep.model_validate_json(raw or "")
-        except ValueError as e:  # pydantic ValidationError is a ValueError
+            step = model_output.parse(raw, _ResearchStep, stage="research step", model=self.get_chat_model())
+        except model_output.ModelOutputError as e:  # counted; the step produced nothing
             logger.warning(f"[LLM] iterative_step: unparseable reply: {e}")
             return {
                 "reasoning": "",
@@ -836,7 +905,70 @@ class LLMService:
             "thinking": step_thinking,
         }
 
-    # ── General KB mode rules ──────────────────────────
+    # Benchmark-mode rules (BENCHMARK_MODE=True): the HotPotQA/MuSiQue answer
+    # discipline from the 0.74-scoring pipeline — answer type, comparison
+    # direction, specificity, exact extraction, past/present.
+    _REASONING_RULES = """
+        REASONING RULES — apply these before writing your answer:
+
+        CHAIN TRACING
+        - For multi-hop questions, trace findings in order. The bridge entity (answer to an
+        intermediate step) is not the final answer — use it to reach what was actually asked.
+        - Explicitly name the bridge entity first, then derive the final answer from it.
+
+        COMPARISON & YES/NO
+        - For yes/no comparisons: extract the relevant value per entity, compare, then output
+        YES or NO — never the compared value itself.
+        - For "which of X or Y is more/older/greater": output the winner's full name, not the
+        metric. Older = earlier birth year.
+        - If the question asks whether two entities BOTH share a property: verify each
+        separately. YES only if both are confirmed.
+        - "Was X founded by the person who did Y?" → output the name, not YES.
+        Only output YES/NO for explicit comparisons or shared-property questions.
+        - For yes/no questions: "answer" must be YES or NO — never an intermediate
+        value like a nationality, number, or name. Derive the YES/NO conclusion yourself
+        from the evidence before writing it.
+
+        ANSWER TYPE
+        - Match exactly what the question asks for.
+        Common traps: song ≠ person; show ≠ character; position ≠ person holding it;
+        city ≠ building; number ≠ demonym; animal ≠ person named after it.
+        - Before writing your answer, verify it matches the type asked for.
+
+        SPECIFICITY & SCOPE
+        - Use the most specific value the evidence supports. Do not broaden:
+        neighborhood → city, city → country, person → organization.
+        - If two entities share a parent region, output the parent. Only list sub-locations
+        when they differ.
+        - One answer only. Do not list alternatives or add caveats.
+
+        EXACT EXTRACTION
+        - Do NOT add: parent geography, org prefix, or qualifiers not implied by the question.
+        - Do NOT strip: first names, suffixes, units, or qualifiers that are part of the answer.
+        - For time spans: copy the exact phrase from the source including connectives
+        (from/until/through/between). Do not normalize — if the source says "until", keep "until".
+        - For qualified quantities (e.g. "net", "peak", "opening", "seat"): use the figure
+        carrying that exact qualifier, not a broader or unqualified figure.
+
+        TEMPORAL
+        - If the question asks for a former or historical value, use the value from that period.
+        """
+
+    _OUTPUT_RULES = """
+        OUTPUT RULES:
+        - "answer" is only the specific fact the question asks for — nothing else
+        - Yes/no question → YES or NO
+        - Comparison / either-or → exactly one of the options given
+        - Name → full name as it appears in the source
+        - Number → include units or qualifiers the question implies
+        - Date or time range → exact phrase from source, preserving all connectives
+        - Role, title, or position → the role/title only, never the person holding it
+        - Location → exact place name as it appears in the source
+        - Never answer "Neither" or "Both" unless the question explicitly asks for it
+        - If you cannot answer yet → set "next_query", leave "answer" null
+        """
+
+    # ── General KB mode rules (BENCHMARK_MODE=False) ──────────────────────────
     # Used when the goal is a thorough, natural-language answer rather than a
     # single extracted fact. A collection may be personal notes, course
     # material, or company documents — the rules stay source-neutral so the

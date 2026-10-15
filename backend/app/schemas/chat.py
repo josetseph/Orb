@@ -59,3 +59,5 @@ class ChatInput(BaseModel):
     query: str = Field(min_length=1)
     request_id: str | None = None
     conversation_id: str | None = None
+    # Benchmark harness (POST /api/v1/chat): return every rerank candidate and loop step with the answer.
+    trace: bool = False

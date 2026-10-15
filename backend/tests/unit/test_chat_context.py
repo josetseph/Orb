@@ -10,7 +10,9 @@ from app.services.llm import LLMService
 
 @pytest.fixture(scope="module")
 def svc() -> LLMService:
-    return LLMService.__new__(LLMService)
+    service = LLMService.__new__(LLMService)
+    service.get_chat_model = lambda: "test-model"  # an unusable reply is counted against its model
+    return service
 
 
 class TestRewriteFollowUpQuery:

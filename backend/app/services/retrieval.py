@@ -12,6 +12,7 @@ from typing import List
 
 from app.core.config import settings
 from app.core.log import get_logger
+from app.services import trace
 from app.services.graph import GraphService, graph_service
 from app.services.qdrant_service import QdrantService, qdrant_service
 from app.services.meilisearch_service import MeilisearchService, meilisearch_service
@@ -1404,6 +1405,7 @@ class RetrievalService:
         question_attribute: str | None = None,
         expected_entity_types: list[str] | None = None,
         score_threshold: float | None = None,
+        stage: str = "search",
     ) -> list[dict]:  # pylint: disable=too-many-arguments,too-many-positional-arguments
         """Rank candidates and return the top_n highest-scoring ones.
 
@@ -1478,6 +1480,23 @@ class RetrievalService:
 
         candidates.sort(key=lambda c: c.get("rerank_score", 0.0), reverse=True)
 
+        trace.record(
+            "rerank",
+            stage=stage,
+            query=query,
+            top_n=top_n,
+            score_threshold=score_threshold,
+            candidates=[
+                {
+                    "name": (c.get("original_obj") or {}).get("name") or c.get("name", ""),
+                    "type": c.get("type"),
+                    "score": round(c.get("rerank_score", 0.0), 6),
+                    "notes": [n if isinstance(n, str) else n.get("id") for n in c.get("linked_notes", [])],
+                }
+                for c in candidates
+            ],
+        )
+
         if top_n is not None and len(candidates) > top_n:
             logger.info(
                 f"  [Reranker] Ranked {len(candidates)} candidates → keeping top {top_n}"
@@ -1498,6 +1517,45 @@ class RetrievalService:
                 )
 
         return candidates
+
+    async def search_with_expansion(
+        self,
+        query: str,
+        question_attribute: str | None,
+        surfaced_names: set[str],
+        progress: Callable[[str, str | None], None] = lambda *_: None,
+    ) -> tuple[list[dict], list[dict]]:
+        """One retrieval for one query: ranked search results, then their reranked graph neighbours.
+
+        The research loop calls this once per iteration and the benchmark's retrieval evaluator
+        calls it directly, so both run exactly the same code. ``surfaced_names`` is updated in place.
+        """
+
+        def _names(docs: list[dict]) -> list[str]:
+            return [(d.get("original_obj") or {}).get("name") or d.get("name", "") for d in docs]
+
+        selected = await self.hybrid_search(query)
+        logger.info(f"  [IterLoop] hybrid_search returned {len(selected)} ranked candidates")
+        surfaced_names.update(n for n in _names(selected) if n)
+
+        expanded: list[dict] = []
+        try:
+            progress("Expanding graph neighbors", None)
+            expanded = await self._expand_relevant_neighbors(selected, query, surfaced_names)
+            logger.info(f"  [IterLoop] Graph expansion: {len(expanded)} neighbors")
+            if expanded:
+                progress("Reranking graph neighbors", settings.MODEL_RERANKER_LOCAL)
+                expanded = await self._apply_reranker_logging(
+                    query,
+                    expanded,
+                    top_n=settings.RERANKER_TOP_K,
+                    question_attribute=question_attribute,
+                    stage="expansion",
+                )
+                surfaced_names.update(n for n in _names(expanded) if n)
+        except Exception as _exp_err:  # pylint: disable=broad-exception-caught
+            logger.warning(f"  [IterLoop] Graph expansion failed: {_exp_err}")
+        return selected, expanded
 
     async def retrieve_with_iterative_loop(  # pylint: disable=too-many-nested-blocks,too-many-locals,too-many-branches,too-many-statements,unused-argument
         self,
@@ -1575,45 +1633,9 @@ class RetrievalService:
                     f"Searching knowledge base ({iteration + 1}/{settings.MAX_LOOP_ITERATIONS})",
                     "Embeddings + Reranker",
                 )
-                selected_docs = await self.hybrid_search(current_query)
-                logger.info(
-                    f"  [IterLoop] hybrid_search returned {len(selected_docs)} ranked candidates"
+                selected_docs, expanded = await self.search_with_expansion(
+                    current_query, _loop_question_attr, surfaced_names, _progress
                 )
-
-                for d in selected_docs:
-                    name = (d.get("original_obj") or {}).get("name") or d.get(
-                        "name", ""
-                    )
-                    if name:
-                        surfaced_names.add(name)
-
-                # Graph expansion
-                expanded: list[dict] = []
-                try:
-                    _progress("Expanding graph neighbors", None)
-                    expanded = await self._expand_relevant_neighbors(
-                        selected_docs, current_query, surfaced_names
-                    )
-                    logger.info(
-                        f"  [IterLoop] Graph expansion: {len(expanded)} neighbors"
-                    )
-                    if expanded:
-                        _progress("Reranking graph neighbors", settings.MODEL_RERANKER_LOCAL)
-                        expanded = await self._apply_reranker_logging(
-                            current_query,
-                            expanded,
-                            top_n=settings.RERANKER_TOP_K,
-                            question_attribute=_loop_question_attr,
-                        )
-                        for d in expanded:
-                            name = (d.get("original_obj") or {}).get("name") or d.get(
-                                "name", ""
-                            )
-                            if name:
-                                surfaced_names.add(name)
-                except Exception as _exp_err:  # pylint: disable=broad-exception-caught
-                    logger.warning(f"  [IterLoop] Graph expansion failed: {_exp_err}")
-
                 docs = selected_docs + expanded
 
                 # Accumulate unique docs into all_docs. A graph_expansion doc
@@ -1645,6 +1667,7 @@ class RetrievalService:
                 f"Reasoning over retrieved context ({iteration + 1}/{settings.MAX_LOOP_ITERATIONS})",
                 "Gemma4",
             )
+            _t_step = time.perf_counter()
             result = await llm.iterative_step(
                 original_question=query,
                 accumulated_steps=accumulated_steps,
@@ -1660,6 +1683,17 @@ class RetrievalService:
                 f"next_query={result.get('next_query')!r}"
             )
 
+            trace.record(
+                "step",
+                iteration=iteration + 1,
+                query=current_query,
+                docs=[(d.get("original_obj") or {}).get("name") or d.get("name", "") for d in docs],
+                llm_seconds=round(time.perf_counter() - _t_step, 2),
+                can_answer=bool(result["can_answer"]),
+                answer=result.get("final_answer"),
+                next_query=result.get("next_query"),
+                finding=result.get("full_answer", ""),
+            )
             # Store step findings for the next iteration's context
             if docs and (result.get("full_answer") or result.get("reasoning")):
                 accumulated_steps.append(

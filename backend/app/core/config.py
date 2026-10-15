@@ -75,6 +75,16 @@ class Settings(BaseSettings):
     MAX_LOOP_ITERATIONS: int = 3
     CHAT_HISTORY_MAX_MESSAGES: int = 24
 
+    # ── Benchmark harness (tests/benchmark); every one off by default ────────
+    # Short extracted answers + the HotPotQA/MuSiQue reasoning rules.
+    BENCHMARK_MODE: bool = False
+    # The date query analysis treats as today. Its prompt carries the date, so without this a
+    # rerun on another day misses the call cache and regenerates. None = the real date.
+    BENCHMARK_TODAY: str | None = None
+    # Experiment cache: every model call keyed by provider, model, exact messages and generation
+    # parameters; an unchanged call is replayed from disk. Unset = off, which is the app's behaviour.
+    LLM_CALL_CACHE_DIR: str | None = None
+
     # Local runtime (llama.cpp). Edited in Settings → Local runtime and saved to
     # DATA_DIR/runtime_config.json; applied on the next model load.
     LLAMA_N_CTX: int = 16384

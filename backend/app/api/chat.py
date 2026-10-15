@@ -13,6 +13,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from app.api.deps import get_kb
 from app.core.log import get_logger
 from app.schemas.chat import ChatInput, CreateConversationInput
+from app.services import trace
 from app.services.ai_gate import require_ai
 from app.services.chat_store import chat_store
 from app.services.firefly_service import firefly_service
@@ -252,3 +253,25 @@ async def get_chat_status(request_id: str):
         "request_id": request_id,
         **_get_status(request_id, {"stage": "Waiting", "model": None, "done": False}),
     }
+
+
+@router.post("/api/v1/chat")
+async def chat(body: ChatInput, kb: KBContext = Depends(get_kb)):
+    """One question in, one answer out, waiting for it (benchmark harness): no conversation is stored.
+
+    The same answering path as ``/api/v1/chat/async``, with no history. ``trace`` adds every rerank
+    candidate and loop step to the response.
+    """
+    require_ai(kb)
+    request_id = body.request_id or str(uuid.uuid4())
+
+    def _progress(stage: str, model: str | None = None) -> None:
+        logger.info("[Chat %s] %s%s", request_id[:8], stage, f" ({model})" if model else "")
+
+    events = trace.start() if body.trace else None
+    async with _chat_job_lock:  # one answer at a time, as the async route runs them
+        result = await _answer_chat_query(body.query, kb, [], _progress)
+    result["request_id"] = request_id
+    if events is not None:
+        result["trace"] = events
+    return result
