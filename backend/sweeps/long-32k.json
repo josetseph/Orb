@@ -1,0 +1,35 @@
+{
+  "name": "long-32k",
+  "dataset": "musique_long32k",
+  "dev": [
+    0,
+    25
+  ],
+  "evaluator": "full",
+  "metric": "answer_f1",
+  "design": "one-at-a-time",
+  "baseline": {
+    "chat_model": "gemma4-e4b-q4",
+    "ingestion_model": "gemma4-12b-q4",
+    "MAX_LOOP_ITERATIONS": 5,
+    "LLAMA_N_CTX": 32768
+  },
+  "also": [
+    {
+      "EXTRACTION_WHOLE_DOCUMENT": true,
+      "EXTRACTION_CTX": 98304,
+      "EXTRACTION_SLOTS": 2
+    },
+    {
+      "LLAMA_N_CTX": 16384
+    },
+    {
+      "EXTRACTION_CHUNKS_ONLY": true,
+      "EXTRACTION_CHUNK_TOKENS": 8000
+    },
+    {
+      "EXTRACTION_SUMMARY_OVER": 20000
+    }
+  ],
+  "_note": "Phase B: at about 32k-token documents, main today (32k context), whole document, main at the 16k default context, chunks pinned at 8k, and the summary route."
+}

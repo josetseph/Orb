@@ -1,0 +1,306 @@
+# Document 3
+
+## The Corrections (Passage 2)
+
+Passage 3:
+The Corrections
+The Corrections is a 2001 novel by American author Jonathan Franzen. It revolves around the troubles of an elderly Midwestern couple and their three adult children, tracing their lives from the mid-20th century to "one last Christmas" together near the turn of the millennium. The novel was awarded the National Book Award in 2001 and the James Tait Black Memorial Prize in 2002.
+The Corrections was published to wide acclaim from literary critics for its characterization and prose. While the novel's release preceded the September 11 terrorist attacks by ten days, many have interpreted The Corrections as having prescient insight into the major concerns and general mood of post-9/11 American life, and it has been listed in multiple publications as one of the greatest novels of the 21st century.
+
+Plot summary
+The novel shifts back and forth through the late 20th century, intermittently following spouses Alfred and Enid Lambert as they raise their children Gary, Chip, and Denise in the traditional Midwestern suburb of St. Jude, and the lives of each family member as the three children grow up, distancing themselves and living on the East Coast. Alfred, a rigid and strict patriarch who worked as a railroad engineer, has developed Parkinson's and shows increasingly unmanageable symptoms of dementia. Enid takes out her frustrations with him by attempting to impose her traditional judgments on her adult children's lives, to their annoyance.
+The middle son, Chip, is an unemployed academic living in New York City following his termination as a tenure-track university professor due to a sexual relationship with a student. Living on borrowed money from Denise, Chip works obsessively on a screenplay, but finds no success or motivation to pay off his debts. Following a rejection of his screenplay, Chip takes a job from his girlfriend's estranged husband Gitanas, a friendly but corrupt Lithuanian government official, later moving to Vilnius and working to defraud American investors over the Internet.
+Their eldest son, Gary, is a successful but increasingly depressive and alcoholic banker living in Philadelphia with his wife, Caroline, and their three young sons. When Enid attempts to persuade Gary to bring his family to St. Jude for Christmas, Caroline is reluctant, and turns Gary's sons against him and Enid, worsening his depressive tendencies. In return, Gary attempts to force his parents to move to Philadelphia so that Alfred may undergo an experimental neurological treatment that he and Denise learn about.
+Also living in Philadelphia, their youngest child Denise finds growing success as an executive chef despite Enid's disapproval and persistent scrutiny of her personal life, and is commissioned to open a new restaurant. Simultaneously impulsive and a workaholic, Denise begins affairs with both her boss and his wife, and though the restaurant is successful, she is fired when they are uncovered. Flashbacks to her childhood show her responding to her repressed upbringing by beginning an affair with one of her father's subordinates, a married railroad signals worker.
+As Alfred's condition worsens, Enid attempts to manipulate all of her children into going to St. Jude for Christmas, with increasing desperation. Initially only Gary and Denise are present, Gary having failed to convince his wife or children, while Chip is delayed by a violent political conflict in Lithuania, eventually arriving late after being attacked and robbed of all his savings. Denise inadvertently discovers that her father had known of her teenaged affair with his subordinate, and had kept his knowledge a secret to protect her privacy, at great personal cost. After a disastrous Christmas morning together, the three children are dismayed by their father's condition, and Alfred is finally moved into a nursing home.
+As Alfred's condition deteriorates in care, Chip stays with Enid and visits his father frequently while dating a doctor, eventually having twins with her. Denise leaves Philadelphia and moves to New York to work at a new restaurant where she is much happier. Enid, freed of her responsibilities and long-time frustrations with Alfred, slowly becomes a more open-minded person, and enjoys a healthier involvement in her children's and grandchildren's lives, finally stating that she is ready to make some changes in her life.
+
+Themes
+The title of The Corrections refers most literally to the decline of the technology-driven economic boom of the late nineties. Franzen makes this clear at the beginning of the book's final chapter, also titled "The Corrections": 
+
+The Correction, when it finally came, was not an overnight bursting of a bubble but a much more gentle let-down, a year-long leakage of value from key financial markets...
+(On a more abstract level, the title is an homage to William Gaddis' The Recognitions.)This economic correction parallels the simultaneous "corrections" that Franzen's characters make to their own lives in the novel's final pages. Franzen has said that "the most important corrections of the book are the sudden impingements of truth or reality on characters who are expending ever larger sums of energy on self-deception or denial." Enid becomes more flexible in her worldview and less submissive to her husband's authority, and Chip begins a more mature relationship with a woman, simultaneously reconciling with his father. Gary, the only central character who fails to learn from his mistakes and grow during the course of the novel, loses a lot of money as technology stocks begin to decline.
+Another key theme in the book is America's transition from an industrial economy to an economy based largely on the financial, high-tech and service sectors. Alfred, a railroad engineer with a pension and a deep loyalty to his company, embodies the old economic order of mid-twentieth century America. His children, a chef, an investment banker, and a professor/internet entrepreneur, embody the new economic order at the turn of the millennium. Franzen depicts this economic transition most concretely in his descriptions of Denise's workplace, an abandoned Philadelphia coal plant converted into a trendy, expensive restaurant.
+The narrative of Chip's involvement with Gitanas' attempt to bring the country of Lithuania to the market – "lithuania.com" on the internet – comments on unrestrained capitalism and the privileges and power of the wealthy while meaningful distinctions between private and public sectors disappear. "The main difference between America and Lithuania, as far as Chip could see, was that in America the wealthy few subdued the unwealthy many by means of mind-numbing and soul-killing entertainments and gadgetry and pharmaceuticals, whereas in Lithuania the powerful few subdued the unpowerful many by threatening violence."
+The book addresses conflicts and issues within a family that arise from the presence of a progressive debilitating disease of an elder. As Alfred's dementia and parkinsonism unfold mercilessly, they affect Enid and all three children, eliciting different and, over time, changing reactions. Medical help and hype – the latter in the form of the investigatory method “Corecktall” – do not provide a solution. At the end, Alfred refuses to eat and dies, the ultimate “correction” of the problem.
+
+Reception
+The novel won the 2001 National Book Award for Fiction
+and the 2002 James Tait Black Memorial Prize, was a finalist for the 2002 Pulitzer Prize, was nominated for the 2001 National Book Critics Circle Award for Fiction and the 2002 PEN/Faulkner Award, and was shortlisted for the 2003 International Dublin Literary Award. According to John Leonard, the novel explores the generation gap and the grasp of one generation on another in a way that reminds you of "why you read serious fiction in the first place". In 2005, The Corrections was included in TIME magazine's list of the 100 best English-language novels since 1923. In 2006, Bret Easton Ellis declared the novel "one of the three great books of my generation." In 2009, website The Millions polled 48 writers, critics, and editors, including Joshua Ferris, Sam Anderson, and Lorin Stein; the panel voted The Corrections the best novel since 2000 "by a landslide".The novel was a selection of Oprah's Book Club in 2001. Franzen caused some controversy when he publicly expressed his ambivalence at his novel having been chosen by the club due to its inevitable association with the "schmaltzy" books selected in the past. As a result, Oprah Winfrey rescinded her invitation to him to appear on The Oprah Winfrey Show.Entertainment Weekly put The Corrections on its end-of-the-decade "best-of" list, saying, "Forget all the Oprah hoo-ha: Franzen's 2001 doorstop of a domestic drama teaches that, yes, you can go home again. But you might not want to."
+
+Style and interpretations
+With The Corrections, Franzen moved away from the postmodernism of his earlier novels and towards literary realism. In a conversation with novelist Donald Antrim for BOMB Magazine, Franzen said of this stylistic change, "Simply to write a book that wasn't dressed up in a swashbuckling, Pynchon-sized megaplot was enormously difficult." Critics pointed out many similarities between Franzen's childhood in St. Louis and the novel, but the work is not an autobiography.  Franzen said in an interview that "the most important experience of my life ... is the experience of growing up in the Midwest with the particular parents I had. I feel as if they couldn’t fully speak for themselves, and I feel as if their experience—by which I mean their values, their experience of being alive, of being born at the beginning of the century and dying towards the end of it, that whole American experience they had—[is] part of me. One of my enterprises in the book is to memorialize that experience, to give it real life and form." The novel also focuses on topics such as the multi-generational transmission of family dysfunction and the waste inherent in today's consumer economy, and each of the characters "embody the conflicting consciousnesses and the personal and social dramas of our era." Influenced by Franzen's life, the novel in turn influenced it; during its writing, he said in 2002, he moved "away from an angry and frightened isolation toward an acceptance – even a celebration – of being a reader and a writer."In a Newsweek feature on American culture during the George W. Bush administration, Jennie Yabroff said that despite being released less than a year into Bush's term and before the September 11 attacks, The Corrections "anticipates almost eerily the major concerns of the next seven years." According to Yabroff, a study of The Corrections demonstrates that much of the apprehension and disquiet that is seen as characteristic of the Bush era and post-9/11 America actually predated both. In this way, the novel is both characteristic of its time and prophetic of things to come; for Yabroff, even the controversy with Oprah, which saw Franzen branded an "elitist," was symptomatic of the subsequent course of American culture, with its increasingly prominent anti-elitist strain. She argues that The Corrections stands above later novels which focus on similar themes, because unlike its successors it addresses these themes without being "hamstrung by the 9/11 problem" which preoccupied Bush-era novels by writers such as Don DeLillo, Jay McInerney, and Jonathan Safran Foer.
+
+Film adaptation
+In August 2001, producer Scott Rudin optioned the film rights to The Corrections for Paramount Pictures. The rights still have not yet been turned into a completed film.In 2002, the film was said to be in pre-production, with Stephen Daldry attached to direct and dramatist David Hare working on the screenplay. In October 2002, Franzen gave Entertainment Weekly a wish-list for the cast of the film, saying, "If they told me Gene Hackman was going to do Alfred, I would be delighted. If they told me they had cast Cate Blanchett as [Alfred's daughter] Denise, I would be jumping up and down, even though officially I really don't care what they do with the movie."In January 2005, Variety announced that, with Daldry presumably off the project, Robert Zemeckis was developing Hare's script "with an eye toward directing."  In August 2005, Variety confirmed that the director would definitely be helming The Corrections. Around this time, it was rumored that the cast would include Judi Dench as the family matriarch Enid, along with Brad Pitt, Tim Robbins and Naomi Watts as her three children. In January 2007, Variety wrote that Hare was still at work on the film's screenplay.In September 2011, it was announced that Rudin and the screenwriter and director Noah Baumbach were preparing The Corrections as a "drama series project," to potentially co-star Anthony Hopkins and air on HBO. Baumbach and Franzen collaborated on the screenplay, which Baumbach would direct. In 2011, it was announced that Chris Cooper and Dianne Wiest would star in the HBO adaptation. In November 2011, it was announced that Ewan McGregor had joined the cast. In a March 7, 2012, interview, McGregor confirmed that work on the film was "about a week" in and noted that both Dianne Wiest and Maggie Gyllenhaal were among the cast members. But on May 1, 2012, HBO decided not to pick up the pilot for a full series.
+
+Radio adaptation
+In January 2015, the BBC broadcast a 15-part radio dramatisation of the work. The series of 15-minute episodes, adapted by Marcy Kahan and directed by Emma Harding, also starred Richard Schiff (The West Wing), Maggie Steed (The Imaginarium of Doctor Parnassus), Colin Stinton (Rush, The Bourne Ultimatum) and Julian Rhind-Tutt (Lucy, Rush, Notting Hill). The series was part of BBC Radio 4's 15 Minute Drama "classic and contemporary original drama and book dramatisations".
+
+## Lansdowne River (Passage 16)
+
+Passage 17:
+Lansdowne River
+Lansdowne River, a watercourse of the Manning River catchment, is located in the Mid North Coast district of New South Wales, Australia.
+
+Course and features
+Lansdowne River rises below Mount Gibraltar in the Gibraltar Range, north northwest of Upper Lansdowne, and flows generally southeast before reaching its confluence with the Northern Arm of the Manning River, near Coopernook. The river descends 740 metres (2,430 ft) over its 51 kilometres (32 mi) course.The Pacific Highway crosses the Lansdowne River south-east of Coopernook.
+
+See also
+Rivers of New South Wales
+List of rivers of New South Wales (L–Z)
+List of rivers of Australia
+
+## Sant Martí d'Empúries (Passage 10)
+
+Passage 11:
+Sant Martí d'Empúries
+Sant Martí d'Empúries is an entity of the town of L'Escala. It is located next to the ruins of Empúries or Empòrion. Ancient Greeks established the settlement in the 6th century BC. It was the county seat until 1079 Empúries moved to Castelló d'Empúries place less exposed to attack.
+Sant Martí d'Empúries is a staging point on the GR 92 long distance footpath, which roughly follows the length of the Mediterranean coast of Spain. Stage 5, to the north, takes a route behind the coast to the El Cortalet pond in the Parc Natural dels Aiguamolls de l'Empordà, a distance of 20.2 kilometres (12.6 mi). Stage 6, to the south, follows the coast to l'Escala and then takes an inland route across the Montgri Massif to reach the next staging point of Torroella de Montgrí, a distance of 20.0 kilometres (12.4 mi).
+
+History
+It was an inhabited place since the arrival of Greeks from Massalia, actual Marseille (France) in the 6th century BC. Greeks established a settlement there called it, Kypsela (Greek: Κύψελα). At the ancient times there is a possibility that there was a temple of Artemis on the island.It was Christianized by Saint Feliu, an African martyr who died in 304 in Girona. He was bishop between 516 and 693. Charlemagne mentions Ermenguer as first Count of Empúries in 812.
+
+## Thurgood Marshall College (Passage 8)
+
+Passage 9:
+Thurgood Marshall College
+Thurgood Marshall College (Marshall) is one of the seven undergraduate colleges at the University of California, San Diego.  The college, named after Thurgood Marshall, the first African-American Supreme Court Justice and lawyer for the landmark 1954 Supreme Court case Brown v. Board of Education, emphasizes "scholarship, social responsibility and the belief that a liberal arts education must include an understanding of [one's] role in society." Marshall College's general education requirements emphasize the culture of community involvement and multiculturalism; accordingly Marshall houses the minors in Public Service and Film Studies for the campus. Significant academic programs and departments have come out of the college over many decades: Communication, Ethnic Studies, Third World Studies, African American Studies, Urban Studies & Planning, and Education Studies.
+Founded as Third College in 1970 amid the student activism of the period, TMC's original aim was to help students understand their own community through a critical examination of diversity and community in the United States. Marshall College's required writing program is called Dimensions of Culture (DOC), and is a 3 quarter (1 year) sequence that explores race, identity, imagination, tradition, and the law in the United States. During President Obama's administration, the White House honored UC San Diego and Marshall College's Public Service minor and charter school outreach as exemplary community service institutions serving the United States.
+
+Early history
+In November 1965, the College III Preliminary Planning Committee released the first substantial report on what form UCSD's third college would take. The committee, comprising faculty members George Backus, Henry Booker, Gabriel Jackson, C.D. Keeling, and committee chair Andrew Wright, suggested that College III should focus itself on history and theory.
+The Wright Committee report suggested that the college have a muse—namely Clio, the Greek muse of history. History was chosen by the committee because it mixed humanism with science—College III would be a sort of "common ground" between the science of Revelle and the humanities of Muir.
+In a quiet act of rebelliousness (or perhaps it was just individuality), the committee planned that College III students would only have to take three courses per quarter to graduate in four years, as opposed to the four it took at the other UCSD colleges. Citing the three-course "full load" at UC Santa Cruz, the committee suggested that taking four courses in one quarter would "make the students ride off in all directions," and that three-in depth courses would be preferable.
+The final note of the Wright Committee report described what the committee felt was needed in a College III Provost "a paragon of intellectual vitality, scholarly accomplishment, and administrative talent... sympathetic with the aims of College III, but independent enough... to be able to shape the College in important ways." They asked that a provost be appointed as soon as possible.
+By 1967, College III had found its first provost, Armin Rappaport, a history professor at U.C. Berkeley. It was appropriate that the provost of a college with Clio as its muse would be a historian, and Rappaport was that. By the time May rolled around, College III was now "Third College."
+However, with the swirling political changes of the late 1960s, the college of Clio and Rappaport was never to be. Once the controversy and battles among students, faculty, and administration commenced—featuring lively figures such as Herbert Schiller, Herbert Marcuse, and Angela Davis—the future of Third College would be in a turmoil that didn't fully clear until it finally received its official name, Thurgood Marshall College, in 1993.
+Chancellor William J. McGill persuaded Dr. Joseph Watson to become the first operational provost of Third College during this very turbulent time in 1970. Provost Watson's term lasted eleven years as he then assumed a higher campus position as Vice Chancellor for Student Affairs.  Professor Faustina Solís then followed as the second college administrator and was also the university's first Latina provost. She served in that capacity from 1981 to 1988. Solís established public health coursework for undergraduates and medical students, following years of social work and health care for under-served populations. She was honored in 1990 when Thurgood Marshall Lecture Hall was renamed the Faustina F. Solís Hall.
+
+Student activism
+Naming controversy
+At its inception, students pushed for the new college to be named "Lumumba-Zapata College" in honor of the legendary twentieth century revolutionaries Patrice Lumumba and Emiliano Zapata. Unable to get approval for this name from UC Administration, the college was renamed Third College. This name did also inspire the idea that the student body would be one-third white students, one-third black students, and one-third definable minority students. Third College took up much of the activism that the campus was lacking, and the naming controversy was a catalyst for this movement. However, UCSD failed to attract enough black students for this plan to reach fruition and the UC Regents would not allow large scale deviation from the University of California's admission guidelines.In the early 1990s, an attempt was made to name the college after Martin Luther King Jr., but failed when UCSD students objected to naming the college after someone who was charged with plagiarizing his doctoral dissertation. More to the point, King's family announced that they would rather see a full-fledged King College built in the South, and preferably in Atlanta.
+In 1993 UCSD's Third College finally received its official name in honor of the famous lawyer and Supreme Court Justice Thurgood Marshall. Before becoming the first African American Supreme Court Justice, Marshall argued the 1954 landmark civil rights case Brown v. Board of Education. Justice Marshall was widely known and recognized for his historic contributions to American life and dedication to breaking down barriers to education, civil rights, freedom of speech, women's rights, and the right to privacy. Today Thurgood Marshall College continues to honor the legacy of its namesake by promoting a curriculum and environment that empowers students to become both scholars and citizens.
+
+DOC controversy
+In the early 1990s, Thurgood Marshall College created a core freshman writing program that provided a critical examination of identity and diversity in American culture. The intellectual program was inspired by the University of Chicago and Columbia University's freshman humanities programs. The program, Dimensions of Culture (DOC), periodically generated heated debates among students, families, and alumni, based on difficult political issues.
+In the spring of 2007, a new curriculum controversy arose pertaining to DOC as students at TMC began protesting against the administrators of the college. The Lumumba-Zapata Coalition (which had resurfaced with the addition of graduate students) along with other students claimed that DOC had lost some of its original messages, protesting against what they termed a "new and diluted" core writing requirement with a decreased focus on race and the ethnic significance of the individual within society. The protests, including picketing, began with the controversial non-renewal of two DOC Teaching Assistants’ contracts for the subsequent year. Others believed that the coalition was pushing an agenda of political indoctrination that conflicted with the academic goals of the Dimensions of Culture Program and the sensibility of a science oriented campus.
+The protests had mixed effects. In response to the complaints in regards to the curriculum a new committee was set up to review and change the curriculum accordingly with an emphasis on hiring tenured faculty to teach DOC. Student positions with voting rights were included on the permanent committee so an equitable curriculum will be created reflecting full community input from both students and faculty. Thurgood Marshall College Student Council (TMCSC) issued a report recommending that DOC have an upper division course which also sparked the public service course. In August 2009, Co-Director of the DOC Program, Robert Horwitz stated, "Various criticisms were leveled at DOC in the last few years, and faculty and student investigations concluded that changes needed to be made. Those changes have been implemented and have resulted in a new DOC.”
+
+College programs
+Minors
+Thurgood Marshall College has created more academic departments and programs than any other college at UCSD, including Third World Studies, Ethnic Studies, Education Studies, African American Studies Minor, and Urban Studies and Planning. TMC is now home to two UCSD Minors: the Public Service Minor and the Film Studies Minor.
+The Public Service Minor encourages students to understand the history and practices of public service and to work towards the development of civic skills. Those skills and practices are essential cornerstones of participation in a democratic society regardless of one's chosen profession. The coursework for the minor emphasizes the history and emergence of the non-profit sector as a national institution distinct from the private and public spheres. The practicum aspects of the minor couples with the traditional academic work encourages students to see the connection between the deeds of charitable service and the historic worth of citizens participation in the common public franchise.The Film Studies Minor provides students an exciting opportunity to examine the many facets of American and International cinema. Students interested in exploring cinema as a multidimensional art medium will engage in the analysis of cinematic works of various forms. Study of film genres, history, theories, directors, cultural perspectives and more allow students to gain a robust understanding of cinema as a historical and contemporary means of expression. The interdisciplinary nature of the minor provides investigation of cinematic art through its connection to related fields such as Communication, Literature, Sociology and Visual Arts. Students pursuing the Film Studies Minor exhibit a wide range of interests; from those who plan graduate study in film to those who simply wish to understand better this powerful and influential medium.
+
+Morehouse/Spelman/Xavier Student Exchange Program
+The Morehouse/Spelman Student Exchange Program was officially launched in the fall quarter of 1989. This formal exchange program with two distinguished Historically Black Colleges was developed by Thurgood Marshall College and is open to all UCSD undergraduates. Morehouse College and Spelman College are both located in Atlanta, Georgia.
+Xavier University in New Orleans became the third historic Black college to have this exchange with Marshall College in 2016.
+
+Marshall partnership schools
+Then Thurgood Marshall College Provost Cecil Lytle and Sociology Professor Bud Mehan were instrumental in founding the Preuss School at UCSD, which opened in 1999 on campus despite strong opposition. The project was seen by faculty as a deviation from UC San Diego's focus on science and medicine. However, providing the impetus for the founding of The Preuss School reflected the social justice oriented mission of Marshall College. Between 2007 and 2012 Preuss has consistently been listed among the top 50 American high schools by both Newsweek and U.S. News & World Report.After Preuss was established successfully, the idea and structure of the UCSD-supported charter school model was expanded to Gompers Preparatory Academy. Based on educational theories, the successes of Preuss should be able to be recreated in a different environment, which was why Gompers was selected.  Gompers was historically one of the most dangerous and low performing schools in the district, and yet has been transformed into an academically rigorous school with 100% graduation rate with the transition to the charter school model.The College maintains strong links to both charter schools by providing them with hundreds of undergraduate tutors and mentors every year from all six colleges. In addition, the College's Provost is a Preuss School Board Member.
+
+Artist in residence
+The artist-in-residence program, begun in 2006, brings to campus leading performers and visual artists from San Diego and Southern California to UC San Diego. Each artist is featured for one year and given the opportunity to develop new showcase work, which often goes on to fuller production off campus. Marshall College is the first college at UCSD to commission public art on campus, and has contributed in the creation of a vibrant campus community. Allan Havis, a professor from the Theatre Department, launched these programs during his term as college provost from 2006 to 2016.
+
+Student life
+Student involvement
+Marshall College is home to an eclectic mix of student-led organizations, programs to facilitate students' success, and opportunities to give back to the Marshall community.
+
+Student organizations
+ACT (Active Community at TMC)
+Commuter Board
+CAUSE (Cultural Association Uniting Students through Education)
+Graduation Committee
+Judicial Board
+LC3 (Leadership Committee for Cultural Celebration)
+MAC (Marshall Activities Committee)
+Marshall Memos
+MSC (Marshall Spirit Crew)
+Marshallpalooza Committee
+SCORE (Student Committee on Residential Engagement)
+TMCSC (Thurgood Marshall College Student Council)
+TMTV (Thurgood Marshall Television)
+TRES (Transfer and Re-Entry Student Organizations)
+
+Student programs
+Dine-with-a-Prof
+Each One Reach One
+Marshall Mentor Program
+Transfer Connect & Success
+
+Leadership Development
+Dean's Office Internship
+Lift as You Climb
+Orientation Leaders (OL)
+Resident Advisors (RA)
+Resident Life Interns
+
+## 1946 United States House (Passage 4)
+
+Passage 5:
+1946 United States House of Representatives elections
+The 1946 United States House of Representatives elections were elections for the United States House of Representatives to elect members to serve in the 80th United States Congress. They were held for the most part on November 5, 1946, while Maine held theirs on September 9. November 1946 was 19 months after President Harry S. Truman assumed office upon the death of Franklin D. Roosevelt.
+While Democrats had controlled the House for 16 years since 1931 and Roosevelt had been elected to a record four terms in office, Truman did not garner the same support as the deceased president. The 1946 election resulted in Republicans picking up 55 seats to win majority control. Joseph Martin, Republican of Massachusetts, became Speaker of the House, exchanging places with Sam Rayburn, Democrat of Texas, who became the new Minority Leader. The Democratic defeat was the largest since they were trounced in the 1928 pro-Republican wave that brought Herbert Hoover to power. They also lost the Senate in the concurrent Senate elections.
+The vote was largely seen as a referendum on Truman, whose approval rating had sunk to 32 percent over the president's controversial handling of a wave of post-war labor strikes, including a United Auto Workers strike against Ford and General Motors in 1945, a United Mine Workers strike starting in April 1946, and a national railroad worker strike that began in May. Further damage resulted from the back-and-forth over whether to end wartime price controls, unpopular with the American business constituency, to handle shortages, particularly in meat and other foodstuffs. While Truman's early months in the White House had been plagued with questions of "What would Roosevelt do if he were alive?" Republicans now began to joke "What would Truman do if he were alive?" and "To err is Truman." However, the Republican majority was short-lived, as Democrats regained control of the House two years later.
+
+Overall results
+Source: Election Statistics - Office of the Clerk
+
+Special elections
+In these special elections, the winner was seated during 1946 or before January 3, 1947; ordered by election date, then by district.
+
+Alabama
+Arizona
+Arkansas
+California
+Colorado
+Connecticut
+Delaware
+Florida
+Georgia
+Idaho
+Illinois
+Indiana
+Iowa
+Kansas
+Kentucky
+Louisiana
+Maine
+Maryland
+Massachusetts
+Michigan
+Minnesota
+Mississippi
+Missouri
+Montana
+Nebraska
+Nevada
+New Hampshire
+New Jersey
+New Mexico
+New York
+North Carolina
+North Dakota
+Ohio
+Oklahoma
+Oregon
+Pennsylvania
+Rhode Island
+South Carolina
+South Dakota
+Tennessee
+Texas
+Utah
+Vermont
+Virginia
+Washington
+West Virginia
+Wisconsin
+Wyoming
+Non-voting delegates
+Alaska Territory
+See also
+1946 United States elections
+1946 United States Senate elections
+1946 California's 12th congressional district election (the Richard Nixon-Jerry Voorhis race)
+79th United States Congress
+80th United States Congress
+
+Notes
+
+## Cyprus Popular Bank (Passage 11)
+
+Passage 12:
+Cyprus Popular Bank
+Cyprus Popular Bank (from 2006 to 2011 known as Marfin Popular Bank) was the second-largest banking group in Cyprus behind the Bank of Cyprus until it was 'shuttered' in March 2013 and split into two parts. The 'good' Cypriot part was merged into the Bank of Cyprus (including insured deposits under 100,000 Euro) and the 'bad' part or legacy entity holds all the overseas operations as well as uninsured deposits above 100,000 Euro, old shares and bonds. The uninsured depositors were subject to a bail-in and became the new shareholders of the legacy entity.  As at May 2017, the legacy entity is one of the largest shareholders of Bank of Cyprus with 4.8% but does not hold a board seat. All the overseas operations, of the now defunct Cyprus Popular Bank, are also held by the legacy entity, until they are sold by the Special Administrator, at first Ms Andri Antoniadou, who ran the legacy entity for two years, from March 2013 until 3 March 2015. She tendered her resignation due to disagreements, with the Governor of the Central Bank of Cyprus and the Central Bank Board members, who amended the lawyers of the legacy entity, without consulting her. Veteran banker Chris Pavlou who is an expert in Treasury and risk management took over as Special Administrator of the legacy entity in April 2015 until December 2016. The legacy entity is pursuing legal action against former major shareholder Marfin Investment Group.
+Its shares were listed on the Cyprus Stock Exchange and the Athens Stock Exchange. CPB had a network of more than 295 branches in Cyprus, Russia, Ukraine, Romania, Serbia, the UK and Malta. The bank had applied to open a representative office in Beijing, People's Republic of China.Trading on the island as Laiki Bank (Laiki being the Greek word for Popular), as of September 2012 it held a 16% share of the market in loans and a 14.4% share of deposits.  The Bank made a series of large loans, many to Greek companies prior to and during their financial crisis. What followed has been described as "billions handed out in bad loans created a financial time-bomb". After the bank collapsed, it was rescued by the Cypriot government, which took 84% ownership on 30 June 2012 and as of March 2013 it is being dismantled as part of the 2012–2013 Cypriot financial crisis.
+
+History
+In 1901, four leading citizens of Limassol—Agathoclis Francoudis, Ioannis Kyriakides, Christodoulos Sozos and Neoklis Ioannides—established the Popular Savings Bank of Limassol to encourage saving among the workforce. More than two decades later, in 1924, the bank changed its name from the Popular Savings Bank of Limassol to the Popular Bank of Limassol. The bank also became the first company in Cyprus to register as a public-traded company.
+Then in 1967, the Popular Bank of Limassol changed its name to Cyprus Popular Bank (CPB) to reflect the bank’s expansion beyond Limassol. Expansion beyond Limassol followed quickly, with the establishment of its first branches in Nicosia,  Famagusta (1969), and Paphos and Larnaca (1970). Also in 1970, Midland Bank acquired 22% of the company's shares, making Midland a major shareholder in CPB. The next year CPB relocated its headquarters from Limassol to Nicosia.
+
+1974 CPB established its first London branch.
+1983 CPB acquired all the Cyprus operations of Grindlays Bank located in the area under government control.
+1992 CPB opened the first branch of European Popular Bank in Athens. CPB owned 58% of the shares of the bank; other shareholders included HSBC (formerly Midland Bank) and Greek and Cypriot investors. CPB retained branches in Heraklion and Thessaloniki
+1995 CPB opened its first representative offices in South Africa and in Toronto, Ontario, Canada.
+1996 CPB opened its first representative offices in Australia.
+1997 CPB opened its first representative offices in Serbia and in Russia ("Rosprombank")
+1998 CPB establishes a representative office in New York. (NY State Banking Dept says State chartered).
+2000 The Cyprus Popular Bank Group changed its name to Laiki Group.
+2001 The Laiki Group established a subsidiary in Australia with five branches.
+2005 The Group established Laiki Bank (Guernsey), and purchased Bank Centrobank in Serbia.
+2006 The Greek Marfin Investment Group acquired HSBC's shares in Laiki Bank, establishing a strong minority share position.  Subsequently, the Marfin Investment Group through more acquisitions managed to take control of Laiki Bank, which it re-branded as Marfin Popular Bank.  In Greece, the Marfin Group consolidated Egnatia, Laiki and Marfin to form Marfin Egnatia Bank, which is the 95%-owned Greek subsidiary of Marfin Popular Bank.
+2007 The bank announced the planned takeover of 50.12% of the share capital of AS SBM Pank, a bank in Estonia.MPB also acquired 99.2% of the shares of Marine Transport Bank Ukraine for US$156 million. This bank was founded in 1993 as Marine Trade Bank and changed its name to Marine Transport Bank in 1996. It has its headquarters in the Odesa region and has 86 branches.
+Lastly, MPB acquired 43% of the share capital of Lombard Bank Malta for €48 million from Banca della Svizzera Italiana (BSI) of Lugano. CPB now holds c. 49% of Lombard Bank Malta.In 2007, the bank announced a multi-million financial deal to sponsor the football First Division in Cyprus until 2010.
+2008 Marfin Popular Bank completed its acquisition of 50.4% of the shares of CJSC RPB Holding, parent company of the Rossisysky Promishlenny Bank (Rosprombank), for €83 million. The acquisition makes Marfin the first Greek or Cypriot bank to acquire control of a bank in Russia.
+In 2010, they launched a new mobile banking and mobile trading service. In the same year, the company was selected as the bank of the year in Cyprus by the Banker.
+2010 MPB sold 85% of Laiki Bank Australia to Bank of Beirut. The Australian bank received a new name, Beirut Hellenic Bank. At the time, the bank had a branch in Adelaide, four branches in Melbourne and five branches in Sydney.
+2011 MPB sold the majority of its shareholding in its Estonian subsidiary and returned to its historic name of Cyprus Popular Bank (CPB).
+In 2012 CPB converted its Greek subsidiary into a branch of the parent bank.
+The 2012–2013 Cypriot financial crisis resulted in financial difficulties at CPB. The Cypriot state recapitalized CPB on 30 June 2012 with the result that the government acquired 84% of the bank's equity. This increased the bank's core tier 1 capital ratio towards 9%, the level mandated by the European Banking Authority.
+In early 2013 CPB renamed its Greek branches to CPB Bank and on 26 March the bank sold them to Piraeus Bank. Laiki was split into a good and bad bank, the good bank (Cyprus operations) merged with Bank of Cyprus and the bad bank is in the process of being sold and finally shuttered. The board and CEO were replaced on 27 March. The bad bank was being run by a Special Administrator Ms Andri Antoniadou who was acting CEO until 3 March 2015. Veteran banker Chris Pavlou took over as Special Administrator in April 2015 until December 2016.In 2018 European Court dismisses compensation claim in Cyprus 2013 deposit-grab.
+
+## Comprehensive school (Passage 1)
+
+Passage 2:
+Comprehensive school
+A comprehensive school is a secondary school for pupils aged 11–16 or 11–18, that does not select its intake on the basis of academic achievement or aptitude, in contrast to a selective school system where admission is restricted on the basis of selection criteria, usually academic performance. The term is commonly used in relation to England and Wales, where comprehensive schools were introduced as state schools on an experimental basis in the 1940s and became more widespread from 1965. They may be part of a local education authority or be a self governing academy or part of a multi-academy trust.
+
+About 90% of English secondary school pupils attend a comprehensive school (academy schools, community schools, faith schools, foundation schools, free schools, studio schools, university technical colleges, state boarding schools, City Technology Colleges, etc.). Specialist schools may however select up to 10% of their intake for aptitude in their specialism. A school may have a few specialisms, like arts (media, performing arts, visual arts), business and enterprise, engineering, humanities, languages, mathematics, computing, music, science, sports, and technology. They are not permitted to select on academic ability generally. Comprehensive schools correspond broadly to the public school in the United States, Canada and Australia.
+
+England
+Comprehensive schools provide an entitlement curriculum to all children, without selection whether due to financial considerations or attainment. A consequence of that is a wider ranging curriculum, including practical subjects such as design and technology and vocational learning, which were less common or non-existent in grammar schools. Providing post-16 education cost-effectively becomes more challenging for smaller comprehensive schools, because of the number of courses needed to cover a broader curriculum with comparatively fewer students. This is why schools have tended to get larger and also why many local authorities have organised secondary education into 11–16 schools, with the post-16 provision provided by sixth form colleges and further education colleges. Comprehensive schools do not select their intake on the basis of academic achievement or aptitude. In addition, government initiatives such as the City Technology Colleges and specialist schools programmes have expanded the comprehensive model. City Technology Colleges are independent schools in urban areas that are free to go to. They're funded by central government with company contributions and emphasise teaching science and technology.
+
+English secondary schools are mostly comprehensive (i.e. no entry exam), although the intake of comprehensive schools can vary widely, especially in urban areas with several local schools. Nearly 90% of state-funded secondary schools are specialist schools, receiving extra funding to develop one or more subjects (performing arts, business, humanities, art and design, languages, science, mathematics, technology, engineering, sports, etc.) in which the school specialises, which can select up to 10% of their intake for aptitude in the specialism. In these schools children could be selected on the basis of curriculum aptitude related to the school's specialism even though the schools do take quotas from each quartile of the attainment range to ensure they were not selective by attainment. In the selective school system, which survives in several parts of the United Kingdom, admission is dependent on selection criteria, most commonly a cognitive test or tests. Most comprehensives are secondary schools for children between the ages of 11 and 16, but in a few areas there are comprehensive middle schools, and in some places the secondary level is divided into two, for students aged 11 to 14 and those aged 14 to 18, roughly corresponding to the US middle school (or junior high school) and high school, respectively. With the advent of Key Stages in the National Curriculum some local authorities reverted from the Middle School system to 11–16 and 11–18 schools so that the transition between schools corresponds to the end of one key stage and the start of another. In principle, comprehensive schools were conceived as "neighbourhood" schools for all students in a specified catchment area.
+Maths free schools like Exeter Mathematics School are for 16 to 19 year pupils who have a great aptitude for maths. As set out in the government's Industrial Strategy, maths schools help to encourage highly skilled graduates in sectors that depend on science, technology, engineering and maths (STEM) skills. The aim of maths schools is to prepare the most mathematically able pupils to succeed in mathematics-related disciplines at highly selective maths universities and pursue mathematically intensive careers. Maths schools can also be centres of excellence in raising attainment, supporting and influencing the teaching of mathematics in their surrounding area, and are central to their associated universities' widening participation commitments.
+
+Technical and vocational education in comprehensive schools are introduced during the secondary school years and goes on until further and higher education. Secondary vocational education is also known as further education. Further education incorporates vocational oriented education as well as a combination of general secondary education. Students can also go on to a further education college to prepare themselves for the Business and Technology Education Council, T-levels, and National Vocational Qualifications. Major provider of vocational qualifications in England include the City and Guilds of London Institute and Edexcel. Higher National Certificates and Higher National Diplomas typically require 1 and 2 years of full-time study and credit from either HNE or Diplomas can be transferred toward an undergraduate degree. Along with the HNC and HND, students who are interested in other vocational qualifications may pursue a foundation degree, which is a qualification that trains people to be highly skilled technicians. The National Apprenticeship Service also offers vocational education where people at ages of 16 and older enter apprenticeships in order to learn a skilled trade. There are over 60 different certifications can be obtained through an apprenticeship, which typically lasts from up to 3 years. Trades apprentices receive paid wages during training and spend one day at school and the rest in the workplace to hone their skills.
+The first comprehensives were set up after the Second World War. At that time the terms "multi-lateral" or "multi-bias" were also used to describe non-selective secondary schools. In 1946 Walworth School was one of five 'experimental' comprehensive schools set up by the London County Council although London's first purpose built comprehensive was Kidbrooke School built in 1954. An early comprehensive school was Holyhead County School in Anglesey in 1949. Coventry opened two comprehensive schools in 1954 by combining grammar schools and secondary modern schools. These were Caludon Castle School and Woodlands School. Another early example was the 1956 Tividale Comprehensive School in Tipton. The first, purpose-built comprehensive in the North of England was Colne Valley High School near Huddersfield in 1956.
+The largest expansion of comprehensive schools resulted from a policy decision taken in 1965 by Anthony Crosland, Secretary of State for Education in the 1964–1970 Labour government. The policy decision was implemented by Circular 10/65, a request to local education authorities to plan for conversion. Students sat the 11+ examination in their last year of primary education and were sent to one of a secondary modern, secondary technical or grammar school depending on their perceived ability. Secondary technical schools were never widely implemented and for 20 years there was a virtual bipartite system which saw fierce competition for the available grammar school places, which varied between 15% and 25% of total secondary places.
+In 1970 Margaret Thatcher, the Secretary of State for Education in the new Conservative government, ended the compulsion on local authorities to convert, however, many local authorities were so far down the path that it would have been prohibitively expensive to attempt to reverse the process, and more comprehensive schools were established under Thatcher than any other education secretary. By 1975 the majority of local authorities in England and Wales had abandoned the 11-Plus examination and moved to a comprehensive system. Over that 10-year period many secondary modern schools and grammar schools were amalgamated to form large neighbourhood comprehensives, whilst a number of new schools were built to accommodate a growing school population. By the mid-1970s the system had been almost fully implemented, with virtually no secondary modern schools remaining. Many grammar schools were either closed or changed to comprehensive status. Some local authorities, including Sandwell and Dudley in the West Midlands, changed all of its state secondary schools to comprehensive schools during the 1970s.
+
+In 1976 the future Labour Prime Minister James Callaghan launched what became known as the 'great debate' on the education system. He went on to list the areas he felt needed closest scrutiny: the case for a core curriculum, the validity and use of informal teaching methods, the role of school inspection and the future of the examination system. Comprehensive school remains the most common type of state secondary school in England, and the only type in Wales. They account for around 90% of pupils, or 64% if one does not count schools with low-level selection. This figure varies by region.
+Since the 1988 Education Reform Act, parents have a right to choose which school their child should go to or whether to not send them to school at all and to home educate them instead. The concept of "school choice" introduces the idea of competition between state schools, a fundamental change to the original "neighbourhood comprehensive" model, and is partly intended as a means by which schools that are perceived to be inferior are forced either to improve or, if hardly anyone wants to go there, to close down. Government policy is currently promoting 'specialisation' whereby parents choose a secondary school appropriate for their child's interests and skills. Most initiatives focus on parental choice and information, implementing a pseudo-market incentive to encourage better schools. Both Conservative Party and Labour governments experimented with alternatives to the original neighbourhood comprehensive.Experiments have included:
+
+partnerships where successful schools share knowledge and best practice with nearby schools
+federations of schools, where a partnership is formalised through joint governance arrangements
+City Technology Colleges, 15 new schools where one fifth of the capital cost is privately funded
+Academy schools, state schools not controlled by the local authority, which are allowed to select up to 10% of admissions by ability
+Free schools, state schools not controlled by the local authority, which are allowed to select up to 10% of admissions by abilityFollowing the advice of Sir Cyril Taylor—former businessman and Conservative politician, and chairman of the Specialist Schools and Academies Trust (SSAT)—in the mid-1990s, all parties have backed the creation of specialist schools, which focus on excellence in a particular subject and are theoretically allowed to select up to 10% of their intake. This policy consensus had brought to an end the notion that all children will go to their local school, and assumes parents will choose a school they feel most meets their child's needs.
+
+Curriculum
+All maintained schools in England are required to follow the National Curriculum, which is made up of twelve subjects. Every state school must offer a curriculum which is balanced and broadly based and which promotes the spiritual, moral, cultural, mental and physical development of pupils at the school and of society, and prepares pupils at the school for the opportunities, responsibilities and experiences of later life. For each of the statutory curriculum subjects, the Secretary of State for Education is required to set out a Programme of Study which outlines the content and matters which must be taught in those subjects at the relevant Key Stages. Teachers should set high expectations for every pupil. They should plan stretching work for pupils whose attainment is significantly above the expected standard. Teachers should use appropriate assessment to set targets which are deliberately ambitious.Under the National Curriculum, all pupils undergo National Curriculum assessments at the end of Key Stage 2 in Year 6 in the core subjects of English, Mathematics and Science. Individual teacher assessment is used for foundation subjects, such as art and design, geography, history, design and technology, and computing. Pupils take GCSE exams at Key Stage 4 in Year 11, but may also choose to work towards the attainment of alternative qualifications, such as the National Vocational Qualifications and Business and Technology Education Council. Pupils take GCSEs examinations in the core English literature, English language, mathematics, science, and entitlement subjects from the arts, humanities, design and technology, and languages. The core subjects English, Mathematics and Science are compulsory for all pupils aged 5 to 16. A range of other subjects, known as foundation subjects, are compulsory in each Key Stage:
+
+Art and design
+Citizenship
+Design and technology
+Geography
+History
+Computing
+Foreign languages
+Music
+Physical educationIn addition to the compulsory subjects, pupils at Key Stage 4 have a statutory entitlement to be able to study at least one subject from the arts (comprising art and design, music, photography, dance, drama and media arts), design and technology (comprising design and technology, electronics, engineering, food preparation and nutrition), the humanities (comprising geography and history), and modern foreign languages. Optional subjects include computer science, business studies, economics, astronomy, classical civilisation, film studies, geology, psychology, sociology, ancient languages, and ancient history.The Department for Education has drawn up a list of preferred subjects known as the English Baccalaureate on the results in eight GCSEs including English, mathematics, the sciences (physics, chemistry, biology, computer science), history, geography, and an ancient or modern foreign language.All schools are required to make provision for a daily act of collective worship and must teach religious education to pupils at every key stage and sex and relationships education to pupils in secondary education. Parents can withdraw their children for all or part of the lessons. Local councils are responsible for deciding the RE syllabus, but faith schools and academies can set their own. All schools should make provision for personal, social, health and economic education (PSHE). Schools are also free to include other subjects or topics of their choice in planning and designing their own programme of education.
+
+School years
+Children are normally placed in year groups determined by the age they will attain at their birthday during the school year. In most cases progression from one year group to another is based purely on chronological age, although it is possible in some circumstances for a student to repeat or skip a year. Repetition may be due to a lack of attendance, for example from a long illness, and especially in Years requiring standard tests. A child significantly more advanced than their classmates may be forwarded one or more years.
+State-funded nursery education is available from the age of 3, and may be full-time or part-time, though this is not compulsory. If registered with a state school, attendance is compulsory beginning with the term following the child's fifth birthday. Children can be enrolled in the reception year in September of that school year, thus beginning school at age 4 or 4.5. Unless the student chooses to stay within the education system, compulsory school attendance ends on the last Friday in June during the academic year in which a student attains the age of 16.In the vast majority of cases, pupils progress from primary to secondary levels at age 11; in some areas either or both of the primary and secondary levels are further subdivided. A few areas have three-tier education systems with an intermediate middle level from age 9 to 13. Years 12 and 13 are often referred to as "lower sixth form" and "upper sixth form" respectively, reflecting their distinct, voluntary nature as the A-level years. While most secondary schools enter their pupils for A-levels, some schools offer the International Baccalaureate or Cambridge Pre-U qualifications instead.
+
+Scotland
+Scotland has a very different educational system from England and Wales, though also based on comprehensive education. It has different ages of transfer, different examinations and a different philosophy of choice and provision. All publicly funded primary and secondary schools are comprehensive. The Scottish Government has rejected plans for specialist schools as of 2005.
+
+Australia
+When the first comprehensive schools appeared in the 1950s, the Australian Government started to transition to comprehensive schooling which has been expanding and improving ever since. Prior to the transition into comprehensive schooling systems, primary and secondary state schools regularly measured students' academic merit based on their performance in public examinations. The state of Western Australia was the first to replace selective school systems, then Queensland, and finally South Australia and Victoria.The Australian education system is organised through three compulsory school types. Students commence their education in Primary school, which runs for seven or eight years, starting at kindergarten through to Year 6 or 7. The next is Secondary school which runs for three or four years, from Year 7 or 8 to Year 10. Finally, Senior Secondary school which runs for two years, completing Years 11 and 12. Each school tier follows a comprehensive curriculum that is categorised into sequences for each Year-level. The Year-level follows specific sequence content and achievement for each subject, which can be interrelated through cross-curricula. In order for students to complete and graduate each tier-level of schooling, they need to complete the subject sequences of content and achievement. Once students have completed Year 12, they may choose to enter into Tertiary education. The two-tier Tertiary education system in Australia includes both higher education (i.e.: university, college, other institutions) and vocational education and training (VET). Higher education works off of the Australian Qualifications Framework and prepares Australians for an academic route that may take them into the theoretical and philosophical lenses of their career options.
+
+## Festus Olabode Ola (Passage 2)
+
+Passage 3:
+Festus Olabode Ola
+Festus Olabode Ola (born 12 November 1956) was elected Senator for Ekiti Central constituency of Ekiti State, Nigeria, taking office on 30 June 2009. He is a member of the Action Congress (AC) party.Ola obtained a Higher National Diploma in Accountancy in 1982.
+He was employed in the Foreign Service (1983–2004).
+In the 2007 elections Adefemi Kila of the People's Democratic Party (PDP) was declared the winner for Ekiti Central. However, on 30 June 2009, the Court of Appeal quashed Kila's election and declared Bode Ola the lawful winner of the April 2007 poll. A deciding factor was that 19,000 of the ballots cast for Chief Kila had the same serial number.
+
+## Loimijoki (Passage 5)
+
+Passage 6:
+Loimijoki
+The river Loimijoki is a river in Finland and the longest tributary of the river Kokemäenjoki. The river originates at the lake Pyhäjärvi in Tammela and joins the river Kokemäenjoki in Huittinen. There is a 54-metre (177 ft) difference in elevation between the source and the mouth of the river, which is 114 kilometres (71 mi) long. The river drains a catchment area of 3,140 square kilometres (1,210 sq mi). The river has several dams at Forssa, Jokioinen and Loimaa.The Loimijoki river runs through the most fertile lands of Finland making its water  relatively muddy. The river was badly polluted by sewage of industry and population centers along the river, but since the 1980s the river has been starting to recover and currently the river sees also recreational use like fishing and water sports.

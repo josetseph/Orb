@@ -1,0 +1,24 @@
+{
+  "name": "settings-repeat-penalty",
+  "dataset": "hotpotqa",
+  "dev": [
+    20,
+    70
+  ],
+  "evaluator": "full",
+  "metric": "answer_f1",
+  "design": "one-at-a-time",
+  "baseline": {
+    "chat_model": "gemma4-e4b-q4",
+    "ingestion_model": "gemma4-12b-q4",
+    "MAX_LOOP_ITERATIONS": 5,
+    "LLAMA_N_CTX": 32768,
+    "LLAMA_REPEAT_PENALTY": 1.12
+  },
+  "vary": {
+    "LLAMA_REPEAT_PENALTY": [
+      1.0
+    ]
+  },
+  "_note": "Phase A: the extraction server's repeat penalty, 1.12 (main) against 1.0, on ordinary short notes."
+}
