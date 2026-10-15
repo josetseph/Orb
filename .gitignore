@@ -65,3 +65,5 @@ backend/tests/benchmark/musique_notes/
 /llm-cache
 /data-lane*
 /models-lane*
+backend/tests/benchmark/mac_probe_notes/
+backend/tests/benchmark/mac_probe_manifest.json

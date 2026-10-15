@@ -47,12 +47,22 @@ Measures: answer F1 and EM by document length and by gold position; entities and
 truncations and fallbacks; minutes per document; peak memory (does 64k fit on 24 GB).
 Plus 2-3 of the owner's real transcripts and lectures: counts, time and memory only (no gold answers).
 
-## Build list (no GPU)
+## Built (no GPU yet)
 
-1. Port the harness from `orb-testing` (benchmark API, call cache, trace, scripts).
-2. Whole-document extraction mode in `ingestion_agent.py`, behind a setting.
-3. Data packer for Phase B; memory and time probe for the Mac.
-4. A switch for chunks-only extraction.
+- Harness ported from `orb-testing` (`62f39df`): run.py, benchmark routes, sync chat, call cache, traces.
+- Switches, all off by default (`config.py`): `EXTRACTION_WHOLE_DOCUMENT`, `EXTRACTION_CHUNKS_ONLY`,
+  `EXTRACTION_SUMMARY_OVER` (a long note takes the attachment route: summary graphed, full text searchable),
+  `EXTRACTION_CTX` / `EXTRACTION_SLOTS` / `EXTRACTION_SWA_FULL` (extraction server).
+- `pack_long_notes.py`: `musique_long16k` (32 documents), `musique_long32k` (15), `musique_long64k` (7), 25 questions,
+  gold positions recorded. `by_position.py` scores F1 by gold position.
+- Specs in `backend/sweeps/`: `settings-repeat-penalty`, `long-16k`, `long-32k`, `long-64k` (11 index builds).
+- `mac_probe.py`: memory and minutes per document for each configuration on the Mac; `--own` adds the owner's files.
+
+## How to run
+
+Cloud (Modal): from `backend/`, `modal deploy tests/benchmark/modal_bench.py`, then
+`python tests/benchmark/modal_bench.py sweeps/settings-repeat-penalty.json sweeps/long-32k.json sweeps/long-16k.json sweeps/long-64k.json`.
+Mac: from `backend/`, `.venv/bin/python tests/benchmark/mac_probe.py --own <2-3 of your long notes>`.
 
 ## Where each part runs
 
