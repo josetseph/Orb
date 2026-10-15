@@ -142,6 +142,8 @@ class ExtractionServer:
     def slots(self) -> int:
         from app.services.model_catalog import total_ram_gb
 
+        if settings.EXTRACTION_SLOTS:  # benchmark: fixed slots (one long-context slot for whole documents)
+            return int(settings.EXTRACTION_SLOTS)
         return slots_for_ram(total_ram_gb())
 
     @property
@@ -177,7 +179,7 @@ class ExtractionServer:
         slots = self.slots
         cmd = [
             str(exe), "-m", str(gguf), "--host", "127.0.0.1", "--port", str(self._port),
-            "-ngl", "999", "-np", str(slots), "-c", str(slots * int(settings.LLAMA_N_CTX)),
+            "-ngl", "999", "-np", str(slots), "-c", str(slots * int(settings.EXTRACTION_CTX or settings.LLAMA_N_CTX)),
             "--jinja", "--chat-template-kwargs", json.dumps(_TEMPLATE_KWARGS),
             # "auto": the reply is what the model generated; with "none" Gemma 4 12B's replies began with the
             # empty thinking block its template opens (retrieval study, 8c4a689).
@@ -188,6 +190,10 @@ class ExtractionServer:
             # load (llama.cpp #27148): off.
             "--cache-ram", "0",
         ]
+        if settings.EXTRACTION_SWA_FULL:
+            # Full-size cache on sliding-window layers: a later pass over the same document can reuse its cached
+            # prefix instead of re-reading it, at a large memory cost on Gemma (benchmark switch).
+            cmd.append("--swa-full")
         mmproj = find_mmproj(gguf)
         if mmproj:
             cmd += ["--mmproj", str(mmproj)]  # image descriptions, without a second copy of the model

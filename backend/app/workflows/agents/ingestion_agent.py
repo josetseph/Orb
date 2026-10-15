@@ -791,6 +791,148 @@ async def _extract_by_chunks(
     return (parts[0] if len(parts) == 1 else merge_extractions(parts)), len(chunks)
 
 
+#: Source entities per relationship call in whole-document mode: bounds each reply, since one call for every
+#: relationship of a 64k-token document would outrun any output budget.
+_REL_BATCH = 40
+#: Output room kept free in the context window for the largest whole-document reply.
+_WHOLE_DOC_OUTPUT_RESERVE = 4096
+
+
+def _document_first(content: str, task: str) -> str:
+    """The document, then the task. Every pass over one document then shares its longest prefix, which
+    llama-server keeps in the slot's cache, so later passes need not re-read the document (with --swa-full)."""
+    return f"DOCUMENT:\n{content}\n\n---\n\n{task}"
+
+
+def _whole_entity_task() -> str:
+    return f"""You are a precision entity extraction engine. List every distinct entity in the document above.
+
+{_SHARED_RULES}
+
+`type` examples (not exhaustive — judge from the document): Person, Place, Organization, Event, Work, Thing, Concept, Time Period.
+
+Return ONLY this JSON:
+{{
+  "title": "string — descriptive title capturing the main subject of the document",
+  "nodes": [{{"name": "canonical entity name", "type": "most fitting type"}}]
+}}"""
+
+
+def _whole_relationship_task(all_lines: str, batch_lines: str) -> str:
+    return f"""You are a precision relationship extraction engine. Using the entity list, state the relationships the document above supports.
+
+{_SHARED_RULES}
+- Use **only** names from the entity list, spelled exactly as given.
+- Only state what the text says or directly implies. Do not invent relationships.
+- Relationships spanning distant parts of the document are expected — you can see all of it.
+- `relationship_type` must be one of these, with `related_to` when none fits:
+  {", ".join(RELATIONSHIP_TYPES)}
+
+ENTITIES (every entity found in the document):
+{all_lines}
+
+In this reply, state only the relationships whose source_name is one of:
+{batch_lines}
+
+Return ONLY this JSON:
+{{
+  "relationships": [{{
+    "source_name": "entity the relationship starts from",
+    "target_name": "entity it points to",
+    "relationship_type": "one of the allowed predicates",
+    "natural_language": "short natural-language description"
+  }}]
+}}"""
+
+
+def _whole_context_task(batch_lines: str) -> str:
+    return f"""You are a precision context extraction engine. Write a focused description of each listed entity, using only what the document above says about it.
+
+- Describe the entity itself, not the document. Complete sentences.
+- Use only information present in the document. If it says nothing about an entity, omit it entirely.
+- Do not invent detail to fill a gap.
+
+ENTITIES:
+{batch_lines}
+
+Return ONLY this JSON:
+{{
+  "contexts": [{{"name": "entity name exactly as listed", "isolated_context": "entity-centric description"}}]
+}}"""
+
+
+def _extraction_slot_context(llm) -> int:
+    """Tokens one extraction call can hold: the extraction server's per-slot context when set."""
+    return int(settings.EXTRACTION_CTX) if settings.EXTRACTION_CTX else int(llm.ingestion_context_tokens())
+
+
+async def _extract_whole_document(llm, content: str, count, logs: list[str]) -> tuple[Extraction, int]:
+    """EXTRACTION_WHOLE_DOCUMENT: every pass reads the whole document; the text is never split.
+
+    Entities in one call, relationships in calls of ``_REL_BATCH`` source entities, descriptions in calls of
+    ``_CONTEXT_BATCH`` entities, each prompt starting with the document. A document that does not fit the
+    context is a failed note, never a silent fallback to chunks. Pass parsing and entity matching are main's
+    (``_call_pass``, ``match_entity_name``), so only the reading strategy differs from the task split.
+    """
+    calls = 0
+
+    def _log(message: str) -> None:
+        logger.info(message)
+        logs.append(f"[{datetime.now().strftime('%H:%M:%S')}] {message}")
+
+    ctx = _extraction_slot_context(llm)
+    need = count(_document_first(content, _whole_entity_task())) + _WHOLE_DOC_OUTPUT_RESERVE
+    if need > ctx:
+        raise RuntimeError(f"Whole-document extraction: the document needs ~{need} tokens; the context holds {ctx}")
+    _log(f"[Extraction] Whole document, ~{count(content)} tokens, context {ctx}")
+
+    entities = await _call_pass(llm, _document_first(content, _whole_entity_task()), EntityPass, "entity pass")
+    calls += 1
+    nodes = [n for n in entities.nodes if (n.name or "").strip()]
+    if not nodes:
+        raise RuntimeError("Whole-document extraction: the entity pass returned no entities")
+    _log(f"[Extraction] Whole document pass 1 — {len(nodes)} entities")
+    known = {_norm_name(n.name) for n in nodes}
+    all_lines = _entity_lines(nodes)
+
+    kept, dropped = [], 0
+    for start in range(0, len(nodes), _REL_BATCH):
+        batch = nodes[start : start + _REL_BATCH]
+        rels = await _call_pass(
+            llm,
+            _document_first(content, _whole_relationship_task(all_lines, _entity_lines(batch, with_type=False))),
+            RelationshipPass,
+            "relationship pass",
+        )
+        calls += 1
+        for r in rels.relationships:
+            if match_entity_name(r.source_name, known) is None or match_entity_name(r.target_name, known) is None:
+                dropped += 1
+                continue
+            kept.append(r)
+    _log(f"[Extraction] Whole document pass 2 — {len(kept)} relationships"
+         + (f", {dropped} dropped for naming an unlisted entity" if dropped else ""))
+
+    described: dict[str, list[str]] = {}
+    for start in range(0, len(nodes), _CONTEXT_BATCH):
+        batch = nodes[start : start + _CONTEXT_BATCH]
+        got = await _call_pass(
+            llm, _document_first(content, _whole_context_task(_entity_lines(batch, with_type=False))),
+            ContextPass, "context pass",
+        )
+        calls += 1
+        for row in got.contexts:
+            text = (row.isolated_context or "").strip()
+            key = match_entity_name(row.name, known) if text else None
+            if key is not None and text not in described.setdefault(key, []):
+                described[key].append(text)
+    for node in nodes:
+        node.isolated_context = " ".join(described.get(_norm_name(node.name), []))
+    _log(f"[Extraction] Whole document pass 3 — described "
+         f"{sum(1 for n in nodes if n.isolated_context)}/{len(nodes)} entities; {calls} calls")
+    return Extraction(nodes=nodes, relationships=kept, title=entities.title), calls
+
+
 async def _extract_with_chunking(llm, content: str, logs: list[str]) -> tuple[Extraction, int]:
     """Split a long note into context-sized chunks, extract each, merge. Returns
     ``(extraction, chunk_count)``."""
@@ -804,6 +946,10 @@ async def _extract_with_chunking(llm, content: str, logs: list[str]) -> tuple[Ex
     # its cost for nothing. Above that, splitting by task beats splitting the
     # text: fewer calls than chunks, and every pass sees the whole note.
     if count(content) > budget:
+        if settings.EXTRACTION_WHOLE_DOCUMENT:
+            return await _extract_whole_document(llm, content, count, logs)
+        if settings.EXTRACTION_CHUNKS_ONLY:
+            return await _extract_by_chunks(llm, content, count, budget, logs)
         return await _extract_task_split(llm, content, count, budget, logs)
     return await _extract_by_chunks(llm, content, count, budget, logs)
 

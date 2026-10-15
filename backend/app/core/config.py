@@ -100,6 +100,16 @@ class Settings(BaseSettings):
     RERANK_N_CTX: int = 8192
     MODEL_IDLE_SECONDS: float = 300  # 0 = keep models loaded
     EXTRACTION_CHUNK_TOKENS: int | None = None  # None = learned per model
+    # Long-document test switches (orb-testing-2), all off by default:
+    # every extraction pass reads the whole document, outputs batched, document-first prompts (no chunking)
+    EXTRACTION_WHOLE_DOCUMENT: bool = False
+    # plain chunk-and-merge for every note over the chunk budget (no task split)
+    EXTRACTION_CHUNKS_ONLY: bool = False
+    # extraction server: per-slot context and slot count (None = LLAMA_N_CTX, slots by RAM)
+    EXTRACTION_CTX: int | None = None
+    EXTRACTION_SLOTS: int | None = None
+    # extraction server: --swa-full, so later passes reuse the cached document (large memory on Gemma)
+    EXTRACTION_SWA_FULL: bool = False
     # An attachment whose extracted text is larger than this is parked until
     # the user picks: graph it, summarise it, or index it for search only.
     LARGE_ATTACHMENT_TOKENS: int = 20000
