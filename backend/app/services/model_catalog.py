@@ -11,7 +11,7 @@ from functools import lru_cache
 from typing import Literal
 
 Role = Literal["chat", "embed", "reranker"]
-Family = Literal["gemma4", "qwen35", "qwen36", "qwen3-embed", "qwen3-rerank"]
+Family = Literal["gemma4", "qwen35", "qwen36", "qwen3-embed", "embeddinggemma", "qwen3-rerank"]
 
 
 @dataclass(frozen=True)
@@ -239,6 +239,31 @@ EMBED_MODELS: list[ModelOption] = [
         params="8B",
         embedding_dims=4096,
     ),
+    # EmbeddingGemma: 768 dims, task prefixes (embedding.py). Version 2 needs EMBEDDING_SERVER.
+    ModelOption(
+        "embeddinggemma-300m-q8",
+        "embed",
+        "embeddinggemma",
+        "EmbeddingGemma 300M (Q8)",
+        "ggml-org/embeddinggemma-300M-GGUF",
+        "embeddinggemma-300M-Q8_0.gguf",
+        min_ram_gb=1,
+        size_gb=0.33,
+        params="300M",
+        embedding_dims=768,
+    ),
+    ModelOption(
+        "embeddinggemma-2-q8",
+        "embed",
+        "embeddinggemma",
+        "EmbeddingGemma 2 (Q8)",
+        "ggml-org/embeddinggemma-2-GGUF",
+        "embeddinggemma-2-Q8_0.gguf",
+        min_ram_gb=1,
+        size_gb=0.3,
+        params="270M",
+        embedding_dims=768,
+    ),
 ]
 
 RERANK_MODELS: list[ModelOption] = [
@@ -360,7 +385,11 @@ def _fits(opt: ModelOption, budget: float) -> bool:
 
 
 def pick_embed_for_budget(total_ram: float) -> ModelOption:
-    """Qwen3 embed tier from total system RAM (original design, sized up)."""
+    """Qwen3 embed tier from total system RAM (original design, sized up), unless ``EMBED_MODEL_ID`` names one."""
+    from app.core.config import settings
+
+    if settings.EMBED_MODEL_ID:
+        return next(m for m in EMBED_MODELS if m.id == settings.EMBED_MODEL_ID)
     if total_ram >= 48:
         return next(m for m in EMBED_MODELS if m.id == "qwen3-embed-8b-q4")
     if total_ram >= 24:
@@ -369,7 +398,11 @@ def pick_embed_for_budget(total_ram: float) -> ModelOption:
 
 
 def pick_rerank_for_budget(total_ram: float) -> ModelOption:
-    """Qwen3 reranker tier from total system RAM (original design, sized up)."""
+    """Qwen3 reranker tier from total system RAM (original design, sized up), unless ``RERANK_MODEL_ID`` names one."""
+    from app.core.config import settings
+
+    if settings.RERANK_MODEL_ID:
+        return next(m for m in RERANK_MODELS if m.id == settings.RERANK_MODEL_ID)
     if total_ram >= 48:
         return next(m for m in RERANK_MODELS if m.id == "qwen3-rerank-8b-q4")
     if total_ram >= 24:

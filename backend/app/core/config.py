@@ -112,6 +112,13 @@ class Settings(BaseSettings):
     EXTRACTION_SWA_FULL: bool = False
     # notes longer than this many tokens are summarized and only the summary is graphed (the attachment route)
     EXTRACTION_SUMMARY_OVER: int | None = None
+    # Benchmark: pin the embedder / reranker (catalogue ids) instead of the RAM tier; serve embeddings from
+    # llama-server (needed for EmbeddingGemma 2, whose architecture llama-cpp-python does not know);
+    # keep only the first N dimensions of each vector (Matryoshka models).
+    EMBED_MODEL_ID: str | None = None
+    RERANK_MODEL_ID: str | None = None
+    EMBEDDING_SERVER: bool = False
+    EMBEDDING_TRUNCATE: int | None = None
     # An attachment whose extracted text is larger than this is parked until
     # the user picks: graph it, summarise it, or index it for search only.
     LARGE_ATTACHMENT_TOKENS: int = 20000

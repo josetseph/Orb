@@ -564,7 +564,7 @@ def sync_embedding_infrastructure(
             dims = opt.embedding_dims if opt else None
         if not dims:
             dims = int(getattr(_settings, "EMBEDDING_DIMENSIONS", 1024) or 1024)
-    dims = int(dims)
+    dims = int(settings.EMBEDDING_TRUNCATE or dims)
     if embed_id is None:
         embed_id = (load_manifest().get("selection") or {}).get("embed_id") or ""
 
@@ -1189,7 +1189,9 @@ class LocalLlamaRuntime:
             result = self._load_chat_unlocked(Path(chat_gguf))
             # Probe embed dims without keeping chat+embed co-resident.
             embed_path = Path(embed_gguf) if embed_gguf else None
-            if embed_path and embed_path != Path(chat_gguf):
+            # Served embeddings (EMBEDDING_SERVER) take their size from the catalogue: llama-cpp-python may
+            # not load the model at all (EmbeddingGemma 2).
+            if embed_path and embed_path != Path(chat_gguf) and not settings.EMBEDDING_SERVER:
                 self._embed_path_hint = embed_path
                 try:
                     self._unload_chat_unlocked(release=False)

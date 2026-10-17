@@ -88,7 +88,7 @@ class QdrantService:
 
             dims = (load_manifest().get("selection") or {}).get("embedding_dims")
             if dims:
-                settings.EMBEDDING_DIMENSIONS = int(dims)
+                settings.EMBEDDING_DIMENSIONS = int(settings.EMBEDDING_TRUNCATE or dims)
         except Exception:  # pylint: disable=broad-exception-caught
             pass
 

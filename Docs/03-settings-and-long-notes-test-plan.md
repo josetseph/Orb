@@ -47,6 +47,16 @@ Measures: answer F1 and EM by document length and by gold position; entities and
 truncations and fallbacks; minutes per document; peak memory (does 64k fit on 24 GB).
 Plus 2-3 of the owner's real transcripts and lectures: counts, time and memory only (no gold answers).
 
+## Phase C: embedders (cloud)
+
+Qwen3-Embedding 4B (a 24 GB Mac's default today) against Qwen3-Embedding 0.6B, EmbeddingGemma 1 (300M) and
+EmbeddingGemma 2 (270M text), plus EmbeddingGemma 2 cut to 256 dimensions. 50 HotpotQA and 50 MuSiQue questions.
+The reranker stays Qwen3-Reranker 4B for all: it scores query and passage text, so it is not tied to the embedder.
+All five embed through llama-server (`EMBEDDING_SERVER`): llama-cpp-python does not know EmbeddingGemma 2's
+architecture (`gemma-embedding2`); the pinned llama-server build b11617 does (checked on the Mac: 768 dims, relevant
+passage first for both Gemma versions). EmbeddingGemma gets its task prompts (`task: search result | query:` and
+`title: none | text:`). Measures: F1/EM, gold-in-candidates, embed time per note; memory on the Mac.
+
 ## Built (no GPU yet)
 
 - Harness ported from `orb-testing` (`62f39df`): run.py, benchmark routes, sync chat, call cache, traces.
@@ -56,12 +66,15 @@ Plus 2-3 of the owner's real transcripts and lectures: counts, time and memory o
 - `pack_long_notes.py`: `musique_long16k` (32 documents), `musique_long32k` (15), `musique_long64k` (7), 25 questions,
   gold positions recorded. `by_position.py` scores F1 by gold position.
 - Specs in `backend/sweeps/`: `settings-repeat-penalty`, `long-16k`, `long-32k`, `long-64k` (11 index builds).
+- Embedders: `EMBED_MODEL_ID` / `RERANK_MODEL_ID` pins, `EMBEDDING_SERVER` (a second llama-server, one slot,
+  `--embedding`), `EMBEDDING_TRUNCATE`; both EmbeddingGemma versions in the catalogue; specs `embedders-hotpotqa`,
+  `embedders-musique` (10 index builds; extraction replays from the call cache after the first).
 - `mac_probe.py`: memory and minutes per document for each configuration on the Mac; `--own` adds the owner's files.
 
 ## How to run
 
 Cloud (Modal): from `backend/`, `modal deploy tests/benchmark/modal_bench.py`, then
-`python tests/benchmark/modal_bench.py sweeps/settings-repeat-penalty.json sweeps/long-32k.json sweeps/long-16k.json sweeps/long-64k.json`.
+`python tests/benchmark/modal_bench.py sweeps/settings-repeat-penalty.json sweeps/long-32k.json sweeps/long-16k.json sweeps/long-64k.json sweeps/embedders-hotpotqa.json sweeps/embedders-musique.json`.
 Mac: from `backend/`, `.venv/bin/python tests/benchmark/mac_probe.py --own <2-3 of your long notes>`.
 
 ## Where each part runs
@@ -71,7 +84,8 @@ Mac: from `backend/`, `.venv/bin/python tests/benchmark/mac_probe.py --own <2-3 
 | Repeat penalty 1.12 against 1.0 (HotpotQA) | cloud | 2 index builds |
 | Main today (32k) and whole document, at 16k, 32k and 64k documents | cloud | 6 builds |
 | Main at 16k context, chunks pinned at 8k, summary route, at 32k documents | cloud | 3 builds |
+| Embedders: Qwen3 4B, Qwen3 0.6B, EmbeddingGemma 1, EmbeddingGemma 2 (768 and 256 dims) | cloud | 10 builds |
 | Memory and speed: context 16k/32k/64k, sliding-window cache, flash attention, CPU threads, whole document against today | Mac | about 5 long test documents plus 2-3 of the owner's own, one night |
 
-Cloud estimate: about 11 builds plus answering, roughly $70-85 on Modal. A speed setting that changes replies on the Mac
+Cloud estimate: about 21 builds plus answering, roughly $90-110 on Modal. A speed setting that changes replies on the Mac
 gets a cloud quality run too.

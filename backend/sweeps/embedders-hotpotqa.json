@@ -1,0 +1,34 @@
+{
+  "name": "embedders-hotpotqa",
+  "dataset": "hotpotqa",
+  "dev": [
+    20,
+    70
+  ],
+  "evaluator": "full",
+  "metric": "answer_f1",
+  "design": "one-at-a-time",
+  "baseline": {
+    "chat_model": "gemma4-e4b-q4",
+    "ingestion_model": "gemma4-12b-q4",
+    "MAX_LOOP_ITERATIONS": 5,
+    "LLAMA_N_CTX": 32768,
+    "EMBEDDING_SERVER": true,
+    "EMBED_MODEL_ID": "qwen3-embed-4b-q4",
+    "RERANK_MODEL_ID": "qwen3-rerank-4b-q4"
+  },
+  "vary": {
+    "EMBED_MODEL_ID": [
+      "qwen3-embed-0.6b-q8",
+      "embeddinggemma-300m-q8",
+      "embeddinggemma-2-q8"
+    ]
+  },
+  "also": [
+    {
+      "EMBED_MODEL_ID": "embeddinggemma-2-q8",
+      "EMBEDDING_TRUNCATE": 256
+    }
+  ],
+  "_note": "Embedders: Qwen3 4B (a 24 GB Mac's default) against Qwen3 0.6B, EmbeddingGemma 1 and 2, and EmbeddingGemma 2 cut to 256 dims. All served by llama-server; reranker pinned to Qwen3 4B."
+}
