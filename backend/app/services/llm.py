@@ -384,6 +384,11 @@ class LLMService:
                 # output (output_config.format) needs a full JSON schema.
                 # ponytail: thread a pydantic schema through when a caller needs it.
                 client = self.i_anthropic_client if ingestion else self.anthropic_client
+                if json_mode:
+                    # Claude has no plain JSON mode (structured output needs a strict schema per call), and Haiku 5.5
+                    # wraps JSON in Markdown fences. Asked here; a fenced reply still fails to parse and is counted.
+                    system = "\n\n".join(x for x in (system, "Reply with the JSON object alone: no Markdown code "
+                                                       "fences and no text before or after it.") if x)
                 kwargs = {"system": system} if system else {}
                 text, reason = _anthropic_message(
                     client, model=model, messages=[{"role": "user", "content": user}], **kwargs

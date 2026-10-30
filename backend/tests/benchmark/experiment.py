@@ -255,6 +255,9 @@ def main() -> None:
             if args.questions:
                 cmd += ["--questions", str(args.questions), "--question-offset", str(args.offset)]
             cmd += ["--give-up-after", str(args.give_up_after)]
+            # As many notes in flight as the server extracts at once (EXTRACTION_SLOTS; a cloud model has no slots
+            # to fill, so cloud runs set it to how many requests to keep open).
+            cmd += ["--concurrency", str(overrides.get("EXTRACTION_SLOTS", 1))]
             t0 = time.monotonic()
             run(cmd, env)
             wait_until("ingestion to drain", lambda: get_json("/api/v1/benchmark/idle")["idle"], 7200, server)
