@@ -57,6 +57,11 @@ def describe_call_failure(exc: Exception) -> str:
 ANTHROPIC_MAX_OUTPUT_TOKENS = 64000  # streamed; on current Claude models thinking counts toward it
 
 
+# Claude has no plain JSON mode (structured output needs a strict schema per call), and Haiku 5.5 wraps JSON in
+# Markdown fences: asked in the system prompt. A fenced reply still fails to parse and is counted. Part of the cache key.
+_CLAUDE_JSON_ONLY = "Reply with the JSON object alone: no Markdown code fences and no text before or after it."
+
+
 def _anthropic_message(client, **kwargs):
     """One streamed Claude request (a high max_tokens needs streaming) with the reply text and usage.
 
@@ -305,11 +310,14 @@ class LLMService:
             from app.services.extraction_server import ServerChatClient
 
             server = extraction_server_fingerprint() if ingestion and isinstance(self.i_chat_client, ServerChatClient) else None
+            provider = self.ingestion_provider if ingestion else self.provider
+            claude_json = provider == "anthropic" and kwargs.get("json_mode", False)
             key = hashlib.sha256(json.dumps([
-                self.ingestion_provider if ingestion else self.provider, self.get_base_url(), model, messages,
+                provider, self.get_base_url(), model, messages,
                 kwargs.get("temperature"), kwargs.get("max_tokens"), kwargs.get("json_mode", False),
                 *(getattr(settings, name) for name in _REPLY_SHAPING_SETTINGS),
                 *(["server", server] if server else []),
+                *([_CLAUDE_JSON_ONLY] if claude_json else []),
             ], sort_keys=True, ensure_ascii=False).encode()).hexdigest()
             path = Path(settings.LLM_CALL_CACHE_DIR) / key[:2] / f"{key}.json"
             if path.is_file():
@@ -385,10 +393,7 @@ class LLMService:
                 # ponytail: thread a pydantic schema through when a caller needs it.
                 client = self.i_anthropic_client if ingestion else self.anthropic_client
                 if json_mode:
-                    # Claude has no plain JSON mode (structured output needs a strict schema per call), and Haiku 5.5
-                    # wraps JSON in Markdown fences. Asked here; a fenced reply still fails to parse and is counted.
-                    system = "\n\n".join(x for x in (system, "Reply with the JSON object alone: no Markdown code "
-                                                       "fences and no text before or after it.") if x)
+                    system = "\n\n".join(x for x in (system, _CLAUDE_JSON_ONLY) if x)
                 kwargs = {"system": system} if system else {}
                 text, reason = _anthropic_message(
                     client, model=model, messages=[{"role": "user", "content": user}], **kwargs
