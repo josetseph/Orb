@@ -270,8 +270,11 @@ def prefetch(specs: list[dict], plan: bool) -> None:
         for variant in variants(spec):
             levers = variant["levers"]
             key = (levers.get("EMBED_MODEL_ID"), levers.get("RERANK_MODEL_ID"))
-            combos.setdefault(key, set()).update(m for m in (levers.get("chat_model"), levers.get("ingestion_model")) if m)
+            local = levers.get("provider", "local") == "local"  # a cloud model has nothing to download
+            combos.setdefault(key, set()).update(m for m in (levers.get("chat_model"), levers.get("ingestion_model")) if m and local)
     for (embed, rerank), models in combos.items():
+        if not models:
+            continue  # cloud-only: the run itself fetches the embedder and reranker
         sets = [a for k, v in (("EMBED_MODEL_ID", embed), ("RERANK_MODEL_ID", rerank)) if v for a in ("--set", f"{k}={v}")]
         print(f"== prefetch {sorted(models)} with {sets or 'default embed/reranker'}", flush=True)
         if plan:

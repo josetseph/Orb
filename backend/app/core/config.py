@@ -168,6 +168,7 @@ class Settings(BaseSettings):
     OPENAI_MODEL: str | None = None
     GEMINI_MODEL: str | None = None
     ANTHROPIC_MODEL: str | None = None
+    ANTHROPIC_EFFORT: str | None = None  # low | medium | high | xhigh | max; unset = the model's default
     HUGGINGFACE_MODEL: str | None = None
 
     # Contributor Postgres only — leave unset for Orb desktop (SQLite).

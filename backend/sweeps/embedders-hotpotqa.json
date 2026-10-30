@@ -9,10 +9,10 @@
   "metric": "answer_f1",
   "design": "one-at-a-time",
   "baseline": {
-    "chat_model": "gemma4-e4b-q4",
-    "ingestion_model": "gemma4-12b-q4",
+    "provider": "anthropic",
+    "chat_model": "claude-opus-5-5",
+    "ingestion_model": "claude-opus-5-5",
     "MAX_LOOP_ITERATIONS": 5,
-    "LLAMA_N_CTX": 32768,
     "EMBEDDING_SERVER": true,
     "EMBED_MODEL_ID": "qwen3-embed-4b-q4",
     "RERANK_MODEL_ID": "qwen3-rerank-4b-q4"
@@ -30,5 +30,5 @@
       "EMBEDDING_TRUNCATE": 256
     }
   ],
-  "_note": "Embedders: Qwen3 4B (a 24 GB Mac's default) against Qwen3 0.6B, EmbeddingGemma 1 and 2, and EmbeddingGemma 2 cut to 256 dims. All served by llama-server; reranker pinned to Qwen3 4B."
+  "_note": "Runs on the Mac, no rented GPU. Claude Opus 5.5 extracts and answers (effort: the model's default, medium), so the base variant is also the frontier-model run. Only the embedder varies: Qwen3 4B (a 24 GB Mac's default) against Qwen3 0.6B, EmbeddingGemma 1 and 2, and EmbeddingGemma 2 cut to 256 dims; reranker pinned to Qwen3 4B. Extraction is recorded once and replayed from the call cache. Claude knows Wikipedia: judge embedders on the retrieval measures, not F1 alone."
 }

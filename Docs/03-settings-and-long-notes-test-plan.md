@@ -47,8 +47,11 @@ Measures: answer F1 and EM by document length and by gold position; entities and
 truncations and fallbacks; minutes per document; peak memory (does 64k fit on 24 GB).
 Plus 2-3 of the owner's real transcripts and lectures: counts, time and memory only (no gold answers).
 
-## Phase C: embedders (cloud)
+## Phase C: embedders, and Claude Opus 5.5 end to end (Mac, no rented GPU)
 
+Model-agnostic, so it runs on the Mac with Claude Opus 5.5 extracting and answering (`provider: anthropic`; effort is
+the model's default, medium). Only the embedder varies; the base variant doubles as the frontier-model run, to set
+beside Orb's local pipeline. Claude knows Wikipedia, so embedders are judged on the retrieval measures first.
 Qwen3-Embedding 4B (a 24 GB Mac's default today) against Qwen3-Embedding 0.6B, EmbeddingGemma 1 (300M) and
 EmbeddingGemma 2 (270M text), plus EmbeddingGemma 2 cut to 256 dimensions. 50 HotpotQA and 50 MuSiQue questions.
 The reranker stays Qwen3-Reranker 4B for all: it scores query and passage text, so it is not tied to the embedder.
@@ -84,8 +87,8 @@ Mac: from `backend/`, `.venv/bin/python tests/benchmark/mac_probe.py --own <2-3 
 | Repeat penalty 1.12 against 1.0 (HotpotQA) | cloud | 2 index builds |
 | Main today (32k) and whole document, at 16k, 32k and 64k documents | cloud | 6 builds |
 | Main at 16k context, chunks pinned at 8k, summary route, at 32k documents | cloud | 3 builds |
-| Embedders: Qwen3 4B, Qwen3 0.6B, EmbeddingGemma 1, EmbeddingGemma 2 (768 and 256 dims) | cloud | 10 builds |
+| Embedders, with Claude Opus 5.5 extracting and answering (base = the frontier run) | Mac + Claude API | 10 builds, one extraction per dataset |
 | Memory and speed: context 16k/32k/64k, sliding-window cache, flash attention, CPU threads, whole document against today | Mac | about 5 long test documents plus 2-3 of the owner's own, one night |
 
-Cloud estimate: about 21 builds plus answering, roughly $90-110 on Modal. A speed setting that changes replies on the Mac
+Cloud estimate: about 11 builds plus answering, roughly $70-85 on Modal. Claude API: measured by a 5-question pilot first. A speed setting that changes replies on the Mac
 gets a cloud quality run too.

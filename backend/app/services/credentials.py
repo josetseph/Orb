@@ -10,6 +10,7 @@ reports whether a provider is configured.
 from __future__ import annotations
 
 import json
+import os
 import threading
 from urllib.parse import unquote, urlsplit, urlunsplit
 
@@ -129,7 +130,9 @@ class CredentialStore:
         name = normalize_provider(provider)
         with self._lock:
             self._load_unlocked()
-            return self._keys.get(name)
+            # An environment key (e.g. ANTHROPIC_API_KEY) when the keychain has none: benchmarks run in isolated
+            # data dirs and must not write to the user's keychain.
+            return self._keys.get(name) or os.environ.get(f"{name.upper()}_API_KEY")
 
     def has(self, provider: str) -> bool:
         return bool(self.get(provider))

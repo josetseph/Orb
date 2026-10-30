@@ -54,13 +54,31 @@ def describe_call_failure(exc: Exception) -> str:
 # answer from the context left after the prompt, and cloud endpoints run to
 # their own limit. Anthropic is the one API that refuses a request without
 # ``max_tokens``, so it gets this single high value everywhere.
-ANTHROPIC_MAX_OUTPUT_TOKENS = 16384
+ANTHROPIC_MAX_OUTPUT_TOKENS = 64000  # streamed; on current Claude models thinking counts toward it
+
+
+def _anthropic_message(client, **kwargs):
+    """One streamed Claude request (a high max_tokens needs streaming) with the reply text and usage.
+
+    No temperature: current Claude models reject sampling settings. Thinking is on (Opus 5.5 cannot turn it off),
+    so the reply is the text blocks, not ``content[0]``. A refusal leaves no text: the caller's empty reply is
+    a counted failure.
+    """
+    if settings.ANTHROPIC_EFFORT:
+        kwargs["extra_body"] = {"output_config": {"effort": settings.ANTHROPIC_EFFORT}}
+    with client.messages.stream(max_tokens=ANTHROPIC_MAX_OUTPUT_TOKENS, **kwargs) as stream:
+        response = stream.get_final_message()
+    u = response.usage
+    logger.info("[Anthropic] usage model=%s in=%s out=%s cache_read=%s stop=%s", kwargs.get("model"),
+                u.input_tokens, u.output_tokens, getattr(u, "cache_read_input_tokens", 0), response.stop_reason)
+    return "".join(b.text for b in response.content if b.type == "text").strip(), response.stop_reason
 
 
 #: Settings that change what a model generates for the same messages. All of them are part of the
 #: experiment cache key; leaving one out makes a variant that flips it silently replay another's replies.
 _REPLY_SHAPING_SETTINGS = (
     "LLAMA_FLASH_ATTN", "LLAMA_SWA_FULL", "LLAMA_N_CTX", "LLAMA_PROMPT_RESERVE", "LLAMA_REPEAT_PENALTY", "LLAMA_MAX_TOKENS",
+    "ANTHROPIC_EFFORT",
 )
 
 
@@ -367,16 +385,10 @@ class LLMService:
                 # ponytail: thread a pydantic schema through when a caller needs it.
                 client = self.i_anthropic_client if ingestion else self.anthropic_client
                 kwargs = {"system": system} if system else {}
-                if temperature is not None:
-                    kwargs["temperature"] = temperature
-                response = client.messages.create(
-                    model=model,
-                    max_tokens=max_tokens if max_tokens is not None else ANTHROPIC_MAX_OUTPUT_TOKENS,
-                    messages=[{"role": "user", "content": user}],
-                    **kwargs,
+                text, reason = _anthropic_message(
+                    client, model=model, messages=[{"role": "user", "content": user}], **kwargs
                 )
-                reason = getattr(response, "stop_reason", None)
-                return response.content[0].text.strip(), {
+                return text, {
                     "finish_reason": reason,
                     "truncated": reason == "max_tokens",
                     "thinking": None,
@@ -1205,10 +1217,9 @@ class LLMService:
 
         if provider == "anthropic":
             mime, b64 = data_url[5:].split(";base64,", 1)
-            response = self.i_anthropic_client.messages.create(
+            text, _ = _anthropic_message(
+                self.i_anthropic_client,
                 model=model or settings.ANTHROPIC_MODEL,
-                max_tokens=ANTHROPIC_MAX_OUTPUT_TOKENS,
-                temperature=0.1,
                 messages=[
                     {
                         "role": "user",
@@ -1222,7 +1233,7 @@ class LLMService:
                     }
                 ],
             )
-            return response.content[0].text.strip()
+            return text
 
         # openai / openai_compat / huggingface: OpenAI image_url content parts.
         response = self.i_chat_client.chat.completions.create(
