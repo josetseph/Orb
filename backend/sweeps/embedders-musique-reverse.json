@@ -31,5 +31,6 @@
       "EMBEDDING_TRUNCATE": 256
     }
   ],
-  "_note": "Runs on the Mac, no rented GPU. Claude Haiku 5.5 extracts and answers (model-default effort); only the embedder varies: Qwen3 4B (a 24 GB Mac's default) against Qwen3 0.6B, EmbeddingGemma 1 and 2, and EmbeddingGemma 2 cut to 256 dims; reranker pinned to Qwen3 4B. Extraction is recorded once and replayed from the call cache. Claude knows Wikipedia: judge embedders on the retrieval measures, not F1 alone. EXTRACTION_SLOTS 8 = notes sent to Claude at once."
+  "_note": "Runs on the Mac, no rented GPU. Claude Haiku 5.5 extracts and answers (model-default effort); only the embedder varies: Qwen3 4B (a 24 GB Mac's default) against Qwen3 0.6B, EmbeddingGemma 1 and 2, and EmbeddingGemma 2 cut to 256 dims; reranker pinned to Qwen3 4B. Extraction is recorded once and replayed from the call cache. Claude knows Wikipedia: judge embedders on the retrieval measures, not F1 alone. EXTRACTION_SLOTS 8 = notes sent to Claude at once.",
+  "reverse": true
 }

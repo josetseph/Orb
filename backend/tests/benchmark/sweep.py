@@ -216,7 +216,9 @@ def run_rung(pool, field, alive, spec, label, offset, n, plan) -> list[tuple[str
     if plan:
         results = [group(members)(0) for members in groups.values()]
     else:
-        results = [f.result() for f in [pool.submit(on_a_lane, group(m)) for m in groups.values()]]
+        # "reverse": the last variants start first (keeps a heavy baseline model off the GPU while another sweep runs it).
+        order = list(groups.values())[::-1] if spec.get("reverse") else list(groups.values())
+        results = [f.result() for f in [pool.submit(on_a_lane, group(m)) for m in order]]
     by_name = dict(row for rows in results for row in rows)
     return [(v["name"], by_name[v["name"]]) for v in field if v["name"] in by_name]
 
