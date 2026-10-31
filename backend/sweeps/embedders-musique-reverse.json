@@ -20,17 +20,24 @@
   },
   "vary": {
     "EMBED_MODEL_ID": [
-      "qwen3-embed-0.6b-q8",
-      "embeddinggemma-300m-q8",
-      "embeddinggemma-2-q8"
+      "qwen3-embed-0.6b-q8"
     ]
   },
   "also": [
     {
+      "EMBED_MODEL_ID": "embeddinggemma-300m-q8",
+      "VECTOR_PRE_RERANK_THRESHOLD": 0.35
+    },
+    {
       "EMBED_MODEL_ID": "embeddinggemma-2-q8",
-      "EMBEDDING_TRUNCATE": 256
+      "VECTOR_PRE_RERANK_THRESHOLD": 0.69
+    },
+    {
+      "EMBED_MODEL_ID": "embeddinggemma-2-q8",
+      "EMBEDDING_TRUNCATE": 256,
+      "VECTOR_PRE_RERANK_THRESHOLD": 0.71
     }
   ],
-  "_note": "Runs on the Mac, no rented GPU. Claude Haiku 5.5 extracts and answers (model-default effort); only the embedder varies: Qwen3 4B (a 24 GB Mac's default) against Qwen3 0.6B, EmbeddingGemma 1 and 2, and EmbeddingGemma 2 cut to 256 dims; reranker pinned to Qwen3 4B. Extraction is recorded once and replayed from the call cache. Claude knows Wikipedia: judge embedders on the retrieval measures, not F1 alone. EXTRACTION_SLOTS 8 = notes sent to Claude at once.",
+  "_note": "Runs on the Mac, no rented GPU. Claude Haiku 5.5 extracts and answers (model-default effort); only the embedder varies: Qwen3 4B (a 24 GB Mac's default) against Qwen3 0.6B, EmbeddingGemma 1 and 2, and EmbeddingGemma 2 cut to 256 dims; reranker pinned to Qwen3 4B. Extraction is recorded once and replayed from the call cache. Claude knows Wikipedia: judge embedders on the retrieval measures, not F1 alone. EXTRACTION_SLOTS 8 = notes sent to Claude at once. VECTOR_PRE_RERANK_THRESHOLD (0.45, set for Qwen3 4B) is matched per embedder so each passes the reranker about as many candidates as Qwen3 4B does at 0.45 (median ~86 graph hits per question on the HotpotQA questions): EmbeddingGemma 1 0.35, EmbeddingGemma 2 0.69, at 256 dims 0.71; Qwen3 0.6B 0.47, kept at 0.45. At 0.45 EmbeddingGemma 2 passes every stored vector (1,300 candidates a call, 20-30 min a question).",
   "reverse": true
 }
