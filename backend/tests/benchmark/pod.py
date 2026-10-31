@@ -50,6 +50,7 @@ HOME_STATE = STATE_DIR  # what --restore seeds a new pod with (results + model-c
 NAME = ""  # --name: several pods at once, each with its own record (pod-NAME.json) and home (pod-state-NAME/)
 RESERVE_USD = 1.5  # left on the account when a pod stops itself: enough to restart it and copy its volume home
 IMAGE = "runpod/pytorch:1.1.0-cu1290-torch291-ubuntu2404"
+FORWARDED_ENV = ("ANTHROPIC_API_KEY", "ORB_EVAL_TIMEOUT")  # `run` hands these to the queue when set here
 
 
 class PodError(RuntimeError):
@@ -434,6 +435,9 @@ def cmd_run(args) -> None:
         if item != "live-check" and not (BACKEND / item).is_file():
             raise PodError(f"no such spec: {BACKEND / item}")
     push_code(endpoint, [str(BACKEND / i) for i in args.items if i != "live-check"])
+    # A cloud model's key and run settings go in a root-only file the queue sources, never on a command line.
+    forwarded = "".join(f"export {k}={json.dumps(os.environ[k])}\n" for k in FORWARDED_ENV if os.environ.get(k))
+    subprocess.run(["ssh", *ssh_args(endpoint), f"umask 077 && cat > {REMOTE}/.run-env"], input=forwarded.encode(), check=True)
     items = " ".join(f"'{i}'" for i in args.items)
     ssh(endpoint, f"cd {REMOTE}/backend && mkdir -p {REMOTE}/Results && ( nohup setsid tests/benchmark/pod/queue.sh {items} "
                   f">> {REMOTE}/Results/queue.log 2>&1 < /dev/null & )")

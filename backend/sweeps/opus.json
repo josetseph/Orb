@@ -1,0 +1,5 @@
+{
+  "lanes": 2,
+  "specs": ["opus-hotpotqa.json", "opus-musique.json"],
+  "_note": "Opus 5.5 frontier baseline, HotpotQA and MuSiQue side by side on one rented GPU."
+}

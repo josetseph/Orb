@@ -2,6 +2,7 @@
 # Runs on the pod: each argument in turn, "live-check" or a sweep spec. Sequential on purpose (one GPU).
 cd /workspace/orb/backend || exit 9
 R=/workspace/orb/Results; mkdir -p $R
+[ -f /workspace/orb/.run-env ] && . /workspace/orb/.run-env  # pod.py run: cloud keys, run settings
 rm -f $R/queue.done; echo $$ > $R/queue.pid
 trap 'echo "[queue $(date "+%F %T")] interrupted"; rm -f $R/queue.pid; exit 130' INT TERM
 for item in "$@"; do
