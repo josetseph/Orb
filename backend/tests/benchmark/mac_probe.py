@@ -92,7 +92,7 @@ def main() -> None:
         sampler.start()
         t0 = time.monotonic()
         rc = subprocess.run([sys.executable, "tests/benchmark/experiment.py", run, "--dataset", "mac_probe", "--fresh",
-                             "--ingest", "--no-eval", "--download", "--chat-model", "gemma4-e4b-q4",
+                             "--ingest", "--no-eval", "--download",
                              "--ingestion-model", "gemma4-12b-q4", *sets], cwd=BACKEND, check=False).returncode
         stop.set()
         sampler.join()
