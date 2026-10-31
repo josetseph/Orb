@@ -333,7 +333,7 @@ async def fetch_note_title_map(base_url: str) -> dict[str, str]:
 
 async def query_orb(question: str, base_url: str = "http://localhost:8700") -> dict:
     """Send a question to Orb chat endpoint."""
-    async with httpx.AsyncClient(timeout=1800.0) as client:
+    async with httpx.AsyncClient(timeout=float(os.environ.get("ORB_EVAL_TIMEOUT", 1800))) as client:
         try:
             response = await client.post(
                 f"{base_url}/api/v1/chat",

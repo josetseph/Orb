@@ -1,0 +1,21 @@
+{
+  "name": "opus-musique",
+  "dataset": "musique",
+  "dev": [
+    0,
+    50
+  ],
+  "evaluator": "full",
+  "metric": "answer_f1",
+  "baseline": {
+    "provider": "anthropic",
+    "chat_model": "claude-opus-5-5",
+    "ingestion_model": "claude-opus-5-5",
+    "MAX_LOOP_ITERATIONS": 5,
+    "EMBEDDING_SERVER": true,
+    "EMBED_MODEL_ID": "qwen3-embed-4b-q4",
+    "RERANK_MODEL_ID": "qwen3-rerank-4b-q4",
+    "EXTRACTION_SLOTS": 8
+  },
+  "_note": "Frontier baseline: Claude Opus 5.5 (model-default effort) extracts and answers through the whole pipeline; embedder and reranker local (Qwen3 4B). Same questions and settings as the Haiku embedder runs. Run with ORB_EVAL_TIMEOUT=3600 so slow local reranking is not scored as an Opus failure. Claude knows Wikipedia: compare local models on gold-note recall as well as F1."
+}
