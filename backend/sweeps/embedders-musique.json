@@ -10,12 +10,13 @@
   "design": "one-at-a-time",
   "baseline": {
     "provider": "anthropic",
-    "chat_model": "claude-opus-5-5",
-    "ingestion_model": "claude-opus-5-5",
+    "chat_model": "claude-haiku-5-5",
+    "ingestion_model": "claude-haiku-5-5",
     "MAX_LOOP_ITERATIONS": 5,
     "EMBEDDING_SERVER": true,
     "EMBED_MODEL_ID": "qwen3-embed-4b-q4",
-    "RERANK_MODEL_ID": "qwen3-rerank-4b-q4"
+    "RERANK_MODEL_ID": "qwen3-rerank-4b-q4",
+    "EXTRACTION_SLOTS": 8
   },
   "vary": {
     "EMBED_MODEL_ID": [
@@ -30,5 +31,5 @@
       "EMBEDDING_TRUNCATE": 256
     }
   ],
-  "_note": "Runs on the Mac, no rented GPU. Claude Opus 5.5 extracts and answers (effort: the model's default, medium), so the base variant is also the frontier-model run. Only the embedder varies: Qwen3 4B (a 24 GB Mac's default) against Qwen3 0.6B, EmbeddingGemma 1 and 2, and EmbeddingGemma 2 cut to 256 dims; reranker pinned to Qwen3 4B. Extraction is recorded once and replayed from the call cache. Claude knows Wikipedia: judge embedders on the retrieval measures, not F1 alone."
+  "_note": "Runs on the Mac, no rented GPU. Claude Haiku 5.5 extracts and answers (model-default effort); only the embedder varies: Qwen3 4B (a 24 GB Mac's default) against Qwen3 0.6B, EmbeddingGemma 1 and 2, and EmbeddingGemma 2 cut to 256 dims; reranker pinned to Qwen3 4B. Extraction is recorded once and replayed from the call cache. Claude knows Wikipedia: judge embedders on the retrieval measures, not F1 alone. EXTRACTION_SLOTS 8 = notes sent to Claude at once."
 }

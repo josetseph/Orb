@@ -355,10 +355,11 @@ def main() -> None:
     ap.add_argument("spec", help="a sweep spec, or a bundle of specs")
     ap.add_argument("--plan", action="store_true", help="print what would run and stop")
     ap.add_argument("--lanes", type=int, help="experiments at once on this machine (overrides the bundle)")
+    ap.add_argument("--first-lane", type=int, default=0, help="number of the first lane (beside another sweep, or a desktop Orb on lane 0's ports)")
     args = ap.parse_args()
     specs, lanes = load(args.spec)
     lanes = args.lanes or lanes
-    for lane in range(lanes):
+    for lane in range(args.first_lane, args.first_lane + lanes):
         _lanes.put(lane)
     print(f"== {len(specs)} spec(s) on {lanes} lane(s)", flush=True)
     prefetch(specs, args.plan)
