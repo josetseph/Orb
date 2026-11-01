@@ -78,6 +78,8 @@ async def setup_status():
 class DownloadModelsInput(BaseModel):
     include_multimodal: bool = True
     chat_id: str | None = None
+    # False: embedder and reranker only (the chat model is a cloud one).
+    include_chat: bool = True
     # When True, skip GGUF ensure (used for background Phonon-2/Marlin + projector).
     multimodal_only: bool = False
 
@@ -117,7 +119,8 @@ async def download_models(body: DownloadModelsInput | None = None):
     else:
         try:
             paths = await asyncio.to_thread(
-                ensure_chat_and_embed_models, on_progress, chat_id=chat_id
+                ensure_chat_and_embed_models, on_progress, chat_id=chat_id,
+                with_chat=body.include_chat if body else True,
             )
         except Exception as exc:  # pylint: disable=broad-exception-caught
             raise HTTPException(

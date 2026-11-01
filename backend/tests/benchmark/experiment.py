@@ -213,19 +213,22 @@ def main() -> None:
         selection = get_json("/api/v1/benchmark/config")["selection"]
         catalogue = {m["id"]: m for m in get_json("/api/v1/models", 60)["local"]["downloadable"]}
         # Ingestion model first, chat model last: the last one set up is what the manifest selects.
-        wanted = [m for m in (args.ingestion_model, args.chat_model) if m in catalogue] or [selection.get("chat_id")]
+        wanted = [m for m in (args.ingestion_model, args.chat_model) if m in catalogue]
+        # Both models in the cloud: fetch only the embedder and reranker, not a chat GGUF nothing will load.
+        include_chat = bool(wanted) or bool(args.prefetch)
+        wanted = wanted or [selection.get("chat_id")]
         if args.prefetch:
             unknown = [m for m in args.prefetch if m not in catalogue]
             if unknown:
                 sys.exit(f"[experiment] not in the model catalogue: {', '.join(unknown)}")
             wanted, args.download, args.no_eval = list(args.prefetch), True, True
         if not args.download:
-            missing = [m for m in wanted if m in catalogue and not catalogue[m]["downloaded"]]
+            missing = [m for m in wanted if include_chat and m in catalogue and not catalogue[m]["downloaded"]]
             if missing:
                 sys.exit(f"[experiment] not downloaded yet: {', '.join(missing)}. Re-run with --download.")
         for model_id in dict.fromkeys(wanted):
             req = Request(BASE_URL + "/api/v1/setup/download-models", method="POST",
-                          data=json.dumps({"chat_id": model_id, "include_multimodal": False}).encode(),
+                          data=json.dumps({"chat_id": model_id, "include_multimodal": False, "include_chat": include_chat}).encode(),
                           headers={"content-type": "application/json"})
             try:
                 urlopen(req, timeout=14400).read()  # noqa: S310 — loopback; a first download can take a while

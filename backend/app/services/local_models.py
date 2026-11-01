@@ -704,9 +704,12 @@ def resolve_selected_hf_paths(
 
 
 def ensure_chat_and_embed_models(
-    on_progress=None, chat_id: str | None = None
+    on_progress=None, chat_id: str | None = None, with_chat: bool = True
 ) -> dict[str, Path]:
-    """Download chat + embed (+ rerank) GGUFs for the selected/recommended stack."""
+    """Download chat + embed (+ rerank) GGUFs for the selected/recommended stack.
+
+    ``with_chat=False`` fetches only the embedder and reranker, for a cloud chat model.
+    """
     resolved = resolve_selected_hf_paths(chat_id)
     save_selection(
         resolved["chat_id"],
@@ -722,9 +725,10 @@ def ensure_chat_and_embed_models(
 
         return cb
 
-    chat = ensure_gguf(resolved["chat"], _wrap("chat"))
+    chat = ensure_gguf(resolved["chat"], _wrap("chat")) if with_chat else None
     try:
-        ensure_mmproj(resolved["chat"], _wrap("vision"))
+        if with_chat:
+            ensure_mmproj(resolved["chat"], _wrap("vision"))
     except Exception as exc:  # pylint: disable=broad-exception-caught
         # Text chat must not fail because the image projector did not arrive.
         logger.warning("Vision projector download skipped: %s", exc)
@@ -751,12 +755,12 @@ def ensure_chat_and_embed_models(
         "embed_id": resolved["embed_id"],
         "reranker_id": resolved["reranker_id"],
         "embedding_dims": resolved["embedding_dims"],
-        "chat_path": store_model_path(chat),
+        "chat_path": store_model_path(chat) if chat else (man.get("selection") or {}).get("chat_path"),
         "embed_path": store_model_path(embed),
         "reranker_path": store_model_path(rerank),
     }
     save_manifest(man)
-    return {"chat": chat, "embed": embed, "reranker": rerank}
+    return {"chat": chat or "", "embed": embed, "reranker": rerank}
 
 
 def store_model_path(path: Path | str) -> str:
