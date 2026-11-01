@@ -169,6 +169,7 @@ class Settings(BaseSettings):
     GEMINI_MODEL: str | None = None
     ANTHROPIC_MODEL: str | None = None
     ANTHROPIC_EFFORT: str | None = None  # low | medium | high | xhigh | max; unset = the model's default
+    ANTHROPIC_VIA_CLAUDE_CODE: bool = False  # Claude calls through `claude -p` on the signed-in subscription, not the API
     HUGGINGFACE_MODEL: str | None = None
 
     # Contributor Postgres only — leave unset for Orb desktop (SQLite).

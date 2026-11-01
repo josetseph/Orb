@@ -53,6 +53,8 @@ LEVERS = (
     Lever("LLAMA_N_CTX", "extract", "set", 16384, (8192, 16384, 32768), "local context window (per extraction slot): memory against how much fits in one call"),
     Lever("EMBED_MODEL_ID", "index", "set", None, ("qwen3-embed-0.6b-q8", "qwen3-embed-4b-q4", "embeddinggemma-300m-q8", "embeddinggemma-2-q8"), "embedding model; changes vector dimensions"),
     Lever("EMBEDDING_SERVER", "index", "set", False, (False, True), "embeddings from llama-server instead of in-process (EmbeddingGemma 2 needs it)"),
+    Lever("ANTHROPIC_VIA_CLAUDE_CODE", "index", "set", False, (False, True), "Claude calls through `claude -p` on the subscription; replies replay from the same cache as the API"),
+    Lever("EMBED_N_CTX", "index", "set", 8192, (8192, 16384, 32768, 65536), "longest text the embedder takes in one piece (server context and batch)"),
     Lever("EMBEDDING_TRUNCATE", "index", "set", None, (256, 512), "keep the first N vector dimensions (Matryoshka embedders)"),
     Lever("RERANK_MODEL_ID", "retrieve", "set", None, ("qwen3-rerank-0.6b-q4", "qwen3-rerank-4b-q4", "qwen3-rerank-8b-q4"), "reranker model; unset = RAM tier"),
     Lever("communities", "index", "flag", False, (False, True), "build community summaries (one model call per cluster)"),

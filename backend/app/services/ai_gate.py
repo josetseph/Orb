@@ -12,6 +12,8 @@ def provider_is_configured(provider: str | None, base_url: str | None = None) ->
     name = (provider or "").lower().strip()
     if name in ("local", "ollama", "lm_studio"):
         return _local_models_present()
+    if name == "anthropic" and settings.ANTHROPIC_VIA_CLAUDE_CODE:
+        return True  # the signed-in Claude Code subscription answers, no key
     if name == "openai_compat":
         # An endpoint's credential is stored under "endpoint:<url>", never under
         # the literal "openai_compat", so the credential lookup below always

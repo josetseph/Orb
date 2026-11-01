@@ -1,0 +1,24 @@
+{
+  "name": "opus-musique-cc",
+  "dataset": "musique",
+  "dev": [
+    0,
+    50
+  ],
+  "evaluator": "full",
+  "metric": "answer_f1",
+  "baseline": {
+    "provider": "anthropic",
+    "chat_model": "claude-opus-5-5",
+    "ingestion_model": "claude-opus-5-5",
+    "MAX_LOOP_ITERATIONS": 5,
+    "EMBEDDING_SERVER": true,
+    "EMBED_MODEL_ID": "embeddinggemma-2-q8",
+    "RERANK_MODEL_ID": "qwen3-rerank-4b-q4",
+    "EXTRACTION_SLOTS": 8,
+    "VECTOR_PRE_RERANK_THRESHOLD": 0.69,
+    "ANTHROPIC_VIA_CLAUDE_CODE": true,
+    "EMBED_N_CTX": 65536
+  },
+  "_note": "Opus 5.5 MuSiQue baseline, finished on the Claude subscription (claude -p, ANTHROPIC_VIA_CLAUDE_CODE) after API credit ran out; the 210 notes extracted through the API replay from llm-cache. Embedder EmbeddingGemma 2 (768 dims, cutoff 0.69), the winner of embedders-hotpotqa; reranker Qwen3 4B. Run with ORB_EVAL_TIMEOUT=3600. EMBED_N_CTX 65536: at 8192, 8 notes whose Opus-written contexts ran to 8197-8307 tokens failed to embed. EmbeddingGemma 2 is trained to 262k but llama-server reserves memory for the whole limit up front and it grows faster than linearly (8k 1.7 GB, 16k 3.3, 32k 8.1, 64k 23.8; 128k does not fit 48 GB, flash attention or not), so 65536 is the most a 48 GB GPU holds beside the reranker. Run on a 48 GB pod."
+}

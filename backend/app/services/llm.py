@@ -69,6 +69,8 @@ def _anthropic_message(client, **kwargs):
     so the reply is the text blocks, not ``content[0]``. A refusal leaves no text: the caller's empty reply is
     a counted failure.
     """
+    if settings.ANTHROPIC_VIA_CLAUDE_CODE:
+        return _claude_code_message(**kwargs)
     if settings.ANTHROPIC_EFFORT:
         kwargs["extra_body"] = {"output_config": {"effort": settings.ANTHROPIC_EFFORT}}
     with client.messages.stream(max_tokens=ANTHROPIC_MAX_OUTPUT_TOKENS, **kwargs) as stream:
@@ -78,6 +80,50 @@ def _anthropic_message(client, **kwargs):
                 u.input_tokens, u.output_tokens, getattr(u, "cache_read_input_tokens", 0), response.stop_reason)
     return "".join(b.text for b in response.content if b.type == "text").strip(), response.stop_reason
 
+
+
+_CLAUDE_CODE_LIMIT_WAIT_S = 600  # a subscription usage limit lifts at the window reset; check again every 10 minutes
+
+
+def _claude_code_message(*, model, messages, system=None):
+    """``_anthropic_message`` through headless Claude Code on the signed-in subscription (benchmarks, no API credit).
+
+    No tools, settings, hooks, plugins or MCP, an empty working directory and no API key in its environment, so the
+    call is the app's system prompt and message. Claude Code still adds ~900 tokens of its own (an SDK preamble,
+    environment lines, the account email). A usage-limit refusal waits for the window to reset; any other error raises.
+    """
+    import subprocess
+    import tempfile
+
+    [message] = messages
+    if not isinstance(message["content"], str):
+        raise ValueError("ANTHROPIC_VIA_CLAUDE_CODE sends text only")
+    cmd = ["claude", "-p", "--model", model, "--system-prompt", system or "", "--tools", "", "--setting-sources", "",
+           "--strict-mcp-config", "--disable-slash-commands", "--no-session-persistence", "--output-format", "json"]
+    if settings.ANTHROPIC_EFFORT:
+        cmd += ["--effort", settings.ANTHROPIC_EFFORT]
+    env = {k: v for k, v in os.environ.items() if k not in ("ANTHROPIC_API_KEY", "CLAUDE_API_KEY")}
+    while True:
+        with tempfile.TemporaryDirectory() as cwd:
+            proc = subprocess.run(cmd, input=message["content"], capture_output=True, text=True, cwd=cwd, env=env,
+                                  timeout=3600, check=False)
+        try:
+            out = json.loads(proc.stdout)
+        except json.JSONDecodeError:
+            raise RuntimeError(f"claude -p failed ({proc.returncode}): {(proc.stderr or proc.stdout)[-500:]}") from None
+        if out.get("is_error") and (out.get("api_error_status") == 429 or any(
+                w in str(out.get("result")).lower() for w in ("usage limit", "rate limit", "limit reached"))):
+            logger.warning("[Anthropic] Claude Code usage limit (%s); retrying in %ss", out.get("result"),
+                           _CLAUDE_CODE_LIMIT_WAIT_S)
+            time.sleep(_CLAUDE_CODE_LIMIT_WAIT_S)
+            continue
+        if out.get("is_error"):
+            raise RuntimeError(f"claude -p error: {out.get('result')}")
+        u = out.get("usage") or {}
+        logger.info("[Anthropic] usage model=%s in=%s out=%s cache_read=%s stop=%s via=claude-code", model,
+                    u.get("input_tokens", 0) + u.get("cache_creation_input_tokens", 0), u.get("output_tokens"),
+                    u.get("cache_read_input_tokens", 0), out.get("stop_reason"))
+        return (out.get("result") or "").strip(), out.get("stop_reason")
 
 #: Settings that change what a model generates for the same messages. All of them are part of the
 #: experiment cache key; leaving one out makes a variant that flips it silently replay another's replies.
@@ -271,6 +317,8 @@ class LLMService:
             return None, client, None
 
         if provider == "anthropic":
+            if settings.ANTHROPIC_VIA_CLAUDE_CODE:
+                return None, None, None
             if not get_api_key("anthropic"):
                 raise ValueError("No Anthropic API key. Add one in Settings -> AI provider.")
             logger.info("Initializing Anthropic (Model: %s)", settings.ANTHROPIC_MODEL)

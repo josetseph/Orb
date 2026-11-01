@@ -38,6 +38,8 @@ if [ ! -x $ROOT/llama.cpp/build/bin/llama-server ]; then
 fi
 .venv/bin/pip install -q -r requirements.txt -r requirements-dev.txt httpx tqdm || fail "requirements"
 .venv/bin/python tests/benchmark/fetch_notes.py || fail "fetch_notes"
+# Claude Code, for runs with ANTHROPIC_VIA_CLAUDE_CODE (signed in by the forwarded CLAUDE_CODE_OAUTH_TOKEN).
+command -v claude >/dev/null || { curl -fsSL https://claude.ai/install.sh | bash >/dev/null && ln -sf "$HOME/.local/bin/claude" /usr/local/bin/claude; } || fail "claude code"
 
 # The watchdog holds no API key: it ends the container, which stops the GPU charge and keeps /workspace.
 if ! pgrep -f orb-watchdog >/dev/null; then

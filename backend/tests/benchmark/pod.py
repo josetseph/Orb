@@ -50,7 +50,7 @@ HOME_STATE = STATE_DIR  # what --restore seeds a new pod with (results + model-c
 NAME = ""  # --name: several pods at once, each with its own record (pod-NAME.json) and home (pod-state-NAME/)
 RESERVE_USD = 1.5  # left on the account when a pod stops itself: enough to restart it and copy its volume home
 IMAGE = "runpod/pytorch:1.1.0-cu1290-torch291-ubuntu2404"
-FORWARDED_ENV = ("ANTHROPIC_API_KEY", "ORB_EVAL_TIMEOUT")  # `run` hands these to the queue when set here
+FORWARDED_ENV = ("ANTHROPIC_API_KEY", "CLAUDE_CODE_OAUTH_TOKEN", "ORB_EVAL_TIMEOUT")  # `run` hands these to the queue when set here
 
 
 class PodError(RuntimeError):
