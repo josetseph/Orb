@@ -436,11 +436,25 @@ async def prepare(
     # A fresh connection per request: with many notes in flight, a kept-alive connection the server has just
     # closed fails with "Server disconnected", which would count as a failed note.
     async with httpx.AsyncClient(limits=httpx.Limits(max_keepalive_connections=0)) as client:
+        # A note that failed is re-ingested in place, not created again: re-ingesting its id takes back
+        # what the failed attempt wrote (clear_note_contribution); a new note would leave that behind.
+        failed_ids: dict[str, str] = {}
+        if resume:
+            r = await client.get(f"{API_BASE}/api/v1/notes", params={"failed": "true", "sync_vault": "false"},
+                                 timeout=120.0)
+            r.raise_for_status()
+            failed_ids = {n["content"].strip(): n["id"] for n in r.json()}
+            print(f"   {len(failed_ids)} failed note(s) in Orb will be re-ingested in place", flush=True)
         for i, (fname, content, title) in enumerate(items, 1):
             if gave_up:
                 break
             print(f"   [{i}/{len(items)}] {title}…", flush=True)
-            note_id = await _create_and_ingest(client, content, title)
+            note_id = failed_ids.get(content.strip())
+            if note_id:
+                r = await client.post(f"{API_BASE}/api/v1/notes/{note_id}/ingest", timeout=30.0)
+                r.raise_for_status()
+            else:
+                note_id = await _create_and_ingest(client, content, title)
             if not note_id:
                 dataset_progress[fname] = "failed"
                 progress[dataset] = dataset_progress

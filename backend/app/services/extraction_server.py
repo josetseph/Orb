@@ -78,12 +78,25 @@ def _extract(archive: Path, dest: Path) -> None:
             tf.extractall(dest, filter="data")
 
 
+def _runtime_beside(root: Path, exe: Path) -> None:
+    """Move the CUDA runtime (the second asset) beside llama-server: its loader looks there, not in the sibling
+    folder the archive unpacks to. Without it libggml-cuda cannot load and llama-server runs on the CPU, silently
+    (Linux: libcudart.so.12 / libcublas.so.12 not found; Windows: the DLLs)."""
+    if len(_assets()) < 2:
+        return
+    for lib in [*root.rglob("cudart*.dll"), *root.rglob("cublas*.dll"), *root.rglob("libcudart.so*"),
+                *root.rglob("libcublas*.so*")]:
+        if lib.parent != exe.parent and not (exe.parent / lib.name).exists():
+            shutil.move(str(lib), exe.parent / lib.name)
+
+
 def binary() -> Path:
     """llama-server, downloading this build first if it is not there yet."""
     root = Path(settings.DATA_DIR) / "bin" / f"llama.cpp-{BUILD}"
     name = "llama-server.exe" if sys.platform == "win32" else "llama-server"
     found = next(root.rglob(name), None) if root.is_dir() else None
     if found:
+        _runtime_beside(root, found)  # installs from before the Linux fix keep the runtime in a sibling folder
         return found
     staging = root.with_name(root.name + ".partial")
     shutil.rmtree(staging, ignore_errors=True)
@@ -97,11 +110,7 @@ def binary() -> Path:
     found = next(staging.rglob(name), None)
     if found is None:
         raise RuntimeError(f"llama.cpp {BUILD} has no {name} for this machine")
-    if sys.platform == "win32" and len(_assets()) > 1:
-        # The CUDA runtime DLLs must sit beside the binary.
-        for dll in staging.glob("*.dll"):
-            if dll.parent != found.parent:
-                shutil.move(str(dll), found.parent / dll.name)
+    _runtime_beside(staging, found)
     found.chmod(0o755)
     shutil.rmtree(root, ignore_errors=True)
     staging.rename(root)

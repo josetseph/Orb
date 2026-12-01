@@ -224,6 +224,17 @@ def _migrate_stores() -> None:
                 "Store migration v1 for KB '%s' deferred to next start: %s", meta.get("name"), exc
             )
 
+    for meta in kb_registry.list_kbs():
+        marker = data / f".stores-migrated-v2-{meta['id']}"
+        if marker.exists():
+            continue
+        try:
+            rewritten = kb_registry.get_kb(meta["id"]).qdrant.mean_core_vectors()
+            marker.touch()
+            logger.info("Store migration v2 for KB '%s': %d entity vectors rebuilt", meta.get("name"), rewritten)
+        except Exception as exc:  # pylint: disable=broad-exception-caught
+            logger.warning("Store migration v2 for KB '%s' deferred to next start: %s", meta.get("name"), exc)
+
 
 @app.on_event("shutdown")
 async def shutdown_event():
