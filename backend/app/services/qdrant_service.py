@@ -22,6 +22,7 @@ from qdrant_client.models import (
     MatchAny,
     MatchValue,
     PointStruct,
+    PointVectors,
     VectorParams,
 )
 
@@ -769,6 +770,45 @@ class QdrantService:
             "community_level": core_payload.get("community_level"),
             "isolated_contexts": _scroll_contents(self._col_contexts),
         }
+
+    def context_vectors(self, node_id: str) -> list[list[float]]:
+        """Every stored context vector of a node. Raises when Qdrant fails: a partial list would skew the mean."""
+        scroll_filter = Filter(must=[FieldCondition(key="parent_node_id", match=MatchValue(value=node_id))])
+        vectors: list[list[float]] = []
+        offset = None
+        while True:
+            points, offset = self.client.scroll(
+                collection_name=self._col_contexts, scroll_filter=scroll_filter, limit=256,
+                offset=offset, with_payload=False, with_vectors=True,
+            )
+            vectors += [list(p.vector) for p in points]
+            if offset is None:
+                return vectors
+
+    def mean_core_vectors(self) -> int:
+        """One-time: rewrite every node's core vector as the mean of its context vectors.
+
+        Older cores embedded the joined context text, which was cut or refused
+        past the embedder's window. No model calls; safe to repeat. Raises when Qdrant fails.
+        """
+        rewritten = 0
+        offset = None
+        while True:
+            points, offset = self.client.scroll(
+                collection_name=self._col_cores, limit=256, offset=offset,
+                with_payload=["node_id"], with_vectors=False,
+            )
+            updates = []
+            for point in points:
+                vectors = self.context_vectors((point.payload or {}).get("node_id") or "")
+                if vectors:
+                    mean = [sum(column) / len(vectors) for column in zip(*vectors)]
+                    updates.append(PointVectors(id=point.id, vector=mean))
+            if updates:
+                self.client.update_vectors(collection_name=self._col_cores, points=updates)
+                rewritten += len(updates)
+            if offset is None:
+                return rewritten
 
     def strip_facts_prefixes(self) -> int:
         """One-time: drop the legacy ``FACTS: k=v. `` prefix from stored descriptions.

@@ -73,6 +73,11 @@ def cancel_ingestion(kb_id: str, note_id: str) -> bool:
 RAW_PASSAGE_CHARS = 1500
 
 
+def _mean(vectors: list[list[float]]) -> list[float]:
+    """Element-wise mean: a node's whole-content vector from its context vectors (cosine renormalises)."""
+    return [sum(column) / len(vectors) for column in zip(*vectors)]
+
+
 def _passages(text: str, target_chars: int = 1200) -> list[str]:
     """Split a document into passages of about 300 tokens on paragraph breaks."""
     out: list[str] = []
@@ -1073,8 +1078,10 @@ class IngestionWorkflow:
         merged = " ".join(contexts)
 
         def _write():
-            # With no contexts left the name keeps the node findable by vector search.
-            vector = embedding_service.embed_documents([merged or name])[0]
+            # The mean of its context vectors, as in _update_node_summary; with no contexts
+            # left, the name keeps the node findable by vector search.
+            vectors = self._qdrant.context_vectors(node_id) if contexts else []
+            vector = _mean(vectors) if vectors else embedding_service.embed_documents([name])[0]
             self._qdrant.upsert_node_core(
                 node_id=node_id, name=name, node_type=node_type,
                 description_vector=vector, description=merged,
@@ -1225,28 +1232,15 @@ class IngestionWorkflow:
                 f"{len(_contexts_to_add)} new isolated context(s)"
             )
 
-            # 4. Generate embeddings for Qdrant writes.
-            # New contexts and the merged-context passage (used for node_cores in
-            # step 6b) are embedded in a single batched call.
+            # 4. Embed the new isolated contexts (existing ones are already persisted).
             merged_ctx_text = " ".join(c for c in existing_contexts if c and c.strip())
 
             def _generate_embeddings():
-                # Embed only new isolated contexts (existing are already persisted).
                 _new_ctx_texts = [c for c in _contexts_to_add if c and c.strip()]
-                _batch = list(_new_ctx_texts)
-                if merged_ctx_text:
-                    _batch.append(merged_ctx_text)
-                vectors = embedding_service.embed_documents(_batch) if _batch else []
+                vectors = embedding_service.embed_documents(_new_ctx_texts) if _new_ctx_texts else []
+                return list(zip(_new_ctx_texts, vectors))
 
-                new_ctx_pairs: list[tuple[str, list[float]]] = list(
-                    zip(_new_ctx_texts, vectors[: len(_new_ctx_texts)])
-                )
-                _merged_vec = vectors[len(_new_ctx_texts)] if merged_ctx_text else None
-                return new_ctx_pairs, _merged_vec
-
-            new_ctx_pairs, merged_ctx_vector = await asyncio.to_thread(
-                _generate_embeddings
-            )
+            new_ctx_pairs: list[tuple[str, list[float]]] = await asyncio.to_thread(_generate_embeddings)
             logger.debug(
                 f"  [NodeSummary] '{name}' embeddings generated: "
                 f"new_ctx={len(new_ctx_pairs)}"
@@ -1299,19 +1293,18 @@ class IngestionWorkflow:
                         f"embedding dimensions."
                     )
 
-            # 6b. Write merged-context vector to node_cores.
-            # Joining all accumulated contexts into a single passage and embedding
-            # it lets vector search match multi-constraint queries against the full
-            # node content at once, rather than scoring each sentence in isolation.
-            # The vector was already computed in the step-4 batch embed call.
-            if merged_ctx_text and merged_ctx_vector:
+            # 6b. Write the node's whole-content vector to node_cores: the mean of all its
+            # stored context vectors, so vector search can match the node's content at once.
+            # Not one embedding of the joined contexts: that text grows with every mention and
+            # outgrew the embedder's window, where it was cut (in-process) or refused (llama-server).
+            if merged_ctx_text:
 
                 def _write_node_core():
                     return self._qdrant.upsert_node_core(
                         node_id=node_id,
                         name=name,
                         node_type=node_type,
-                        description_vector=merged_ctx_vector,
+                        description_vector=_mean(self._qdrant.context_vectors(node_id)),
                         description=merged_ctx_text,
                     )
 
