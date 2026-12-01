@@ -77,6 +77,22 @@ def test_build_per_platform(monkeypatch):
     assert assets("linux", "x86_64", False) == [f"llama-{es.BUILD}-bin-ubuntu-vulkan-x64.tar.gz"]
 
 
+def test_cuda_runtime_moves_beside_llama_server(monkeypatch, tmp_path):
+    # The Linux release unpacks the runtime into its own folder; llama-server only loads libggml-cuda when the
+    # runtime sits beside it (Kaggle T4: CPU-only at 0.5 tok/s before this).
+    monkeypatch.setattr(es, "_assets", lambda: ["llama.tar.gz", "cudart.tar.gz"])
+    exe = tmp_path / "llama-b1" / "llama-server"
+    runtime = tmp_path / "cudart-llama-b1-bin-ubuntu-cuda-12.8-x64"
+    exe.parent.mkdir(), runtime.mkdir()
+    exe.touch()
+    for name in ("libcudart.so.12", "libcublas.so.12", "libcublasLt.so.12"):
+        (runtime / name).touch()
+    es._runtime_beside(tmp_path, exe)
+    assert sorted(p.name for p in exe.parent.iterdir()) == [
+        "libcublas.so.12", "libcublasLt.so.12", "libcudart.so.12", "llama-server"]
+    es._runtime_beside(tmp_path, exe)  # an install already fixed is left as it is
+
+
 def test_json_mode_becomes_the_grammar(monkeypatch):
     seen = {}
 
