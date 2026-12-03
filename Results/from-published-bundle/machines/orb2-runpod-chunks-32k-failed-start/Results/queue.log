@@ -1,0 +1,112 @@
+[queue 2026-11-02 20:41:05] start prefetch:sweeps/chunks-32k.json
+== 1 spec(s) on 1 lane(s)
+== prefetch ['gemma4-12b-q4', 'qwen35-9b-q4'] with ['--set', 'EMBED_MODEL_ID=embeddinggemma-2-q8', '--set', 'RERANK_MODEL_ID=qwen3-rerank-4b-q4']
+[experiment] server up: chat=qwen35-9b-q4 ingestion=gemma4-12b-q4
+[experiment] done -> /workspace/orb/Results/_prefetch
+[queue 2026-11-02 20:53:27] end prefetch:sweeps/chunks-32k.json (exit 0)
+[queue 2026-11-02 20:53:27] start sweeps/chunks-32k.json
+== 1 spec(s) on 1 lane(s)
+== prefetch ['gemma4-12b-q4', 'qwen35-9b-q4'] with ['--set', 'EMBED_MODEL_ID=embeddinggemma-2-q8', '--set', 'RERANK_MODEL_ID=qwen3-rerank-4b-q4']
+[experiment] resuming _prefetch: data dir kept
+[experiment] server up: chat=qwen35-9b-q4 ingestion=gemma4-12b-q4
+[experiment] done -> /workspace/orb/Results/_prefetch
+== chunks-32k: 3 variants, 3 distinct index(es), rungs [50]
+== run [lane 0] _indexes/idx-musique_long32k_q50-e5e5ecfc: --dataset musique_long32k_q50 --offset 0 --questions 50 --fresh --ingest --no-eval --download --snapshot idx-musique_long32k_q50-e5e5ecfc --ingestion-model gemma4-12b-q4 --set LLAMA_FLASH_ATTN=True --set EMBEDDING_SERVER=True --set EMBED_MODEL_ID=embeddinggemma-2-q8 --set EXTRACTION_SLOTS=6 --set EXTRACTION_CHUNKS_ONLY=True --set EXTRACTION_CHUNK_TOKENS=1500
+usage: experiment.py [-h]
+                     [--dataset {hotpotqa,musique,musique_long16k,musique_long32k,musique_long64k}]
+                     [--questions QUESTIONS] [--offset OFFSET]
+                     [--evaluator {full,retrieval,oracle-gold,oracle-all}]
+                     [--queries-from [RESULTS.json ...]] [--no-cache]
+                     [--lane LANE] [--prefetch MODEL [MODEL ...]]
+                     [--give-up-after GIVE_UP_AFTER] [--restore SNAPSHOT]
+                     [--fresh] [--ingest] [--no-eval] [--download]
+                     [--communities] [--snapshot NAME]
+                     [--synthesis-from RESULTS.json] [--provider PROVIDER]
+                     [--chat-model CHAT_MODEL]
+                     [--ingestion-model INGESTION_MODEL]
+                     [--base-url LLM_BASE_URL] [--set KEY=VALUE]
+                     name
+experiment.py: error: argument --dataset: invalid choice: 'musique_long32k_q50' (choose from 'hotpotqa', 'musique', 'musique_long16k', 'musique_long32k', 'musique_long64k')
+== run [lane 0] chunks-32k/base/r50: --dataset musique_long32k_q50 --offset 0 --questions 50 --restore idx-musique_long32k_q50-e5e5ecfc --download --evaluator full --chat-model qwen35-9b-q4 --ingestion-model gemma4-12b-q4 --set MAX_LOOP_ITERATIONS=5 --set LLAMA_FLASH_ATTN=True --set EMBEDDING_SERVER=True --set EMBED_MODEL_ID=embeddinggemma-2-q8 --set RERANK_MODEL_ID=qwen3-rerank-4b-q4 --set VECTOR_PRE_RERANK_THRESHOLD=0.69 --set EXTRACTION_SLOTS=6 --set EXTRACTION_CHUNKS_ONLY=True --set EXTRACTION_CHUNK_TOKENS=1500
+usage: experiment.py [-h]
+                     [--dataset {hotpotqa,musique,musique_long16k,musique_long32k,musique_long64k}]
+                     [--questions QUESTIONS] [--offset OFFSET]
+                     [--evaluator {full,retrieval,oracle-gold,oracle-all}]
+                     [--queries-from [RESULTS.json ...]] [--no-cache]
+                     [--lane LANE] [--prefetch MODEL [MODEL ...]]
+                     [--give-up-after GIVE_UP_AFTER] [--restore SNAPSHOT]
+                     [--fresh] [--ingest] [--no-eval] [--download]
+                     [--communities] [--snapshot NAME]
+                     [--synthesis-from RESULTS.json] [--provider PROVIDER]
+                     [--chat-model CHAT_MODEL]
+                     [--ingestion-model INGESTION_MODEL]
+                     [--base-url LLM_BASE_URL] [--set KEY=VALUE]
+                     name
+experiment.py: error: argument --dataset: invalid choice: 'musique_long32k_q50' (choose from 'hotpotqa', 'musique', 'musique_long16k', 'musique_long32k', 'musique_long64k')
+== run [lane 0] _indexes/idx-musique_long32k_q50-37a52cf7: --dataset musique_long32k_q50 --offset 0 --questions 50 --fresh --ingest --no-eval --download --snapshot idx-musique_long32k_q50-37a52cf7 --ingestion-model gemma4-12b-q4 --set LLAMA_FLASH_ATTN=True --set EMBEDDING_SERVER=True --set EMBED_MODEL_ID=embeddinggemma-2-q8 --set EXTRACTION_SLOTS=6 --set EXTRACTION_CHUNKS_ONLY=True --set EXTRACTION_CHUNK_TOKENS=800
+usage: experiment.py [-h]
+                     [--dataset {hotpotqa,musique,musique_long16k,musique_long32k,musique_long64k}]
+                     [--questions QUESTIONS] [--offset OFFSET]
+                     [--evaluator {full,retrieval,oracle-gold,oracle-all}]
+                     [--queries-from [RESULTS.json ...]] [--no-cache]
+                     [--lane LANE] [--prefetch MODEL [MODEL ...]]
+                     [--give-up-after GIVE_UP_AFTER] [--restore SNAPSHOT]
+                     [--fresh] [--ingest] [--no-eval] [--download]
+                     [--communities] [--snapshot NAME]
+                     [--synthesis-from RESULTS.json] [--provider PROVIDER]
+                     [--chat-model CHAT_MODEL]
+                     [--ingestion-model INGESTION_MODEL]
+                     [--base-url LLM_BASE_URL] [--set KEY=VALUE]
+                     name
+experiment.py: error: argument --dataset: invalid choice: 'musique_long32k_q50' (choose from 'hotpotqa', 'musique', 'musique_long16k', 'musique_long32k', 'musique_long64k')
+== run [lane 0] chunks-32k/EXTRACTION_CHUNK_TOKENS=800/r50: --dataset musique_long32k_q50 --offset 0 --questions 50 --restore idx-musique_long32k_q50-37a52cf7 --download --evaluator full --chat-model qwen35-9b-q4 --ingestion-model gemma4-12b-q4 --set MAX_LOOP_ITERATIONS=5 --set LLAMA_FLASH_ATTN=True --set EMBEDDING_SERVER=True --set EMBED_MODEL_ID=embeddinggemma-2-q8 --set RERANK_MODEL_ID=qwen3-rerank-4b-q4 --set VECTOR_PRE_RERANK_THRESHOLD=0.69 --set EXTRACTION_SLOTS=6 --set EXTRACTION_CHUNKS_ONLY=True --set EXTRACTION_CHUNK_TOKENS=800
+usage: experiment.py [-h]
+                     [--dataset {hotpotqa,musique,musique_long16k,musique_long32k,musique_long64k}]
+                     [--questions QUESTIONS] [--offset OFFSET]
+                     [--evaluator {full,retrieval,oracle-gold,oracle-all}]
+                     [--queries-from [RESULTS.json ...]] [--no-cache]
+                     [--lane LANE] [--prefetch MODEL [MODEL ...]]
+                     [--give-up-after GIVE_UP_AFTER] [--restore SNAPSHOT]
+                     [--fresh] [--ingest] [--no-eval] [--download]
+                     [--communities] [--snapshot NAME]
+                     [--synthesis-from RESULTS.json] [--provider PROVIDER]
+                     [--chat-model CHAT_MODEL]
+                     [--ingestion-model INGESTION_MODEL]
+                     [--base-url LLM_BASE_URL] [--set KEY=VALUE]
+                     name
+experiment.py: error: argument --dataset: invalid choice: 'musique_long32k_q50' (choose from 'hotpotqa', 'musique', 'musique_long16k', 'musique_long32k', 'musique_long64k')
+== run [lane 0] _indexes/idx-musique_long32k_q50-79e3329c: --dataset musique_long32k_q50 --offset 0 --questions 50 --fresh --ingest --no-eval --download --snapshot idx-musique_long32k_q50-79e3329c --ingestion-model gemma4-12b-q4 --set LLAMA_FLASH_ATTN=True --set EMBEDDING_SERVER=True --set EMBED_MODEL_ID=embeddinggemma-2-q8 --set EXTRACTION_SLOTS=6 --set EXTRACTION_CHUNKS_ONLY=True --set EXTRACTION_CHUNK_TOKENS=3000
+usage: experiment.py [-h]
+                     [--dataset {hotpotqa,musique,musique_long16k,musique_long32k,musique_long64k}]
+                     [--questions QUESTIONS] [--offset OFFSET]
+                     [--evaluator {full,retrieval,oracle-gold,oracle-all}]
+                     [--queries-from [RESULTS.json ...]] [--no-cache]
+                     [--lane LANE] [--prefetch MODEL [MODEL ...]]
+                     [--give-up-after GIVE_UP_AFTER] [--restore SNAPSHOT]
+                     [--fresh] [--ingest] [--no-eval] [--download]
+                     [--communities] [--snapshot NAME]
+                     [--synthesis-from RESULTS.json] [--provider PROVIDER]
+                     [--chat-model CHAT_MODEL]
+                     [--ingestion-model INGESTION_MODEL]
+                     [--base-url LLM_BASE_URL] [--set KEY=VALUE]
+                     name
+experiment.py: error: argument --dataset: invalid choice: 'musique_long32k_q50' (choose from 'hotpotqa', 'musique', 'musique_long16k', 'musique_long32k', 'musique_long64k')
+== run [lane 0] chunks-32k/EXTRACTION_CHUNK_TOKENS=3000/r50: --dataset musique_long32k_q50 --offset 0 --questions 50 --restore idx-musique_long32k_q50-79e3329c --download --evaluator full --chat-model qwen35-9b-q4 --ingestion-model gemma4-12b-q4 --set MAX_LOOP_ITERATIONS=5 --set LLAMA_FLASH_ATTN=True --set EMBEDDING_SERVER=True --set EMBED_MODEL_ID=embeddinggemma-2-q8 --set RERANK_MODEL_ID=qwen3-rerank-4b-q4 --set VECTOR_PRE_RERANK_THRESHOLD=0.69 --set EXTRACTION_SLOTS=6 --set EXTRACTION_CHUNKS_ONLY=True --set EXTRACTION_CHUNK_TOKENS=3000
+usage: experiment.py [-h]
+                     [--dataset {hotpotqa,musique,musique_long16k,musique_long32k,musique_long64k}]
+                     [--questions QUESTIONS] [--offset OFFSET]
+                     [--evaluator {full,retrieval,oracle-gold,oracle-all}]
+                     [--queries-from [RESULTS.json ...]] [--no-cache]
+                     [--lane LANE] [--prefetch MODEL [MODEL ...]]
+                     [--give-up-after GIVE_UP_AFTER] [--restore SNAPSHOT]
+                     [--fresh] [--ingest] [--no-eval] [--download]
+                     [--communities] [--snapshot NAME]
+                     [--synthesis-from RESULTS.json] [--provider PROVIDER]
+                     [--chat-model CHAT_MODEL]
+                     [--ingestion-model INGESTION_MODEL]
+                     [--base-url LLM_BASE_URL] [--set KEY=VALUE]
+                     name
+experiment.py: error: argument --dataset: invalid choice: 'musique_long32k_q50' (choose from 'hotpotqa', 'musique', 'musique_long16k', 'musique_long32k', 'musique_long64k')
+== report: /workspace/orb/Results/chunks-32k/report.md
+[queue 2026-11-02 20:53:36] end sweeps/chunks-32k.json (exit 0)
+[queue 2026-11-02 20:53:36] all done

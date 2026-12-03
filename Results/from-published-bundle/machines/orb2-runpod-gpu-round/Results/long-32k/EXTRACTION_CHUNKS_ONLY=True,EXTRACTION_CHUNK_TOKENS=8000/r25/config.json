@@ -1,0 +1,72 @@
+{
+  "name": "long-32k/EXTRACTION_CHUNKS_ONLY=True,EXTRACTION_CHUNK_TOKENS=8000/r25",
+  "dataset": "musique_long32k",
+  "questions": 25,
+  "restore": "idx-musique_long32k-473253b7",
+  "ingest": false,
+  "communities": false,
+  "overrides": {
+    "MAX_LOOP_ITERATIONS": "5",
+    "LLAMA_N_CTX": "32768",
+    "EMBEDDING_SERVER": "True",
+    "EMBED_MODEL_ID": "embeddinggemma-2-q8",
+    "RERANK_MODEL_ID": "qwen3-rerank-4b-q4",
+    "VECTOR_PRE_RERANK_THRESHOLD": "0.69",
+    "EXTRACTION_SLOTS": "6",
+    "EXTRACTION_CHUNKS_ONLY": "True",
+    "EXTRACTION_CHUNK_TOKENS": "8000"
+  },
+  "provider": null,
+  "chat_model": "qwen35-9b-q4",
+  "ingestion_model": "gemma4-12b-q4",
+  "started": "2026-11-02T15:54:22",
+  "commit": "",
+  "server": {
+    "chat_model": "qwen35-9b-q4",
+    "ingestion_model": "gemma4-12b-q4",
+    "selection": {
+      "chat_id": "qwen35-9b-q4",
+      "embed_id": "embeddinggemma-2-q8",
+      "reranker_id": "qwen3-rerank-4b-q4",
+      "embedding_dims": 768,
+      "embed_path": "gguf/embeddinggemma-2-Q8_0.gguf",
+      "reranker_path": "gguf/Qwen3-Reranker-4B.Q4_K_M.gguf",
+      "chat_path": "gguf/Qwen_Qwen3.5-9B-Q4_K_M.gguf"
+    },
+    "knobs": {
+      "BENCHMARK_MODE": true,
+      "BENCHMARK_TODAY": "2026-10-01",
+      "MAX_LOOP_ITERATIONS": 5,
+      "EXTRACTION_MODEL": "",
+      "EXTRACTION_CHUNK_TOKENS": 8000,
+      "LARGE_ATTACHMENT_TOKENS": 20000,
+      "LLAMA_FLASH_ATTN": false,
+      "LLAMA_N_CTX": 32768,
+      "LLAMA_SWA_FULL": true,
+      "LLAMA_REPEAT_PENALTY": 1.12,
+      "LLAMA_N_THREADS": null,
+      "MODEL_IDLE_SECONDS": 300.0,
+      "RERANKER_TOP_K": 10,
+      "RERANKER_SCORE_THRESHOLD": 0.05,
+      "VECTOR_PRE_RERANK_THRESHOLD": 0.69,
+      "GRAPH_EXPAND_TOP_NEIGHBORS": 10,
+      "GRAPH_EXPAND_SCORE_THRESHOLD": 0.0,
+      "LLM_PROVIDER": "local",
+      "ANTHROPIC_MODEL": null,
+      "ANTHROPIC_EFFORT": null,
+      "LLM_BASE_URL": "http://127.0.0.1:8080",
+      "EMBEDDING_PROVIDER": "local",
+      "EMBEDDING_MODEL": "embeddinggemma-2-q8",
+      "MODEL_RERANKER_LOCAL": "qwen3-rerank-4b-q4",
+      "EMBED_MODEL_ID": "embeddinggemma-2-q8",
+      "RERANK_MODEL_ID": "qwen3-rerank-4b-q4",
+      "EMBEDDING_SERVER": true,
+      "EMBEDDING_TRUNCATE": null
+    },
+    "extraction_server": "[\"b11617\", {\"enable_thinking\": false}, {\"EXTRACTION_CTX\": null, \"EXTRACTION_SWA_FULL\": false, \"LLAMA_FLASH_ATTN\": false, \"LLAMA_N_CTX\": 32768, \"LLAMA_REPEAT_PENALTY\": 1.12}]"
+  },
+  "finished": "2026-11-02T17:02:59",
+  "invalid_replies": {
+    "research step": 1
+  }
+}
