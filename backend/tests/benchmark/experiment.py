@@ -125,9 +125,10 @@ def main() -> None:
     ap.add_argument("--dataset", choices=sorted(p.name.removesuffix("_manifest.json") for p in Path(__file__).resolve().parent.glob("*_manifest.json")))
     ap.add_argument("--questions", type=int, help="N questions (and, with --ingest, only their notes)")
     ap.add_argument("--offset", type=int, default=0, help="...starting at this question (held-out slices)")
-    ap.add_argument("--evaluator", choices=["full", "retrieval", "oracle-gold", "oracle-all"], default="full",
+    ap.add_argument("--evaluator", choices=["full", "retrieval", "oracle-gold", "oracle-all", "agent"], default="full",
                     help="full = the whole loop with an answering model; retrieval = search-and-expand only, against the gold notes; "
-                         "oracle-gold / oracle-all = one answering step over the question's gold notes / all its notes, no index")
+                         "oracle-gold / oracle-all = one answering step over the question's gold notes / all its notes, no index; "
+                         "agent = arm 3 of agent_arms.py (Opus with grep and orb_tool.py) against this server")
     ap.add_argument("--queries-from", nargs="*", default=[], metavar="RESULTS.json",
                     help="retrieval evaluator: also run the follow-up queries these past runs recorded")
     ap.add_argument("--no-cache", action="store_true", help="do not replay unchanged model calls from <repo>/llm-cache")
@@ -149,6 +150,7 @@ def main() -> None:
     ap.add_argument("--ingestion-model", help="extraction model (defaults to the chat model)")
     ap.add_argument("--base-url", dest="llm_base_url", help="endpoint for --provider openai_compat")
     ap.add_argument("--set", action="append", default=[], metavar="KEY=VALUE", help="env override for the server (repeatable)")
+    ap.add_argument("--indexed-only", action="store_true", help="agent evaluator: leave out notes the index failed to ingest")
     args = ap.parse_args()
     if not args.synthesis_from and not args.dataset and not args.prefetch:
         ap.error("--dataset is required unless --synthesis-from or --prefetch is given")
@@ -285,6 +287,9 @@ def main() -> None:
             if args.evaluator.startswith("oracle"):
                 cmd = [sys.executable, "tests/benchmark/oracle.py", "--dataset", args.dataset, "--base-url", BASE_URL,
                        "--mode", args.evaluator.removeprefix("oracle-"), "--output", str(out / f"{args.dataset}.json")]
+            elif args.evaluator == "agent":  # arm 3 of Docs/plan-orb-vs-agentic-search.md: the agent queries this server
+                cmd = [sys.executable, "tests/benchmark/agent_arms.py", "--dataset", args.dataset, "--snapshot", args.restore,
+                       "--arm", "grep+orb", "--orb-url", BASE_URL, *(["--indexed-only"] if args.indexed_only else [])]
             elif args.evaluator == "retrieval":
                 cmd = [sys.executable, "tests/benchmark/retrieval_eval.py", "--dataset", args.dataset, "--base-url", BASE_URL,
                        "--output", str(out / "retrieval.json"), "--queries-from", *args.queries_from]
@@ -293,7 +298,7 @@ def main() -> None:
                        "--output", str(out / f"{args.dataset}.json")]
             cmd += ["--offset", str(args.offset)]
             if args.questions:
-                cmd += ["--limit", str(args.questions)]
+                cmd += ["--questions" if args.evaluator == "agent" else "--limit", str(args.questions)]
             run(cmd, env)
     finally:
         server.send_signal(signal.SIGINT)

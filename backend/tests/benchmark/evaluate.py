@@ -23,7 +23,7 @@ import os
 import re
 import sys
 import time
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
 from datetime import datetime
 from pathlib import Path
 from typing import Optional
@@ -253,6 +253,8 @@ def gold_groups(test_case: dict) -> list[list[str]]:
     the supporting articles from the original MuSiQue release (an article can sit in two passages);
     LongBench's ``required_notes`` there are every passage of the question, distractors included.
     """
+    if test_case.get("summary_question"):  # set B: answers draw on many notes; there is no gold set to recall
+        return []
     if "supporting_notes" in test_case:
         return test_case["supporting_notes"]
     return [[name] for name in test_case["required_notes"]]
@@ -474,11 +476,15 @@ async def run_evaluation(
     base_url: str = "http://localhost:8000",
     verbose: bool = False,
     concurrency: int = 1,
+    partial: Optional[Path] = None,
 ) -> list[EvaluationResult]:
     """Run evaluation on all test cases, ``concurrency`` questions at a time (results keep the manifest order).
 
     Questions are independent: each reads a fixed index, so running several at once changes how long a run
     takes, not its answers. Per-question times are then wall times under that load.
+
+    ``partial``: each finished question is appended there as it lands, and a rerun reuses those (26 D14). Errors are
+    not kept, so they are asked again.
     """
 
     with open(manifest_path, "r") as f:
@@ -494,12 +500,24 @@ async def run_evaluation(
     print(f"   Note title map: {len(note_title_map)} notes loaded")
     note_files = load_note_files(manifest_path.name.removesuffix("_manifest.json"))
 
+    done = {}
+    if partial and partial.is_file():
+        rows = (EvaluationResult(**json.loads(line)) for line in partial.read_text(encoding="utf-8").splitlines())
+        done = {r.test_id: r for r in rows}
+        print(f"   Resuming: {len(done)} questions already answered in {partial.name}")
+
     gate = asyncio.Semaphore(max(1, concurrency))
     progress = tqdm(total=len(test_cases), desc="Evaluating")
 
     async def one(test_case: dict) -> EvaluationResult:
+        if test_case["id"] in done:
+            progress.update()
+            return done[test_case["id"]]
         async with gate:
             result = await evaluate_single(test_case, base_url, verbose, note_title_map, note_files)
+        if partial and result.error is None:
+            with open(partial, "a", encoding="utf-8") as f:
+                f.write(json.dumps(asdict(result), ensure_ascii=False) + "\n")
         progress.update()
         return result
 
@@ -660,6 +678,7 @@ def main():
             base_url=args.base_url,
             verbose=args.verbose,
             concurrency=args.concurrency,
+            partial=Path(args.output + ".partial.jsonl") if args.output else None,
         )
     )
 

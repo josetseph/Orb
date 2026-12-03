@@ -44,6 +44,58 @@ class TestRerankerMandatory:
         assert [c["text"] for c in got] == ["b", "c"]
 
 
+class TestEntityScoredPerContext:
+    """An entity's joined contexts have no length bound; each context is reranked on its own (2026-12-03)."""
+
+    def test_each_context_is_one_reranker_input(self, svc):
+        entity = {**_cand("privacy"), "_contexts": ["risk A.", "rule B.", "aside C."],
+                  "original_obj": {"name": "privacy", "entity_type": "concept"}}
+        rerank = AsyncMock(return_value=[{"index": i, "relevance_score": s} for i, s in enumerate([0.3, 0.9, 0.01, 0.5])])
+        with patch("app.services.reranker.reranker_service.rerank", rerank):
+            got = asyncio.run(svc._apply_reranker_logging("q", [entity, _cand("other")], top_n=2, score_threshold=0.05))
+        assert rerank.call_args.args[1] == ["privacy is a concept. risk A.", "privacy is a concept. rule B.",
+                                            "privacy is a concept. aside C.", "other"]
+        top = got[0]
+        assert top["rerank_score"] == 0.9 and top["text"] == "privacy is a concept. rule B. risk A."
+        assert top["original_obj"]["summary"] == "rule B. risk A." and "_contexts" not in top
+
+    def test_no_context_passing_keeps_the_best(self, svc):
+        entity = {**_cand("x"), "_contexts": ["one.", "two."], "original_obj": {"name": "x"}}
+        rerank = AsyncMock(return_value=[{"index": 0, "relevance_score": 0.01}, {"index": 1, "relevance_score": 0.02}])
+        with patch("app.services.reranker.reranker_service.rerank", rerank):
+            got = asyncio.run(svc._apply_reranker_logging("q", [entity], top_n=2, score_threshold=None))
+        assert got[0]["rerank_score"] == 0.02 and got[0]["original_obj"]["summary"] == "two. one."
+
+
+class TestNeighbourScoredPerContext:
+    def test_each_neighbour_context_is_one_reranker_input(self, svc):
+        svc._graph = type("G", (), {
+            "get_related_nodes": lambda self, **kw: [{"name": "gdpr", "node_id": "n2", "entity_type": "law",
+                                                      "relationship_path": ["governs"]}],
+            "get_linked_evidence": lambda self, names, limit_per_node: [],
+        })()
+        svc._qdrant = type("Q", (), {
+            "get_relationships_for_node_ids": lambda self, ids: [],
+            "get_nodes_content_by_ids": lambda self, ids: {"n2": {"description": "long. joined.", "type": "law",
+                                                                  "isolated_contexts": ["fines.", "consent."]}},
+        })()
+        root = {**_cand("privacy"), "original_obj": {"name": "privacy", "node_id": "n1", "entity_type": "concept",
+                                                     "summary": "rule B."}}
+        rerank = AsyncMock(return_value=[{"index": 0, "relevance_score": 0.01}, {"index": 1, "relevance_score": 0.7}])
+        with patch("app.services.reranker.reranker_service.rerank", rerank):
+            docs = asyncio.run(svc._expand_relevant_neighbors([root], "q", {"privacy"}))
+        assert rerank.call_args.args[1] == ["privacy is a concept.\nprivacy governs gdpr.\ngdpr is a law. fines.",
+                                            "privacy is a concept.\nprivacy governs gdpr.\ngdpr is a law. consent."]
+        assert docs[0]["text"] == "privacy is a concept. rule B.\nprivacy governs gdpr.\ngdpr is a law. consent."
+        # Reranked again as its one-context pairs, never as the whole doc.
+        assert docs[0]["_units"] == ["privacy is a concept.\nprivacy governs gdpr.\ngdpr is a law. consent."]
+        again = AsyncMock(return_value=[{"index": 0, "relevance_score": 0.4}])
+        with patch("app.services.reranker.reranker_service.rerank", again):
+            ranked = asyncio.run(svc._apply_reranker_logging("q", docs, top_n=2, score_threshold=0.05))
+        assert again.call_args.args[1] == ["privacy is a concept.\nprivacy governs gdpr.\ngdpr is a law. consent."]
+        assert ranked[0]["rerank_score"] == 0.4 and "_units" not in ranked[0]
+
+
 def _run_loop(svc, expansion, step):
     llm = type("L", (), {})()
     llm.analyze_query = lambda q: {}

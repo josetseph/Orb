@@ -30,6 +30,9 @@ LLAMA_CPP_PYTHON = "0.3.35"
 NAME = "agentic-search/setb/ingest"  # the partial's data/.experiment: any other name and --fresh wipes it
 ROOT = Path("/root/orb")
 ICS = Path("/vol/ics")
+HERE = Path(__file__).resolve().parent
+OVERLAY = ["tests/benchmark/agent_arms.py", "tests/benchmark/experiment.py", "tests/benchmark/evaluate.py",
+           "app/services/retrieval.py"]  # paths under backend/
 OVERRIDES = {  # kaggle_arm2.py's set B Gemma overrides, unchanged
     "MAX_LOOP_ITERATIONS": "5", "EMBEDDING_SERVER": "True", "EMBED_MODEL_ID": "embeddinggemma-2-q8",
     "RERANK_MODEL_ID": "qwen3-rerank-4b-q4", "EXTRACTION_SLOTS": "4", "VECTOR_PRE_RERANK_THRESHOLD": "0.69",
@@ -50,7 +53,12 @@ image = (
         f'CMAKE_ARGS="-DGGML_CUDA=on -DCMAKE_CUDA_ARCHITECTURES=89 {STUB_LINK}" CMAKE_BUILD_PARALLEL_LEVEL=8 '
         f'pip install --no-cache-dir "llama-cpp-python=={LLAMA_CPP_PYTHON}"',
     )
+    .run_commands("curl -fsSL https://claude.ai/install.sh | bash && ln -sf /root/.local/bin/claude /usr/local/bin/claude")
+    # Newer than the backend.tar the index was built with (only these files differ): the set B arm runners and
+    # retrieval scoring an entity one context at a time (its joined contexts overflowed the reranker).
 )
+for _rel in OVERLAY if modal.is_local() else []:  # in the container this file sits at /root, the files already in
+    image = image.add_local_file(str(HERE.parents[1] / _rel), f"/opt/overlay/{_rel}")
 volume = modal.Volume.from_name("orb-bench")
 app = modal.App("orb-ics", image=image)
 
@@ -147,6 +155,76 @@ def ingest(hours: float) -> str:
     return result
 
 
+SNAP = "idx-ics-gemma"
+ARM_SETTINGS = {  # set A's arm 2 settings (kaggle_arm2.OVERRIDES), and Orb's normal answers: no short-answer mode
+    "MAX_LOOP_ITERATIONS": "5", "EMBEDDING_SERVER": "True", "EMBED_MODEL_ID": "embeddinggemma-2-q8",
+    "RERANK_MODEL_ID": "qwen3-rerank-4b-q4", "EXTRACTION_SLOTS": "8", "VECTOR_PRE_RERANK_THRESHOLD": "0.69",
+    "ANTHROPIC_VIA_CLAUDE_CODE": "True", "EMBEDDING_DIMENSIONS": "768", "BENCHMARK_MODE": "False",
+}
+
+
+@app.function(gpu="L40S", cpu=8.0, memory=49152, volumes={"/vol": volume}, timeout=8 * 3600,
+              secrets=[modal.Secret.from_name("claude-oauth")])
+def setb_arms(questions: int, arms: list[str]) -> str:
+    """Set B's arms over idx-ics-gemma, every one answering with Opus 5.5: closed and grep (agent_arms.py), grep+orb
+    (the agent with Orb running here on the GPU) and orb (Orb answers). Rows land in /vol/setb/Results on the volume
+    and each runner skips the questions it already finished, so a rerun resumes."""
+    ROOT.mkdir(parents=True, exist_ok=True)
+    with tarfile.open(ICS / "backend.tar") as tf:
+        tf.extractall(ROOT, filter="tar")
+    bench = ROOT / "backend/tests/benchmark"
+    for rel in OVERLAY:
+        shutil.copyfile(Path("/opt/overlay") / rel, ROOT / "backend" / rel)
+    shutil.copyfile(ICS / "ics_manifest.json", bench / "ics_manifest.json")
+    if not (ROOT / "snapshots" / SNAP / "orb.db").is_file():
+        with tarfile.open(ICS / f"{SNAP}.tar", ignore_zeros=True) as tf:  # the archive with the stray end block
+            tf.extractall(ROOT / "snapshots", filter="tar")
+    results = Path("/vol/setb/Results")
+    results.mkdir(parents=True, exist_ok=True)
+    (ROOT / "Results").symlink_to(results)
+    env = {k: v for k, v in os.environ.items() if k not in ("ANTHROPIC_API_KEY", "CLAUDE_API_KEY")}
+    env.update(ORB_PATHS_FILE=str(ROOT / "paths.json"), PYTHONUNBUFFERED="1")
+    if not env.get("CLAUDE_CODE_OAUTH_TOKEN"):
+        sys.exit("the Modal secret claude-oauth has no CLAUDE_CODE_OAUTH_TOKEN")
+    stop = threading.Event()
+
+    def commit_every_5_minutes() -> None:
+        while not stop.wait(300):
+            volume.commit()
+
+    threading.Thread(target=commit_every_5_minutes, daemon=True).start()
+    log_path = results / "setb-arms.log"
+    q = ["--questions", str(questions)]
+    server_args = ["--dataset", "ics", "--restore", SNAP, "--download", "--provider", "anthropic", "--chat-model",
+                   "claude-opus-5-5", "--ingestion-model", "claude-opus-5-5", "--no-cache",
+                   *(f"--set={k}={v}" for k, v in ARM_SETTINGS.items()), *q]
+    commands = {
+        "closed": ["tests/benchmark/agent_arms.py", "--dataset", "ics", "--snapshot", SNAP, "--arm", "closed", *q],
+        "grep": ["tests/benchmark/agent_arms.py", "--dataset", "ics", "--snapshot", SNAP, "--arm", "grep",
+                 "--indexed-only", *q],
+        "grep+orb": ["tests/benchmark/experiment.py", "agentic-search/setb/grep+orb-server", "--evaluator", "agent",
+                     "--indexed-only", *server_args],
+        "orb": ["tests/benchmark/experiment.py", "agentic-search/setb/orb", *server_args],
+    }
+    try:
+        with open(log_path, "a") as out:
+            for arm in arms:
+                out.write(f"[setb {time.strftime('%F %T')}] start {arm}\n")
+                out.flush()
+                rc = subprocess.run(["python", *commands[arm]], cwd=ROOT / "backend", env=env, stdout=out,
+                                    stderr=subprocess.STDOUT, check=False).returncode
+                out.write(f"[setb {time.strftime('%F %T')}] end {arm} (exit {rc})\n")
+                out.flush()
+                print(f"{arm}: exit {rc}", flush=True)
+    finally:
+        stop.set()
+        volume.commit()
+    return log_path.read_text()[-3000:]
+
+
 if __name__ == "__main__":
-    call = modal.Function.from_name("orb-ics", "ingest").spawn(float(sys.argv[1]) if len(sys.argv) > 1 else 4.0)
+    if sys.argv[1:2] == ["arms"]:  # python modal_ics.py arms <questions> closed,grep,grep+orb,orb
+        call = modal.Function.from_name("orb-ics", "setb_arms").spawn(int(sys.argv[2]), sys.argv[3].split(","))
+    else:
+        call = modal.Function.from_name("orb-ics", "ingest").spawn(float(sys.argv[1]) if len(sys.argv) > 1 else 4.0)
     print(f"spawned {call.object_id}")

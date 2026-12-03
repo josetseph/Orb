@@ -92,5 +92,38 @@ machine log in `orb/kaggle-t4/`. Both datasets finished in one session (01:32–
 2. On this Mac Orb is too slow to be a tool an agent reaches for: a broad `ask` takes about 30 minutes.
 3. Orb's own answering (arm 2) wins narrowly on HotpotQA (+0.03 F1 over grep, inside the ±0.03 run-to-run spread) and
    loses clearly on MuSiQue (−0.11), where its index and top-k retrieval miss passages that grep reads directly.
-4. Still untested: the summary questions (set B), where graphs are claimed to win. Its index (Gemma 4 12B over the
-   Intelligent Computing Systems vault) is being built on Kaggle.
+4. Set B (summary questions, below): grep wins there too. Orb answering alone is reliable but partial.
+
+## Set B: summary questions over the owner's vault (2026-12-03)
+
+12 questions written by Claude, each needing evidence from at least three courses of the Intelligent Computing Systems
+vault (`setb/questions.json`); no gold answer. Index `idx-ics-gemma` (Gemma 4 12B extracting, Orb's local default),
+149 of the vault's 165 notes: 5 are empty, and 11 failed because their embedded audio, PDFs and images were not copied
+into the test vault. Those 11 are left out of every arm (`agent_arms.py --indexed-only`), so all arms see the same 149
+notes. All four arms ran on a Modal L40S (`backend/tests/benchmark/modal_ics.py`, `setb_arms`), every one answering
+with `claude-opus-5-5`; Orb in its normal answering mode (`BENCHMARK_MODE=False`), the agents told "Answer in full,
+from what the notes say". The owner graded the 48 answers blind (shuffled per question, arms hidden) on 0–2; an empty
+answer counts 0. Rows: `ics/<arm>.jsonl`, `setb/orb/ics.json`; grades `setb/grades/`, key `setb/grading-key.json`,
+per-arm scores `setb/scores-by-arm.json`.
+
+| Arm | Score (of 24) | Mean | 2 / 1 / 0 | Median time | Used Orb |
+| --- | --- | --- | --- | --- | --- |
+| 0 `closed` | 0 | 0.00 | 0 / 0 / 12 | seconds | — |
+| 1 `grep` | 22 | 1.83 | 11 / 0 / 1 | 123 s | — |
+| 3 `grep+orb` | 20 | 1.67 | 10 / 0 / 2 | 187 s | 9 of 12 questions (12 `ask`) |
+| 2 `orb` | 14 | 1.17 | 2 / 10 / 0 | 106 s | — |
+
+- **Grep is best again.** It got a full 2 on 11 of 12; its only 0 is `b03`, where it ran out of its 30 turns with no
+  answer. Arm 3 matched it on 11 questions and lost one (`b07`, a full answer the owner scored 0).
+- **Orb alone is never wrong but rarely complete:** 10 of its 12 answers scored 1, against grep's 2 on the same
+  question (Orb better on 1, worse on 10, tied 1). Its answers are about a third of the agents' length (median 3.6k
+  characters vs about 10.6k). It is the only arm that answered `b03` (scored 2), where both agents hit the turn limit.
+- **The agent now calls Orb:** 9 of 12 questions, vs 5 of 100 in set A. With Orb on a GPU a call takes about 1–2
+  minutes (31 minutes on the Mac in set A), and summary questions are where an agent reaches for a tool that reads
+  everything. It did not raise the score: grep alone already found what Orb found.
+- **Blinding was imperfect:** the closed arm says it cannot see the notes, and the agents cite file names
+  (`Untitled 8.md`) where Orb names lectures. Answers were not edited to hide this.
+- **Caveats:** n = 12, one grader, one run per arm; questions written by Claude, the same model family that answers.
+- **Fixed for this run** (in Orb, committed 2026-12-03): an entity's text was all its contexts joined, with no length
+  bound, and overflowed the reranker's 8,192-token window on these long lecture notes (every Orb answer failed with a
+  500). Each context is now reranked on its own and an entity keeps the contexts that pass.

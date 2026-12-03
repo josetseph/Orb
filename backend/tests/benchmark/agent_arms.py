@@ -34,12 +34,14 @@ MODEL = "claude-opus-5-5"
 SCHEMA = {"type": "object", "properties": {"answer": {"type": "string"}}, "required": ["answer"], "additionalProperties": False}
 TOOLS = {"closed": [], "grep": ["Grep", "Glob", "Read"], "grep+orb": ["Grep", "Glob", "Read", "Bash"]}
 SHORT = "Answer with the shortest span that answers it, as a short-answer benchmark expects (a name, date, number, or yes/no)."
+SUMMARY = "Answer in full, from what the notes say."  # set B: no gold span; the owner grades the answer 0-2
 
 
-def prompt_for(arm: str, question: str, tool: str) -> str:
+def prompt_for(arm: str, question: str, tool: str, summary: bool = False) -> str:
+    style = SUMMARY if summary else SHORT
     if arm == "closed":
-        return f"{question}\n\n{SHORT}"
-    lines = [f"Answer this question from the notes in this folder: {question}", "", SHORT]
+        return f"{question}\n\n{style}"
+    lines = [f"Answer this question from the notes in this folder: {question}", "", style]
     if arm == "grep+orb":
         lines += ["", "You can also query Orb, a knowledge graph built over these same notes:",
                   f'- `python3 {tool} search "QUERY"` prints the notes Orb finds for the query, in full.',
@@ -64,7 +66,7 @@ def run_one(args, tc: dict, vault: Path, transcripts: Path) -> dict:
             shutil.copytree(vault, work, dirs_exist_ok=True,
                             ignore=lambda _d, names: [n for n in names if n in args.skip])
         start = time.perf_counter()
-        proc = subprocess.run(cmd, input=prompt_for(args.arm, tc["question"], tool), capture_output=True, text=True, cwd=work,
+        proc = subprocess.run(cmd, input=prompt_for(args.arm, tc["question"], tool, bool(tc.get("summary_question"))), capture_output=True, text=True, cwd=work,
                               env=env, timeout=3600, check=False)
         seconds = round(time.perf_counter() - start, 1)
     events = [json.loads(line) for line in proc.stdout.splitlines() if line.startswith("{")]

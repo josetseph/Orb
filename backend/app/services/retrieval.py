@@ -47,6 +47,7 @@ def fold_vector_hits(
             have = known.get("summary") or ""
             if vnode["summary"] not in have:
                 known["summary"] = f"{vnode['summary']} {have}".strip()
+            known["_hit_contexts"] = vnode.get("_hit_contexts", []) + known.get("_hit_contexts", [])
     return fresh
 
 
@@ -353,14 +354,18 @@ class RetrievalService:
                 if _text:
                     origin_text_by_name[_name] = _text
 
-        # Rank each (root, neighbor) pair individually with the reranker, then
-        # keep only the top N — so the merged root doc only contains the neighbors
-        # the reranker considers relevant to this question.
-        if len(relationship_entries) > settings.GRAPH_EXPAND_TOP_NEIGHBORS:
+        # Rank each (root, neighbor) pair with the reranker, then keep only the
+        # top N — so the merged root doc only contains the neighbors the reranker
+        # considers relevant to this question. A pair is scored once per neighbour
+        # context (the root as its header only): an entity's joined contexts have
+        # no length bound. The neighbour keeps the contexts that pass the threshold.
+        if relationship_entries:
             from app.services.reranker import reranker_service
 
             _per_neighbor_texts: list[str] = []
-            for entry in relationship_entries:
+            _owner: list[int] = []
+            _pair_contexts: list[list[str]] = []
+            for i, entry in enumerate(relationship_entries):
                 _origin_node = origin_obj_by_name.get(
                     entry["source"], {"name": entry["source"]}
                 )
@@ -371,17 +376,20 @@ class RetrievalService:
                 else:
                     _is_incoming = entry.get("edge_direction") == "incoming"
                     nl = (entry.get("rel_type") or "connected_to").replace("_", " ")
-                _rel_entry = {
-                    "nl_sentence": nl,
-                    "neighbour_name": neighbor.get("name", ""),
-                    "neighbour_type": neighbor.get("entity_type") or "",
-                    "neighbour_context": self._get_node_text(neighbor)
-                    or neighbor.get("name", ""),
-                    "is_incoming": _is_incoming,
-                }
-                _per_neighbor_texts.append(
-                    self._build_node_text(_origin_node, [_rel_entry])
-                )
+                _contexts = self._node_contexts(neighbor) or [self._get_node_text(neighbor) or neighbor.get("name", "")]
+                _pair_contexts.append(_contexts)
+                for _ctx in _contexts:
+                    _rel_entry = {
+                        "nl_sentence": nl,
+                        "neighbour_name": neighbor.get("name", ""),
+                        "neighbour_type": neighbor.get("entity_type") or "",
+                        "neighbour_context": _ctx,
+                        "is_incoming": _is_incoming,
+                    }
+                    _per_neighbor_texts.append(
+                        self._build_node_text(_origin_node, [_rel_entry], brief_root=True)
+                    )
+                    _owner.append(i)
 
             _scores = await reranker_service.rerank(question, _per_neighbor_texts)
             _score_map: dict[int, float] = (
@@ -393,8 +401,18 @@ class RetrievalService:
                 if _scores
                 else {}
             )
+            _unit_scores: list[list[float]] = [[] for _ in relationship_entries]
+            _unit_texts: list[list[str]] = [[] for _ in relationship_entries]
+            for idx, i in enumerate(_owner):
+                _unit_scores[i].append(_score_map.get(idx, 0.0))
+                _unit_texts[i].append(_per_neighbor_texts[idx])
+            _thresh_ctx = settings.RERANKER_SCORE_THRESHOLD  # the contexts kept, as for a search result
             for i, entry in enumerate(relationship_entries):
-                entry["_expand_score"] = _score_map.get(i, 0.0)
+                entry["_expand_score"] = max(_unit_scores[i])
+                ranked = sorted(zip(_unit_scores[i], _pair_contexts[i], _unit_texts[i]), key=lambda p: p[0], reverse=True)
+                kept = [r for r in ranked if r[0] >= _thresh_ctx] or ranked[:1]
+                entry["neighbor"] = {**entry["neighbor"], "summary": " ".join(r[1] for r in kept)}
+                entry["_units"] = [r[2] for r in kept]
                 logger.debug(
                     f"  [GraphExpand] {entry['source']} → {entry['neighbor'].get('name','?')} "
                     f"score={entry['_expand_score']:.4f}"
@@ -425,10 +443,6 @@ class RetrievalService:
                 f"  [GraphExpand] Ranked {_before} neighbours → kept top {len(relationship_entries)} "
                 f"(scores: {_top_scores})"
             )
-        else:
-            logger.info(
-                f"  [GraphExpand] Expanding all {len(relationship_entries)} neighbour(s) (at or below top-N limit)"
-            )
 
         # Group entries by origin node — one merged doc per source so the root
         # node text appears exactly once, with all its relationships listed below.
@@ -448,6 +462,7 @@ class RetrievalService:
             _origin_text = origin_text_by_name.get(source_name, "")
             rel_entries: list[dict] = []
             source_neighbor_names: list[str] = []
+            source_units: list[str] = []
 
             for entry in source_entries:
                 neighbor = entry["neighbor"]
@@ -457,6 +472,7 @@ class RetrievalService:
                 seen_neighbors.add(neighbor_name)
                 selected_neighbor_names.append(neighbor_name)
                 source_neighbor_names.append(neighbor_name)
+                source_units += entry.get("_units", [])
 
                 node_text = self._get_node_text(neighbor)
                 _neighbour_text = node_text if node_text else neighbor_name
@@ -508,6 +524,7 @@ class RetrievalService:
                 {
                     "text": _formatted_text,
                     "_rerank_text": _formatted_text,
+                    "_units": source_units,  # reranked as these one-context pairs, never the whole doc
                     "type": "graph_expansion",
                     "_origin_name": source_name,
                     "original_obj": _origin_node or {"name": source_name},
@@ -626,6 +643,20 @@ class RetrievalService:
                 lines.append(neighbour_line)
 
         return "\n".join(lines)
+
+    @staticmethod
+    def _node_contexts(node: dict) -> list[str]:
+        """An entity's evidence as separate contexts, each a short model input on its own: the contexts the
+        vector search matched, else all of them. Empty for a node with none (a community: its summary)."""
+        return node.get("_hit_contexts") or [c.strip() for c in node.get("isolated_contexts") or [] if c and c.strip()]
+
+    def _fetch_contexts(self, nodes: list[dict]) -> None:
+        """Give each node without contexts its isolated contexts (a keyword hit carries only the joined text)."""
+        missing = {n.get("node_id") or n.get("id"): n for n in nodes
+                   if not n.get("_hit_contexts") and not n.get("isolated_contexts") and (n.get("node_id") or n.get("id"))}
+        if missing:
+            for nid, content in self._qdrant.get_nodes_content_by_ids(list(missing)).items():
+                missing[nid]["isolated_contexts"] = content.get("isolated_contexts", [])
 
     def _get_node_text(self, node: dict) -> str:
         """
@@ -786,6 +817,9 @@ class RetrievalService:
                         merged[key]["summary"] = (
                             existing_summary + " " + ctx_text
                         ).strip()
+                    hit_contexts = merged[key].setdefault("_hit_contexts", [])
+                    if ctx_text and ctx_text not in hit_contexts:
+                        hit_contexts.append(ctx_text)
                     # Keep the best score seen so far
                     if score > merged[key].get("score", 0.0):
                         merged[key]["score"] = score
@@ -796,6 +830,7 @@ class RetrievalService:
                         "name": name,
                         "entity_type": payload.get("type") or "",
                         "summary": ctx_text,
+                        "_hit_contexts": [ctx_text] if ctx_text else [],
                         "score": score,
                         "_source": "qdrant",
                     }
@@ -829,6 +864,7 @@ class RetrievalService:
                     "" if is_relationship_hit else (payload.get("type") or "")
                 ),
                 "summary": new_summary,
+                "_hit_contexts": (current or {}).get("_hit_contexts", []),
                 "score": score,
                 "_source": "qdrant",
             }
@@ -1203,6 +1239,8 @@ class RetrievalService:
         # ── Pre-fetch relationships for all candidate nodes in one pass ──────
         # _get_node_relationships makes a synchronous Kuzu call per node.
         # Batching here avoids N serial Kuzu round-trips in the loops below.
+        await asyncio.to_thread(self._fetch_contexts, entity_nodes + vector_nodes)
+
         # A. Entity nodes
         for node in entity_nodes:
             if not self._get_node_text(node):
@@ -1213,6 +1251,7 @@ class RetrievalService:
                 {
                     "text": _formatted,
                     "_rerank_text": _formatted,
+                    "_contexts": self._node_contexts(node),
                     "type": "entity_match",
                     "original_obj": node,
                     "linked_notes": linked_notes,
@@ -1234,6 +1273,7 @@ class RetrievalService:
                 {
                     "text": _formatted,
                     "_rerank_text": _formatted,
+                    "_contexts": self._node_contexts(node),
                     "type": _result_type,
                     "original_obj": node,
                     "linked_notes": linked_notes,
@@ -1363,14 +1403,24 @@ class RetrievalService:
         #   "{name} is a {type}. {context}"
         #   "{origin} is a {type}. {ctx}\n{link}. {neighbour} is a {type}. {ctx}"
         # Fall back to _build_node_text(original_obj, []) when not pre-set.
+        # An entity is scored one context at a time: its contexts joined have no length bound
+        # (they outgrew the reranker's window on long notes), each context on its own is short.
+        # The entity scores as its best context and keeps the contexts that pass the threshold.
         texts: list[str] = []
-        for candidate in candidates:
-            text = (candidate.get("_rerank_text") or "").strip()
-            if not text:
-                text = self._build_node_text(candidate.get("original_obj") or {}, [])
-            if not text:
-                text = (candidate.get("text") or "").strip()
-            texts.append(text)
+        owner: list[int] = []
+        for i, candidate in enumerate(candidates):
+            obj = candidate.get("original_obj") or {}
+            units = candidate.pop("_units", None) or [
+                self._build_node_text({**obj, "summary": c}, []) for c in candidate.get("_contexts") or []]
+            if not units:
+                text = (candidate.get("_rerank_text") or "").strip()
+                if not text:
+                    text = self._build_node_text(obj, [])
+                if not text:
+                    text = (candidate.get("text") or "").strip()
+                units = [text]
+            texts += units
+            owner += [i] * len(units)
 
         from app.services.reranker import reranker_service
 
@@ -1384,18 +1434,25 @@ class RetrievalService:
             raise RuntimeError("Reranker returned no scores")
         logger.info(
             f"  [Reranker] {settings.MODEL_RERANKER_LOCAL} scored {len(model_scores)} "
-            f"candidates (top score: {max(model_scores.values()):.4f})"
+            f"texts for {len(candidates)} candidates (top score: {max(model_scores.values()):.4f})"
         )
 
+        unit_scores: list[list[float]] = [[] for _ in candidates]
+        for idx, i in enumerate(owner):
+            unit_scores[i].append(model_scores.get(idx, 0.0))
         for idx, candidate in enumerate(candidates):
-            rerank_score = model_scores.get(idx, 0.0)
+            rerank_score = max(unit_scores[idx])
             candidate["rerank_score"] = rerank_score
             candidate["reranker_rank"] = idx + 1
+            contexts = candidate.pop("_contexts", None)
+            if contexts:
+                ranked = sorted(zip(unit_scores[idx], contexts), key=lambda p: p[0], reverse=True)
+                kept = [c for s, c in ranked if score_threshold is None or s >= score_threshold] or [ranked[0][1]]
+                obj = {**(candidate.get("original_obj") or {}), "summary": " ".join(kept)}
+                candidate["original_obj"] = obj
+                candidate["text"] = candidate["_rerank_text"] = self._build_node_text(obj, [])
             _name = (candidate.get("original_obj") or {}).get("name", "?")
-            _preview = texts[idx].replace("\n", " ")
-            logger.debug(
-                f"  [Reranker] [{idx + 1}] {_name} rerank={rerank_score:.4f} | text: {_preview!r}"
-            )
+            logger.debug(f"  [Reranker] [{idx + 1}] {_name} rerank={rerank_score:.4f}")
 
         candidates.sort(key=lambda c: c.get("rerank_score", 0.0), reverse=True)
 
