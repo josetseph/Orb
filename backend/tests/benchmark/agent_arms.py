@@ -18,6 +18,7 @@ import argparse
 import json
 import os
 import shutil
+import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -60,7 +61,8 @@ def run_one(args, tc: dict, vault: Path, transcripts: Path) -> dict:
     with tempfile.TemporaryDirectory(prefix="orb-arm-") as tmp:
         work = Path(tmp).resolve()
         if args.arm != "closed":
-            shutil.copytree(vault, work, dirs_exist_ok=True)
+            shutil.copytree(vault, work, dirs_exist_ok=True,
+                            ignore=lambda _d, names: [n for n in names if n in args.skip])
         start = time.perf_counter()
         proc = subprocess.run(cmd, input=prompt_for(args.arm, tc["question"], tool), capture_output=True, text=True, cwd=work,
                               env=env, timeout=3600, check=False)
@@ -102,10 +104,16 @@ def main() -> None:
     ap.add_argument("--questions", type=int, default=50)
     ap.add_argument("--max-turns", type=int, default=30)
     ap.add_argument("--orb-url", default="http://127.0.0.1:8701")
+    ap.add_argument("--indexed-only", action="store_true", help="leave out notes the snapshot's index failed to ingest")
     args = ap.parse_args()
     manifest = json.loads((HERE / f"{args.dataset}_manifest.json").read_text(encoding="utf-8"))
     cases = manifest["test_cases"][args.offset: args.offset + args.questions]
     vault = REPO / "snapshots" / args.snapshot / "vaults" / "default"
+    args.skip = set()
+    if args.indexed_only:  # set B: every arm sees exactly the notes Orb indexed (failed notes are left out of all)
+        with sqlite3.connect(f"file:{REPO / 'snapshots' / args.snapshot / 'orb.db'}?mode=ro", uri=True) as db:
+            args.skip = {Path(p).name for (p,) in db.execute("SELECT rel_path FROM notes WHERE failed = 1")}
+        print(f"--indexed-only: {len(args.skip)} notes Orb failed to index are left out", flush=True)
     path = REPO / "Results" / "agentic-search" / args.dataset / f"{args.arm}.jsonl"
     path.parent.mkdir(parents=True, exist_ok=True)
     done = {json.loads(line)["id"] for line in path.read_text(encoding="utf-8").splitlines()} if path.is_file() else set()
