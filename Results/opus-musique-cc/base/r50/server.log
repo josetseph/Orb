@@ -1,0 +1,75 @@
+[run] DATA_DIR=/Users/josetseph/Projects/Technical/personal/Orb-testing-2/data-lane1
+Qdrant not reachable yet (retrying on use): [Errno 61] Connection refused
+/Users/josetseph/Projects/Technical/personal/Orb-testing/backend/.venv/lib/python3.13/site-packages/qdrant_client/qdrant_remote.py:288: UserWarning: Failed to obtain server version. Unable to check client-server compatibility. Set check_compatibility=False to skip version check.
+  show_warning(
+Meilisearch not reachable yet (retrying on use): MeilisearchCommunicationError, HTTPConnectionPool(host='127.0.0.1', port=7710): Max retries exceeded with url: /health (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=7710): Failed to establish a new connection: [Errno 61] Connection refused"))
+[desktop] Starting Qdrant…
+[desktop] Starting Meilisearch…
+[run] Starting API on http://127.0.0.1:8010
+INFO: Logging initialized at level INFO | Logs dir: /Users/josetseph/Projects/Technical/personal/Orb-testing-2/data-lane1/logs
+INFO: Started server process [43772]
+INFO: Waiting for application startup.
+INFO: Application startup: Orb API online
+INFO: Database schema ensured (create_all)
+INFO: Application startup complete.
+INFO: Uvicorn running on http://127.0.0.1:8010 (Press CTRL+C to quit)
+INFO: [Embedding] Provider: local (llama-server) | Model: embeddinggemma-2-q8
+INFO: [Models] Embedding infrastructure synced — dims=768 embed_id=embeddinggemma-2-q8 kbs=['default']
+INFO: Vault watcher thread started
+INFO: [VaultWatcher] watching /Users/josetseph/Projects/Technical/personal/Orb-testing-2/data-lane1/vaults/default
+WARNING: Store migration v1 for KB 'default' deferred to next start: 'NoneType' object has no attribute 'scroll'
+INFO: 127.0.0.1:63980 - "GET /health HTTP/1.1" 200
+INFO: Primary LLM Provider: ANTHROPIC
+INFO: Ingestion LLM: shared with main (ANTHROPIC)
+INFO: 127.0.0.1:63983 - "GET /api/v1/benchmark/config HTTP/1.1" 200
+INFO: Primary LLM Provider: LOCAL
+INFO: Initializing in-process llama-cpp-python (backend=metal, model=local-chat)
+INFO: Ingestion LLM: llama-server on this device
+INFO: 127.0.0.1:63984 - "GET /api/v1/models HTTP/1.1" 200
+INFO: [Embedding] Provider: local (llama-server) | Model: embeddinggemma-2-q8
+INFO: [Models] Embedding infrastructure synced — dims=768 embed_id=embeddinggemma-2-q8 kbs=['default']
+INFO: [Embedding] Provider: local (llama-server) | Model: embeddinggemma-2-q8
+INFO: [Models] Embedding infrastructure synced — dims=768 embed_id=embeddinggemma-2-q8 kbs=['default']
+INFO: 127.0.0.1:63985 - "POST /api/v1/setup/download-models HTTP/1.1" 200
+INFO: [KBRegistry] LLM override for 'default' → provider=anthropic model=claude-opus-5-5 ingestion=claude-opus-5-5
+INFO: Primary LLM Provider: ANTHROPIC
+INFO: Ingestion LLM: shared with main (ANTHROPIC)
+INFO: 127.0.0.1:64005 - "PATCH /api/v1/kb/default/llm HTTP/1.1" 200
+INFO: 127.0.0.1:64006 - "GET /api/v1/benchmark/config HTTP/1.1" 200
+INFO: 127.0.0.1:64007 - "GET /api/v1/models HTTP/1.1" 200
+INFO: Vault migration v4 (/Users/josetseph/Projects/Technical/personal/Orb-testing-2/data-lane1/vaults/default): 0 files moved, 0 files rewritten
+INFO: 127.0.0.1:64008 - "GET /api/v1/notes HTTP/1.1" 200
+INFO: RetrievalService initialized
+INFO: 
+[Chat] Started processing query: 'Who plays the wife of the producer of Here Comes the Boom in Grown Ups?'
+INFO: [Chat bfe47ca7] Planning retrieval (Gemma4)
+INFO: 
+======================================================================
+[IterLoop] START retrieve_with_iterative_loop
+  query='Who plays the wife of the producer of Here Comes the Boom in Grown Ups?'
+======================================================================
+INFO: [Chat bfe47ca7] Analyzing question (Gemma4)
+INFO: [Anthropic] usage model=claude-opus-5-5 in=2200 out=104 cache_read=0 stop=end_turn via=claude-code
+INFO:   [IterLoop] question_attribute='actor'
+INFO: [Chat bfe47ca7] Retrieval loop 1/5
+INFO:   [IterLoop] Iteration 1/5 | current_query='Who plays the wife of the producer of Here Comes the Boom in Grown Ups?'
+INFO: [Chat bfe47ca7] Searching knowledge base (1/5) (Embeddings + Reranker)
+INFO: 
+────────────────────────────────────────────────────────────
+  [HybridSearch] query='Who plays the wife of the producer of Here Comes the Boom in Grown Ups?' top_k=50
+────────────────────────────────────────────────────────────
+INFO:   [HybridSearch] Calling LLM query analysis...
+INFO:   [LLM Analysis] Intent: search, Entities: ['Here Comes the Boom', 'Grown Ups'], Expected Types: ['film', 'person'], Attribute: actor
+INFO:   [⏱️ Timing] Total query embedding: 0.00s
+INFO:   [Vector] Running vector search
+INFO:   [Qdrant] Raw hits from search_all_collections: 126 (threshold=0.69)
+INFO:   [Qdrant] 86 unique nodes after dedup (from 126 raw hits)
+INFO:   [Meili] 100 raw Meili hits
+INFO:   [Meili] 100 raw Meili hits
+INFO:   [⏱️ Timing] Parallel entity/BM25/vector search: 0.92s
+INFO:   [Entity] Found 5 nodes by name: ['Grown Ups (2010 Film): Plot, Production, Release, and Reception', 'grown ups', 'grown ups 2', 'here comes the boom', 'Here Comes the Boom (2012 Film): Plot, Production, Music, Release, and Reception']
+INFO:   [Keyword] Added 200 Meili BM25 matches
+INFO:   [Vector] Using Qdrant multi-collection search with 86 hits
+INFO: Shutting down
+INFO: Finished server process [43772]
+[desktop] Stopping Qdrant…

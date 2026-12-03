@@ -1,0 +1,46 @@
+[run] DATA_DIR=/Users/josetseph/Projects/Technical/personal/Orb-testing-2/data-lane2
+Qdrant not reachable yet (retrying on use): [Errno 61] Connection refused
+/Users/josetseph/Projects/Technical/personal/Orb-testing/backend/.venv/lib/python3.13/site-packages/qdrant_client/qdrant_remote.py:288: UserWarning: Failed to obtain server version. Unable to check client-server compatibility. Set check_compatibility=False to skip version check.
+  show_warning(
+Meilisearch not reachable yet (retrying on use): MeilisearchCommunicationError, HTTPConnectionPool(host='127.0.0.1', port=7720): Max retries exceeded with url: /health (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=7720): Failed to establish a new connection: [Errno 61] Connection refused"))
+[desktop] Starting Qdrant…
+[desktop] Starting Meilisearch…
+[run] Starting API on http://127.0.0.1:8020
+INFO: Logging initialized at level INFO | Logs dir: /Users/josetseph/Projects/Technical/personal/Orb-testing-2/data-lane2/logs
+INFO: Started server process [79614]
+INFO: Waiting for application startup.
+INFO: Application startup: Orb API online
+INFO: Database schema ensured (create_all)
+INFO: Application startup complete.
+INFO: Uvicorn running on http://127.0.0.1:8020 (Press CTRL+C to quit)
+INFO: [Embedding] Provider: local (llama-server) | Model: embeddinggemma-2-q8
+INFO: [Models] Embedding infrastructure synced — dims=768 embed_id=embeddinggemma-2-q8 kbs=['default']
+INFO: Vault watcher thread started
+INFO: [VaultWatcher] watching /Users/josetseph/Projects/Technical/personal/Orb-testing-2/data-lane2/vaults/default
+WARNING: Store migration v1 for KB 'default' deferred to next start: 'NoneType' object has no attribute 'scroll'
+INFO: 127.0.0.1:64959 - "GET /health HTTP/1.1" 200
+INFO: Primary LLM Provider: ANTHROPIC
+INFO: Ingestion LLM: shared with main (ANTHROPIC)
+INFO: 127.0.0.1:64962 - "GET /api/v1/benchmark/config HTTP/1.1" 200
+INFO: Primary LLM Provider: LOCAL
+INFO: Initializing in-process llama-cpp-python (backend=metal, model=local-chat)
+INFO: Ingestion LLM: llama-server on this device
+INFO: 127.0.0.1:64963 - "GET /api/v1/models HTTP/1.1" 200
+INFO: [Qdrant] Created collection 'node_cores_names' (dim=768)
+INFO: [Embedding] Provider: local (llama-server) | Model: embeddinggemma-2-q8
+INFO: [Models] Embedding infrastructure synced — dims=768 embed_id=embeddinggemma-2-q8 kbs=['default']
+INFO: [Embedding] Provider: local (llama-server) | Model: embeddinggemma-2-q8
+INFO: [Models] Embedding infrastructure synced — dims=768 embed_id=embeddinggemma-2-q8 kbs=['default']
+INFO: 127.0.0.1:64964 - "POST /api/v1/setup/download-models HTTP/1.1" 200
+INFO: [KBRegistry] LLM override for 'default' → provider=anthropic model=claude-opus-5-5 ingestion=claude-opus-5-5
+INFO: Primary LLM Provider: ANTHROPIC
+INFO: Ingestion LLM: shared with main (ANTHROPIC)
+INFO: 127.0.0.1:64988 - "PATCH /api/v1/kb/default/llm HTTP/1.1" 200
+INFO: 127.0.0.1:64989 - "GET /api/v1/benchmark/config HTTP/1.1" 200
+INFO: 127.0.0.1:64990 - "GET /api/v1/models HTTP/1.1" 200
+INFO: Shutting down
+INFO: Waiting for application shutdown.
+INFO: Application shutdown complete.
+INFO: Finished server process [79614]
+[desktop] Stopping Meilisearch…
+[desktop] Stopping Qdrant…

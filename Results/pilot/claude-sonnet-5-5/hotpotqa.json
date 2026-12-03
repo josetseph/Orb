@@ -1,0 +1,4144 @@
+{
+  "timestamp": "2026-10-31T00:24:06.540158",
+  "dataset": "hotpotqa",
+  "num_tests": 5,
+  "metrics": {
+    "total_tests": 5,
+    "valid_tests": 5,
+    "error_count": 0,
+    "answer_exact_match": 0.6,
+    "answer_f1": 0.7714285714285715,
+    "answer_fuzzy_match": 0.8,
+    "answer_contains_expected": 0.8,
+    "retrieval_precision": 0.3380952380952381,
+    "retrieval_recall": 1.0,
+    "gold_ingested": 1.0,
+    "retrieval_f1": 0.5053380782918149,
+    "avg_response_time_ms": 223352.21869978122
+  },
+  "config": {
+    "chat_model": "claude-sonnet-5-5",
+    "ingestion_model": "claude-sonnet-5-5",
+    "selection": {
+      "chat_id": "qwen35-9b-q4",
+      "embed_id": "qwen3-embed-4b-q4",
+      "reranker_id": "qwen3-rerank-4b-q4",
+      "embedding_dims": 2560,
+      "chat_path": "/Users/josetseph/Projects/Technical/personal/Orb-testing-2/models-lane1/gguf/Qwen_Qwen3.5-9B-Q4_K_M.gguf",
+      "embed_path": "/Users/josetseph/Projects/Technical/personal/Orb-testing-2/models-lane1/gguf/Qwen3-Embedding-4B-Q4_K_M.gguf",
+      "reranker_path": "/Users/josetseph/Projects/Technical/personal/Orb-testing-2/models-lane1/gguf/Qwen3-Reranker-4B.Q4_K_M.gguf"
+    },
+    "knobs": {
+      "BENCHMARK_MODE": true,
+      "BENCHMARK_TODAY": "2026-10-01",
+      "MAX_LOOP_ITERATIONS": 5,
+      "EXTRACTION_MODEL": "",
+      "EXTRACTION_CHUNK_TOKENS": null,
+      "LARGE_ATTACHMENT_TOKENS": 20000,
+      "LLAMA_FLASH_ATTN": false,
+      "LLAMA_N_CTX": 16384,
+      "LLAMA_SWA_FULL": true,
+      "LLAMA_REPEAT_PENALTY": 1.12,
+      "LLAMA_N_THREADS": null,
+      "MODEL_IDLE_SECONDS": 300.0,
+      "RERANKER_TOP_K": 10,
+      "RERANKER_SCORE_THRESHOLD": 0.05,
+      "VECTOR_PRE_RERANK_THRESHOLD": 0.45,
+      "GRAPH_EXPAND_TOP_NEIGHBORS": 10,
+      "GRAPH_EXPAND_SCORE_THRESHOLD": 0.0,
+      "LLM_PROVIDER": "local",
+      "ANTHROPIC_MODEL": null,
+      "ANTHROPIC_EFFORT": null,
+      "LLM_BASE_URL": "http://127.0.0.1:8080",
+      "EMBEDDING_PROVIDER": "local",
+      "EMBEDDING_MODEL": "qwen3-embed-4b-q4",
+      "MODEL_RERANKER_LOCAL": "qwen3-rerank-4b-q4",
+      "EMBED_MODEL_ID": "qwen3-embed-4b-q4",
+      "RERANK_MODEL_ID": "qwen3-rerank-4b-q4",
+      "EMBEDDING_SERVER": true,
+      "EMBEDDING_TRUNCATE": null
+    },
+    "extraction_server": "[\"b11617\", {\"enable_thinking\": false}, {\"EXTRACTION_CTX\": null, \"EXTRACTION_SWA_FULL\": false, \"LLAMA_FLASH_ATTN\": false, \"LLAMA_N_CTX\": 16384, \"LLAMA_REPEAT_PENALTY\": 1.12}]"
+  },
+  "note_titles": {
+    "75660149-6f41-44c6-a24e-558b40f9a617": "Untitled 50",
+    "133fdaca-6e62-4775-a3d5-76b4f81decbb": "Kasper Schmeichel, Danish Goalkeeper and Son of Peter Schmeichel",
+    "9301d3b6-dd6e-40bf-991a-e961fd2362b8": "Isaak Hassler, German Lutheran Organist and Music Teacher in Nuremberg",
+    "d355ce1d-65f2-417a-9d6e-c5671ca8e483": "IFFHS World's Best Goalkeeper Award",
+    "db992657-3c55-4007-9584-d1eb081d7bc8": "IFFHS World's Best Club Coach Award",
+    "55c2c23c-71e0-40ac-a41b-49bfe5629e38": "Pel\u00e9: Brazilian Footballer and Athlete of the Century",
+    "56468eef-0882-4f5a-a67c-7aaf02c65741": "Sommeren '92: Danish Film About Denmark's 1992 European Championship Triumph",
+    "f151c042-5581-4755-8c3a-64806fb6fc6f": "Peter Schmeichel: Danish Goalkeeper and Manchester United Captain",
+    "52b9b7e6-6b32-4d5c-a9b7-4f4f4e97efa4": "Kasper Hvidt, Danish Handball Goalkeeper",
+    "52cf2d29-0c0b-4cf6-8b80-68e01822737a": "Gus Williams, Arrernte Country Singer from Hermannsburg",
+    "626517f8-752b-49fe-9add-dfe40bd02edf": "Under an Hour: Menomena's Experimental Dance Accompaniment Album",
+    "be996519-fd89-42a3-ae24-a25413ac5230": "About a Boy (soundtrack) by Badly Drawn Boy",
+    "3e68f6ef-e880-406c-ac21-139034003e07": "The Hour of Bewilderbeast: Badly Drawn Boy's Debut Album",
+    "da38dbe6-91e6-43c1-93ca-7b84db121643": "Badly Drawn Boy (Damon Michael Gough): English Indie Singer-Songwriter",
+    "67c5f873-bae0-425a-8999-c59e54bd55de": "\"Silent Sigh\" by Badly Drawn Boy",
+    "ae3daece-cabf-47d5-86ac-c81e1634b1ed": "About a Boy (2002 film) and its Production, Cast and Source Novel",
+    "b7fe2f86-44be-47b1-81ec-6a3655458183": "Something to Talk About by Badly Drawn Boy",
+    "71474075-5688-4a8a-af95-2633c74bd09a": "Badly Drawn Boy Discography and Career Rise",
+    "c3ff5d1d-714f-4f0e-8ecd-f06da672756f": "Tom Rothrock: Record Producer, Composer and Bong Load Records Owner",
+    "9687768b-10db-4dc8-8a68-292470dde997": "Wolf Alice: North London Alternative Rock Band",
+    "0046925d-d49b-4062-bfd4-c51837c22648": "Apple Remote Desktop: Apple's Remote Control and Monitoring Application",
+    "68e0a89d-87cc-459c-b681-6b29541b0e78": "Trainmaster Command Control (TMCC) and Compatible Model Train Control Systems",
+    "48fd0a80-9ee5-4184-b5c5-c4509b270e7f": "MacScan: Anti-Malware Utility for Mac OS X by SecureMac",
+    "b878fa10-ad74-4821-8e38-c929b864fd24": "Apple Watch: Smartwatch Line by Apple Inc.",
+    "7cee8a84-e927-4f87-982f-4b9e731b65ec": "Front Row: Discontinued Apple Media Center Software",
+    "b7a19bc9-24ac-4e6c-9b1b-12c9fe08283f": "NetSupport Manager Remote Control Software",
+    "d5492467-33d4-4a91-9a83-4a2747c1c456": "Siri Remote and its Release with the 4th Generation Apple TV",
+    "66547207-f93d-4ca4-8beb-92f64324c295": "Apple Remote and Apple's Infrared Remote Controls",
+    "53e7dbbb-74d8-4e70-b67b-2e3631712965": "Remote Control: Wireless Operation of Electronic Devices",
+    "c5032581-e6b1-4f4a-b470-ed3ae0bc0e2b": "Universal Remote Controls and Their Capabilities",
+    "5d2a030b-6e29-4ffb-914f-ac5f025af7ed": "Little Black Rain Cloud: Song from Winnie the Pooh Films",
+    "adf07ea6-16e8-4092-924a-c07749f8cf18": "A Rather Blustery Day: Song from Winnie the Pooh and the Blustery Day",
+    "a6cf8277-fa2a-4645-a522-7a5a908941d6": "Winnie the Pooh and the Blustery Day (1968 Disney Featurette)",
+    "0dc5f451-9180-46ea-8498-212998ace7d1": "The Rain Rain Rain Came Down Down Down: Song from Winnie the Pooh and the Blustery Day",
+    "27210544-4526-41cf-a4a7-8389ed91b9ba": "Jim Cummings: American Voice Actor and Singer",
+    "e5e18da4-c2b3-463c-b285-90dfe08515fa": "Untitled 15",
+    "6ff4f7f2-29cf-458a-8027-e84ab2542faa": "Kate Higgins: American Voice Actress, Singer and Jazz Pianist",
+    "08c5f249-da6a-4b0b-b23b-340ef32f925b": "The House That Jack Built (1967 NFB animated short film)",
+    "d3257d40-b9fb-462e-91b5-831ccd83d848": "Heffalumps and Woozles: Song from Winnie the Pooh Films",
+    "fac416f1-c8ae-45aa-8f10-779df17dc461": "\"Hip Hip Pooh-Ray!\" Song from Winnie the Pooh Films",
+    "0224ebf7-f264-4016-93f0-3c6a811ec3d1": "2014 Bahrain Grand Prix",
+    "f087c4cd-6100-4ce2-a21f-c9215b699b5d": "Formula One Drivers from Mexico",
+    "60a738f9-67af-4d16-a2e4-14a221878934": "Untitled 8",
+    "ddc89942-0a52-4fac-a3ee-1d0b5953886d": "Force India VJM04 Formula One Car (2011)",
+    "2df13c21-53b5-48e5-867d-16ae9517642d": "Untitled 6",
+    "85de0fd7-6193-410c-b54f-821ca04924ad": "Eduardo Troconis, Mexican Race Car Driver",
+    "6ab9e3b7-9832-4ce5-98cf-150a1db9f247": "Sergio P\u00e9rez, Mexican Racing Driver",
+    "bb8bbbda-5e7d-4f91-9d41-f8eb948a2939": "Michael James Lewis: American Race Car Driver",
+    "b6c37c03-ac5e-4d28-bb34-6c6d08abcf27": "Catharina Felser: German Race Car Driver's Early Career",
+    "333b772d-02b3-4ec2-95ae-a28f00a2d9d9": "2009 Singapore Grand Prix: Race Result and Notable Facts"
+  },
+  "note_files": {
+    "333b772d-02b3-4ec2-95ae-a28f00a2d9d9": "2009 Singapore Grand Prix.md",
+    "b6c37c03-ac5e-4d28-bb34-6c6d08abcf27": "Catharina Felser.md",
+    "bb8bbbda-5e7d-4f91-9d41-f8eb948a2939": "Michael James Lewis.md",
+    "6ab9e3b7-9832-4ce5-98cf-150a1db9f247": "Sergio P\u00e9rez.md",
+    "85de0fd7-6193-410c-b54f-821ca04924ad": "Eduardo Troconis.md",
+    "ddc89942-0a52-4fac-a3ee-1d0b5953886d": "Force India VJM04.md",
+    "f087c4cd-6100-4ce2-a21f-c9215b699b5d": "Formula One drivers from Mexico.md",
+    "0224ebf7-f264-4016-93f0-3c6a811ec3d1": "2014 Bahrain Grand Prix.md",
+    "fac416f1-c8ae-45aa-8f10-779df17dc461": "Hip Hip Pooh-Ray_.md",
+    "d3257d40-b9fb-462e-91b5-831ccd83d848": "Heffalumps and Woozles.md",
+    "08c5f249-da6a-4b0b-b23b-340ef32f925b": "The House That Jack Built _1967 film_.md",
+    "6ff4f7f2-29cf-458a-8027-e84ab2542faa": "Kate Higgins.md",
+    "27210544-4526-41cf-a4a7-8389ed91b9ba": "Jim Cummings.md",
+    "0dc5f451-9180-46ea-8498-212998ace7d1": "The Rain Rain Rain Came Down Down Down.md",
+    "a6cf8277-fa2a-4645-a522-7a5a908941d6": "Winnie the Pooh and the Blustery Day.md",
+    "adf07ea6-16e8-4092-924a-c07749f8cf18": "A Rather Blustery Day.md",
+    "5d2a030b-6e29-4ffb-914f-ac5f025af7ed": "Little Black Rain Cloud.md",
+    "c5032581-e6b1-4f4a-b470-ed3ae0bc0e2b": "Universal remote.md",
+    "53e7dbbb-74d8-4e70-b67b-2e3631712965": "Remote control.md",
+    "66547207-f93d-4ca4-8beb-92f64324c295": "Apple Remote.md",
+    "d5492467-33d4-4a91-9a83-4a2747c1c456": "Siri Remote.md",
+    "b7a19bc9-24ac-4e6c-9b1b-12c9fe08283f": "NetSupport Manager.md",
+    "7cee8a84-e927-4f87-982f-4b9e731b65ec": "Front Row _software_.md",
+    "b878fa10-ad74-4821-8e38-c929b864fd24": "Apple Watch.md",
+    "48fd0a80-9ee5-4184-b5c5-c4509b270e7f": "MacScan.md",
+    "68e0a89d-87cc-459c-b681-6b29541b0e78": "Trainmaster Command Control.md",
+    "0046925d-d49b-4062-bfd4-c51837c22648": "Apple Remote Desktop.md",
+    "9687768b-10db-4dc8-8a68-292470dde997": "Wolf Alice.md",
+    "c3ff5d1d-714f-4f0e-8ecd-f06da672756f": "Tom Rothrock.md",
+    "71474075-5688-4a8a-af95-2633c74bd09a": "Badly Drawn Boy discography.md",
+    "b7fe2f86-44be-47b1-81ec-6a3655458183": "Something to Talk About _Badly Drawn Boy song_.md",
+    "ae3daece-cabf-47d5-86ac-c81e1634b1ed": "About a Boy _film_.md",
+    "67c5f873-bae0-425a-8999-c59e54bd55de": "Silent Sigh.md",
+    "da38dbe6-91e6-43c1-93ca-7b84db121643": "Badly Drawn Boy.md",
+    "3e68f6ef-e880-406c-ac21-139034003e07": "The Hour of Bewilderbeast.md",
+    "be996519-fd89-42a3-ae24-a25413ac5230": "About a Boy _soundtrack_.md",
+    "626517f8-752b-49fe-9add-dfe40bd02edf": "Under an Hour.md",
+    "52cf2d29-0c0b-4cf6-8b80-68e01822737a": "Gus Williams _musician_.md",
+    "52b9b7e6-6b32-4d5c-a9b7-4f4f4e97efa4": "Kasper Hvidt.md",
+    "f151c042-5581-4755-8c3a-64806fb6fc6f": "Peter Schmeichel.md",
+    "56468eef-0882-4f5a-a67c-7aaf02c65741": "Sommeren _92.md",
+    "55c2c23c-71e0-40ac-a41b-49bfe5629e38": "Pel\u00e9.md",
+    "db992657-3c55-4007-9584-d1eb081d7bc8": "IFFHS World_s Best Club Coach.md",
+    "d355ce1d-65f2-417a-9d6e-c5671ca8e483": "IFFHS World_s Best Goalkeeper.md",
+    "9301d3b6-dd6e-40bf-991a-e961fd2362b8": "Isaak Hassler.md",
+    "133fdaca-6e62-4775-a3d5-76b4f81decbb": "Kasper Schmeichel.md"
+  },
+  "results": [
+    {
+      "test_id": "5ae7a8175542993210983ed8",
+      "question": "Which other Mexican Formula One race car driver has held the podium besides the Force India driver born in 1990?",
+      "expected_answer": "Pedro Rodr\u00edguez",
+      "actual_answer": "Pedro Rodr\u00edguez",
+      "exact_match": true,
+      "fuzzy_match": true,
+      "answer_contains_expected": true,
+      "answer_f1": 1.0,
+      "retrieved_note_titles": [
+        "Sergio P\u00e9rez, Mexican Racing Driver",
+        "Formula One Drivers from Mexico",
+        "2009 Singapore Grand Prix: Race Result and Notable Facts",
+        "Michael James Lewis: American Race Car Driver",
+        "2014 Bahrain Grand Prix",
+        "# Formula One drivers from Mexico\nThere have been six Formul",
+        "# Sergio P\u00e9rez\nSergio P\u00e9rez Mendoza (    ; born 26 January 1",
+        "Eduardo Troconis, Mexican Race Car Driver",
+        "Force India VJM04 Formula One Car (2011)"
+      ],
+      "retrieval_precision": 0.2857142857142857,
+      "retrieval_recall": 1.0,
+      "gold_ingested": 1.0,
+      "retrieved_note_ids": [
+        "6ab9e3b7-9832-4ce5-98cf-150a1db9f247",
+        "f087c4cd-6100-4ce2-a21f-c9215b699b5d",
+        "333b772d-02b3-4ec2-95ae-a28f00a2d9d9",
+        "bb8bbbda-5e7d-4f91-9d41-f8eb948a2939",
+        "0224ebf7-f264-4016-93f0-3c6a811ec3d1",
+        "85de0fd7-6193-410c-b54f-821ca04924ad",
+        "ddc89942-0a52-4fac-a3ee-1d0b5953886d"
+      ],
+      "total_time_ms": 100922.59112501051,
+      "error": null,
+      "context": [
+        {
+          "name": "sergio p\u00e9rez",
+          "text": "sergio p\u00e9rez is a person. Sergio P\u00e9rez Mendoza, also known as \"Checo\" P\u00e9rez, was born on 26 January 1990. He is a Mexican racing driver and is currently driving for Force India. - 2026-10-30T23:57:43.682446 Sergio P\u00e9rez is a Mexican Formula One driver. He is the only Mexican other than Pedro Rodr\u00edguez to finish on the podium. He currently races with Sahara Force India F1 Team. - 2026-10-30T23:57:43.742753 Sergio P\u00e9rez is a Force India driver who came in third in the 2014 Bahrain Grand Prix. Sergio P\u00e9rez is a Force India driver who came in third in the 2014 Bahrain Grand Prix. - 2026-10-30T23:57:43.756505"
+        },
+        {
+          "name": "mexican formula one drivers",
+          "text": "mexican formula one drivers is a concept. There have been six Formula One drivers from Mexico who have taken part in races since the championship began in 1950. Among them, Pedro Rodr\u00edguez is the most successful and Sergio P\u00e9rez is the only other one to finish on the podium. There have been six Formula One drivers from Mexico who have taken part in races since the championship began in 1950. Among them, Pedro Rodr\u00edguez is the most successful and Sergio P\u00e9rez is the only other one to finish on the podium. - 2026-10-30T23:57:43.742753 There have been six Formula One drivers from Mexico who have taken part in races since the championship began in 1950. Among them, Pedro Rodr\u00edguez is the most successful and Sergio P\u00e9rez is the only other one to finish on the podium."
+        },
+        {
+          "name": "# Formula One drivers from Mexico\nThere have been six Formul (passage 1)",
+          "text": "# Formula One drivers from Mexico\nThere have been six Formul\n\n# Formula One drivers from Mexico\nThere have been six Formula One drivers from Mexico who have taken part in races since the championship began in 1950.  Pedro Rodr\u00edguez is the most successful Mexican driver being the only one to have won a grand prix.  Sergio P\u00e9rez, the only other Mexican to finish on the podium, currently races with Sahara Force India F1 Team ."
+        },
+        {
+          "name": "podium",
+          "text": "podium is a concept. The podium of the 2009 Singapore Grand Prix consisted of Hamilton, Glock and Alonso. It was the only podium of the season with neither a Brawn nor a Red Bull driver. - 2026-10-30T23:57:43.620763 The podium is a race finishing position that only two Mexican drivers, Pedro Rodr\u00edguez and Sergio P\u00e9rez, have achieved. The podium is a race finishing position that only two Mexican drivers, Pedro Rodr\u00edguez and Sergio P\u00e9rez, have achieved. - 2026-10-30T23:57:43.742753"
+        },
+        {
+          "name": "# Sergio P\u00e9rez\nSergio P\u00e9rez Mendoza (    ; born 26 January 1 (passage 1)",
+          "text": "# Sergio P\u00e9rez\nSergio P\u00e9rez Mendoza (    ; born 26 January 1\n\n# Sergio P\u00e9rez\nSergio P\u00e9rez Mendoza (    ; born 26 January 1990) also known as \"Checo\" P\u00e9rez, is a Mexican racing driver, currently driving for Force India."
+        },
+        {
+          "name": "pedro rodr\u00edguez",
+          "text": "pedro rodr\u00edguez is a person. is a Mexican driver Pedro Rodr\u00edguez is a Mexican Formula One driver. He is the most successful Mexican driver and the only one to have won a grand prix. - 2026-10-30T23:57:43.742753"
+        },
+        {
+          "name": "mexico",
+          "text": "mexico is a place. Mexico is the country associated with Eduardo Troconis, who is described as a Mexican race car driver. It is also the nationality reflected in the Mexican Formula Three International championship. - 2026-10-30T23:57:43.692771 Mexico is the nationality of Sergio P\u00e9rez, who is described as a Mexican racing driver. - 2026-10-30T23:57:43.682446 Mexico is the country that the six Formula One drivers discussed in the note come from. Pedro Rodr\u00edguez and Sergio P\u00e9rez are Mexican drivers. Mexico is the country that the six Formula One drivers discussed in the note come from. Pedro Rodr\u00edguez and Sergio P\u00e9rez are Mexican drivers. - 2026-10-30T23:57:43.742753"
+        },
+        {
+          "name": "force india",
+          "text": "force india is a organization. Force India is the team for which Sergio P\u00e9rez is currently driving. - 2026-10-30T23:57:43.682446 Force India is the Formula One team that developed the VJM04. It entered the sport in 2008 and the VJM04 is the fourth car it has made. Adrian Sutil is described as a long-time Force India driver. - 2026-10-30T23:57:43.715729 Force India is the Formula One team for which Sergio P\u00e9rez drives. Its driver P\u00e9rez finished third in the 2014 Bahrain Grand Prix. Force India is the Formula One team for which Sergio P\u00e9rez drives. Its driver P\u00e9rez finished third in the 2014 Bahrain Grand Prix. - 2026-10-30T23:57:43.756505 Force India is the team for which Sergio P\u00e9rez is currently driving. - 2026-10-30T23:57:43.682446 Force India is the Formula One team that developed the VJM04. It entered the sport in 2008 and the VJM04 is the fourth car it has made. Adrian Sutil is described as a long-time Force India driver. - 2026-10-30T23:57:43.715729 Force India is the Formula One team for which Sergio P\u00e9rez drives. Its driver P\u00e9rez finished third in the 2014 Bahrain Grand Prix."
+        },
+        {
+          "name": "grand prix",
+          "text": "grand prix is a event. A grand prix is a race that Pedro Rodr\u00edguez won, being the only Mexican driver to have done so. A grand prix is a race that Pedro Rodr\u00edguez won, being the only Mexican driver to have done so. - 2026-10-30T23:57:43.742753"
+        },
+        {
+          "name": "fernando alonso",
+          "text": "fernando alonso is a person. Fernando Alonso is the 2008 race winner who took third position in the 2009 Singapore Grand Prix. Fernando Alonso is the 2008 race winner who took third position in the 2009 Singapore Grand Prix. - 2026-10-30T23:57:43.620763"
+        }
+      ],
+      "trace": [
+        {
+          "kind": "llm_call",
+          "model": "claude-sonnet-5-5",
+          "ingestion": false,
+          "cached": false,
+          "seconds": 2.0
+        },
+        {
+          "kind": "rerank",
+          "stage": "search",
+          "query": "Which other Mexican Formula One race car driver has held the podium besides the Force India driver born in 1990?",
+          "top_n": 10,
+          "score_threshold": 0.05,
+          "candidates": [
+            {
+              "name": "sergio p\u00e9rez",
+              "type": "vector_match",
+              "score": 0.999383,
+              "notes": [
+                "6ab9e3b7-9832-4ce5-98cf-150a1db9f247",
+                "f087c4cd-6100-4ce2-a21f-c9215b699b5d"
+              ]
+            },
+            {
+              "name": "mexican formula one drivers",
+              "type": "entity_match",
+              "score": 0.99884,
+              "notes": [
+                "f087c4cd-6100-4ce2-a21f-c9215b699b5d"
+              ]
+            },
+            {
+              "name": "# Formula One drivers from Mexico\nThere have been six Formul (passage 1)",
+              "type": "passage",
+              "score": 0.998723,
+              "notes": [
+                "f087c4cd-6100-4ce2-a21f-c9215b699b5d"
+              ]
+            },
+            {
+              "name": "podium",
+              "type": "vector_match",
+              "score": 0.994294,
+              "notes": [
+                "333b772d-02b3-4ec2-95ae-a28f00a2d9d9",
+                "f087c4cd-6100-4ce2-a21f-c9215b699b5d"
+              ]
+            },
+            {
+              "name": "# Sergio P\u00e9rez\nSergio P\u00e9rez Mendoza (    ; born 26 January 1 (passage 1)",
+              "type": "passage",
+              "score": 0.990526,
+              "notes": [
+                "6ab9e3b7-9832-4ce5-98cf-150a1db9f247"
+              ]
+            },
+            {
+              "name": "pedro rodr\u00edguez",
+              "type": "vector_match",
+              "score": 0.985116,
+              "notes": [
+                "f087c4cd-6100-4ce2-a21f-c9215b699b5d"
+              ]
+            },
+            {
+              "name": "mexico",
+              "type": "vector_match",
+              "score": 0.982017,
+              "notes": [
+                "6ab9e3b7-9832-4ce5-98cf-150a1db9f247",
+                "85de0fd7-6193-410c-b54f-821ca04924ad"
+              ]
+            },
+            {
+              "name": "force india",
+              "type": "entity_match",
+              "score": 0.910936,
+              "notes": [
+                "6ab9e3b7-9832-4ce5-98cf-150a1db9f247",
+                "ddc89942-0a52-4fac-a3ee-1d0b5953886d"
+              ]
+            },
+            {
+              "name": "grand prix",
+              "type": "vector_match",
+              "score": 0.883464,
+              "notes": [
+                "f087c4cd-6100-4ce2-a21f-c9215b699b5d"
+              ]
+            },
+            {
+              "name": "fernando alonso",
+              "type": "vector_match",
+              "score": 0.732579,
+              "notes": [
+                "333b772d-02b3-4ec2-95ae-a28f00a2d9d9"
+              ]
+            },
+            {
+              "name": "# 2014 Bahrain Grand Prix\nThe 2014 Bahrain Grand Prix (forma (passage 1)",
+              "type": "passage",
+              "score": 0.621368,
+              "notes": [
+                "0224ebf7-f264-4016-93f0-3c6a811ec3d1"
+              ]
+            },
+            {
+              "name": "26 january 1990",
+              "type": "vector_match",
+              "score": 0.49959,
+              "notes": [
+                "6ab9e3b7-9832-4ce5-98cf-150a1db9f247"
+              ]
+            },
+            {
+              "name": "racing driver",
+              "type": "vector_match",
+              "score": 0.465177,
+              "notes": [
+                "6ab9e3b7-9832-4ce5-98cf-150a1db9f247"
+              ]
+            },
+            {
+              "name": "sahara force india f1 team",
+              "type": "entity_match",
+              "score": 0.37047,
+              "notes": [
+                "f087c4cd-6100-4ce2-a21f-c9215b699b5d"
+              ]
+            },
+            {
+              "name": "2014 bahrain grand prix",
+              "type": "vector_match",
+              "score": 0.3151,
+              "notes": [
+                "0224ebf7-f264-4016-93f0-3c6a811ec3d1"
+              ]
+            },
+            {
+              "name": "adrian sutil",
+              "type": "vector_match",
+              "score": 0.119804,
+              "notes": [
+                "ddc89942-0a52-4fac-a3ee-1d0b5953886d"
+              ]
+            },
+            {
+              "name": "lewis hamilton",
+              "type": "vector_match",
+              "score": 0.114206,
+              "notes": [
+                "333b772d-02b3-4ec2-95ae-a28f00a2d9d9",
+                "0224ebf7-f264-4016-93f0-3c6a811ec3d1"
+              ]
+            },
+            {
+              "name": "formula one",
+              "type": "entity_match",
+              "score": 0.095955,
+              "notes": [
+                "333b772d-02b3-4ec2-95ae-a28f00a2d9d9",
+                "bb8bbbda-5e7d-4f91-9d41-f8eb948a2939"
+              ]
+            },
+            {
+              "name": "force india vjm04",
+              "type": "entity_match",
+              "score": 0.068086,
+              "notes": [
+                "ddc89942-0a52-4fac-a3ee-1d0b5953886d"
+              ]
+            },
+            {
+              "name": "# Eduardo Troconis\nEduardo Troconis (born in Veracruz, Verac (passage 1)",
+              "type": "passage",
+              "score": 0.062686,
+              "notes": [
+                "85de0fd7-6193-410c-b54f-821ca04924ad"
+              ]
+            },
+            {
+              "name": "# Force India VJM04\nThe Force India VJM04 is a Formula One r (passage 1)",
+              "type": "passage",
+              "score": 0.059664,
+              "notes": [
+                "ddc89942-0a52-4fac-a3ee-1d0b5953886d"
+              ]
+            },
+            {
+              "name": "eduardo troconis",
+              "type": "vector_match",
+              "score": 0.042186,
+              "notes": [
+                "85de0fd7-6193-410c-b54f-821ca04924ad"
+              ]
+            },
+            {
+              "name": "paul di resta",
+              "type": "vector_match",
+              "score": 0.039862,
+              "notes": [
+                "ddc89942-0a52-4fac-a3ee-1d0b5953886d"
+              ]
+            },
+            {
+              "name": "race car driver",
+              "type": "vector_match",
+              "score": 0.038484,
+              "notes": [
+                "85de0fd7-6193-410c-b54f-821ca04924ad"
+              ]
+            },
+            {
+              "name": "nico rosberg",
+              "type": "vector_match",
+              "score": 0.038048,
+              "notes": [
+                "0224ebf7-f264-4016-93f0-3c6a811ec3d1"
+              ]
+            },
+            {
+              "name": "timo glock",
+              "type": "vector_match",
+              "score": 0.013785,
+              "notes": [
+                "333b772d-02b3-4ec2-95ae-a28f00a2d9d9"
+              ]
+            },
+            {
+              "name": "mexican formula three international",
+              "type": "vector_match",
+              "score": 0.010469,
+              "notes": [
+                "85de0fd7-6193-410c-b54f-821ca04924ad"
+              ]
+            },
+            {
+              "name": "2008",
+              "type": "entity_match",
+              "score": 0.008362,
+              "notes": [
+                "ddc89942-0a52-4fac-a3ee-1d0b5953886d"
+              ]
+            },
+            {
+              "name": "# 2009 Singapore Grand Prix\nThe 2009 Singapore Grand Prix (f (passage 1)",
+              "type": "passage",
+              "score": 0.0079,
+              "notes": [
+                "333b772d-02b3-4ec2-95ae-a28f00a2d9d9"
+              ]
+            },
+            {
+              "name": "2009 singapore grand prix",
+              "type": "vector_match",
+              "score": 0.004881,
+              "notes": [
+                "333b772d-02b3-4ec2-95ae-a28f00a2d9d9"
+              ]
+            },
+            {
+              "name": "mclaren-mercedes",
+              "type": "entity_match",
+              "score": 0.004657,
+              "notes": [
+                "333b772d-02b3-4ec2-95ae-a28f00a2d9d9"
+              ]
+            },
+            {
+              "name": "mercedes",
+              "type": "entity_match",
+              "score": 0.003317,
+              "notes": [
+                "0224ebf7-f264-4016-93f0-3c6a811ec3d1"
+              ]
+            },
+            {
+              "name": "michael james lewis",
+              "type": "vector_match",
+              "score": 0.003244,
+              "notes": [
+                "bb8bbbda-5e7d-4f91-9d41-f8eb948a2939"
+              ]
+            },
+            {
+              "name": "8 february 2011",
+              "type": "entity_match",
+              "score": 0.0024,
+              "notes": [
+                "ddc89942-0a52-4fac-a3ee-1d0b5953886d"
+              ]
+            },
+            {
+              "name": "# Michael James Lewis\nMichael James Lewis is an American rac (passage 1)",
+              "type": "passage",
+              "score": 0.002124,
+              "notes": [
+                "bb8bbbda-5e7d-4f91-9d41-f8eb948a2939"
+              ]
+            },
+            {
+              "name": "kamui kobayashi",
+              "type": "vector_match",
+              "score": 0.002122,
+              "notes": [
+                "333b772d-02b3-4ec2-95ae-a28f00a2d9d9"
+              ]
+            },
+            {
+              "name": "2011 formula one season",
+              "type": "entity_match",
+              "score": 0.00185,
+              "notes": [
+                "ddc89942-0a52-4fac-a3ee-1d0b5953886d"
+              ]
+            },
+            {
+              "name": "2009 formula one season",
+              "type": "entity_match",
+              "score": 0.000898,
+              "notes": [
+                "333b772d-02b3-4ec2-95ae-a28f00a2d9d9"
+              ]
+            },
+            {
+              "name": "karting",
+              "type": "entity_match",
+              "score": 0.00024,
+              "notes": [
+                "b6c37c03-ac5e-4d28-bb34-6c6d08abcf27"
+              ]
+            },
+            {
+              "name": "formula one world championship",
+              "type": "entity_match",
+              "score": 0.000221,
+              "notes": [
+                "0224ebf7-f264-4016-93f0-3c6a811ec3d1"
+              ]
+            },
+            {
+              "name": "formula 3",
+              "type": "entity_match",
+              "score": 0.000155,
+              "notes": [
+                "bb8bbbda-5e7d-4f91-9d41-f8eb948a2939"
+              ]
+            },
+            {
+              "name": "november 15, 2011",
+              "type": "vector_match",
+              "score": 0.000105,
+              "notes": [
+                "bb8bbbda-5e7d-4f91-9d41-f8eb948a2939"
+              ]
+            },
+            {
+              "name": "catharina felser",
+              "type": "vector_match",
+              "score": 8.9e-05,
+              "notes": [
+                "b6c37c03-ac5e-4d28-bb34-6c6d08abcf27"
+              ]
+            },
+            {
+              "name": "formula 3 italia",
+              "type": "entity_match",
+              "score": 8.6e-05,
+              "notes": [
+                "bb8bbbda-5e7d-4f91-9d41-f8eb948a2939"
+              ]
+            },
+            {
+              "name": "2014 formula one season",
+              "type": "entity_match",
+              "score": 3.2e-05,
+              "notes": [
+                "0224ebf7-f264-4016-93f0-3c6a811ec3d1"
+              ]
+            },
+            {
+              "name": "austrian formula ford",
+              "type": "vector_match",
+              "score": 2.7e-05,
+              "notes": [
+                "b6c37c03-ac5e-4d28-bb34-6c6d08abcf27"
+              ]
+            },
+            {
+              "name": "# Universal remote\nA universal remote is a remote control th (passage 1)",
+              "type": "passage",
+              "score": 1.1e-05,
+              "notes": [
+                "c5032581-e6b1-4f4a-b470-ed3ae0bc0e2b"
+              ]
+            },
+            {
+              "name": "# Apple Remote\nThe Apple Remote is a remote control device r (passage 1)",
+              "type": "passage",
+              "score": 9e-06,
+              "notes": [
+                "66547207-f93d-4ca4-8beb-92f64324c295"
+              ]
+            },
+            {
+              "name": "# The Rain Rain Rain Came Down Down Down\n\"The Rain Rain Rain (passage 1)",
+              "type": "passage",
+              "score": 7e-06,
+              "notes": [
+                "0dc5f451-9180-46ea-8498-212998ace7d1"
+              ]
+            },
+            {
+              "name": "# Apple Watch\nApple Watch (stylized as \uf8ffWATCH) is a line of  (passage 1)",
+              "type": "passage",
+              "score": 6e-06,
+              "notes": [
+                "b878fa10-ad74-4821-8e38-c929b864fd24"
+              ]
+            },
+            {
+              "name": "# Badly Drawn Boy discography\nThe discography of English alt (passage 1)",
+              "type": "passage",
+              "score": 5e-06,
+              "notes": [
+                "71474075-5688-4a8a-af95-2633c74bd09a"
+              ]
+            },
+            {
+              "name": "# Pel\u00e9\nEdson Arantes do Nascimento (] ; born 23 October 1940 (passage 1)",
+              "type": "passage",
+              "score": 4e-06,
+              "notes": [
+                "55c2c23c-71e0-40ac-a41b-49bfe5629e38"
+              ]
+            },
+            {
+              "name": "# Hip Hip Pooh-Ray!\n\"Hip Hip Pooh-Ray!\"  is a song from the  (passage 1)",
+              "type": "passage",
+              "score": 4e-06,
+              "notes": [
+                "fac416f1-c8ae-45aa-8f10-779df17dc461"
+              ]
+            },
+            {
+              "name": "# Trainmaster Command Control (passage 2)",
+              "type": "passage",
+              "score": 3e-06,
+              "notes": [
+                "68e0a89d-87cc-459c-b681-6b29541b0e78"
+              ]
+            },
+            {
+              "name": "# NetSupport Manager\nNetSupport Manager is a Windows-centric (passage 1)",
+              "type": "passage",
+              "score": 3e-06,
+              "notes": [
+                "b7a19bc9-24ac-4e6c-9b1b-12c9fe08283f"
+              ]
+            },
+            {
+              "name": "# The Hour of Bewilderbeast\nThe Hour of Bewilderbeast is the (passage 1)",
+              "type": "passage",
+              "score": 3e-06,
+              "notes": [
+                "3e68f6ef-e880-406c-ac21-139034003e07"
+              ]
+            },
+            {
+              "name": "# Little Black Rain Cloud\n\"Little Black Rain Cloud\" is a son (passage 1)",
+              "type": "passage",
+              "score": 2e-06,
+              "notes": [
+                "5d2a030b-6e29-4ffb-914f-ac5f025af7ed"
+              ]
+            },
+            {
+              "name": "# Go\u0161tautai\nGo\u0161tautai (Lithuanian plural form), masculine Go (passage 1)",
+              "type": "passage",
+              "score": 2e-06,
+              "notes": [
+                "75660149-6f41-44c6-a24e-558b40f9a617"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "rerank",
+          "stage": "expansion",
+          "query": "Which other Mexican Formula One race car driver has held the podium besides the Force India driver born in 1990?",
+          "top_n": 10,
+          "score_threshold": null,
+          "candidates": [
+            {
+              "name": "sergio p\u00e9rez",
+              "type": "graph_expansion",
+              "score": 0.998841,
+              "notes": [
+                "6ab9e3b7-9832-4ce5-98cf-150a1db9f247",
+                "6ab9e3b7-9832-4ce5-98cf-150a1db9f247",
+                "6ab9e3b7-9832-4ce5-98cf-150a1db9f247",
+                "f087c4cd-6100-4ce2-a21f-c9215b699b5d",
+                "333b772d-02b3-4ec2-95ae-a28f00a2d9d9",
+                "bb8bbbda-5e7d-4f91-9d41-f8eb948a2939",
+                "0224ebf7-f264-4016-93f0-3c6a811ec3d1",
+                "0224ebf7-f264-4016-93f0-3c6a811ec3d1"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "llm_call",
+          "model": "claude-sonnet-5-5",
+          "ingestion": false,
+          "cached": false,
+          "seconds": 4.13
+        },
+        {
+          "kind": "step",
+          "iteration": 1,
+          "query": "Which other Mexican Formula One race car driver has held the podium besides the Force India driver born in 1990?",
+          "docs": [
+            "sergio p\u00e9rez",
+            "mexican formula one drivers",
+            "# Formula One drivers from Mexico\nThere have been six Formul (passage 1)",
+            "podium",
+            "# Sergio P\u00e9rez\nSergio P\u00e9rez Mendoza (    ; born 26 January 1 (passage 1)",
+            "pedro rodr\u00edguez",
+            "mexico",
+            "force india",
+            "grand prix",
+            "fernando alonso",
+            "sergio p\u00e9rez"
+          ],
+          "llm_seconds": 4.3,
+          "can_answer": true,
+          "answer": "Pedro Rodr\u00edguez",
+          "next_query": null,
+          "finding": "Sergio P\u00e9rez (born 26 January 1990, Force India) is the bridge entity. Multiple documents state that Pedro Rodr\u00edguez is the most successful Mexican F1 driver, the only Mexican to have won a grand prix, and that P\u00e9rez is the only other Mexican to finish on the podium. Only two Mexican drivers, Pedro Rodr\u00edguez and Sergio P\u00e9rez, have achieved a podium finish."
+        }
+      ],
+      "answered": true
+    },
+    {
+      "test_id": "5ae6050f55429929b0807a5e",
+      "question": "This singer of A Rather Blustery Day also voiced what hedgehog?",
+      "expected_answer": "Sonic",
+      "actual_answer": "Dr. Robotnik",
+      "exact_match": false,
+      "fuzzy_match": false,
+      "answer_contains_expected": false,
+      "answer_f1": 0.0,
+      "retrieved_note_titles": [
+        "Jim Cummings: American Voice Actor and Singer",
+        "A Rather Blustery Day: Song from Winnie the Pooh and the Blustery Day",
+        "# A Rather Blustery Day\n\"A Rather Blustery Day\" is a whimsic",
+        "\"Hip Hip Pooh-Ray!\" Song from Winnie the Pooh Films",
+        "The Rain Rain Rain Came Down Down Down: Song from Winnie the Pooh and the Blustery Day",
+        "# Jim Cummings\nJames Jonah Cummings (born November 3, 1952) ",
+        "Kate Higgins: American Voice Actress, Singer and Jazz Pianist",
+        "Wolf Alice: North London Alternative Rock Band",
+        "# The Wonderful Thing About Tiggers\n\"The Wonderful Thing Abo",
+        "Little Black Rain Cloud: Song from Winnie the Pooh Films",
+        "Untitled 15"
+      ],
+      "retrieval_precision": 0.2857142857142857,
+      "retrieval_recall": 1.0,
+      "gold_ingested": 1.0,
+      "retrieved_note_ids": [
+        "27210544-4526-41cf-a4a7-8389ed91b9ba",
+        "adf07ea6-16e8-4092-924a-c07749f8cf18",
+        "fac416f1-c8ae-45aa-8f10-779df17dc461",
+        "0dc5f451-9180-46ea-8498-212998ace7d1",
+        "6ff4f7f2-29cf-458a-8027-e84ab2542faa",
+        "9687768b-10db-4dc8-8a68-292470dde997",
+        "e5e18da4-c2b3-463c-b285-90dfe08515fa",
+        "5d2a030b-6e29-4ffb-914f-ac5f025af7ed"
+      ],
+      "total_time_ms": 631721.4599159779,
+      "error": null,
+      "context": [
+        {
+          "name": "jim cummings",
+          "text": "jim cummings is a person. Jim Cummings, whose full name is James Jonah Cummings, was born on November 3, 1952. He is an American voice actor and singer who has appeared in almost 400 roles. He is known for voicing the title character of Darkwing Duck, Dr. Robotnik, and Pete. His other characters include Winnie the Pooh, Tigger, and the Tasmanian Devil. He has performed in numerous Disney and DreamWorks animations and has also done voice-over work for video games. - 2026-10-30T23:57:43.827623 Jim Cummings sang the song \"A Rather Blustery Day\" in the role of \"Pooh\". Jim Cummings sang the song \"A Rather Blustery Day\" in the role of \"Pooh\". - 2026-10-30T23:57:43.860246"
+        },
+        {
+          "name": "a rather blustery day",
+          "text": "a rather blustery day is a work. \"A Rather Blustery Day\" is a whimsical song from the Walt Disney musical film featurette \"Winnie the Pooh and the Blustery Day\". It was written by Robert & Richard Sherman and sung by Jim Cummings as \"Pooh\". \"A Rather Blustery Day\" is a whimsical song from the Walt Disney musical film featurette \"Winnie the Pooh and the Blustery Day\". It was written by Robert & Richard Sherman and sung by Jim Cummings as \"Pooh\". - 2026-10-30T23:57:43.860246 \"A Rather Blustery Day\" is a whimsical song from the Walt Disney musical film featurette \"Winnie the Pooh and the Blustery Day\". It was written by Robert & Richard Sherman and sung by Jim Cummings as \"Pooh\"."
+        },
+        {
+          "name": "# A Rather Blustery Day\n\"A Rather Blustery Day\" is a whimsic (passage 1)",
+          "text": "# A Rather Blustery Day\n\"A Rather Blustery Day\" is a whimsic\n\n# A Rather Blustery Day\n\"A Rather Blustery Day\" is a whimsical song from the Walt Disney musical film featurette, \"Winnie the Pooh and the Blustery Day\".  It was written by Robert & Richard Sherman and sung by Jim Cummings as \"Pooh\"."
+        },
+        {
+          "name": "pooh",
+          "text": "pooh is a person. Pooh is a character hailed as a hero in the song \"Hip Hip Pooh-Ray!\" for saving Piglet's life. - 2026-10-30T23:57:43.767175 Pooh is a character in the Winnie-the-Pooh franchise whose voice was provided by Sterling Holloway. - 2026-10-30T23:57:43.837389 Pooh is the character whose voice sings \"A Rather Blustery Day\", performed by Jim Cummings. Pooh is the character whose voice sings \"A Rather Blustery Day\", performed by Jim Cummings. - 2026-10-30T23:57:43.860246"
+        },
+        {
+          "name": "# Jim Cummings\nJames Jonah Cummings (born November 3, 1952)  (passage 1)",
+          "text": "# Jim Cummings\nJames Jonah Cummings (born November 3, 1952) \n\n# Jim Cummings\nJames Jonah Cummings (born November 3, 1952) is an American voice actor and singer, who has appeared in almost 400 roles.  He is known for voicing the title character from \"Darkwing Duck\", Dr. Robotnik from \"Sonic the Hedgehog\", and Pete.  His other characters include Winnie the Pooh, Tigger, and the Tasmanian Devil.  He has performed in numerous Disney and DreamWorks animations including \"Aladdin\", \"The Lion King\", \"Balto\", \"Antz\", \"The Road to El Dorado\", \"Shrek\", and \"The Princess and the Frog\".  He has also provided voice-over work for video games, such as \"Icewind Dale\", \"Fallout\", \"\", \"Baldur's Gate\", \"Mass Effect 2\", \"\", \"\", \"\", and \"Splatterhouse\"."
+        },
+        {
+          "name": "sterling holloway",
+          "text": "sterling holloway is a person. Sterling Holloway is a veteran character actor who provided the voice of Pooh. He sang occasional lines of the song \"The Rain Rain Rain Came Down Down Down\". Sterling Holloway is a veteran character actor who provided the voice of Pooh. He sang occasional lines of the song \"The Rain Rain Rain Came Down Down Down\". - 2026-10-30T23:57:43.837389"
+        },
+        {
+          "name": "miles \"tails\" prower",
+          "text": "miles \"tails\" prower is a person. Miles \"Tails\" Prower is a character in the \"Sonic the Hedgehog\" video game series, voiced by Kate Higgins in 2010. Miles \"Tails\" Prower is a character in the \"Sonic the Hedgehog\" video game series, voiced by Kate Higgins in 2010. - 2026-10-30T23:57:43.791330"
+        },
+        {
+          "name": "2010",
+          "text": "2010 is a time period. 2010 is the year Kate Higgins voiced Miles \"Tails\" Prower in the \"Sonic the Hedgehog\" video game series. - 2026-10-30T23:57:43.791330 2010 is the year in which Wolf Alice was initially formed as a two-person band."
+        },
+        {
+          "name": "# The Wonderful Thing About Tiggers\n\"The Wonderful Thing Abo (passage 1)",
+          "text": "# The Wonderful Thing About Tiggers\n\"The Wonderful Thing Abo\n\n# The Wonderful Thing About Tiggers\n\"The Wonderful Thing About Tiggers\" is the theme song and personal anthem of Tigger, a fictional tiger from the children's book series Winnie-the-Pooh.  Although Tigger's birthday is believed to be in October 1928, the year that \"The House at Pooh Corner\" was first published, on Tigger-related merchandise, Disney often indicates Tigger's birth year as 1968, a reference to the first year that Tigger appeared in a Disney production, \"Winnie the Pooh and the Blustery Day\".  That was also the same instance when Tigger first sang this song.  The song is repeated in Disney's 1974 release \"Winnie the Pooh and Tigger Too! \", The Many Adventures of Winnie the Pooh ride and then again in the 1977 release \"The Many Adventures of Winnie the Pooh\".  \"The Wonderful Thing About Tiggers\" opens up the 2000 release of \"The Tigger Movie\".  In 1974, Paul Winchell earned a Grammy for his rendition of the song."
+        },
+        {
+          "name": "sonic the hedgehog",
+          "text": "sonic the hedgehog is a work. \"Sonic the Hedgehog\" is a video game series in which Kate Higgins voiced Miles \"Tails\" Prower in 2010. - 2026-10-30T23:57:43.791330 Sonic the Hedgehog is a work in which the character Dr. Robotnik appears, voiced by Jim Cummings. Sonic the Hedgehog is a work in which the character Dr. Robotnik appears, voiced by Jim Cummings. - 2026-10-30T23:57:43.827623"
+        },
+        {
+          "name": "dr. robotnik",
+          "text": "dr. robotnik is a concept. Dr. Robotnik is a character from Sonic the Hedgehog voiced by Jim Cummings, and one of the roles he is known for. Dr. Robotnik is a character from Sonic the Hedgehog voiced by Jim Cummings, and one of the roles he is known for. - 2026-10-30T23:57:43.827623"
+        },
+        {
+          "name": "pete",
+          "text": "pete is a concept. Pete is a character voiced by Jim Cummings and is one of the roles he is known for. Pete is a character voiced by Jim Cummings and is one of the roles he is known for. - 2026-10-30T23:57:43.827623"
+        },
+        {
+          "name": "tigger",
+          "text": "tigger is a concept. Tigger is one of the other characters voiced by Jim Cummings. Tigger is one of the other characters voiced by Jim Cummings. - 2026-10-30T23:57:43.827623"
+        },
+        {
+          "name": "antz",
+          "text": "antz is a work. Antz is an animation in which Jim Cummings performed. Antz is an animation in which Jim Cummings performed. - 2026-10-30T23:57:43.827623"
+        },
+        {
+          "name": "winnie the pooh",
+          "text": "winnie the pooh is a concept. Winnie the Pooh is one of the other characters voiced by Jim Cummings. - 2026-10-30T23:57:43.827623 Winnie the Pooh is a character who, in the song \"Little Black Rain Cloud\", comments on the on-screen actions while pretending to be a \"Little Black Rain Cloud\". He hopes that the Honey Bees will not notice him as he approaches their coveted honey."
+        },
+        {
+          "name": "darkwing duck",
+          "text": "darkwing duck is a work. Darkwing Duck is a work whose title character is voiced by Jim Cummings, for which he is known. Darkwing Duck is a work whose title character is voiced by Jim Cummings, for which he is known. - 2026-10-30T23:57:43.827623"
+        },
+        {
+          "name": "shrek",
+          "text": "shrek is a work. Shrek is an animation in which Jim Cummings performed. Shrek is an animation in which Jim Cummings performed. - 2026-10-30T23:57:43.827623"
+        },
+        {
+          "name": "balto",
+          "text": "balto is a work. Balto is an animation in which Jim Cummings performed. Balto is an animation in which Jim Cummings performed. - 2026-10-30T23:57:43.827623"
+        },
+        {
+          "name": "video games",
+          "text": "video games is a concept. Video games are a medium in which Jim Cummings has provided voice-over work, including Icewind Dale, Fallout, Baldur's Gate, Mass Effect 2, and Splatterhouse. Video games are a medium in which Jim Cummings has provided voice-over work, including Icewind Dale, Fallout, Baldur's Gate, Mass Effect 2, and Splatterhouse. - 2026-10-30T23:57:43.827623"
+        },
+        {
+          "name": "the lion king",
+          "text": "the lion king is a work. The Lion King is an animation in which Jim Cummings performed. The Lion King is an animation in which Jim Cummings performed. - 2026-10-30T23:57:43.827623"
+        },
+        {
+          "name": "tasmanian devil",
+          "text": "tasmanian devil is a concept. The Tasmanian Devil is one of the other characters voiced by Jim Cummings. The Tasmanian Devil is one of the other characters voiced by Jim Cummings. - 2026-10-30T23:57:43.827623"
+        }
+      ],
+      "trace": [
+        {
+          "kind": "llm_call",
+          "model": "claude-sonnet-5-5",
+          "ingestion": false,
+          "cached": false,
+          "seconds": 1.76
+        },
+        {
+          "kind": "rerank",
+          "stage": "search",
+          "query": "This singer of A Rather Blustery Day also voiced what hedgehog?",
+          "top_n": 10,
+          "score_threshold": 0.05,
+          "candidates": [
+            {
+              "name": "jim cummings",
+              "type": "entity_match",
+              "score": 0.998036,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba",
+                "adf07ea6-16e8-4092-924a-c07749f8cf18"
+              ]
+            },
+            {
+              "name": "a rather blustery day",
+              "type": "entity_match",
+              "score": 0.99277,
+              "notes": [
+                "adf07ea6-16e8-4092-924a-c07749f8cf18"
+              ]
+            },
+            {
+              "name": "# A Rather Blustery Day\n\"A Rather Blustery Day\" is a whimsic (passage 1)",
+              "type": "passage",
+              "score": 0.991776,
+              "notes": [
+                "adf07ea6-16e8-4092-924a-c07749f8cf18"
+              ]
+            },
+            {
+              "name": "pooh",
+              "type": "vector_match",
+              "score": 0.979463,
+              "notes": [
+                "fac416f1-c8ae-45aa-8f10-779df17dc461",
+                "0dc5f451-9180-46ea-8498-212998ace7d1"
+              ]
+            },
+            {
+              "name": "# Jim Cummings\nJames Jonah Cummings (born November 3, 1952)  (passage 1)",
+              "type": "passage",
+              "score": 0.930524,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "sterling holloway",
+              "type": "vector_match",
+              "score": 0.418601,
+              "notes": [
+                "0dc5f451-9180-46ea-8498-212998ace7d1"
+              ]
+            },
+            {
+              "name": "miles \"tails\" prower",
+              "type": "vector_match",
+              "score": 0.372672,
+              "notes": [
+                "6ff4f7f2-29cf-458a-8027-e84ab2542faa"
+              ]
+            },
+            {
+              "name": "2010",
+              "type": "vector_match",
+              "score": 0.341432,
+              "notes": [
+                "6ff4f7f2-29cf-458a-8027-e84ab2542faa",
+                "9687768b-10db-4dc8-8a68-292470dde997"
+              ]
+            },
+            {
+              "name": "# The Wonderful Thing About Tiggers\n\"The Wonderful Thing Abo (passage 1)",
+              "type": "passage",
+              "score": 0.316462,
+              "notes": [
+                "e5e18da4-c2b3-463c-b285-90dfe08515fa"
+              ]
+            },
+            {
+              "name": "sonic the hedgehog",
+              "type": "entity_match",
+              "score": 0.296575,
+              "notes": [
+                "6ff4f7f2-29cf-458a-8027-e84ab2542faa",
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "kate higgins",
+              "type": "entity_match",
+              "score": 0.231322,
+              "notes": [
+                "6ff4f7f2-29cf-458a-8027-e84ab2542faa"
+              ]
+            },
+            {
+              "name": "winnie the pooh and the blustery day",
+              "type": "entity_match",
+              "score": 0.208269,
+              "notes": [
+                "fac416f1-c8ae-45aa-8f10-779df17dc461",
+                "d3257d40-b9fb-462e-91b5-831ccd83d848"
+              ]
+            },
+            {
+              "name": "# Kate Higgins\nCatherine Davis \"Kate\" Higgins (born August 1 (passage 1)",
+              "type": "passage",
+              "score": 0.146568,
+              "notes": [
+                "6ff4f7f2-29cf-458a-8027-e84ab2542faa"
+              ]
+            },
+            {
+              "name": "stinky",
+              "type": "vector_match",
+              "score": 0.14104,
+              "notes": [
+                "6ff4f7f2-29cf-458a-8027-e84ab2542faa"
+              ]
+            },
+            {
+              "name": "dr. robotnik",
+              "type": "vector_match",
+              "score": 0.132865,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "walt disney",
+              "type": "vector_match",
+              "score": 0.10598,
+              "notes": [
+                "d3257d40-b9fb-462e-91b5-831ccd83d848",
+                "0dc5f451-9180-46ea-8498-212998ace7d1"
+              ]
+            },
+            {
+              "name": "hip hip pooh-ray!",
+              "type": "vector_match",
+              "score": 0.102293,
+              "notes": [
+                "fac416f1-c8ae-45aa-8f10-779df17dc461"
+              ]
+            },
+            {
+              "name": "tigger",
+              "type": "vector_match",
+              "score": 0.085404,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "# Winnie the Pooh and the Blustery Day\nWinnie the Pooh and t (passage 1)",
+              "type": "passage",
+              "score": 0.062484,
+              "notes": [
+                "a6cf8277-fa2a-4645-a522-7a5a908941d6"
+              ]
+            },
+            {
+              "name": "# The House That Jack Built (1967 film)\nThe House That Jack  (passage 1)",
+              "type": "passage",
+              "score": 0.052237,
+              "notes": [
+                "08c5f249-da6a-4b0b-b23b-340ef32f925b"
+              ]
+            },
+            {
+              "name": "winnie-the-pooh featurettes",
+              "type": "vector_match",
+              "score": 0.047443,
+              "notes": [
+                "fac416f1-c8ae-45aa-8f10-779df17dc461"
+              ]
+            },
+            {
+              "name": "pete",
+              "type": "vector_match",
+              "score": 0.046212,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "winnie the pooh",
+              "type": "vector_match",
+              "score": 0.040334,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba",
+                "5d2a030b-6e29-4ffb-914f-ac5f025af7ed"
+              ]
+            },
+            {
+              "name": "cast",
+              "type": "vector_match",
+              "score": 0.039982,
+              "notes": [
+                "fac416f1-c8ae-45aa-8f10-779df17dc461"
+              ]
+            },
+            {
+              "name": "1968",
+              "type": "vector_match",
+              "score": 0.037042,
+              "notes": [
+                "fac416f1-c8ae-45aa-8f10-779df17dc461",
+                "d3257d40-b9fb-462e-91b5-831ccd83d848"
+              ]
+            },
+            {
+              "name": "robert & richard sherman",
+              "type": "vector_match",
+              "score": 0.015694,
+              "notes": [
+                "adf07ea6-16e8-4092-924a-c07749f8cf18"
+              ]
+            },
+            {
+              "name": "sakura haruno",
+              "type": "vector_match",
+              "score": 0.005989,
+              "notes": [
+                "6ff4f7f2-29cf-458a-8027-e84ab2542faa"
+              ]
+            },
+            {
+              "name": "tasmanian devil",
+              "type": "vector_match",
+              "score": 0.003891,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "# Trainmaster Command Control (passage 2)",
+              "type": "passage",
+              "score": 3e-06,
+              "notes": [
+                "68e0a89d-87cc-459c-b681-6b29541b0e78"
+              ]
+            },
+            {
+              "name": "# 2009 Singapore Grand Prix\nThe 2009 Singapore Grand Prix (f (passage 1)",
+              "type": "passage",
+              "score": 3e-06,
+              "notes": [
+                "333b772d-02b3-4ec2-95ae-a28f00a2d9d9"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "rerank",
+          "stage": "expansion",
+          "query": "This singer of A Rather Blustery Day also voiced what hedgehog?",
+          "top_n": 10,
+          "score_threshold": null,
+          "candidates": [
+            {
+              "name": "jim cummings",
+              "type": "graph_expansion",
+              "score": 0.997813,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba",
+                "27210544-4526-41cf-a4a7-8389ed91b9ba",
+                "27210544-4526-41cf-a4a7-8389ed91b9ba",
+                "27210544-4526-41cf-a4a7-8389ed91b9ba",
+                "27210544-4526-41cf-a4a7-8389ed91b9ba",
+                "27210544-4526-41cf-a4a7-8389ed91b9ba",
+                "27210544-4526-41cf-a4a7-8389ed91b9ba",
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "llm_call",
+          "model": "claude-sonnet-5-5",
+          "ingestion": false,
+          "cached": false,
+          "seconds": 11.49
+        },
+        {
+          "kind": "step",
+          "iteration": 1,
+          "query": "This singer of A Rather Blustery Day also voiced what hedgehog?",
+          "docs": [
+            "jim cummings",
+            "a rather blustery day",
+            "# A Rather Blustery Day\n\"A Rather Blustery Day\" is a whimsic (passage 1)",
+            "pooh",
+            "# Jim Cummings\nJames Jonah Cummings (born November 3, 1952)  (passage 1)",
+            "sterling holloway",
+            "miles \"tails\" prower",
+            "2010",
+            "# The Wonderful Thing About Tiggers\n\"The Wonderful Thing Abo (passage 1)",
+            "sonic the hedgehog",
+            "jim cummings"
+          ],
+          "llm_seconds": 11.84,
+          "can_answer": false,
+          "answer": null,
+          "next_query": "Jim Cummings voice role hedgehog character",
+          "finding": "Singer = Jim Cummings (sang as Pooh). His known roles in the documents are Darkwing Duck, Dr. Robotnik, Pete, Winnie the Pooh, Tigger and the Tasmanian Devil. None of them is explicitly a hedgehog."
+        },
+        {
+          "kind": "llm_call",
+          "model": "claude-sonnet-5-5",
+          "ingestion": false,
+          "cached": false,
+          "seconds": 3.01
+        },
+        {
+          "kind": "rerank",
+          "stage": "search",
+          "query": "Jim Cummings voice role hedgehog character",
+          "top_n": 10,
+          "score_threshold": 0.05,
+          "candidates": [
+            {
+              "name": "# Jim Cummings\nJames Jonah Cummings (born November 3, 1952)  (passage 1)",
+              "type": "passage",
+              "score": 0.996292,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "sonic the hedgehog",
+              "type": "entity_match",
+              "score": 0.985402,
+              "notes": [
+                "6ff4f7f2-29cf-458a-8027-e84ab2542faa",
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "dr. robotnik",
+              "type": "entity_match",
+              "score": 0.983971,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "pete",
+              "type": "entity_match",
+              "score": 0.977411,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "jim cummings",
+              "type": "entity_match",
+              "score": 0.939815,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba",
+                "adf07ea6-16e8-4092-924a-c07749f8cf18"
+              ]
+            },
+            {
+              "name": "tigger",
+              "type": "entity_match",
+              "score": 0.906725,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "antz",
+              "type": "entity_match",
+              "score": 0.873739,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "winnie the pooh",
+              "type": "entity_match",
+              "score": 0.501713,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba",
+                "5d2a030b-6e29-4ffb-914f-ac5f025af7ed"
+              ]
+            },
+            {
+              "name": "pooh",
+              "type": "entity_match",
+              "score": 0.470467,
+              "notes": [
+                "fac416f1-c8ae-45aa-8f10-779df17dc461",
+                "0dc5f451-9180-46ea-8498-212998ace7d1"
+              ]
+            },
+            {
+              "name": "darkwing duck",
+              "type": "entity_match",
+              "score": 0.330217,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "shrek",
+              "type": "entity_match",
+              "score": 0.304988,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "tasmanian devil",
+              "type": "entity_match",
+              "score": 0.220995,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "balto",
+              "type": "entity_match",
+              "score": 0.133098,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "the princess and the frog",
+              "type": "entity_match",
+              "score": 0.109006,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "# A Rather Blustery Day\n\"A Rather Blustery Day\" is a whimsic (passage 1)",
+              "type": "passage",
+              "score": 0.089999,
+              "notes": [
+                "adf07ea6-16e8-4092-924a-c07749f8cf18"
+              ]
+            },
+            {
+              "name": "miles \"tails\" prower",
+              "type": "entity_match",
+              "score": 0.08988,
+              "notes": [
+                "6ff4f7f2-29cf-458a-8027-e84ab2542faa"
+              ]
+            },
+            {
+              "name": "the road to el dorado",
+              "type": "entity_match",
+              "score": 0.056869,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "the lion king",
+              "type": "entity_match",
+              "score": 0.053699,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "kate higgins",
+              "type": "entity_match",
+              "score": 0.052508,
+              "notes": [
+                "6ff4f7f2-29cf-458a-8027-e84ab2542faa"
+              ]
+            },
+            {
+              "name": "splatterhouse",
+              "type": "entity_match",
+              "score": 0.047122,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "# Kate Higgins\nCatherine Davis \"Kate\" Higgins (born August 1 (passage 1)",
+              "type": "passage",
+              "score": 0.044316,
+              "notes": [
+                "6ff4f7f2-29cf-458a-8027-e84ab2542faa"
+              ]
+            },
+            {
+              "name": "aladdin",
+              "type": "entity_match",
+              "score": 0.039481,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "fallout",
+              "type": "entity_match",
+              "score": 0.02445,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "video games",
+              "type": "entity_match",
+              "score": 0.017595,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "sterling holloway",
+              "type": "entity_match",
+              "score": 0.014963,
+              "notes": [
+                "0dc5f451-9180-46ea-8498-212998ace7d1"
+              ]
+            },
+            {
+              "name": "dreamworks",
+              "type": "entity_match",
+              "score": 0.013945,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "2010",
+              "type": "entity_match",
+              "score": 0.013046,
+              "notes": [
+                "6ff4f7f2-29cf-458a-8027-e84ab2542faa",
+                "9687768b-10db-4dc8-8a68-292470dde997"
+              ]
+            },
+            {
+              "name": "disney",
+              "type": "entity_match",
+              "score": 0.009807,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "baldur's gate",
+              "type": "entity_match",
+              "score": 0.004977,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "mass effect 2",
+              "type": "entity_match",
+              "score": 0.003559,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "icewind dale",
+              "type": "entity_match",
+              "score": 0.002599,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "rerank",
+          "stage": "expansion",
+          "query": "Jim Cummings voice role hedgehog character",
+          "top_n": 10,
+          "score_threshold": null,
+          "candidates": [
+            {
+              "name": "sonic the hedgehog",
+              "type": "graph_expansion",
+              "score": 0.997073,
+              "notes": []
+            },
+            {
+              "name": "# Jim Cummings\nJames Jonah Cummings (born November 3, 1952)  (passage 1)",
+              "type": "graph_expansion",
+              "score": 0.991665,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba",
+                "27210544-4526-41cf-a4a7-8389ed91b9ba",
+                "27210544-4526-41cf-a4a7-8389ed91b9ba",
+                "27210544-4526-41cf-a4a7-8389ed91b9ba",
+                "27210544-4526-41cf-a4a7-8389ed91b9ba",
+                "27210544-4526-41cf-a4a7-8389ed91b9ba",
+                "27210544-4526-41cf-a4a7-8389ed91b9ba",
+                "27210544-4526-41cf-a4a7-8389ed91b9ba",
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "llm_call",
+          "model": "claude-sonnet-5-5",
+          "ingestion": false,
+          "cached": false,
+          "seconds": 14.77
+        },
+        {
+          "kind": "step",
+          "iteration": 2,
+          "query": "Jim Cummings voice role hedgehog character",
+          "docs": [
+            "# Jim Cummings\nJames Jonah Cummings (born November 3, 1952)  (passage 1)",
+            "sonic the hedgehog",
+            "dr. robotnik",
+            "pete",
+            "jim cummings",
+            "tigger",
+            "antz",
+            "winnie the pooh",
+            "pooh",
+            "darkwing duck",
+            "sonic the hedgehog",
+            "# Jim Cummings\nJames Jonah Cummings (born November 3, 1952)  (passage 1)"
+          ],
+          "llm_seconds": 16.08,
+          "can_answer": false,
+          "answer": null,
+          "next_query": "Jim Cummings filmography voiced hedgehog character animated series",
+          "finding": "Jim Cummings is confirmed as the singer of 'A Rather Blustery Day' (as Pooh). The documents list no hedgehog role for him. Dr. Robotnik is not a hedgehog, and Sonic the Hedgehog's cast info only mentions Kate Higgins as Tails."
+        },
+        {
+          "kind": "llm_call",
+          "model": "claude-sonnet-5-5",
+          "ingestion": false,
+          "cached": false,
+          "seconds": 2.82
+        },
+        {
+          "kind": "rerank",
+          "stage": "search",
+          "query": "Jim Cummings filmography voiced hedgehog character animated series",
+          "top_n": 10,
+          "score_threshold": 0.05,
+          "candidates": [
+            {
+              "name": "# Jim Cummings\nJames Jonah Cummings (born November 3, 1952)  (passage 1)",
+              "type": "passage",
+              "score": 0.996394,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "dr. robotnik",
+              "type": "entity_match",
+              "score": 0.970968,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "sonic the hedgehog",
+              "type": "entity_match",
+              "score": 0.961515,
+              "notes": [
+                "6ff4f7f2-29cf-458a-8027-e84ab2542faa",
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "antz",
+              "type": "entity_match",
+              "score": 0.950682,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "pete",
+              "type": "entity_match",
+              "score": 0.940848,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "jim cummings",
+              "type": "entity_match",
+              "score": 0.906029,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba",
+                "adf07ea6-16e8-4092-924a-c07749f8cf18"
+              ]
+            },
+            {
+              "name": "shrek",
+              "type": "entity_match",
+              "score": 0.781909,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "darkwing duck",
+              "type": "entity_match",
+              "score": 0.699929,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "balto",
+              "type": "entity_match",
+              "score": 0.630774,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "tigger",
+              "type": "entity_match",
+              "score": 0.376649,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "winnie the pooh",
+              "type": "entity_match",
+              "score": 0.351907,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba",
+                "5d2a030b-6e29-4ffb-914f-ac5f025af7ed"
+              ]
+            },
+            {
+              "name": "pooh",
+              "type": "entity_match",
+              "score": 0.268727,
+              "notes": [
+                "fac416f1-c8ae-45aa-8f10-779df17dc461",
+                "0dc5f451-9180-46ea-8498-212998ace7d1"
+              ]
+            },
+            {
+              "name": "the princess and the frog",
+              "type": "entity_match",
+              "score": 0.238581,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "miles \"tails\" prower",
+              "type": "vector_match",
+              "score": 0.10025,
+              "notes": [
+                "6ff4f7f2-29cf-458a-8027-e84ab2542faa"
+              ]
+            },
+            {
+              "name": "the lion king",
+              "type": "entity_match",
+              "score": 0.097345,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "aladdin",
+              "type": "entity_match",
+              "score": 0.092151,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "the road to el dorado",
+              "type": "entity_match",
+              "score": 0.074663,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "dreamworks",
+              "type": "entity_match",
+              "score": 0.074474,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "kate higgins",
+              "type": "vector_match",
+              "score": 0.034529,
+              "notes": [
+                "6ff4f7f2-29cf-458a-8027-e84ab2542faa"
+              ]
+            },
+            {
+              "name": "# A Rather Blustery Day\n\"A Rather Blustery Day\" is a whimsic (passage 1)",
+              "type": "passage",
+              "score": 0.03055,
+              "notes": [
+                "adf07ea6-16e8-4092-924a-c07749f8cf18"
+              ]
+            },
+            {
+              "name": "disney",
+              "type": "entity_match",
+              "score": 0.027983,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "2010",
+              "type": "vector_match",
+              "score": 0.027323,
+              "notes": [
+                "6ff4f7f2-29cf-458a-8027-e84ab2542faa",
+                "9687768b-10db-4dc8-8a68-292470dde997"
+              ]
+            },
+            {
+              "name": "tasmanian devil",
+              "type": "entity_match",
+              "score": 0.020988,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "fallout",
+              "type": "entity_match",
+              "score": 0.007326,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "splatterhouse",
+              "type": "entity_match",
+              "score": 0.004511,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "mass effect 2",
+              "type": "entity_match",
+              "score": 0.004189,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "sterling holloway",
+              "type": "vector_match",
+              "score": 0.003001,
+              "notes": [
+                "0dc5f451-9180-46ea-8498-212998ace7d1"
+              ]
+            },
+            {
+              "name": "baldur's gate",
+              "type": "entity_match",
+              "score": 0.002788,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "icewind dale",
+              "type": "entity_match",
+              "score": 0.00178,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "video games",
+              "type": "entity_match",
+              "score": 0.001698,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "rerank",
+          "stage": "expansion",
+          "query": "Jim Cummings filmography voiced hedgehog character animated series",
+          "top_n": 10,
+          "score_threshold": null,
+          "candidates": [
+            {
+              "name": "sonic the hedgehog",
+              "type": "graph_expansion",
+              "score": 0.997296,
+              "notes": []
+            },
+            {
+              "name": "# Jim Cummings\nJames Jonah Cummings (born November 3, 1952)  (passage 1)",
+              "type": "graph_expansion",
+              "score": 0.990239,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba",
+                "27210544-4526-41cf-a4a7-8389ed91b9ba",
+                "27210544-4526-41cf-a4a7-8389ed91b9ba",
+                "27210544-4526-41cf-a4a7-8389ed91b9ba",
+                "27210544-4526-41cf-a4a7-8389ed91b9ba",
+                "27210544-4526-41cf-a4a7-8389ed91b9ba",
+                "27210544-4526-41cf-a4a7-8389ed91b9ba",
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "llm_call",
+          "model": "claude-sonnet-5-5",
+          "ingestion": false,
+          "cached": false,
+          "seconds": 15.2
+        },
+        {
+          "kind": "step",
+          "iteration": 3,
+          "query": "Jim Cummings filmography voiced hedgehog character animated series",
+          "docs": [
+            "# Jim Cummings\nJames Jonah Cummings (born November 3, 1952)  (passage 1)",
+            "dr. robotnik",
+            "sonic the hedgehog",
+            "antz",
+            "pete",
+            "jim cummings",
+            "shrek",
+            "darkwing duck",
+            "balto",
+            "tigger",
+            "sonic the hedgehog",
+            "# Jim Cummings\nJames Jonah Cummings (born November 3, 1952)  (passage 1)"
+          ],
+          "llm_seconds": 16.69,
+          "can_answer": false,
+          "answer": null,
+          "next_query": "Sonic the Hedgehog (SatAM) voice cast Jim Cummings Robotnik Uncle Chuck Sir Charles hedgehog",
+          "finding": "Confirmed again that Jim Cummings sang 'A Rather Blustery Day' as Pooh. No hedgehog role appears in the retrieved documents. The only Sonic link is Dr. Robotnik, who is not a hedgehog. The next step is to check the cast lists of the Sonic animated series, such as Sonic the Hedgehog (SatAM) and Uncle Chuck / Sir Charles."
+        },
+        {
+          "kind": "llm_call",
+          "model": "claude-sonnet-5-5",
+          "ingestion": false,
+          "cached": false,
+          "seconds": 6.42
+        },
+        {
+          "kind": "rerank",
+          "stage": "search",
+          "query": "Sonic the Hedgehog (SatAM) voice cast Jim Cummings Robotnik Uncle Chuck Sir Charles hedgehog",
+          "top_n": 10,
+          "score_threshold": 0.05,
+          "candidates": [
+            {
+              "name": "# Jim Cummings\nJames Jonah Cummings (born November 3, 1952)  (passage 1)",
+              "type": "passage",
+              "score": 0.997808,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "sonic the hedgehog",
+              "type": "entity_match",
+              "score": 0.99414,
+              "notes": [
+                "6ff4f7f2-29cf-458a-8027-e84ab2542faa",
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "dr. robotnik",
+              "type": "entity_match",
+              "score": 0.991638,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "jim cummings",
+              "type": "entity_match",
+              "score": 0.954408,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba",
+                "adf07ea6-16e8-4092-924a-c07749f8cf18"
+              ]
+            },
+            {
+              "name": "video games",
+              "type": "vector_match",
+              "score": 0.503967,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "winnie the pooh",
+              "type": "vector_match",
+              "score": 0.491337,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba",
+                "5d2a030b-6e29-4ffb-914f-ac5f025af7ed"
+              ]
+            },
+            {
+              "name": "antz",
+              "type": "vector_match",
+              "score": 0.394043,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "miles \"tails\" prower",
+              "type": "entity_match",
+              "score": 0.352966,
+              "notes": [
+                "6ff4f7f2-29cf-458a-8027-e84ab2542faa"
+              ]
+            },
+            {
+              "name": "shrek",
+              "type": "vector_match",
+              "score": 0.205047,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "the lion king",
+              "type": "vector_match",
+              "score": 0.204271,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "pete",
+              "type": "vector_match",
+              "score": 0.197152,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "tigger",
+              "type": "vector_match",
+              "score": 0.186386,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "tasmanian devil",
+              "type": "vector_match",
+              "score": 0.166867,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "the princess and the frog",
+              "type": "vector_match",
+              "score": 0.131855,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "balto",
+              "type": "vector_match",
+              "score": 0.131573,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "darkwing duck",
+              "type": "vector_match",
+              "score": 0.106678,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "the road to el dorado",
+              "type": "vector_match",
+              "score": 0.100027,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "2010",
+              "type": "entity_match",
+              "score": 0.061987,
+              "notes": [
+                "6ff4f7f2-29cf-458a-8027-e84ab2542faa",
+                "9687768b-10db-4dc8-8a68-292470dde997"
+              ]
+            },
+            {
+              "name": "fallout",
+              "type": "vector_match",
+              "score": 0.049939,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "kate higgins",
+              "type": "entity_match",
+              "score": 0.036208,
+              "notes": [
+                "6ff4f7f2-29cf-458a-8027-e84ab2542faa"
+              ]
+            },
+            {
+              "name": "# Kate Higgins\nCatherine Davis \"Kate\" Higgins (born August 1 (passage 1)",
+              "type": "passage",
+              "score": 0.035936,
+              "notes": [
+                "6ff4f7f2-29cf-458a-8027-e84ab2542faa"
+              ]
+            },
+            {
+              "name": "splatterhouse",
+              "type": "vector_match",
+              "score": 0.034458,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "pooh",
+              "type": "vector_match",
+              "score": 0.032281,
+              "notes": [
+                "fac416f1-c8ae-45aa-8f10-779df17dc461",
+                "0dc5f451-9180-46ea-8498-212998ace7d1"
+              ]
+            },
+            {
+              "name": "mass effect 2",
+              "type": "vector_match",
+              "score": 0.00537,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "sterling holloway",
+              "type": "vector_match",
+              "score": 0.003608,
+              "notes": [
+                "0dc5f451-9180-46ea-8498-212998ace7d1"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "rerank",
+          "stage": "expansion",
+          "query": "Sonic the Hedgehog (SatAM) voice cast Jim Cummings Robotnik Uncle Chuck Sir Charles hedgehog",
+          "top_n": 10,
+          "score_threshold": null,
+          "candidates": [
+            {
+              "name": "sonic the hedgehog",
+              "type": "graph_expansion",
+              "score": 0.99489,
+              "notes": []
+            },
+            {
+              "name": "# Jim Cummings\nJames Jonah Cummings (born November 3, 1952)  (passage 1)",
+              "type": "graph_expansion",
+              "score": 0.981665,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba",
+                "27210544-4526-41cf-a4a7-8389ed91b9ba",
+                "27210544-4526-41cf-a4a7-8389ed91b9ba",
+                "27210544-4526-41cf-a4a7-8389ed91b9ba",
+                "27210544-4526-41cf-a4a7-8389ed91b9ba",
+                "27210544-4526-41cf-a4a7-8389ed91b9ba",
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "llm_call",
+          "model": "claude-sonnet-5-5",
+          "ingestion": false,
+          "cached": false,
+          "seconds": 14.64
+        },
+        {
+          "kind": "step",
+          "iteration": 4,
+          "query": "Sonic the Hedgehog (SatAM) voice cast Jim Cummings Robotnik Uncle Chuck Sir Charles hedgehog",
+          "docs": [
+            "# Jim Cummings\nJames Jonah Cummings (born November 3, 1952)  (passage 1)",
+            "sonic the hedgehog",
+            "dr. robotnik",
+            "jim cummings",
+            "video games",
+            "winnie the pooh",
+            "antz",
+            "miles \"tails\" prower",
+            "shrek",
+            "the lion king",
+            "sonic the hedgehog",
+            "# Jim Cummings\nJames Jonah Cummings (born November 3, 1952)  (passage 1)"
+          ],
+          "llm_seconds": 17.37,
+          "can_answer": false,
+          "answer": null,
+          "next_query": "Sonic the Hedgehog Archie cartoon cast list Jaleel White Jim Cummings voices Scratch Grounder Dr. Robotnik Sonic Underground characters hedgehog",
+          "finding": "Confirmed again: Jim Cummings sang 'A Rather Blustery Day' as Pooh. The only Sonic link is Dr. Robotnik, who is not a hedgehog. Kate Higgins voiced Tails in 2010. These documents contain no hedgehog role for Cummings, so a cast list is needed."
+        },
+        {
+          "kind": "llm_call",
+          "model": "claude-sonnet-5-5",
+          "ingestion": false,
+          "cached": false,
+          "seconds": 3.28
+        },
+        {
+          "kind": "rerank",
+          "stage": "search",
+          "query": "Sonic the Hedgehog Archie cartoon cast list Jaleel White Jim Cummings voices Scratch Grounder Dr. Robotnik Sonic Underground characters hedgehog",
+          "top_n": 10,
+          "score_threshold": 0.05,
+          "candidates": [
+            {
+              "name": "# Jim Cummings\nJames Jonah Cummings (born November 3, 1952)  (passage 1)",
+              "type": "passage",
+              "score": 0.995857,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "jim cummings",
+              "type": "entity_match",
+              "score": 0.995228,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba",
+                "adf07ea6-16e8-4092-924a-c07749f8cf18"
+              ]
+            },
+            {
+              "name": "dr. robotnik",
+              "type": "entity_match",
+              "score": 0.99021,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "sonic the hedgehog",
+              "type": "entity_match",
+              "score": 0.89201,
+              "notes": [
+                "6ff4f7f2-29cf-458a-8027-e84ab2542faa",
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "miles \"tails\" prower",
+              "type": "entity_match",
+              "score": 0.558117,
+              "notes": [
+                "6ff4f7f2-29cf-458a-8027-e84ab2542faa"
+              ]
+            },
+            {
+              "name": "tigger",
+              "type": "vector_match",
+              "score": 0.275965,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "pete",
+              "type": "vector_match",
+              "score": 0.275128,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "tasmanian devil",
+              "type": "vector_match",
+              "score": 0.232906,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "2010",
+              "type": "entity_match",
+              "score": 0.157908,
+              "notes": [
+                "6ff4f7f2-29cf-458a-8027-e84ab2542faa",
+                "9687768b-10db-4dc8-8a68-292470dde997"
+              ]
+            },
+            {
+              "name": "winnie the pooh",
+              "type": "vector_match",
+              "score": 0.140498,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba",
+                "5d2a030b-6e29-4ffb-914f-ac5f025af7ed"
+              ]
+            },
+            {
+              "name": "antz",
+              "type": "vector_match",
+              "score": 0.104432,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "shrek",
+              "type": "vector_match",
+              "score": 0.085426,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            },
+            {
+              "name": "# Kate Higgins\nCatherine Davis \"Kate\" Higgins (born August 1 (passage 1)",
+              "type": "passage",
+              "score": 0.061123,
+              "notes": [
+                "6ff4f7f2-29cf-458a-8027-e84ab2542faa"
+              ]
+            },
+            {
+              "name": "darkwing duck",
+              "type": "vector_match",
+              "score": 0.045902,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "rerank",
+          "stage": "expansion",
+          "query": "Sonic the Hedgehog Archie cartoon cast list Jaleel White Jim Cummings voices Scratch Grounder Dr. Robotnik Sonic Underground characters hedgehog",
+          "top_n": 10,
+          "score_threshold": null,
+          "candidates": [
+            {
+              "name": "dr. robotnik",
+              "type": "graph_expansion",
+              "score": 0.9887,
+              "notes": []
+            },
+            {
+              "name": "# Jim Cummings\nJames Jonah Cummings (born November 3, 1952)  (passage 1)",
+              "type": "graph_expansion",
+              "score": 0.96946,
+              "notes": [
+                "27210544-4526-41cf-a4a7-8389ed91b9ba",
+                "27210544-4526-41cf-a4a7-8389ed91b9ba",
+                "27210544-4526-41cf-a4a7-8389ed91b9ba",
+                "27210544-4526-41cf-a4a7-8389ed91b9ba",
+                "27210544-4526-41cf-a4a7-8389ed91b9ba",
+                "27210544-4526-41cf-a4a7-8389ed91b9ba",
+                "27210544-4526-41cf-a4a7-8389ed91b9ba",
+                "27210544-4526-41cf-a4a7-8389ed91b9ba",
+                "27210544-4526-41cf-a4a7-8389ed91b9ba"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "llm_call",
+          "model": "claude-sonnet-5-5",
+          "ingestion": false,
+          "cached": false,
+          "seconds": 12.68
+        },
+        {
+          "kind": "step",
+          "iteration": 5,
+          "query": "Sonic the Hedgehog Archie cartoon cast list Jaleel White Jim Cummings voices Scratch Grounder Dr. Robotnik Sonic Underground characters hedgehog",
+          "docs": [
+            "# Jim Cummings\nJames Jonah Cummings (born November 3, 1952)  (passage 1)",
+            "jim cummings",
+            "dr. robotnik",
+            "sonic the hedgehog",
+            "miles \"tails\" prower",
+            "tigger",
+            "pete",
+            "tasmanian devil",
+            "2010",
+            "winnie the pooh",
+            "dr. robotnik",
+            "# Jim Cummings\nJames Jonah Cummings (born November 3, 1952)  (passage 1)"
+          ],
+          "llm_seconds": 13.11,
+          "can_answer": true,
+          "answer": "Dr. Robotnik",
+          "next_query": null,
+          "finding": "Jim Cummings sang 'A Rather Blustery Day' as Pooh. His only Sonic the Hedgehog role in the documents is Dr. Robotnik. Kate Higgins voiced Tails, so that role is not his. No true hedgehog role is documented."
+        }
+      ],
+      "answered": true
+    },
+    {
+      "test_id": "5adddccd5542997dc7907069",
+      "question": "Aside from the Apple Remote, what other device can control the program Apple Remote was originally designed to interact with?",
+      "expected_answer": "keyboard function keys",
+      "actual_answer": "keyboard function keys",
+      "exact_match": true,
+      "fuzzy_match": true,
+      "answer_contains_expected": true,
+      "answer_f1": 1.0,
+      "retrieved_note_titles": [
+        "# Apple Remote\nThe Apple Remote is a remote control device r",
+        "Apple Remote and Apple's Infrared Remote Controls",
+        "Front Row: Discontinued Apple Media Center Software",
+        "Apple Remote Desktop: Apple's Remote Control and Monitoring Application",
+        "Siri Remote and its Release with the 4th Generation Apple TV",
+        "# Siri Remote\nThe Siri Remote is a remote control device rel",
+        "# Front Row (software)\nFront Row is a discontinued media cen"
+      ],
+      "retrieval_precision": 0.5,
+      "retrieval_recall": 1.0,
+      "gold_ingested": 1.0,
+      "retrieved_note_ids": [
+        "66547207-f93d-4ca4-8beb-92f64324c295",
+        "7cee8a84-e927-4f87-982f-4b9e731b65ec",
+        "0046925d-d49b-4062-bfd4-c51837c22648",
+        "d5492467-33d4-4a91-9a83-4a2747c1c456"
+      ],
+      "total_time_ms": 135927.11449996568,
+      "error": null,
+      "context": [
+        {
+          "name": "# Apple Remote\nThe Apple Remote is a remote control device r (passage 1)",
+          "text": "# Apple Remote\nThe Apple Remote is a remote control device r\n\n# Apple Remote\nThe Apple Remote is a remote control device released in or after October 2005 by Apple Inc. for use with a number of its products which use infrared capabilities.  The device was originally designed to interact with the Front Row media program on the iSight iMac G5 and is compatible with some later desktop and portable Macintosh computers.  The first three generations of Apple TV used the Apple Remote as their primary control mechanism.  It has now been replaced with the Siri Remote in the fourth generation.  Prior to the Apple Remote, Apple produced several nameless IR remotes for products such as the Macintosh TV, TV tuner expansion boards, and the PowerCD drive."
+        },
+        {
+          "name": "front row",
+          "text": "front row is a work. is controlled by the Apple Remote Front Row is a media program on the iSight iMac G5. The Apple Remote was originally designed to interact with it. - 2026-10-30T23:57:43.915025 Front Row is a discontinued media center software application for Apple's Macintosh computers and Apple TV. It is used for navigating and viewing video, photos, podcasts, and music from a computer, optical disc, or the Internet through a 10-foot user interface. It relies on iTunes and iPhoto and is controlled by an Apple Remote or the keyboard function keys. Its first version was released in October 2005, with two major revisions since. It was removed and discontinued in Mac OS X 10.7. - 2026-10-30T23:57:58.824808"
+        },
+        {
+          "name": "isight imac g5",
+          "text": "isight imac g5 is a thing. The iSight iMac G5 is a product on which the Front Row media program runs and with which the Apple Remote was originally designed to work. The iSight iMac G5 is a product on which the Front Row media program runs and with which the Apple Remote was originally designed to work. - 2026-10-30T23:57:43.915025"
+        },
+        {
+          "name": "apple remote",
+          "text": "apple remote is a thing. The Apple Remote is a remote control device released in or after October 2005 by Apple Inc. It is designed for use with a number of Apple products that use infrared capabilities. It was originally designed to interact with the Front Row media program on the iSight iMac G5 and is compatible with some later desktop and portable Macintosh computers. It served as the primary control mechanism for the first three generations of Apple TV and has been replaced by the Siri Remote in the fourth generation. - 2026-10-30T23:57:43.915025 The Apple Remote is the original remote control of which the Siri Remote is a successor. - 2026-10-30T23:57:43.925697 The Apple Remote is a remote control device that can be used to control Front Row. The Apple Remote is a remote control device that can be used to control Front Row. - 2026-10-30T23:57:58.824808 The Apple Remote is a remote control device released in or after October 2005 by Apple Inc. It is designed for use with a number of Apple products that use infrared capabilities. It was originally designed to interact with the Front Row media program on the iSight iMac G5 and is compatible with some later desktop and portable Macintosh computers. It served as the primary control mechanism for the first three generations of Apple TV and has been replaced by the Siri Remote in the fourth generation. - 2026-10-30T23:57:43.915025 The Apple Remote is the original remote control of which the Siri Remote is a successor. - 2026-10-30T23:57:43.925697 The Apple Remote is a remote control device that can be used to control Front Row."
+        },
+        {
+          "name": "apple tv",
+          "text": "apple tv is a thing. Apple TV is an Apple product whose first three generations used the Apple Remote as their primary control mechanism. In its fourth generation the Apple Remote was replaced by the Siri Remote. - 2026-10-30T23:57:43.915025 Apple TV is an Apple product on which Front Row runs. Apple TV is an Apple product on which Front Row runs. - 2026-10-30T23:57:58.824808"
+        },
+        {
+          "name": "macintosh tv",
+          "text": "macintosh tv is a thing. The Macintosh TV is a product for which Apple produced a nameless IR remote before the Apple Remote. The Macintosh TV is a product for which Apple produced a nameless IR remote before the Apple Remote. - 2026-10-30T23:57:43.915025"
+        },
+        {
+          "name": "# Siri Remote\nThe Siri Remote is a remote control device rel (passage 1)",
+          "text": "# Siri Remote\nThe Siri Remote is a remote control device rel\n\n# Siri Remote\nThe Siri Remote is a remote control device released in tandem with the 4th Generation Apple TV at an Apple Keynote Address by CEO Tim Cook on October 26, 2015 by Apple Inc. The Remote is designed specifically to work with the always-on Siri capable Apple TV.  The device is a successor of the original Apple Remote.  It is also compatible with the Apple TV 4K."
+        },
+        {
+          "name": "powercd drive",
+          "text": "powercd drive is a thing. The PowerCD drive is a product for which Apple produced a nameless IR remote before the Apple Remote. The PowerCD drive is a product for which Apple produced a nameless IR remote before the Apple Remote. - 2026-10-30T23:57:43.915025"
+        },
+        {
+          "name": "siri remote",
+          "text": "siri remote is a thing. The Siri Remote replaced the Apple Remote in the fourth generation of Apple TV. - 2026-10-30T23:57:43.915025 The Siri Remote is a remote control device released in tandem with the 4th Generation Apple TV at an Apple Keynote Address on October 26, 2015 by Apple Inc. It is designed specifically to work with the always-on Siri capable Apple TV. It is the successor of the original Apple Remote and is also compatible with the Apple TV 4K. The Siri Remote is a remote control device released in tandem with the 4th Generation Apple TV at an Apple Keynote Address on October 26, 2015 by Apple Inc. It is designed specifically to work with the always-on Siri capable Apple TV. It is the successor of the original Apple Remote and is also compatible with the Apple TV 4K. - 2026-10-30T23:57:43.925697"
+        },
+        {
+          "name": "# Front Row (software)\nFront Row is a discontinued media cen (passage 1)",
+          "text": "# Front Row (software)\nFront Row is a discontinued media cen\n\n# Front Row (software)\nFront Row is a discontinued media center software application for Apple's Macintosh computers and Apple TV for navigating and viewing video, photos, podcasts, and music from a computer, optical disc, or the Internet through a 10-foot user interface (similar to Windows Media Center and Kodi).  The software relies on iTunes and iPhoto and is controlled by an Apple Remote or the keyboard function keys.  The first version was released October 2005, with two major revisions since.  Front Row was removed and discontinued in Mac OS X 10.7."
+        }
+      ],
+      "trace": [
+        {
+          "kind": "llm_call",
+          "model": "claude-sonnet-5-5",
+          "ingestion": false,
+          "cached": false,
+          "seconds": 2.38
+        },
+        {
+          "kind": "rerank",
+          "stage": "search",
+          "query": "Aside from the Apple Remote, what other device can control the program Apple Remote was originally designed to interact with?",
+          "top_n": 10,
+          "score_threshold": 0.05,
+          "candidates": [
+            {
+              "name": "# Apple Remote\nThe Apple Remote is a remote control device r (passage 1)",
+              "type": "passage",
+              "score": 0.999514,
+              "notes": [
+                "66547207-f93d-4ca4-8beb-92f64324c295"
+              ]
+            },
+            {
+              "name": "front row",
+              "type": "vector_match",
+              "score": 0.999387,
+              "notes": [
+                "66547207-f93d-4ca4-8beb-92f64324c295",
+                "7cee8a84-e927-4f87-982f-4b9e731b65ec"
+              ]
+            },
+            {
+              "name": "isight imac g5",
+              "type": "vector_match",
+              "score": 0.998579,
+              "notes": [
+                "66547207-f93d-4ca4-8beb-92f64324c295"
+              ]
+            },
+            {
+              "name": "apple remote",
+              "type": "entity_match",
+              "score": 0.998019,
+              "notes": [
+                "66547207-f93d-4ca4-8beb-92f64324c295",
+                "d5492467-33d4-4a91-9a83-4a2747c1c456"
+              ]
+            },
+            {
+              "name": "apple tv",
+              "type": "vector_match",
+              "score": 0.997325,
+              "notes": [
+                "66547207-f93d-4ca4-8beb-92f64324c295",
+                "7cee8a84-e927-4f87-982f-4b9e731b65ec"
+              ]
+            },
+            {
+              "name": "macintosh tv",
+              "type": "vector_match",
+              "score": 0.99569,
+              "notes": [
+                "66547207-f93d-4ca4-8beb-92f64324c295"
+              ]
+            },
+            {
+              "name": "# Siri Remote\nThe Siri Remote is a remote control device rel (passage 1)",
+              "type": "passage",
+              "score": 0.990208,
+              "notes": [
+                "d5492467-33d4-4a91-9a83-4a2747c1c456"
+              ]
+            },
+            {
+              "name": "powercd drive",
+              "type": "vector_match",
+              "score": 0.990136,
+              "notes": [
+                "66547207-f93d-4ca4-8beb-92f64324c295"
+              ]
+            },
+            {
+              "name": "siri remote",
+              "type": "vector_match",
+              "score": 0.989323,
+              "notes": [
+                "66547207-f93d-4ca4-8beb-92f64324c295",
+                "d5492467-33d4-4a91-9a83-4a2747c1c456"
+              ]
+            },
+            {
+              "name": "# Front Row (software)\nFront Row is a discontinued media cen (passage 1)",
+              "type": "passage",
+              "score": 0.988127,
+              "notes": [
+                "7cee8a84-e927-4f87-982f-4b9e731b65ec"
+              ]
+            },
+            {
+              "name": "apple network assistant",
+              "type": "vector_match",
+              "score": 0.976923,
+              "notes": [
+                "0046925d-d49b-4062-bfd4-c51837c22648"
+              ]
+            },
+            {
+              "name": "apple",
+              "type": "vector_match",
+              "score": 0.971188,
+              "notes": [
+                "7cee8a84-e927-4f87-982f-4b9e731b65ec",
+                "48fd0a80-9ee5-4184-b5c5-c4509b270e7f"
+              ]
+            },
+            {
+              "name": "apple inc.",
+              "type": "vector_match",
+              "score": 0.970033,
+              "notes": [
+                "66547207-f93d-4ca4-8beb-92f64324c295",
+                "d5492467-33d4-4a91-9a83-4a2747c1c456"
+              ]
+            },
+            {
+              "name": "tv tuner expansion boards",
+              "type": "vector_match",
+              "score": 0.969714,
+              "notes": [
+                "66547207-f93d-4ca4-8beb-92f64324c295"
+              ]
+            },
+            {
+              "name": "# Apple Remote Desktop\nApple Remote Desktop (ARD) is a Macin (passage 1)",
+              "type": "passage",
+              "score": 0.94011,
+              "notes": [
+                "0046925d-d49b-4062-bfd4-c51837c22648"
+              ]
+            },
+            {
+              "name": "siri",
+              "type": "vector_match",
+              "score": 0.934317,
+              "notes": [
+                "d5492467-33d4-4a91-9a83-4a2747c1c456"
+              ]
+            },
+            {
+              "name": "nameless ir remotes",
+              "type": "vector_match",
+              "score": 0.930305,
+              "notes": [
+                "66547207-f93d-4ca4-8beb-92f64324c295"
+              ]
+            },
+            {
+              "name": "4th generation apple tv",
+              "type": "vector_match",
+              "score": 0.888684,
+              "notes": [
+                "d5492467-33d4-4a91-9a83-4a2747c1c456"
+              ]
+            },
+            {
+              "name": "apple remote desktop",
+              "type": "entity_match",
+              "score": 0.848989,
+              "notes": [
+                "48fd0a80-9ee5-4184-b5c5-c4509b270e7f",
+                "0046925d-d49b-4062-bfd4-c51837c22648"
+              ]
+            },
+            {
+              "name": "macintosh computers",
+              "type": "vector_match",
+              "score": 0.745466,
+              "notes": [
+                "66547207-f93d-4ca4-8beb-92f64324c295"
+              ]
+            },
+            {
+              "name": "network",
+              "type": "vector_match",
+              "score": 0.668881,
+              "notes": [
+                "0046925d-d49b-4062-bfd4-c51837c22648"
+              ]
+            },
+            {
+              "name": "ios",
+              "type": "vector_match",
+              "score": 0.661786,
+              "notes": [
+                "b7a19bc9-24ac-4e6c-9b1b-12c9fe08283f",
+                "b878fa10-ad74-4821-8e38-c929b864fd24"
+              ]
+            },
+            {
+              "name": "apple tv 4k",
+              "type": "vector_match",
+              "score": 0.646217,
+              "notes": [
+                "d5492467-33d4-4a91-9a83-4a2747c1c456"
+              ]
+            },
+            {
+              "name": "remote control and monitoring",
+              "type": "vector_match",
+              "score": 0.568228,
+              "notes": [
+                "0046925d-d49b-4062-bfd4-c51837c22648"
+              ]
+            },
+            {
+              "name": "macintosh",
+              "type": "vector_match",
+              "score": 0.541309,
+              "notes": [
+                "7cee8a84-e927-4f87-982f-4b9e731b65ec",
+                "0046925d-d49b-4062-bfd4-c51837c22648"
+              ]
+            },
+            {
+              "name": "october 26, 2015",
+              "type": "vector_match",
+              "score": 0.474457,
+              "notes": [
+                "d5492467-33d4-4a91-9a83-4a2747c1c456"
+              ]
+            },
+            {
+              "name": "apple keynote address",
+              "type": "vector_match",
+              "score": 0.391578,
+              "notes": [
+                "d5492467-33d4-4a91-9a83-4a2747c1c456"
+              ]
+            },
+            {
+              "name": "# MacScan\nMacScan is an anti-malware utility for Apple's Mac (passage 1)",
+              "type": "passage",
+              "score": 0.306714,
+              "notes": [
+                "48fd0a80-9ee5-4184-b5c5-c4509b270e7f"
+              ]
+            },
+            {
+              "name": "infrared capabilities",
+              "type": "vector_match",
+              "score": 0.289337,
+              "notes": [
+                "66547207-f93d-4ca4-8beb-92f64324c295"
+              ]
+            },
+            {
+              "name": "itunes",
+              "type": "vector_match",
+              "score": 0.168573,
+              "notes": [
+                "7cee8a84-e927-4f87-982f-4b9e731b65ec"
+              ]
+            },
+            {
+              "name": "apple watch",
+              "type": "vector_match",
+              "score": 0.103278,
+              "notes": [
+                "b878fa10-ad74-4821-8e38-c929b864fd24"
+              ]
+            },
+            {
+              "name": "android",
+              "type": "vector_match",
+              "score": 0.100637,
+              "notes": [
+                "b7a19bc9-24ac-4e6c-9b1b-12c9fe08283f"
+              ]
+            },
+            {
+              "name": "remote administration programs",
+              "type": "vector_match",
+              "score": 0.095909,
+              "notes": [
+                "48fd0a80-9ee5-4184-b5c5-c4509b270e7f"
+              ]
+            },
+            {
+              "name": "universal remote",
+              "type": "vector_match",
+              "score": 0.088717,
+              "notes": [
+                "c5032581-e6b1-4f4a-b470-ed3ae0bc0e2b"
+              ]
+            },
+            {
+              "name": "# Apple Watch\nApple Watch (stylized as \uf8ffWATCH) is a line of  (passage 1)",
+              "type": "passage",
+              "score": 0.071425,
+              "notes": [
+                "b878fa10-ad74-4821-8e38-c929b864fd24"
+              ]
+            },
+            {
+              "name": "television set",
+              "type": "vector_match",
+              "score": 0.070763,
+              "notes": [
+                "53e7dbbb-74d8-4e70-b67b-2e3631712965"
+              ]
+            },
+            {
+              "name": "group demonstrations",
+              "type": "vector_match",
+              "score": 0.060473,
+              "notes": [
+                "0046925d-d49b-4062-bfd4-c51837c22648"
+              ]
+            },
+            {
+              "name": "home appliance",
+              "type": "vector_match",
+              "score": 0.060096,
+              "notes": [
+                "53e7dbbb-74d8-4e70-b67b-2e3631712965"
+              ]
+            },
+            {
+              "name": "teachers",
+              "type": "vector_match",
+              "score": 0.057528,
+              "notes": [
+                "0046925d-d49b-4062-bfd4-c51837c22648"
+              ]
+            },
+            {
+              "name": "2012",
+              "type": "vector_match",
+              "score": 0.056825,
+              "notes": [
+                "b7a19bc9-24ac-4e6c-9b1b-12c9fe08283f",
+                "9687768b-10db-4dc8-8a68-292470dde997"
+              ]
+            },
+            {
+              "name": "macscan",
+              "type": "vector_match",
+              "score": 0.046339,
+              "notes": [
+                "48fd0a80-9ee5-4184-b5c5-c4509b270e7f"
+              ]
+            },
+            {
+              "name": "version 12",
+              "type": "vector_match",
+              "score": 0.041946,
+              "notes": [
+                "b7a19bc9-24ac-4e6c-9b1b-12c9fe08283f"
+              ]
+            },
+            {
+              "name": "iphone",
+              "type": "vector_match",
+              "score": 0.035925,
+              "notes": [
+                "b878fa10-ad74-4821-8e38-c929b864fd24"
+              ]
+            },
+            {
+              "name": "# Remote control\nIn electronics, a remote control is a compo (passage 1)",
+              "type": "passage",
+              "score": 0.033364,
+              "notes": [
+                "53e7dbbb-74d8-4e70-b67b-2e3631712965"
+              ]
+            },
+            {
+              "name": "netsupport",
+              "type": "vector_match",
+              "score": 0.030006,
+              "notes": [
+                "b7a19bc9-24ac-4e6c-9b1b-12c9fe08283f"
+              ]
+            },
+            {
+              "name": "remote control",
+              "type": "vector_match",
+              "score": 0.029631,
+              "notes": [
+                "c5032581-e6b1-4f4a-b470-ed3ae0bc0e2b",
+                "53e7dbbb-74d8-4e70-b67b-2e3631712965"
+              ]
+            },
+            {
+              "name": "televisions",
+              "type": "vector_match",
+              "score": 0.028426,
+              "notes": [
+                "c5032581-e6b1-4f4a-b470-ed3ae0bc0e2b"
+              ]
+            },
+            {
+              "name": "dvd player",
+              "type": "vector_match",
+              "score": 0.024371,
+              "notes": [
+                "53e7dbbb-74d8-4e70-b67b-2e3631712965"
+              ]
+            },
+            {
+              "name": "# Universal remote\nA universal remote is a remote control th (passage 1)",
+              "type": "passage",
+              "score": 0.02222,
+              "notes": [
+                "c5032581-e6b1-4f4a-b470-ed3ae0bc0e2b"
+              ]
+            },
+            {
+              "name": "october 2005",
+              "type": "vector_match",
+              "score": 0.019167,
+              "notes": [
+                "66547207-f93d-4ca4-8beb-92f64324c295",
+                "7cee8a84-e927-4f87-982f-4b9e731b65ec"
+              ]
+            },
+            {
+              "name": "tim cook",
+              "type": "vector_match",
+              "score": 0.017058,
+              "notes": [
+                "d5492467-33d4-4a91-9a83-4a2747c1c456",
+                "b878fa10-ad74-4821-8e38-c929b864fd24"
+              ]
+            },
+            {
+              "name": "march 14, 2002",
+              "type": "vector_match",
+              "score": 0.016852,
+              "notes": [
+                "0046925d-d49b-4062-bfd4-c51837c22648"
+              ]
+            },
+            {
+              "name": "consumer electronics",
+              "type": "vector_match",
+              "score": 0.012946,
+              "notes": [
+                "53e7dbbb-74d8-4e70-b67b-2e3631712965"
+              ]
+            },
+            {
+              "name": "vcr remote",
+              "type": "vector_match",
+              "score": 0.009831,
+              "notes": [
+                "c5032581-e6b1-4f4a-b470-ed3ae0bc0e2b"
+              ]
+            },
+            {
+              "name": "universal remote for lionchief+",
+              "type": "vector_match",
+              "score": 0.008969,
+              "notes": [
+                "68e0a89d-87cc-459c-b681-6b29541b0e78"
+              ]
+            },
+            {
+              "name": "consumer electronics devices",
+              "type": "vector_match",
+              "score": 0.006775,
+              "notes": [
+                "c5032581-e6b1-4f4a-b470-ed3ae0bc0e2b"
+              ]
+            },
+            {
+              "name": "lionel",
+              "type": "vector_match",
+              "score": 0.006033,
+              "notes": [
+                "68e0a89d-87cc-459c-b681-6b29541b0e78"
+              ]
+            },
+            {
+              "name": "digital light processing projector",
+              "type": "vector_match",
+              "score": 0.005875,
+              "notes": [
+                "53e7dbbb-74d8-4e70-b67b-2e3631712965"
+              ]
+            },
+            {
+              "name": "electronic device",
+              "type": "vector_match",
+              "score": 0.004972,
+              "notes": [
+                "53e7dbbb-74d8-4e70-b67b-2e3631712965"
+              ]
+            },
+            {
+              "name": "computer administrators",
+              "type": "vector_match",
+              "score": 0.003895,
+              "notes": [
+                "0046925d-d49b-4062-bfd4-c51837c22648"
+              ]
+            },
+            {
+              "name": "electronics",
+              "type": "vector_match",
+              "score": 0.003833,
+              "notes": [
+                "53e7dbbb-74d8-4e70-b67b-2e3631712965"
+              ]
+            },
+            {
+              "name": "garage door opener",
+              "type": "vector_match",
+              "score": 0.003257,
+              "notes": [
+                "53e7dbbb-74d8-4e70-b67b-2e3631712965"
+              ]
+            },
+            {
+              "name": "netsupport manager",
+              "type": "vector_match",
+              "score": 0.002337,
+              "notes": [
+                "b7a19bc9-24ac-4e6c-9b1b-12c9fe08283f"
+              ]
+            },
+            {
+              "name": "manufacturer",
+              "type": "vector_match",
+              "score": 0.002295,
+              "notes": [
+                "c5032581-e6b1-4f4a-b470-ed3ae0bc0e2b"
+              ]
+            },
+            {
+              "name": "user",
+              "type": "vector_match",
+              "score": 0.002201,
+              "notes": [
+                "c5032581-e6b1-4f4a-b470-ed3ae0bc0e2b",
+                "53e7dbbb-74d8-4e70-b67b-2e3631712965"
+              ]
+            },
+            {
+              "name": "convenience",
+              "type": "vector_match",
+              "score": 0.001676,
+              "notes": [
+                "53e7dbbb-74d8-4e70-b67b-2e3631712965"
+              ]
+            },
+            {
+              "name": "mid- and high-end universal remote",
+              "type": "vector_match",
+              "score": 0.001562,
+              "notes": [
+                "c5032581-e6b1-4f4a-b470-ed3ae0bc0e2b"
+              ]
+            },
+            {
+              "name": "low-end universal remote",
+              "type": "vector_match",
+              "score": 0.001191,
+              "notes": [
+                "c5032581-e6b1-4f4a-b470-ed3ae0bc0e2b"
+              ]
+            },
+            {
+              "name": "mobile devices",
+              "type": "vector_match",
+              "score": 0.000941,
+              "notes": [
+                "b7a19bc9-24ac-4e6c-9b1b-12c9fe08283f"
+              ]
+            },
+            {
+              "name": "control codes",
+              "type": "vector_match",
+              "score": 0.000744,
+              "notes": [
+                "c5032581-e6b1-4f4a-b470-ed3ae0bc0e2b"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "rerank",
+          "stage": "expansion",
+          "query": "Aside from the Apple Remote, what other device can control the program Apple Remote was originally designed to interact with?",
+          "top_n": 10,
+          "score_threshold": null,
+          "candidates": [
+            {
+              "name": "front row",
+              "type": "graph_expansion",
+              "score": 0.998591,
+              "notes": [
+                "7cee8a84-e927-4f87-982f-4b9e731b65ec",
+                "66547207-f93d-4ca4-8beb-92f64324c295",
+                "7cee8a84-e927-4f87-982f-4b9e731b65ec",
+                "7cee8a84-e927-4f87-982f-4b9e731b65ec",
+                "7cee8a84-e927-4f87-982f-4b9e731b65ec",
+                "0046925d-d49b-4062-bfd4-c51837c22648",
+                "7cee8a84-e927-4f87-982f-4b9e731b65ec",
+                "7cee8a84-e927-4f87-982f-4b9e731b65ec",
+                "7cee8a84-e927-4f87-982f-4b9e731b65ec",
+                "7cee8a84-e927-4f87-982f-4b9e731b65ec"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "llm_call",
+          "model": "claude-sonnet-5-5",
+          "ingestion": false,
+          "cached": false,
+          "seconds": 3.28
+        },
+        {
+          "kind": "step",
+          "iteration": 1,
+          "query": "Aside from the Apple Remote, what other device can control the program Apple Remote was originally designed to interact with?",
+          "docs": [
+            "# Apple Remote\nThe Apple Remote is a remote control device r (passage 1)",
+            "front row",
+            "isight imac g5",
+            "apple remote",
+            "apple tv",
+            "macintosh tv",
+            "# Siri Remote\nThe Siri Remote is a remote control device rel (passage 1)",
+            "powercd drive",
+            "siri remote",
+            "# Front Row (software)\nFront Row is a discontinued media cen (passage 1)",
+            "front row"
+          ],
+          "llm_seconds": 3.44,
+          "can_answer": true,
+          "answer": "keyboard function keys",
+          "next_query": null,
+          "finding": "Apple Remote was originally designed to interact with Front Row (media program on the iSight iMac G5). Front Row is controlled by an Apple Remote or the keyboard function keys."
+        }
+      ],
+      "answered": true
+    },
+    {
+      "test_id": "5ae2070a5542994d89d5b313",
+      "question": "Which performance act has a higher instrument to person ratio, Badly Drawn Boy or Wolf Alice? ",
+      "expected_answer": "Badly Drawn Boy",
+      "actual_answer": "Badly Drawn Boy",
+      "exact_match": true,
+      "fuzzy_match": true,
+      "answer_contains_expected": true,
+      "answer_f1": 1.0,
+      "retrieved_note_titles": [
+        "# Wolf Alice\nWolf Alice are a four-piece alternative rock ba",
+        "NetSupport Manager Remote Control Software",
+        "Kate Higgins: American Voice Actress, Singer and Jazz Pianist",
+        "Tom Rothrock: Record Producer, Composer and Bong Load Records Owner",
+        "Badly Drawn Boy Discography and Career Rise",
+        "Wolf Alice: North London Alternative Rock Band",
+        "# Badly Drawn Boy\nDamon Michael Gough (born 2 October 1969, ",
+        "Badly Drawn Boy (Damon Michael Gough): English Indie Singer-Songwriter",
+        "The Hour of Bewilderbeast: Badly Drawn Boy's Debut Album",
+        "# The Hour of Bewilderbeast\nThe Hour of Bewilderbeast is the",
+        "# Badly Drawn Boy discography\nThe discography of English alt"
+      ],
+      "retrieval_precision": 0.2857142857142857,
+      "retrieval_recall": 1.0,
+      "gold_ingested": 1.0,
+      "retrieved_note_ids": [
+        "9687768b-10db-4dc8-8a68-292470dde997",
+        "b7a19bc9-24ac-4e6c-9b1b-12c9fe08283f",
+        "6ff4f7f2-29cf-458a-8027-e84ab2542faa",
+        "c3ff5d1d-714f-4f0e-8ecd-f06da672756f",
+        "71474075-5688-4a8a-af95-2633c74bd09a",
+        "da38dbe6-91e6-43c1-93ca-7b84db121643",
+        "3e68f6ef-e880-406c-ac21-139034003e07"
+      ],
+      "total_time_ms": 135056.97695794515,
+      "error": null,
+      "context": [
+        {
+          "name": "# Wolf Alice\nWolf Alice are a four-piece alternative rock ba (passage 1)",
+          "text": "# Wolf Alice\nWolf Alice are a four-piece alternative rock ba\n\n# Wolf Alice\nWolf Alice are a four-piece alternative rock band from North London, formed initially as a two-person band in 2010.  Its members since 2012 are Ellie Rowsell (vocals, guitar), Joff Oddie (guitars, vocals), Theo Ellis (bass), and Joel Amey (drums, vocals)."
+        },
+        {
+          "name": "badly drawn boy",
+          "text": "badly drawn boy is a person. Badly Drawn Boy is a British musical artist who performs the song \"Something to Talk About\", which comes from About a Boy. - 2026-10-30T23:59:34.063036 Badly Drawn Boy is an English singer-songwriter. About a Boy is his second album, released in 2002. He is referred to as Gough in the note, who was chosen to compose and perform the entire soundtrack. - 2026-10-31T00:00:19.849541 Badly Drawn Boy is a British musical artist. He is the artist behind the single \"Silent Sigh\", which is from the soundtrack to the film \"About a Boy\". - 2026-10-30T23:59:54.111218 Badly Drawn Boy provided the music for the film About a Boy. - 2026-10-30T23:59:44.129404 Badly Drawn Boy is a British musician and the stage name under which Damon Gough performs. The Hour of Bewilderbeast is his debut studio album. - 2026-10-31T00:00:14.816114 Badly Drawn Boy is the stage name of Damon Michael Gough, born 2 October 1969 in Dunstable, Bedfordshire. He is an English indie singer-songwriter and multi-instrumentalist. - 2026-10-31T00:00:04.171585 Badly Drawn Boy is an artist with whom Tom Rothrock has worked. - 2026-10-30T23:59:19.093534 Badly Drawn Boy is the stage name of English alternative music singer/songwriter Damon Gough. His discography includes eight studio albums (including two soundtracks), one compilation, six extended plays and twenty-one singles. He rose in popularity in 1997 after joining the celebrity-filled UNKLE album. Due to mild UK chart success of the 1999 single, he was signed by XL Recordings to release his debut album in 2000. He was asked by Nick Hornby to score the film made for Hornby's book. - 2026-10-30T23:59:24.048250 Badly Drawn Boy created a soundtrack for \"About a Boy\", which is cited as a comparison point for the experimental soundtrack style of Under an Hour. Badly Drawn Boy created a soundtrack for \"About a Boy\", which is cited as a comparison point for the experimental soundtrack style of Under an Hour. - 2026-10-31T00:00:29.842795 Badly Drawn Boy is a British musical artist who performs the song \"Something to Talk About\", which comes from About a Boy. - 2026-10-30T23:59:34.063036 Badly Drawn Boy is an English singer-songwriter. About a Boy is his second album, released in 2002. He is referred to as Gough in the note, who was chosen to compose and perform the entire soundtrack. - 2026-10-31T00:00:19.849541 Badly Drawn Boy is a British musical artist. He is the artist behind the single \"Silent Sigh\", which is from the soundtrack to the film \"About a Boy\". - 2026-10-30T23:59:54.111218 Badly Drawn Boy provided the music for the film About a Boy. - 2026-10-30T23:59:44.129404 Badly Drawn Boy is a British musician and the stage name under which Damon Gough performs. The Hour of Bewilderbeast is his debut studio album. - 2026-10-31T00:00:14.816114 Badly Drawn Boy is the stage name of Damon Michael Gough, born 2 October 1969 in Dunstable, Bedfordshire. He is an English indie singer-songwriter and multi-instrumentalist. - 2026-10-31T00:00:04.171585 Badly Drawn Boy is an artist with whom Tom Rothrock has worked. - 2026-10-30T23:59:19.093534 Badly Drawn Boy is the stage name of English alternative music singer/songwriter Damon Gough. His discography includes eight studio albums (including two soundtracks), one compilation, six extended plays and twenty-one singles. He rose in popularity in 1997 after joining the celebrity-filled UNKLE album. Due to mild UK chart success of the 1999 single, he was signed by XL Recordings to release his debut album in 2000. He was asked by Nick Hornby to score the film made for Hornby's book. - 2026-10-30T23:59:24.048250 Badly Drawn Boy created a soundtrack for \"About a Boy\", which is cited as a comparison point for the experimental soundtrack style of Under an Hour."
+        },
+        {
+          "name": "wolf alice",
+          "text": "wolf alice is a organization. Wolf Alice is a four-piece alternative rock band from North London. It was formed initially as a two-person band in 2010. Its current lineup has been in place since 2012 and consists of Ellie Rowsell, Joff Oddie, Theo Ellis, and Joel Amey. Wolf Alice is a four-piece alternative rock band from North London. It was formed initially as a two-person band in 2010. Its current lineup has been in place since 2012 and consists of Ellie Rowsell, Joff Oddie, Theo Ellis, and Joel Amey. - 2026-10-30T23:59:14.068688 Wolf Alice is a four-piece alternative rock band from North London. It was formed initially as a two-person band in 2010. Its current lineup has been in place since 2012 and consists of Ellie Rowsell, Joff Oddie, Theo Ellis, and Joel Amey."
+        },
+        {
+          "name": "# Badly Drawn Boy\nDamon Michael Gough (born 2 October 1969,  (passage 1)",
+          "text": "# Badly Drawn Boy\nDamon Michael Gough (born 2 October 1969, \n\n# Badly Drawn Boy\nDamon Michael Gough (born 2 October 1969, in Dunstable, Bedfordshire), known by the stage name Badly Drawn Boy, is an English indie singer-songwriter and multi-instrumentalist."
+        },
+        {
+          "name": "multi-instrumentalist",
+          "text": "multi-instrumentalist is a concept. Multi-instrumentalist is a role that describes Badly Drawn Boy, who plays multiple instruments. Multi-instrumentalist is a role that describes Badly Drawn Boy, who plays multiple instruments. - 2026-10-31T00:00:04.171585"
+        },
+        {
+          "name": "damon gough",
+          "text": "damon gough is a person. performs under the name Badly Drawn Boy Damon Gough performs as Badly Drawn Boy. He wrote, produced, and played several instruments on the eighteen tracks of The Hour of Bewilderbeast. - 2026-10-31T00:00:14.816114 Damon Gough is the real name of Badly Drawn Boy. He owns the label Twisted Nerve, which he started with Andy Votel. Nick Hornby asked him to score the film being made for the book About a Boy. - 2026-10-30T23:59:24.048250"
+        },
+        {
+          "name": "# The Hour of Bewilderbeast\nThe Hour of Bewilderbeast is the (passage 1)",
+          "text": "# The Hour of Bewilderbeast\nThe Hour of Bewilderbeast is the\n\n# The Hour of Bewilderbeast\nThe Hour of Bewilderbeast is the debut studio album by British musician Badly Drawn Boy, released on 26 June 2000.  Damon Gough, who performs as Badly Drawn Boy, wrote, produced, and played several instruments on the album's eighteen tracks, several of which also feature accompaniment by members of the British indie rock bands Alfie and Doves.  \"The Hour of Bewilderbeast\" was released to great critical acclaim and went on to win the 2000 Mercury Prize, and has sold 455,000 copies in the United Kingdom as of September 2011."
+        },
+        {
+          "name": "# Badly Drawn Boy discography\nThe discography of English alt (passage 1)",
+          "text": "# Badly Drawn Boy discography\nThe discography of English alt\n\n# Badly Drawn Boy discography\nThe discography of English alternative music singer/songwriter Badly Drawn Boy (real name Damon Gough) includes eight studio albums (including two soundtracks), one compilation, six extended plays and twenty-one singles.  The first EP and several singles were released on Gough's own label \"Twisted Nerve\", which he started with like-minded Manchester musician Andy Votel.  Badly Drawn Boy rose in popularity in 1997 when he joined the likes of Thom Yorke, Richard Ashcroft, and Mike D on the celebrity-filled UNKLE album \"Psyence Fiction\".  Due to the mild UK chart success of the 1999 single \"Once Around the Block\", XL Recordings signed up Badly Drawn Boy to release the debut album \"The Hour of Bewilderbeast\" in 2000.  The album won critical praise and Britain's acclaimed Mercury Prize for Best Album.  The album caught the attention of author Nick Hornby who then asked Gough to score the film being made for his book \"About a Boy\"."
+        },
+        {
+          "name": "ellie rowsell",
+          "text": "ellie rowsell is a person. Ellie Rowsell has been a member of Wolf Alice since 2012. She performs vocals and guitar. Ellie Rowsell has been a member of Wolf Alice since 2012. She performs vocals and guitar. - 2026-10-30T23:59:14.068688"
+        },
+        {
+          "name": "joff oddie",
+          "text": "joff oddie is a person. Joff Oddie has been a member of Wolf Alice since 2012. He plays guitars and performs vocals. Joff Oddie has been a member of Wolf Alice since 2012. He plays guitars and performs vocals. - 2026-10-30T23:59:14.068688"
+        }
+      ],
+      "trace": [
+        {
+          "kind": "llm_call",
+          "model": "claude-sonnet-5-5",
+          "ingestion": false,
+          "cached": false,
+          "seconds": 2.42
+        },
+        {
+          "kind": "rerank",
+          "stage": "search",
+          "query": "Which performance act has a higher instrument to person ratio, Badly Drawn Boy or Wolf Alice?",
+          "top_n": 10,
+          "score_threshold": 0.05,
+          "candidates": [
+            {
+              "name": "# Wolf Alice\nWolf Alice are a four-piece alternative rock ba (passage 1)",
+              "type": "passage",
+              "score": 0.995345,
+              "notes": [
+                "9687768b-10db-4dc8-8a68-292470dde997"
+              ]
+            },
+            {
+              "name": "badly drawn boy",
+              "type": "entity_match",
+              "score": 0.983408,
+              "notes": [
+                "c3ff5d1d-714f-4f0e-8ecd-f06da672756f",
+                "71474075-5688-4a8a-af95-2633c74bd09a"
+              ]
+            },
+            {
+              "name": "wolf alice",
+              "type": "entity_match",
+              "score": 0.964854,
+              "notes": [
+                "9687768b-10db-4dc8-8a68-292470dde997"
+              ]
+            },
+            {
+              "name": "# Badly Drawn Boy\nDamon Michael Gough (born 2 October 1969,  (passage 1)",
+              "type": "passage",
+              "score": 0.927408,
+              "notes": [
+                "da38dbe6-91e6-43c1-93ca-7b84db121643"
+              ]
+            },
+            {
+              "name": "multi-instrumentalist",
+              "type": "entity_match",
+              "score": 0.8441,
+              "notes": [
+                "da38dbe6-91e6-43c1-93ca-7b84db121643"
+              ]
+            },
+            {
+              "name": "damon gough",
+              "type": "entity_match",
+              "score": 0.536564,
+              "notes": [
+                "71474075-5688-4a8a-af95-2633c74bd09a",
+                "3e68f6ef-e880-406c-ac21-139034003e07"
+              ]
+            },
+            {
+              "name": "# The Hour of Bewilderbeast\nThe Hour of Bewilderbeast is the (passage 1)",
+              "type": "passage",
+              "score": 0.264492,
+              "notes": [
+                "3e68f6ef-e880-406c-ac21-139034003e07"
+              ]
+            },
+            {
+              "name": "# Badly Drawn Boy discography\nThe discography of English alt (passage 1)",
+              "type": "passage",
+              "score": 0.130333,
+              "notes": [
+                "71474075-5688-4a8a-af95-2633c74bd09a"
+              ]
+            },
+            {
+              "name": "ellie rowsell",
+              "type": "entity_match",
+              "score": 0.090624,
+              "notes": [
+                "9687768b-10db-4dc8-8a68-292470dde997"
+              ]
+            },
+            {
+              "name": "joff oddie",
+              "type": "entity_match",
+              "score": 0.067851,
+              "notes": [
+                "9687768b-10db-4dc8-8a68-292470dde997"
+              ]
+            },
+            {
+              "name": "2010",
+              "type": "vector_match",
+              "score": 0.064425,
+              "notes": [
+                "6ff4f7f2-29cf-458a-8027-e84ab2542faa",
+                "9687768b-10db-4dc8-8a68-292470dde997"
+              ]
+            },
+            {
+              "name": "2 october 1969",
+              "type": "entity_match",
+              "score": 0.064164,
+              "notes": [
+                "da38dbe6-91e6-43c1-93ca-7b84db121643"
+              ]
+            },
+            {
+              "name": "singer-songwriter",
+              "type": "vector_match",
+              "score": 0.053571,
+              "notes": [
+                "da38dbe6-91e6-43c1-93ca-7b84db121643"
+              ]
+            },
+            {
+              "name": "indie",
+              "type": "vector_match",
+              "score": 0.03696,
+              "notes": [
+                "da38dbe6-91e6-43c1-93ca-7b84db121643"
+              ]
+            },
+            {
+              "name": "joel amey",
+              "type": "entity_match",
+              "score": 0.034447,
+              "notes": [
+                "9687768b-10db-4dc8-8a68-292470dde997"
+              ]
+            },
+            {
+              "name": "england",
+              "type": "entity_match",
+              "score": 0.029513,
+              "notes": [
+                "da38dbe6-91e6-43c1-93ca-7b84db121643"
+              ]
+            },
+            {
+              "name": "badly drawn boy discography",
+              "type": "entity_match",
+              "score": 0.028146,
+              "notes": [
+                "71474075-5688-4a8a-af95-2633c74bd09a"
+              ]
+            },
+            {
+              "name": "under an hour",
+              "type": "entity_match",
+              "score": 0.027518,
+              "notes": [
+                "626517f8-752b-49fe-9add-dfe40bd02edf"
+              ]
+            },
+            {
+              "name": "2012",
+              "type": "entity_match",
+              "score": 0.026745,
+              "notes": [
+                "b7a19bc9-24ac-4e6c-9b1b-12c9fe08283f",
+                "9687768b-10db-4dc8-8a68-292470dde997"
+              ]
+            },
+            {
+              "name": "the hour of bewilderbeast",
+              "type": "entity_match",
+              "score": 0.025324,
+              "notes": [
+                "71474075-5688-4a8a-af95-2633c74bd09a",
+                "3e68f6ef-e880-406c-ac21-139034003e07"
+              ]
+            },
+            {
+              "name": "theo ellis",
+              "type": "entity_match",
+              "score": 0.019808,
+              "notes": [
+                "9687768b-10db-4dc8-8a68-292470dde997"
+              ]
+            },
+            {
+              "name": "unkle",
+              "type": "vector_match",
+              "score": 0.018098,
+              "notes": [
+                "71474075-5688-4a8a-af95-2633c74bd09a"
+              ]
+            },
+            {
+              "name": "alternative rock",
+              "type": "vector_match",
+              "score": 0.015465,
+              "notes": [
+                "9687768b-10db-4dc8-8a68-292470dde997"
+              ]
+            },
+            {
+              "name": "psyence fiction",
+              "type": "vector_match",
+              "score": 0.00893,
+              "notes": [
+                "71474075-5688-4a8a-af95-2633c74bd09a"
+              ]
+            },
+            {
+              "name": "once around the block",
+              "type": "vector_match",
+              "score": 0.008032,
+              "notes": [
+                "71474075-5688-4a8a-af95-2633c74bd09a"
+              ]
+            },
+            {
+              "name": "1997",
+              "type": "entity_match",
+              "score": 0.006607,
+              "notes": [
+                "b6c37c03-ac5e-4d28-bb34-6c6d08abcf27",
+                "71474075-5688-4a8a-af95-2633c74bd09a"
+              ]
+            },
+            {
+              "name": "north london",
+              "type": "vector_match",
+              "score": 0.006358,
+              "notes": [
+                "9687768b-10db-4dc8-8a68-292470dde997"
+              ]
+            },
+            {
+              "name": "about a boy (soundtrack)",
+              "type": "vector_match",
+              "score": 0.005885,
+              "notes": [
+                "be996519-fd89-42a3-ae24-a25413ac5230"
+              ]
+            },
+            {
+              "name": "xl recordings",
+              "type": "vector_match",
+              "score": 0.001586,
+              "notes": [
+                "71474075-5688-4a8a-af95-2633c74bd09a",
+                "be996519-fd89-42a3-ae24-a25413ac5230"
+              ]
+            },
+            {
+              "name": "about a boy",
+              "type": "vector_match",
+              "score": 0.00146,
+              "notes": [
+                "c3ff5d1d-714f-4f0e-8ecd-f06da672756f",
+                "71474075-5688-4a8a-af95-2633c74bd09a"
+              ]
+            },
+            {
+              "name": "dunstable",
+              "type": "vector_match",
+              "score": 0.001178,
+              "notes": [
+                "da38dbe6-91e6-43c1-93ca-7b84db121643"
+              ]
+            },
+            {
+              "name": "bedfordshire",
+              "type": "entity_match",
+              "score": 0.000236,
+              "notes": [
+                "da38dbe6-91e6-43c1-93ca-7b84db121643"
+              ]
+            },
+            {
+              "name": "# The Rain Rain Rain Came Down Down Down\n\"The Rain Rain Rain (passage 1)",
+              "type": "passage",
+              "score": 1.5e-05,
+              "notes": [
+                "0dc5f451-9180-46ea-8498-212998ace7d1"
+              ]
+            },
+            {
+              "name": "# Apple Watch\nApple Watch (stylized as \uf8ffWATCH) is a line of  (passage 1)",
+              "type": "passage",
+              "score": 5e-06,
+              "notes": [
+                "b878fa10-ad74-4821-8e38-c929b864fd24"
+              ]
+            },
+            {
+              "name": "# Pel\u00e9\nEdson Arantes do Nascimento (] ; born 23 October 1940 (passage 1)",
+              "type": "passage",
+              "score": 5e-06,
+              "notes": [
+                "55c2c23c-71e0-40ac-a41b-49bfe5629e38"
+              ]
+            },
+            {
+              "name": "# Apple Remote\nThe Apple Remote is a remote control device r (passage 1)",
+              "type": "passage",
+              "score": 5e-06,
+              "notes": [
+                "66547207-f93d-4ca4-8beb-92f64324c295"
+              ]
+            },
+            {
+              "name": "# Universal remote\nA universal remote is a remote control th (passage 1)",
+              "type": "passage",
+              "score": 4e-06,
+              "notes": [
+                "c5032581-e6b1-4f4a-b470-ed3ae0bc0e2b"
+              ]
+            },
+            {
+              "name": "# Little Black Rain Cloud\n\"Little Black Rain Cloud\" is a son (passage 1)",
+              "type": "passage",
+              "score": 3e-06,
+              "notes": [
+                "5d2a030b-6e29-4ffb-914f-ac5f025af7ed"
+              ]
+            },
+            {
+              "name": "# Hip Hip Pooh-Ray!\n\"Hip Hip Pooh-Ray!\"  is a song from the  (passage 1)",
+              "type": "passage",
+              "score": 3e-06,
+              "notes": [
+                "fac416f1-c8ae-45aa-8f10-779df17dc461"
+              ]
+            },
+            {
+              "name": "# NetSupport Manager\nNetSupport Manager is a Windows-centric (passage 1)",
+              "type": "passage",
+              "score": 2e-06,
+              "notes": [
+                "b7a19bc9-24ac-4e6c-9b1b-12c9fe08283f"
+              ]
+            },
+            {
+              "name": "# Go\u0161tautai\nGo\u0161tautai (Lithuanian plural form), masculine Go (passage 1)",
+              "type": "passage",
+              "score": 2e-06,
+              "notes": [
+                "75660149-6f41-44c6-a24e-558b40f9a617"
+              ]
+            },
+            {
+              "name": "# Trainmaster Command Control (passage 2)",
+              "type": "passage",
+              "score": 1e-06,
+              "notes": [
+                "68e0a89d-87cc-459c-b681-6b29541b0e78"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "rerank",
+          "stage": "expansion",
+          "query": "Which performance act has a higher instrument to person ratio, Badly Drawn Boy or Wolf Alice?",
+          "top_n": 10,
+          "score_threshold": null,
+          "candidates": [
+            {
+              "name": "# Wolf Alice\nWolf Alice are a four-piece alternative rock ba (passage 1)",
+              "type": "graph_expansion",
+              "score": 0.976306,
+              "notes": [
+                "9687768b-10db-4dc8-8a68-292470dde997",
+                "9687768b-10db-4dc8-8a68-292470dde997",
+                "9687768b-10db-4dc8-8a68-292470dde997",
+                "b7a19bc9-24ac-4e6c-9b1b-12c9fe08283f",
+                "9687768b-10db-4dc8-8a68-292470dde997",
+                "9687768b-10db-4dc8-8a68-292470dde997",
+                "6ff4f7f2-29cf-458a-8027-e84ab2542faa",
+                "9687768b-10db-4dc8-8a68-292470dde997"
+              ]
+            },
+            {
+              "name": "wolf alice",
+              "type": "graph_expansion",
+              "score": 0.971068,
+              "notes": []
+            },
+            {
+              "name": "multi-instrumentalist",
+              "type": "graph_expansion",
+              "score": 0.949214,
+              "notes": []
+            },
+            {
+              "name": "badly drawn boy",
+              "type": "graph_expansion",
+              "score": 0.939443,
+              "notes": []
+            }
+          ]
+        },
+        {
+          "kind": "llm_call",
+          "model": "claude-sonnet-5-5",
+          "ingestion": false,
+          "cached": false,
+          "seconds": 4.67
+        },
+        {
+          "kind": "step",
+          "iteration": 1,
+          "query": "Which performance act has a higher instrument to person ratio, Badly Drawn Boy or Wolf Alice?",
+          "docs": [
+            "# Wolf Alice\nWolf Alice are a four-piece alternative rock ba (passage 1)",
+            "badly drawn boy",
+            "wolf alice",
+            "# Badly Drawn Boy\nDamon Michael Gough (born 2 October 1969,  (passage 1)",
+            "multi-instrumentalist",
+            "damon gough",
+            "# The Hour of Bewilderbeast\nThe Hour of Bewilderbeast is the (passage 1)",
+            "# Badly Drawn Boy discography\nThe discography of English alt (passage 1)",
+            "ellie rowsell",
+            "joff oddie",
+            "# Wolf Alice\nWolf Alice are a four-piece alternative rock ba (passage 1)",
+            "wolf alice",
+            "multi-instrumentalist",
+            "badly drawn boy"
+          ],
+          "llm_seconds": 4.69,
+          "can_answer": true,
+          "answer": "Badly Drawn Boy",
+          "next_query": null,
+          "finding": "Badly Drawn Boy (Damon Gough) is a solo multi-instrumentalist who played several instruments on The Hour of Bewilderbeast. Wolf Alice is a four-piece band whose members play guitar, guitar, bass and drums, with vocals shared among them. Wolf Alice's ratio is about 1 or below, while Badly Drawn Boy's is several instruments per 1 person."
+        }
+      ],
+      "answered": true
+    },
+    {
+      "test_id": "5ae22b8d554299234fd0440f",
+      "question": "What was the father of Kasper Schmeichel voted to be by the IFFHS in 1992?",
+      "expected_answer": "World's Best Goalkeeper",
+      "actual_answer": "IFFHS World's Best Goalkeeper",
+      "exact_match": false,
+      "fuzzy_match": true,
+      "answer_contains_expected": true,
+      "answer_f1": 0.8571428571428571,
+      "retrieved_note_titles": [
+        "Peter Schmeichel: Danish Goalkeeper and Manchester United Captain",
+        "Kasper Schmeichel, Danish Goalkeeper and Son of Peter Schmeichel",
+        "Kasper Hvidt, Danish Handball Goalkeeper",
+        "# Peter Schmeichel\nPeter Boles\u0142aw Schmeichel MBE (] ; born 1",
+        "# Kasper Schmeichel\nKasper Peter Schmeichel (] ; born 5 Nove",
+        "IFFHS World's Best Goalkeeper Award",
+        "# IFFHS World's Best Goalkeeper\nThe IFFHS World's Best Goalk",
+        "Pel\u00e9: Brazilian Footballer and Athlete of the Century",
+        "IFFHS World's Best Club Coach Award"
+      ],
+      "retrieval_precision": 0.3333333333333333,
+      "retrieval_recall": 1.0,
+      "gold_ingested": 1.0,
+      "retrieved_note_ids": [
+        "f151c042-5581-4755-8c3a-64806fb6fc6f",
+        "133fdaca-6e62-4775-a3d5-76b4f81decbb",
+        "52b9b7e6-6b32-4d5c-a9b7-4f4f4e97efa4",
+        "d355ce1d-65f2-417a-9d6e-c5671ca8e483",
+        "55c2c23c-71e0-40ac-a41b-49bfe5629e38",
+        "db992657-3c55-4007-9584-d1eb081d7bc8"
+      ],
+      "total_time_ms": 113132.95100000687,
+      "error": null,
+      "context": [
+        {
+          "name": "peter schmeichel",
+          "text": "peter schmeichel is a person. Peter Boles\u0142aw Schmeichel MBE was born on 18 November 1963. He is a Danish former professional footballer who played as a goalkeeper. He was voted IFFHS World's Best Goalkeeper in 1992 and 1993. He is best remembered for his most successful years at Manchester United, which he captained to the 1999 UEFA Champions League title to complete the Treble, and for winning UEFA Euro 1992 with Denmark. - 2026-10-31T00:01:05.132483 Peter Schmeichel is a former goalkeeper for Manchester United and a Danish international goalkeeper. He is the father of Kasper Schmeichel. Peter Schmeichel is a former goalkeeper for Manchester United and a Danish international goalkeeper. He is the father of Kasper Schmeichel. - 2026-10-31T00:01:59.613287"
+        },
+        {
+          "name": "1993",
+          "text": "1993 is a time period. 1993 is a year in which Peter Schmeichel was voted IFFHS World's Best Goalkeeper. 1993 is a year in which Peter Schmeichel was voted IFFHS World's Best Goalkeeper. - 2026-10-31T00:01:05.132483"
+        },
+        {
+          "name": "1992",
+          "text": "1992 is a time period. 1992 is a year in which Peter Schmeichel was voted IFFHS World's Best Goalkeeper. It is also the year of UEFA Euro 1992. 1992 is a year in which Peter Schmeichel was voted IFFHS World's Best Goalkeeper. It is also the year of UEFA Euro 1992. - 2026-10-31T00:01:05.132483"
+        },
+        {
+          "name": "# Peter Schmeichel\nPeter Boles\u0142aw Schmeichel MBE (] ; born 1 (passage 1)",
+          "text": "# Peter Schmeichel\nPeter Boles\u0142aw Schmeichel MBE (] ; born 1\n\n# Peter Schmeichel\nPeter Boles\u0142aw Schmeichel MBE (] ; born 18 November 1963) is a Danish former professional footballer who played as a goalkeeper, and was voted the IFFHS World's Best Goalkeeper in 1992 and 1993.  He is best remembered for his most successful years at English club Manchester United, whom he captained to the 1999 UEFA Champions League to complete the Treble, and for winning UEFA Euro 1992 with Denmark."
+        },
+        {
+          "name": "# Kasper Schmeichel\nKasper Peter Schmeichel (] ; born 5 Nove (passage 1)",
+          "text": "# Kasper Schmeichel\nKasper Peter Schmeichel (] ; born 5 Nove\n\n# Kasper Schmeichel\nKasper Peter Schmeichel (] ; born 5 November 1986) is a Danish professional footballer who plays as a goalkeeper for Premier League club Leicester City and the Denmark national team.  He is the son of former Manchester United and Danish international goalkeeper Peter Schmeichel."
+        },
+        {
+          "name": "iffhs world's best goalkeeper",
+          "text": "iffhs world's best goalkeeper is a work. IFFHS World's Best Goalkeeper is an award for which Peter Schmeichel was voted the winner in 1992 and 1993. - 2026-10-31T00:01:05.132483 The IFFHS World's Best Goalkeeper is a football award given annually since 1987. It goes to the most outstanding goalkeeper of the year, as voted by the IFFHS. The votes are cast by IFFHS's editorial staff and by experts from different continents. The IFFHS World's Best Goalkeeper is a football award given annually since 1987. It goes to the most outstanding goalkeeper of the year, as voted by the IFFHS. The votes are cast by IFFHS's editorial staff and by experts from different continents. - 2026-10-31T00:01:40.164272 IFFHS World's Best Goalkeeper is an award for which Peter Schmeichel was voted the winner in 1992 and 1993. - 2026-10-31T00:01:05.132483 The IFFHS World's Best Goalkeeper is a football award given annually since 1987. It goes to the most outstanding goalkeeper of the year, as voted by the IFFHS. The votes are cast by IFFHS's editorial staff and by experts from different continents."
+        },
+        {
+          "name": "kasper schmeichel",
+          "text": "kasper schmeichel is a person. Kasper Peter Schmeichel was born on 5 November 1986. He is a Danish professional footballer who plays as a goalkeeper. He plays for Premier League club Leicester City and for the Denmark national team. He is the son of Peter Schmeichel. Kasper Peter Schmeichel was born on 5 November 1986. He is a Danish professional footballer who plays as a goalkeeper. He plays for Premier League club Leicester City and for the Denmark national team. He is the son of Peter Schmeichel. - 2026-10-31T00:01:59.613287 Kasper Peter Schmeichel was born on 5 November 1986. He is a Danish professional footballer who plays as a goalkeeper. He plays for Premier League club Leicester City and for the Denmark national team. He is the son of Peter Schmeichel."
+        },
+        {
+          "name": "# IFFHS World's Best Goalkeeper\nThe IFFHS World's Best Goalk (passage 1)",
+          "text": "# IFFHS World's Best Goalkeeper\nThe IFFHS World's Best Goalk\n\n# IFFHS World's Best Goalkeeper\nThe IFFHS World's Best Goalkeeper is a football award given annually since 1987 to the most outstanding goalkeeper of the year as voted by the International Federation of Football History & Statistics (IFFHS).  The votes are cast by IFFHS's editorial staff as well as experts from different continents.  currently the worlds best goalkeeper from 2013-2016 is Manuel Neuer."
+        },
+        {
+          "name": "international federation of football history & statistics",
+          "text": "international federation of football history & statistics is a organization. The International Federation of Football History & Statistics (IFFHS) is the organization whose voting determines the recipient of the World's Best Club Coach award. Its editorial staff cast votes in 1996, and it has selected editorial offices that take part in the voting. - 2026-10-31T00:01:30.125775 The International Federation of Football History & Statistics (IFFHS) voted Pel\u00e9 World Player of the Century in 1999. According to the IFFHS, Pel\u00e9 is the most successful league goal-scorer in the world, with 1281 goals in 1363 games. - 2026-10-31T00:01:25.161495 The International Federation of Football History & Statistics (IFFHS) is the organization that votes on and gives the World's Best Goalkeeper award. Its editorial staff cast votes for the award. The International Federation of Football History & Statistics (IFFHS) is the organization that votes on and gives the World's Best Goalkeeper award. Its editorial staff cast votes for the award. - 2026-10-31T00:01:40.164272"
+        },
+        {
+          "name": "goalkeeper",
+          "text": "goalkeeper is a concept. Goalkeeper is the football position honored by the award. The award goes to the most outstanding goalkeeper of the year. - 2026-10-31T00:01:40.164272 Goalkeeper is the position Peter Schmeichel played as a professional footballer. - 2026-10-31T00:01:05.132483 Goalkeeper is the football position played by Kasper Schmeichel and formerly by his father Peter Schmeichel. Goalkeeper is the football position played by Kasper Schmeichel and formerly by his father Peter Schmeichel. - 2026-10-31T00:01:59.613287"
+        }
+      ],
+      "trace": [
+        {
+          "kind": "llm_call",
+          "model": "claude-sonnet-5-5",
+          "ingestion": false,
+          "cached": false,
+          "seconds": 1.59
+        },
+        {
+          "kind": "rerank",
+          "stage": "search",
+          "query": "What was the father of Kasper Schmeichel voted to be by the IFFHS in 1992?",
+          "top_n": 10,
+          "score_threshold": 0.05,
+          "candidates": [
+            {
+              "name": "peter schmeichel",
+              "type": "entity_match",
+              "score": 0.99928,
+              "notes": [
+                "f151c042-5581-4755-8c3a-64806fb6fc6f",
+                "133fdaca-6e62-4775-a3d5-76b4f81decbb"
+              ]
+            },
+            {
+              "name": "1993",
+              "type": "entity_match",
+              "score": 0.999103,
+              "notes": [
+                "f151c042-5581-4755-8c3a-64806fb6fc6f"
+              ]
+            },
+            {
+              "name": "1992",
+              "type": "entity_match",
+              "score": 0.998885,
+              "notes": [
+                "f151c042-5581-4755-8c3a-64806fb6fc6f"
+              ]
+            },
+            {
+              "name": "# Peter Schmeichel\nPeter Boles\u0142aw Schmeichel MBE (] ; born 1 (passage 1)",
+              "type": "passage",
+              "score": 0.995852,
+              "notes": [
+                "f151c042-5581-4755-8c3a-64806fb6fc6f"
+              ]
+            },
+            {
+              "name": "# Kasper Schmeichel\nKasper Peter Schmeichel (] ; born 5 Nove (passage 1)",
+              "type": "passage",
+              "score": 0.986217,
+              "notes": [
+                "133fdaca-6e62-4775-a3d5-76b4f81decbb"
+              ]
+            },
+            {
+              "name": "iffhs world's best goalkeeper",
+              "type": "entity_match",
+              "score": 0.985392,
+              "notes": [
+                "f151c042-5581-4755-8c3a-64806fb6fc6f",
+                "d355ce1d-65f2-417a-9d6e-c5671ca8e483"
+              ]
+            },
+            {
+              "name": "kasper schmeichel",
+              "type": "entity_match",
+              "score": 0.973286,
+              "notes": [
+                "133fdaca-6e62-4775-a3d5-76b4f81decbb"
+              ]
+            },
+            {
+              "name": "# IFFHS World's Best Goalkeeper\nThe IFFHS World's Best Goalk (passage 1)",
+              "type": "passage",
+              "score": 0.95412,
+              "notes": [
+                "d355ce1d-65f2-417a-9d6e-c5671ca8e483"
+              ]
+            },
+            {
+              "name": "international federation of football history & statistics",
+              "type": "entity_match",
+              "score": 0.919003,
+              "notes": [
+                "55c2c23c-71e0-40ac-a41b-49bfe5629e38",
+                "db992657-3c55-4007-9584-d1eb081d7bc8"
+              ]
+            },
+            {
+              "name": "goalkeeper",
+              "type": "entity_match",
+              "score": 0.893539,
+              "notes": [
+                "f151c042-5581-4755-8c3a-64806fb6fc6f",
+                "d355ce1d-65f2-417a-9d6e-c5671ca8e483"
+              ]
+            },
+            {
+              "name": "denmark national team",
+              "type": "entity_match",
+              "score": 0.857799,
+              "notes": [
+                "133fdaca-6e62-4775-a3d5-76b4f81decbb"
+              ]
+            },
+            {
+              "name": "world player of the century",
+              "type": "entity_match",
+              "score": 0.833084,
+              "notes": [
+                "55c2c23c-71e0-40ac-a41b-49bfe5629e38"
+              ]
+            },
+            {
+              "name": "uefa euro 1992",
+              "type": "vector_match",
+              "score": 0.817586,
+              "notes": [
+                "f151c042-5581-4755-8c3a-64806fb6fc6f"
+              ]
+            },
+            {
+              "name": "march 20, 2009",
+              "type": "entity_match",
+              "score": 0.743726,
+              "notes": [
+                "52b9b7e6-6b32-4d5c-a9b7-4f4f4e97efa4"
+              ]
+            },
+            {
+              "name": "isaak hassler",
+              "type": "vector_match",
+              "score": 0.670575,
+              "notes": [
+                "9301d3b6-dd6e-40bf-991a-e961fd2362b8"
+              ]
+            },
+            {
+              "name": "experts from different continents",
+              "type": "entity_match",
+              "score": 0.547706,
+              "notes": [
+                "d355ce1d-65f2-417a-9d6e-c5671ca8e483"
+              ]
+            },
+            {
+              "name": "denmark",
+              "type": "entity_match",
+              "score": 0.522463,
+              "notes": [
+                "52b9b7e6-6b32-4d5c-a9b7-4f4f4e97efa4",
+                "f151c042-5581-4755-8c3a-64806fb6fc6f"
+              ]
+            },
+            {
+              "name": "1999",
+              "type": "entity_match",
+              "score": 0.455484,
+              "notes": [
+                "71474075-5688-4a8a-af95-2633c74bd09a",
+                "55c2c23c-71e0-40ac-a41b-49bfe5629e38"
+              ]
+            },
+            {
+              "name": "goalkeeper of the year",
+              "type": "entity_match",
+              "score": 0.399575,
+              "notes": [
+                "52b9b7e6-6b32-4d5c-a9b7-4f4f4e97efa4"
+              ]
+            },
+            {
+              "name": "manchester united",
+              "type": "entity_match",
+              "score": 0.39717,
+              "notes": [
+                "f151c042-5581-4755-8c3a-64806fb6fc6f",
+                "133fdaca-6e62-4775-a3d5-76b4f81decbb"
+              ]
+            },
+            {
+              "name": "iffhs editorial staff",
+              "type": "entity_match",
+              "score": 0.300674,
+              "notes": [
+                "db992657-3c55-4007-9584-d1eb081d7bc8",
+                "d355ce1d-65f2-417a-9d6e-c5671ca8e483"
+              ]
+            },
+            {
+              "name": "pel\u00e9",
+              "type": "vector_match",
+              "score": 0.268916,
+              "notes": [
+                "55c2c23c-71e0-40ac-a41b-49bfe5629e38"
+              ]
+            },
+            {
+              "name": "1987",
+              "type": "entity_match",
+              "score": 0.251974,
+              "notes": [
+                "d355ce1d-65f2-417a-9d6e-c5671ca8e483"
+              ]
+            },
+            {
+              "name": "danish football association",
+              "type": "vector_match",
+              "score": 0.221179,
+              "notes": [
+                "56468eef-0882-4f5a-a67c-7aaf02c65741"
+              ]
+            },
+            {
+              "name": "professional footballer",
+              "type": "vector_match",
+              "score": 0.207695,
+              "notes": [
+                "133fdaca-6e62-4775-a3d5-76b4f81decbb"
+              ]
+            },
+            {
+              "name": "# Sommeren '92\nSummer of '92 (Sommeren '92) is a Danish film (passage 1)",
+              "type": "passage",
+              "score": 0.192805,
+              "notes": [
+                "56468eef-0882-4f5a-a67c-7aaf02c65741"
+              ]
+            },
+            {
+              "name": "# Pel\u00e9\nEdson Arantes do Nascimento (] ; born 23 October 1940 (passage 1)",
+              "type": "passage",
+              "score": 0.188812,
+              "notes": [
+                "55c2c23c-71e0-40ac-a41b-49bfe5629e38"
+              ]
+            },
+            {
+              "name": "kasper hvidt",
+              "type": "entity_match",
+              "score": 0.140842,
+              "notes": [
+                "52b9b7e6-6b32-4d5c-a9b7-4f4f4e97efa4"
+              ]
+            },
+            {
+              "name": "leicester city",
+              "type": "entity_match",
+              "score": 0.135221,
+              "notes": [
+                "133fdaca-6e62-4775-a3d5-76b4f81decbb"
+              ]
+            },
+            {
+              "name": "# IFFHS World's Best Club Coach\nThe IFFHS World's Best Club  (passage 1)",
+              "type": "passage",
+              "score": 0.132834,
+              "notes": [
+                "db992657-3c55-4007-9584-d1eb081d7bc8"
+              ]
+            },
+            {
+              "name": "# Kasper Hvidt\nKasper Hvidt (born 6 February 1976 in Copenha (passage 1)",
+              "type": "passage",
+              "score": 0.117389,
+              "notes": [
+                "52b9b7e6-6b32-4d5c-a9b7-4f4f4e97efa4"
+              ]
+            },
+            {
+              "name": "international olympic committee",
+              "type": "vector_match",
+              "score": 0.114845,
+              "notes": [
+                "55c2c23c-71e0-40ac-a41b-49bfe5629e38"
+              ]
+            },
+            {
+              "name": "manuel neuer",
+              "type": "entity_match",
+              "score": 0.111148,
+              "notes": [
+                "d355ce1d-65f2-417a-9d6e-c5671ca8e483"
+              ]
+            },
+            {
+              "name": "18 november 1963",
+              "type": "vector_match",
+              "score": 0.104606,
+              "notes": [
+                "f151c042-5581-4755-8c3a-64806fb6fc6f"
+              ]
+            },
+            {
+              "name": "1992 uefa european football championship",
+              "type": "vector_match",
+              "score": 0.09284,
+              "notes": [
+                "56468eef-0882-4f5a-a67c-7aaf02c65741"
+              ]
+            },
+            {
+              "name": "thierry omeyer",
+              "type": "entity_match",
+              "score": 0.07693,
+              "notes": [
+                "52b9b7e6-6b32-4d5c-a9b7-4f4f4e97efa4"
+              ]
+            },
+            {
+              "name": "5 november 1986",
+              "type": "vector_match",
+              "score": 0.064679,
+              "notes": [
+                "133fdaca-6e62-4775-a3d5-76b4f81decbb"
+              ]
+            },
+            {
+              "name": "premier league",
+              "type": "vector_match",
+              "score": 0.061029,
+              "notes": [
+                "133fdaca-6e62-4775-a3d5-76b4f81decbb"
+              ]
+            },
+            {
+              "name": "iffhs world's best club coach",
+              "type": "entity_match",
+              "score": 0.059416,
+              "notes": [
+                "db992657-3c55-4007-9584-d1eb081d7bc8"
+              ]
+            },
+            {
+              "name": "danish national football team",
+              "type": "vector_match",
+              "score": 0.055333,
+              "notes": [
+                "56468eef-0882-4f5a-a67c-7aaf02c65741"
+              ]
+            },
+            {
+              "name": "sommeren '92",
+              "type": "vector_match",
+              "score": 0.050772,
+              "notes": [
+                "56468eef-0882-4f5a-a67c-7aaf02c65741"
+              ]
+            },
+            {
+              "name": "career goals record",
+              "type": "vector_match",
+              "score": 0.040686,
+              "notes": [
+                "55c2c23c-71e0-40ac-a41b-49bfe5629e38"
+              ]
+            },
+            {
+              "name": "best keeper of the 2008 european men's handball championship",
+              "type": "vector_match",
+              "score": 0.040523,
+              "notes": [
+                "52b9b7e6-6b32-4d5c-a9b7-4f4f4e97efa4"
+              ]
+            },
+            {
+              "name": "2008 european men's handball championship",
+              "type": "vector_match",
+              "score": 0.025109,
+              "notes": [
+                "52b9b7e6-6b32-4d5c-a9b7-4f4f4e97efa4"
+              ]
+            },
+            {
+              "name": "1996",
+              "type": "entity_match",
+              "score": 0.021009,
+              "notes": [
+                "db992657-3c55-4007-9584-d1eb081d7bc8"
+              ]
+            },
+            {
+              "name": "experts from 89 countries",
+              "type": "entity_match",
+              "score": 0.01779,
+              "notes": [
+                "db992657-3c55-4007-9584-d1eb081d7bc8"
+              ]
+            },
+            {
+              "name": "richard m\u00f8ller nielsen",
+              "type": "vector_match",
+              "score": 0.012573,
+              "notes": [
+                "56468eef-0882-4f5a-a67c-7aaf02c65741"
+              ]
+            },
+            {
+              "name": "handball goalkeeper",
+              "type": "entity_match",
+              "score": 0.012476,
+              "notes": [
+                "52b9b7e6-6b32-4d5c-a9b7-4f4f4e97efa4"
+              ]
+            },
+            {
+              "name": "1999 uefa champions league",
+              "type": "vector_match",
+              "score": 0.010171,
+              "notes": [
+                "f151c042-5581-4755-8c3a-64806fb6fc6f"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "rerank",
+          "stage": "expansion",
+          "query": "What was the father of Kasper Schmeichel voted to be by the IFFHS in 1992?",
+          "top_n": 10,
+          "score_threshold": null,
+          "candidates": [
+            {
+              "name": "peter schmeichel",
+              "type": "graph_expansion",
+              "score": 0.997984,
+              "notes": [
+                "f151c042-5581-4755-8c3a-64806fb6fc6f",
+                "f151c042-5581-4755-8c3a-64806fb6fc6f",
+                "52b9b7e6-6b32-4d5c-a9b7-4f4f4e97efa4",
+                "f151c042-5581-4755-8c3a-64806fb6fc6f",
+                "133fdaca-6e62-4775-a3d5-76b4f81decbb",
+                "f151c042-5581-4755-8c3a-64806fb6fc6f",
+                "133fdaca-6e62-4775-a3d5-76b4f81decbb"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "llm_call",
+          "model": "claude-sonnet-5-5",
+          "ingestion": false,
+          "cached": false,
+          "seconds": 3.95
+        },
+        {
+          "kind": "step",
+          "iteration": 1,
+          "query": "What was the father of Kasper Schmeichel voted to be by the IFFHS in 1992?",
+          "docs": [
+            "peter schmeichel",
+            "1993",
+            "1992",
+            "# Peter Schmeichel\nPeter Boles\u0142aw Schmeichel MBE (] ; born 1 (passage 1)",
+            "# Kasper Schmeichel\nKasper Peter Schmeichel (] ; born 5 Nove (passage 1)",
+            "iffhs world's best goalkeeper",
+            "kasper schmeichel",
+            "# IFFHS World's Best Goalkeeper\nThe IFFHS World's Best Goalk (passage 1)",
+            "international federation of football history & statistics",
+            "goalkeeper",
+            "peter schmeichel"
+          ],
+          "llm_seconds": 4.11,
+          "can_answer": true,
+          "answer": "IFFHS World's Best Goalkeeper",
+          "next_query": null,
+          "finding": "Kasper Schmeichel's father is Peter Schmeichel. Peter Schmeichel was voted IFFHS World's Best Goalkeeper in 1992 and 1993."
+        }
+      ],
+      "answered": true
+    }
+  ]
+}

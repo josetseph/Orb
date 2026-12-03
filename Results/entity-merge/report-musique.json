@@ -1,0 +1,55 @@
+{
+  "entities": 26690,
+  "dims": 768,
+  "known_variant_pairs": 741,
+  "by_threshold": [
+    {
+      "source": "name",
+      "threshold": 0.85,
+      "pairs": 44208,
+      "known_found": 427
+    },
+    {
+      "source": "name",
+      "threshold": 0.88,
+      "pairs": 19330,
+      "known_found": 344
+    },
+    {
+      "source": "name",
+      "threshold": 0.9,
+      "pairs": 10318,
+      "known_found": 273
+    },
+    {
+      "source": "name",
+      "threshold": 0.92,
+      "pairs": 5488,
+      "known_found": 203
+    },
+    {
+      "source": "name",
+      "threshold": 0.95,
+      "pairs": 1510,
+      "known_found": 99
+    },
+    {
+      "source": "context",
+      "threshold": 0.85,
+      "pairs": 15912,
+      "known_found": 83
+    },
+    {
+      "source": "context",
+      "threshold": 0.9,
+      "pairs": 5556,
+      "known_found": 40
+    },
+    {
+      "source": "context",
+      "threshold": 0.95,
+      "pairs": 1234,
+      "known_found": 16
+    }
+  ]
+}

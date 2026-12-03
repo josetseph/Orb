@@ -1,0 +1,142 @@
+[run] DATA_DIR=/Users/josetseph/Projects/Technical/personal/Orb-testing-2/data-lane2
+Qdrant not reachable yet (retrying on use): [Errno 61] Connection refused
+/Users/josetseph/Projects/Technical/personal/Orb-testing/backend/.venv/lib/python3.13/site-packages/qdrant_client/qdrant_remote.py:288: UserWarning: Failed to obtain server version. Unable to check client-server compatibility. Set check_compatibility=False to skip version check.
+  show_warning(
+Meilisearch not reachable yet (retrying on use): MeilisearchCommunicationError, HTTPConnectionPool(host='127.0.0.1', port=7720): Max retries exceeded with url: /health (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=7720): Failed to establish a new connection: [Errno 61] Connection refused"))
+[desktop] Starting Qdrant…
+[desktop] Starting Meilisearch…
+[run] Starting API on http://127.0.0.1:8020
+INFO: Logging initialized at level INFO | Logs dir: /Users/josetseph/Projects/Technical/personal/Orb-testing-2/data-lane2/logs
+INFO: Started server process [35635]
+INFO: Waiting for application startup.
+INFO: Application startup: Orb API online
+INFO: Database schema ensured (create_all)
+INFO: Application startup complete.
+INFO: Uvicorn running on http://127.0.0.1:8020 (Press CTRL+C to quit)
+INFO: [Embedding] Provider: local (llama-server) | Model: embeddinggemma-2-q8
+INFO: [Models] Embedding infrastructure synced — dims=768 embed_id=embeddinggemma-2-q8 kbs=['default']
+INFO: Vault watcher thread started
+INFO: [VaultWatcher] watching /Users/josetseph/Projects/Technical/personal/Orb-testing-2/data-lane2/vaults/default
+WARNING: Store migration v1 for KB 'default' deferred to next start: 'NoneType' object has no attribute 'scroll'
+INFO: 127.0.0.1:60172 - "GET /health HTTP/1.1" 200
+INFO: Primary LLM Provider: ANTHROPIC
+INFO: Ingestion LLM: shared with main (ANTHROPIC)
+INFO: 127.0.0.1:60175 - "GET /api/v1/benchmark/config HTTP/1.1" 200
+INFO: Primary LLM Provider: LOCAL
+INFO: Initializing in-process llama-cpp-python (backend=metal, model=local-chat)
+INFO: Ingestion LLM: llama-server on this device
+INFO: 127.0.0.1:60176 - "GET /api/v1/models HTTP/1.1" 200
+INFO: [Qdrant] Created collection 'node_cores_names' (dim=768)
+INFO: [Embedding] Provider: local (llama-server) | Model: embeddinggemma-2-q8
+INFO: [Models] Embedding infrastructure synced — dims=768 embed_id=embeddinggemma-2-q8 kbs=['default']
+INFO: [Embedding] Provider: local (llama-server) | Model: embeddinggemma-2-q8
+INFO: [Models] Embedding infrastructure synced — dims=768 embed_id=embeddinggemma-2-q8 kbs=['default']
+INFO: 127.0.0.1:60177 - "POST /api/v1/setup/download-models HTTP/1.1" 200
+INFO: [KBRegistry] LLM override for 'default' → provider=anthropic model=claude-opus-5-5 ingestion=claude-opus-5-5
+INFO: Primary LLM Provider: ANTHROPIC
+INFO: Ingestion LLM: shared with main (ANTHROPIC)
+INFO: 127.0.0.1:60201 - "PATCH /api/v1/kb/default/llm HTTP/1.1" 200
+INFO: 127.0.0.1:60202 - "GET /api/v1/benchmark/config HTTP/1.1" 200
+INFO: 127.0.0.1:60203 - "GET /api/v1/models HTTP/1.1" 200
+INFO: RetrievalService initialized
+INFO: [Anthropic] usage model=claude-opus-5-5 in=2233 out=104 cache_read=0 stop=end_turn via=claude-code
+INFO: 
+────────────────────────────────────────────────────────────
+  [HybridSearch] query='Which other Mexican Formula One race car driver has held the podium besides the Force India driver born in 1990?' top_k=50
+────────────────────────────────────────────────────────────
+INFO:   [HybridSearch] Calling LLM query analysis...
+INFO:   [LLM Analysis] Intent: search, Entities: ['Force India', 'Formula One'], Expected Types: ['person', 'organization'], Attribute: driver
+INFO: Starting llama-server: embeddinggemma-2-Q8_0.gguf, 1 slots
+INFO:   [⏱️ Timing] Total query embedding: 2.28s
+INFO:   [Vector] Running vector search
+INFO:   [Qdrant] Raw hits from search_all_collections: 43 (threshold=0.69)
+INFO:   [Qdrant] 20 unique nodes after dedup (from 43 raw hits)
+INFO:   [Meili] 100 raw Meili hits
+INFO:   [⏱️ Timing] Parallel entity/BM25/vector search: 0.21s
+INFO:   [Entity] Found 13 nodes by name: ['force india vjm04', 'formula one car', 'Force India VJM04 Formula One Car', 'formula one', '2014 formula one season', 'force india', 'Formula One drivers from Mexico', 'sahara force india f1 team', 'formula one car test', 'formula one world championship', '2009 formula one season', '2011 formula one season', 'mexican formula one drivers']
+INFO:   [Keyword] Added 100 Meili BM25 matches
+INFO:   [Vector] Using Qdrant multi-collection search with 20 hits
+INFO:   [Vector] Found 16 semantically similar nodes: ['sergio pérez', 'podium', 'pedro rodríguez', 'grand prix', '1950', '2014 bahrain grand prix', 'eduardo troconis', '2009 singapore grand prix', 'adrian sutil', 'michael james lewis', 'lewis hamilton', 'catharina felser', 'red bull', 'brawn', 'fernando alonso', 'jerry glanville']
+INFO:   [Retrieval] Found 115 grounding notes (for source links)
+INFO:   [⏱️ Timing] Retrieval phase: 0.22s (113 entity + 16 vector nodes)
+INFO:   [Retrieval] Prepared 81 candidates (113 entity + 16 vector + 53 passage)
+INFO: Unloaded multimodal family: all
+INFO: Loading reranker GGUF (exclusive): /Users/josetseph/Projects/Technical/personal/Orb-testing-2/models-lane2/gguf/Qwen3-Reranker-4B.Q4_K_M.gguf
+INFO: [ModelLoad] rerank loaded in 1.7s
+INFO:   [Reranker] qwen3-rerank-4b-q4 scored 81 candidates (top score: 0.9995)
+INFO:   [Reranker] Ranked 81 candidates → keeping top 10
+INFO:   [Retrieval] Top 10 results by source: entity=3, vector=5, neighbor=0, community=0
+INFO:     1. [vector_match] sergio pérez (rerank=0.9995)
+INFO:     2. [passage] # Formula One drivers from Mexico
+There have been six Formul (passage 1) (rerank=0.9985)
+INFO:     3. [entity_match] mexican formula one drivers (rerank=0.9985)
+INFO:     4. [vector_match] podium (rerank=0.9938)
+INFO:     5. [passage] # Sergio Pérez
+Sergio Pérez Mendoza (    ; born 26 January 1 (passage 1) (rerank=0.9914)
+INFO:     6. [vector_match] pedro rodríguez (rerank=0.9862)
+INFO:     7. [vector_match] grand prix (rerank=0.9685)
+INFO:     8. [entity_match] mexico (rerank=0.9535)
+INFO:     9. [entity_match] force india (rerank=0.8052)
+INFO:     10. [vector_match] fernando alonso (rerank=0.6961)
+INFO:   [⏱️ Timing] Total: 51.51s (Embed: 2.28s | Retrieval: 0.22s | Rerank: 49.00s)
+INFO:   [IterLoop] hybrid_search returned 10 ranked candidates
+INFO:   [GraphExpand] Evaluating 34 1-hop relationship(s):
+INFO:     [0] 2014 Bahrain Grand Prix --[REFERENCES]--> sergio pérez
+INFO:     [1] finished third in the race
+INFO:     [2] was born on 26 January 1990
+INFO:     [3] Formula One drivers from Mexico --[REFERENCES]--> sergio pérez
+INFO:     [4] Sergio Pérez, Mexican Racing Driver --[REFERENCES]--> sergio pérez
+INFO:     [5] is a racing driver
+INFO:     [6] currently races with
+INFO:     [7] # Formula One drivers from Mexico
+There have been six Formul (passage 1) --[REFERENCES]--> 1950
+INFO:     [8] # Formula One drivers from Mexico
+There have been six Formul (passage 1) --[REFERENCES]--> formula one
+INFO:     [9] # Formula One drivers from Mexico
+There have been six Formul (passage 1) --[REFERENCES]--> sahara force india f1 team
+INFO:     [10] Formula One drivers from Mexico --[REFERENCES]--> mexican formula one drivers
+INFO:     [11] have taken part in Formula One races since the championship began
+INFO:     [12] 2009 Singapore Grand Prix --[REFERENCES]--> podium
+INFO:     [13] had its podium finishers listed, with neither a Brawn nor a Red Bull driver on the podium
+INFO:     [14] Formula One drivers from Mexico --[REFERENCES]--> podium
+INFO:     [15] # Sergio Pérez
+Sergio Pérez Mendoza (    ; born 26 January 1 (passage 1) --[REFERENCES]--> 26 january 1990
+INFO:     [16] # Sergio Pérez
+Sergio Pérez Mendoza (    ; born 26 January 1 (passage 1) --[REFERENCES]--> racing driver
+INFO:     [17] Formula One drivers from Mexico --[REFERENCES]--> pedro rodríguez
+INFO:     [18] Formula One drivers from Mexico --[REFERENCES]--> grand prix
+INFO:     [19] is a race within the championship
+INFO:     [20] Eduardo Troconis, Mexican Race Car Driver --[REFERENCES]--> mexico
+INFO:     [21] Formula One drivers from Mexico --[REFERENCES]--> mexico
+INFO:     [22] Sergio Pérez, Mexican Racing Driver --[REFERENCES]--> mexico
+INFO:     [23] is a Mexican race car driver
+INFO:     [24] entered the sport in 2008
+INFO:     [25] 2014 Bahrain Grand Prix --[REFERENCES]--> force india
+INFO:     [26] had a driver compete in the race
+INFO:     [27] Force India VJM04 Formula One Car --[REFERENCES]--> force india
+INFO:     [28] Sergio Pérez, Mexican Racing Driver --[REFERENCES]--> force india
+INFO:     [29] is a long-time driver for Force India
+INFO:     [30] was developed by Force India
+INFO:     [31] entered the Formula One sport in 2008
+INFO:     [32] 2009 Singapore Grand Prix --[REFERENCES]--> fernando alonso
+INFO:     [33] took third position in the race
+INFO:   [GraphExpand] Ranked 34 neighbours → kept top 10 (scores: ['0.9998', '0.9998', '0.9997', '0.9997', '0.9996', '0.9993', '0.9993', '0.9990', '0.9990', '0.9988'])
+INFO:   [GraphExpand] Added 2 neighbour node(s) via relationship expansion
+INFO:   [IterLoop] Graph expansion: 2 neighbors
+INFO:   [Reranker] qwen3-rerank-4b-q4 scored 2 candidates (top score: 0.9993)
+INFO:   [Reranker] Ranked 2 candidates (no cutoff)
+INFO: 127.0.0.1:60204 - "POST /api/v1/benchmark/retrieve?kb=default HTTP/1.1" 200
+INFO: 127.0.0.1:60296 - "GET /api/v1/notes/c49a723d-54ee-4ab7-8feb-0a611d135b99?kb=default HTTP/1.1" 200
+INFO: 127.0.0.1:60297 - "GET /api/v1/notes/e2e3d353-1a64-4ddf-bf2c-768dec40f523?kb=default HTTP/1.1" 200
+INFO: 127.0.0.1:60298 - "GET /api/v1/notes/759d7587-abf5-4a96-8edc-0f67c672bfb9?kb=default HTTP/1.1" 200
+INFO: 127.0.0.1:60299 - "GET /api/v1/notes/336b509a-58ff-43ec-95d3-de84fcb98b33?kb=default HTTP/1.1" 200
+INFO: 127.0.0.1:60300 - "GET /api/v1/notes/4bb55dc6-fa2e-4304-b311-f3c37e2d2de5?kb=default HTTP/1.1" 200
+INFO: 127.0.0.1:60301 - "GET /api/v1/notes/5ce78414-6c7a-42c1-ad0c-ec3c272a3eff?kb=default HTTP/1.1" 200
+INFO: llama-server idle for 300 s: stopping
+INFO: Unloading reranker GGUF after 310s idle (limit 300s)
+INFO: Shutting down
+INFO: Waiting for application shutdown.
+INFO: Application shutdown complete.
+INFO: Finished server process [35635]
+[desktop] Stopping Meilisearch…
+[desktop] Stopping Qdrant…

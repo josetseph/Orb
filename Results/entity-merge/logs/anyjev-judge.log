@@ -1,0 +1,22 @@
+llama_kv_cache_iswa: using full-size SWA cache (ref: https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+llama_kv_cache: the V embeddings have different sizes across layers and FA is not enabled - padding V cache to 2048
+llama_kv_cache: the V embeddings have different sizes across layers and FA is not enabled - padding V cache to 2048
+     2484.95 real        11.02 user        12.26 sys
+          9101164544  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             2265273  page reclaims
+               10433  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               15318  voluntary context switches
+              467375  involuntary context switches
+        106328506491  instructions retired
+         66016120627  cycles elapsed
+          1851923848  peak memory footprint
+EXIT 0

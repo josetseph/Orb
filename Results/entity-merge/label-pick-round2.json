@@ -1,0 +1,252 @@
+[
+{
+"n": 1,
+"pair": 144,
+"stratum": "both_same"
+},
+{
+"n": 2,
+"pair": 41,
+"stratum": "both_diff"
+},
+{
+"n": 3,
+"pair": 187,
+"stratum": "both_same"
+},
+{
+"n": 4,
+"pair": 350,
+"stratum": "both_same"
+},
+{
+"n": 5,
+"pair": 159,
+"stratum": "both_same"
+},
+{
+"n": 6,
+"pair": 348,
+"stratum": "both_diff"
+},
+{
+"n": 7,
+"pair": 360,
+"stratum": "both_same"
+},
+{
+"n": 8,
+"pair": 233,
+"stratum": "both_diff"
+},
+{
+"n": 9,
+"pair": 146,
+"stratum": "both_same"
+},
+{
+"n": 10,
+"pair": 170,
+"stratum": "both_same"
+},
+{
+"n": 11,
+"pair": 352,
+"stratum": "both_same"
+},
+{
+"n": 12,
+"pair": 298,
+"stratum": "both_diff"
+},
+{
+"n": 13,
+"pair": 143,
+"stratum": "both_same"
+},
+{
+"n": 14,
+"pair": 194,
+"stratum": "both_diff"
+},
+{
+"n": 15,
+"pair": 181,
+"stratum": "both_same"
+},
+{
+"n": 16,
+"pair": 13,
+"stratum": "both_diff"
+},
+{
+"n": 17,
+"pair": 11,
+"stratum": "both_diff"
+},
+{
+"n": 18,
+"pair": 266,
+"stratum": "both_diff"
+},
+{
+"n": 19,
+"pair": 349,
+"stratum": "both_diff"
+},
+{
+"n": 20,
+"pair": 259,
+"stratum": "both_diff"
+},
+{
+"n": 21,
+"pair": 87,
+"stratum": "both_diff"
+},
+{
+"n": 22,
+"pair": 179,
+"stratum": "both_same"
+},
+{
+"n": 23,
+"pair": 189,
+"stratum": "both_same"
+},
+{
+"n": 24,
+"pair": 24,
+"stratum": "both_diff"
+},
+{
+"n": 25,
+"pair": 132,
+"stratum": "both_diff"
+},
+{
+"n": 26,
+"pair": 3,
+"stratum": "both_diff"
+},
+{
+"n": 27,
+"pair": 177,
+"stratum": "both_diff"
+},
+{
+"n": 28,
+"pair": 131,
+"stratum": "both_diff"
+},
+{
+"n": 29,
+"pair": 30,
+"stratum": "both_diff"
+},
+{
+"n": 30,
+"pair": 134,
+"stratum": "both_diff"
+},
+{
+"n": 31,
+"pair": 242,
+"stratum": "both_diff"
+},
+{
+"n": 32,
+"pair": 186,
+"stratum": "both_same"
+},
+{
+"n": 33,
+"pair": 268,
+"stratum": "both_diff"
+},
+{
+"n": 34,
+"pair": 240,
+"stratum": "both_diff"
+},
+{
+"n": 35,
+"pair": 346,
+"stratum": "both_same"
+},
+{
+"n": 36,
+"pair": 106,
+"stratum": "both_diff"
+},
+{
+"n": 37,
+"pair": 294,
+"stratum": "both_diff"
+},
+{
+"n": 38,
+"pair": 86,
+"stratum": "both_diff"
+},
+{
+"n": 39,
+"pair": 138,
+"stratum": "both_same"
+},
+{
+"n": 40,
+"pair": 45,
+"stratum": "both_diff"
+},
+{
+"n": 41,
+"pair": 191,
+"stratum": "both_same"
+},
+{
+"n": 42,
+"pair": 2,
+"stratum": "both_diff"
+},
+{
+"n": 43,
+"pair": 137,
+"stratum": "both_same"
+},
+{
+"n": 44,
+"pair": 311,
+"stratum": "both_diff"
+},
+{
+"n": 45,
+"pair": 377,
+"stratum": "both_same"
+},
+{
+"n": 46,
+"pair": 320,
+"stratum": "both_diff"
+},
+{
+"n": 47,
+"pair": 380,
+"stratum": "both_diff"
+},
+{
+"n": 48,
+"pair": 78,
+"stratum": "both_diff"
+},
+{
+"n": 49,
+"pair": 117,
+"stratum": "both_same"
+},
+{
+"n": 50,
+"pair": 28,
+"stratum": "both_diff"
+}
+]

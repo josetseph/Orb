@@ -1,0 +1,33 @@
+Sun Nov 29 04:30:30 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |
+| N/A   73C    P0             35W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |
+| N/A   75C    P0             35W /   70W |       0MiB /  15360MiB |     60%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+Filesystem                      Size  Used Avail Use% Mounted on
+overlay                         8.0T  5.6T  2.5T  70% /
+tmpfs                            64M     0   64M   0% /dev
+shm                              14G     0   14G   0% /dev/shm
+/dev/sda1                       122G   17G  106G  14% /opt/bin
+/dev/loop2                       20G  264M   20G   2% /kaggle/lib
+kkb-production-mirror-us-east4  1.0P     0  1.0P   0% /kaggle/input/orb-arm2-bundle
+/dev/mapper/snap                8.0T  5.6T  2.5T  70% /etc/hosts
+tmpfs                           4.0K     0  4.0K   0% /proc/acpi
