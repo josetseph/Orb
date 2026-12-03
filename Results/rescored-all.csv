@@ -1,0 +1,219 @@
+file,n,answered,em,f1,f1_low,f1_high,stored_f1
+../Results/agentic-search/hotpotqa/closed.jsonl,50,50,0.64,0.76,0.655,0.856,0.76
+../Results/agentic-search/hotpotqa/grep+orb.jsonl,50,50,0.76,0.852,0.764,0.934,0.852
+../Results/agentic-search/hotpotqa/grep.jsonl,50,50,0.76,0.885,0.81,0.952,0.885
+../Results/agentic-search/hotpotqa/orb.jsonl,50,50,0.78,0.911,0.851,0.963,0.911
+../Results/agentic-search/musique/closed.jsonl,50,50,0.54,0.609,0.481,0.737,0.609
+../Results/agentic-search/musique/grep+orb.jsonl,50,50,0.68,0.757,0.647,0.861,0.757
+../Results/agentic-search/musique/grep+orb.superseded-bash-timeout.jsonl,2,2,1.0,1.0,1.0,1.0,1.0
+../Results/agentic-search/musique/grep.jsonl,50,50,0.64,0.724,0.6,0.832,0.724
+../Results/agentic-search/musique/orb.jsonl,50,48,0.54,0.617,0.486,0.741,0.617
+../Results/agentic-search/orb/kaggle-t4/hotpotqa/hotpotqa.json,50,50,0.78,0.911,0.851,0.963,0.911
+../Results/agentic-search/orb/kaggle-t4/hotpotqa/hotpotqa.json.partial.jsonl,50,50,0.78,0.911,0.851,0.963,0.911
+../Results/agentic-search/orb/kaggle-t4/musique/musique.json,50,48,0.54,0.617,0.486,0.741,0.617
+../Results/agentic-search/orb/kaggle-t4/musique/musique.json.partial.jsonl,48,48,0.562,0.643,0.512,0.763,0.643
+../Results/agentic-search/orb/musique-pilot/musique.json,5,5,0.8,0.8,0.4,1.0,0.8
+../Results/agentic-search/pilot-without-transcripts/hotpotqa/closed.jsonl,5,5,0.6,0.8,0.6,1.0,0.8
+../Results/agentic-search/pilot-without-transcripts/hotpotqa/grep.jsonl,5,5,0.6,0.871,0.671,1.0,0.871
+../Results/agentic-search/pilot-without-transcripts/musique/closed.jsonl,5,5,0.8,0.8,0.4,1.0,0.8
+../Results/agentic-search/pilot-without-transcripts/musique/grep.jsonl,5,5,0.8,0.88,0.64,1.0,0.88
+"../Results/embedders-hotpotqa/EMBED_MODEL_ID=embeddinggemma-2-q8,EMBEDDING_TRUNCATE=256,VECTOR_PRE_RERANK_THRESHOLD=0.71/r50/hotpotqa.json",50,50,0.68,0.846,0.754,0.925,0.846
+"../Results/embedders-hotpotqa/EMBED_MODEL_ID=embeddinggemma-2-q8,VECTOR_PRE_RERANK_THRESHOLD=0.69/r50/hotpotqa.json",50,50,0.74,0.882,0.806,0.949,0.882
+../Results/embedders-hotpotqa/EMBED_MODEL_ID=embeddinggemma-300m-q8/r50/hotpotqa.json,50,50,0.72,0.841,0.749,0.923,0.841
+"../Results/embedders-hotpotqa/EMBED_MODEL_ID=embeddinggemma-300m-q8,VECTOR_PRE_RERANK_THRESHOLD=0.35/r50/hotpotqa.json",50,50,0.7,0.846,0.761,0.924,0.846
+../Results/embedders-hotpotqa/EMBED_MODEL_ID=qwen3-embed-0.6b-q8/r50/hotpotqa.json,50,50,0.68,0.839,0.746,0.92,0.839
+../Results/embedders-hotpotqa/base/r50/hotpotqa.json,50,50,0.72,0.884,0.81,0.949,0.884
+../Results/from-published-bundle/machines/orb2-modal-chunks-32k-extras/Results/chunks-32k-extras/base/r50/musique_long32k_q50.json,50,50,0.34,0.42,0.296,0.544,0.42
+../Results/from-published-bundle/machines/orb2-runpod-chunks-32k/Results/chunks-32k/base/r50/musique_long32k_q50.json,50,50,0.44,0.51,0.378,0.638,0.51
+../Results/from-published-bundle/machines/orb2-runpod-embedders/Results/opus-musique-cc/base/r50/musique.json,50,49,0.54,0.642,0.519,0.758,0.642
+"../Results/from-published-bundle/machines/orb2-runpod-gpu-round/Results/long-32k/EXTRACTION_CHUNKS_ONLY=True,EXTRACTION_CHUNK_TOKENS=8000/r25/musique_long32k.json",25,24,0.36,0.537,0.356,0.718,0.537
+"../Results/from-published-bundle/machines/orb2-runpod-gpu-round/Results/long-32k/EXTRACTION_WHOLE_DOCUMENT=True,EXTRACTION_CTX=98304,EXTRACTION_SLOTS=6/r25/musique_long32k.json",25,25,0.4,0.47,0.281,0.658,0.47
+../Results/from-published-bundle/machines/orb2-runpod-gpu-round/Results/long-32k/LLAMA_N_CTX=16384/r25/musique_long32k.json,25,25,0.44,0.541,0.361,0.72,0.541
+../Results/from-published-bundle/machines/orb2-runpod-gpu-round/Results/long-32k/base/r25/musique_long32k.json,25,25,0.32,0.406,0.235,0.587,0.406
+../Results/from-published-bundle/machines/orb2-runpod-settings/Results/opus-hotpotqa/base/r50/hotpotqa.json,50,50,0.8,0.884,0.801,0.956,0.884
+../Results/from-published-bundle/machines/orb2-runpod-settings/Results/opus-musique/base/r50/musique.json,50,0,0.0,0.0,0.0,0.0,0.0
+../Results/pilot/claude-haiku-5-5/hotpotqa.json,5,5,0.6,0.771,0.371,1.0,0.771
+../Results/pilot/claude-opus-5-5/hotpotqa.json,5,5,0.6,0.771,0.371,1.0,0.771
+../Results/pilot/claude-sonnet-5-5/hotpotqa.json,5,5,0.6,0.771,0.371,1.0,0.771
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-044052a/backend/tests/benchmark/results/hotpotqa_n20_20260206_124545.json,20,20,0.0,0.074,0.017,0.153,
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-044052a/backend/tests/benchmark/results/hotpotqa_n20_20260206_163305.json,20,20,0.05,0.135,0.04,0.264,
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-044052a/backend/tests/benchmark/results/hotpotqa_n3_20260206_121601.json,3,3,0.0,0.0,0.0,0.0,
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-044052a/backend/tests/benchmark/results/hotpotqa_n3_20260206_122230.json,3,3,0.0,0.0,0.0,0.0,
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-044052a/backend/tests/benchmark/results/hotpotqa_n3_20260206_122751.json,3,3,0.0,0.0,0.0,0.0,
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-044052a/backend/tests/benchmark/results/hotpotqa_n3_20260206_123556.json,3,3,0.0,0.0,0.0,0.0,
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-044052a/backend/tests/benchmark/results/hotpotqa_n3_20260206_134153.json,3,3,0.0,0.013,0.0,0.038,
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-044052a/backend/tests/benchmark/results/hotpotqa_n3_20260206_135855.json,3,3,0.0,0.035,0.0,0.105,
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-044052a/backend/tests/benchmark/results/hotpotqa_n3_20260206_162011.json,3,3,0.0,0.035,0.0,0.105,
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-044052a/backend/tests/benchmark/results/hotpotqa_n5_20260206_164702.json,5,5,0.0,0.021,0.0,0.063,
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-2655bb8/backend/tests/benchmark/results/hotpotqa_20260510_033714.json,100,100,0.49,0.622,0.542,0.705,
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-3ab4f9d/backend/tests/benchmark/results/hop2_hotpotqa_n10_s50_20260221_224143.json,10,10,0.2,0.374,0.133,0.624,0.374
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-3ab4f9d/backend/tests/benchmark/results/hop_pipeline_hotpotqa_20260221_203828.json,100,100,0.42,0.534,0.444,0.62,0.534
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-3ab4f9d/backend/tests/benchmark/results/hop_v3_hotpotqa_20260222_062437.json,100,100,0.48,0.619,0.536,0.7,0.619
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-3ab4f9d/backend/tests/benchmark/results/hop_v4_gemini_hotpotqa_20260224_060118.json,1,1,1.0,1.0,1.0,1.0,1.0
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-3ab4f9d/backend/tests/benchmark/results/hop_v4_hotpotqa_20260222_192149.json,100,100,0.46,0.604,0.516,0.684,0.604
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-3ab4f9d/backend/tests/benchmark/results/hop_v4_hotpotqa_20260222_211809.json,100,100,0.48,0.611,0.523,0.693,0.611
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-3ab4f9d/backend/tests/benchmark/results/hop_v4_hotpotqa_20260222_232700.json,100,100,0.47,0.61,0.522,0.696,0.61
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-3ab4f9d/backend/tests/benchmark/results/hop_v5_gemini_hotpotqa_20260224_053102.json,100,100,0.47,0.639,0.559,0.722,0.639
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-3ab4f9d/backend/tests/benchmark/results/hop_v5_hotpotqa_20260223_035441.json,100,100,0.45,0.589,0.498,0.673,0.589
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-3ab4f9d/backend/tests/benchmark/results/hop_v6_gemini_hotpotqa_20260224_062421.json,100,100,0.35,0.479,0.392,0.574,0.479
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-3ab4f9d/backend/tests/benchmark/results/hop_v6_hotpotqa_20260224_060057.json,100,100,0.44,0.564,0.478,0.652,0.564
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-3ab4f9d/backend/tests/benchmark/results/hotpotqa_20260217_013308.json,100,100,0.04,0.134,0.09,0.182,
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-3ab4f9d/backend/tests/benchmark/results/hotpotqa_20260217_184651.json,100,100,0.03,0.076,0.04,0.118,
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-3ab4f9d/backend/tests/benchmark/results/hotpotqa_20260217_192427.json,100,100,0.04,0.136,0.092,0.185,
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-3ab4f9d/backend/tests/benchmark/results/hotpotqa_20260217_202525.json,100,0,0.0,0.0,0.0,0.0,
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-3ab4f9d/backend/tests/benchmark/results/hotpotqa_20260218_013453.json,100,100,0.36,0.476,0.385,0.564,
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-3ab4f9d/backend/tests/benchmark/results/hotpotqa_20260218_031731.json,100,100,0.33,0.453,0.362,0.545,
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-3ab4f9d/backend/tests/benchmark/results/hotpotqa_20260218_044738.json,100,100,0.36,0.479,0.387,0.567,
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-3ab4f9d/backend/tests/benchmark/results/hotpotqa_20260221_004317.json,100,100,0.32,0.457,0.369,0.538,
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-3ab4f9d/backend/tests/benchmark/results/hotpotqa_20260221_031413.json,100,100,0.31,0.449,0.363,0.532,
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-3ab4f9d/backend/tests/benchmark/results/hotpotqa_20260221_144227.json,100,100,0.35,0.458,0.368,0.551,
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-3ab4f9d/backend/tests/benchmark/results/hotpotqa_n5_20260217_204558.json,5,5,0.0,0.15,0.0,0.417,
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-3ab4f9d/backend/tests/benchmark/results/hotpotqa_n5_20260217_230044.json,5,5,0.6,0.714,0.314,1.0,
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-3ab4f9d/backend/tests/benchmark/results/hotpotqa_n5_20260218_002609.json,5,5,0.4,0.514,0.114,0.914,
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-3ab4f9d/backend/tests/benchmark/results/hotpotqa_ragas_20260210_192428.json,100,100,0.45,0.637,0.561,0.716,
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-3ab4f9d/backend/tests/benchmark/results/hotpotqa_summary_20260217_003034.json,100,100,0.04,0.134,0.089,0.181,
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-536cbd4/backend/tests/benchmark/results/hotpotqa_20260206_112221.json,100,100,0.07,0.227,0.17,0.289,
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-536cbd4/backend/tests/benchmark/results/hotpotqa_ragas_20260206_171756.json,100,100,0.03,0.11,0.07,0.156,
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-536cbd4/backend/tests/benchmark/results/musique_ragas_20260206_165757.json,50,50,0.0,0.03,0.012,0.054,
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-68494b7/backend/tests/benchmark/results/hotpotqa_20260417_042728.json,100,100,0.57,0.699,0.619,0.783,
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-68494b7/backend/tests/benchmark/results/hotpotqa_20260418_031803.json,100,100,0.57,0.715,0.635,0.793,
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-6ed2eb0/Results (Sub Questions Approach)/MuSiQue/Results from Gemini Ingestion (MuSiQue)/gemini-3-flash-preview-test-results.json,50,50,0.5,0.558,0.423,0.688,
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-6ed2eb0/Results (Sub Questions Approach)/MuSiQue/Results from Gemini Ingestion (MuSiQue)/gemma3-4b-test-results.json,50,50,0.22,0.27,0.154,0.388,
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-6ed2eb0/backend/tests/benchmark/results/hotpotqa_20260506_033034.json,100,100,0.46,0.579,0.49,0.668,
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-6ed2eb0/backend/tests/benchmark/results/hotpotqa_20260506_155729.json,100,100,0.46,0.557,0.468,0.648,
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-6ed2eb0/backend/tests/benchmark/results/hotpotqa_20260506_223121.json,100,100,0.44,0.54,0.449,0.634,
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-6ed2eb0/backend/tests/benchmark/results/hotpotqa_20260507_024520.json,100,100,0.33,0.423,0.338,0.512,
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-6ed2eb0/backend/tests/benchmark/results/hotpotqa_n10_20260506_134152.json,10,0,0.0,0.0,0.0,0.0,
+../../Orb-testing/Results/Early runs (recovered from git)/deleted-in-6ed2eb0/backend/tests/benchmark/results/hotpotqa_n10_20260506_135151.json,10,10,0.7,0.817,0.614,1.0,
+../../Orb-testing/Results/Results (After Optimizations)/gemma4_e4b_results.json,100,100,0.62,0.736,0.656,0.81,
+../../Orb-testing/Results/Results (Final Implementation)/gemini_3-1_flash_lite_test_results.json,100,100,0.59,0.705,0.626,0.781,
+../../Orb-testing/Results/Results (Final Implementation)/gemma3_4b_test_results.json,100,100,0.3,0.383,0.297,0.473,
+../../Orb-testing/Results/Results (Final Implementation)/gemma4_e4b_test_results.json,100,100,0.58,0.737,0.662,0.808,
+../../Orb-testing/Results/Results (Joint Approach)/Side Tests/gemini-3.1-flash-lite-preview-test-1-results.json,100,100,0.5,0.669,0.588,0.746,
+../../Orb-testing/Results/Results (Joint Approach)/Side Tests/gemini-3.1-flash-lite-preview-test-2-results.json,100,100,0.61,0.742,0.666,0.817,
+../../Orb-testing/Results/Results (Looping approach)/HotPotQA/Results from Gemma Ingestion/gemini-3-flash-preview-test-results.json,100,99,0.62,0.757,0.685,0.83,
+../../Orb-testing/Results/Results (Looping approach)/HotPotQA/Results from Gemma Ingestion/gemma3-4b-test-results.json,100,100,0.45,0.539,0.448,0.633,
+../../Orb-testing/Results/Results (Sub Questions Approach)/HotPotQA/Results from Gemini Ingestion (HotPotQA)/gemini-3-flash-preview-results.json,100,100,0.62,0.75,0.674,0.823,
+../../Orb-testing/Results/Results (Sub Questions Approach)/HotPotQA/Results from Gemini Ingestion (HotPotQA)/gemma3-4b-results.json,100,100,0.4,0.53,0.44,0.621,
+../../Orb-testing/Results/Results (Sub Questions Approach)/HotPotQA/Results from Gemma Ingestion (HotPotQA)/gemini_3_flash_preview_test_results.json,100,100,0.65,0.76,0.685,0.83,
+../../Orb-testing/Results/Results (Sub Questions Approach)/HotPotQA/Results from Gemma Ingestion (HotPotQA)/gemma3_4b_test_results.json,100,100,0.4,0.502,0.408,0.587,
+../../Orb-testing/Results/aws/round6-granite-hotpot/base/r50/hotpotqa.json,50,50,0.38,0.527,0.406,0.656,0.527
+../../Orb-testing/Results/aws/round6-moe26-hotpot/base/r50/hotpotqa.json,50,50,0.36,0.488,0.371,0.617,0.488
+../../Orb-testing/Results/aws/round6-moe26-musique/base/r50/musique.json,50,50,0.18,0.208,0.106,0.321,0.208
+../../Orb-testing/Results/aws/round6-passages-musique/INDEX_RAW_PASSAGES=False/r50/musique.json,50,50,0.18,0.227,0.126,0.334,0.227
+../../Orb-testing/Results/aws/round6-passages-musique/base/r50/musique.json,50,50,0.24,0.273,0.163,0.39,0.273
+../../Orb-testing/Results/aws/round6-phi4-hotpot/base/r50/hotpotqa.json,50,50,0.46,0.601,0.484,0.72,0.601
+../../Orb-testing/Results/aws/round6-phi4-musique/base/r50/musique.json,50,50,0.08,0.119,0.048,0.206,0.119
+../../Orb-testing/Results/aws/round7-hotpot/CONTEXT_ORDER=edges/r50/hotpotqa.json,50,50,0.5,0.611,0.49,0.729,0.611
+../../Orb-testing/Results/aws/round7-hotpot/FIRST_SEARCH_IS_QUESTION=True/r50/hotpotqa.json,50,50,0.56,0.679,0.559,0.794,0.679
+../../Orb-testing/Results/aws/round7-hotpot/INDEX_RAW_PASSAGES=False/r50/hotpotqa.json,50,50,0.42,0.524,0.402,0.649,0.524
+../../Orb-testing/Results/aws/round7-hotpot/PASSAGE_KEYWORD_SEARCH=True/r50/hotpotqa.json,50,50,0.54,0.658,0.537,0.779,0.658
+../../Orb-testing/Results/aws/round7-hotpot/PPR_EXPANSION=True/r50/hotpotqa.json,50,50,0.46,0.635,0.52,0.752,0.635
+../../Orb-testing/Results/aws/round7-hotpot/base/r50/hotpotqa.json,50,50,0.42,0.573,0.45,0.692,0.573
+../../Orb-testing/Results/aws/round7-hotpot-absent/FIRST_SEARCH_IS_QUESTION=True/absent0-20/hotpotqa.json,20,20,0.0,0.018,0.002,0.039,0.018
+../../Orb-testing/Results/aws/round7-hotpot-absent/FIRST_SEARCH_IS_QUESTION=True/absent70-100/hotpotqa.json,30,30,0.0,0.013,0.003,0.026,0.013
+../../Orb-testing/Results/aws/round7-hotpot-absent/FIRST_SEARCH_IS_QUESTION=True/r50/hotpotqa.json,50,50,0.56,0.678,0.555,0.794,0.678
+../../Orb-testing/Results/aws/round7-hotpot-absent/INDEX_RAW_PASSAGES=False/absent0-20/hotpotqa.json,20,20,0.0,0.006,0.0,0.017,0.006
+../../Orb-testing/Results/aws/round7-hotpot-absent/INDEX_RAW_PASSAGES=False/absent70-100/hotpotqa.json,30,30,0.0,0.009,0.0,0.02,0.009
+../../Orb-testing/Results/aws/round7-hotpot-absent/INDEX_RAW_PASSAGES=False/r50/hotpotqa.json,50,50,0.46,0.591,0.464,0.715,0.591
+../../Orb-testing/Results/aws/round7-hotpot-absent/base/absent0-20/hotpotqa.json,20,20,0.0,0.006,0.0,0.016,0.006
+../../Orb-testing/Results/aws/round7-hotpot-absent/base/absent70-100/hotpotqa.json,30,30,0.0,0.006,0.0,0.017,0.006
+../../Orb-testing/Results/aws/round7-hotpot-absent/base/r50/hotpotqa.json,50,50,0.4,0.57,0.455,0.688,0.57
+../../Orb-testing/Results/aws/round7-musique/CONTEXT_ORDER=edges/r50/musique.json,50,50,0.26,0.346,0.225,0.469,0.346
+../../Orb-testing/Results/aws/round7-musique/FIRST_SEARCH_IS_QUESTION=True/r50/musique.json,50,50,0.28,0.34,0.22,0.466,0.34
+../../Orb-testing/Results/aws/round7-musique/INDEX_RAW_PASSAGES=False/r50/musique.json,50,50,0.14,0.215,0.116,0.321,0.215
+"../../Orb-testing/Results/aws/round7-musique/PASSAGE_KEYWORD_SEARCH=True,PASSAGE_TITLE_HEADER=True/r50/musique.json",50,46,0.28,0.363,0.242,0.481,0.363
+../../Orb-testing/Results/aws/round7-musique/PPR_EXPANSION=True/r50/musique.json,50,50,0.2,0.289,0.177,0.407,0.289
+../../Orb-testing/Results/aws/round7-musique/base/r50/musique.json,50,50,0.26,0.293,0.178,0.416,0.293
+../../Orb-testing/Results/aws/round7-musique-absent/FIRST_SEARCH_IS_QUESTION=True/r50/musique.json,50,50,0.22,0.281,0.167,0.399,0.281
+../../Orb-testing/Results/aws/round7-musique-absent/INDEX_RAW_PASSAGES=False/r50/musique.json,50,50,0.16,0.241,0.14,0.346,0.241
+../../Orb-testing/Results/aws/round7-musique-absent/base/r50/musique.json,50,50,0.24,0.299,0.189,0.424,0.299
+../../Orb-testing/Results/aws/round7-oracle-all-hotpot/base/r50/hotpotqa.json,50,45,0.52,0.667,0.553,0.787,0.667
+../../Orb-testing/Results/aws/round7-oracle-all-musique/base/r50/musique.json,50,48,0.28,0.339,0.222,0.464,0.339
+../../Orb-testing/Results/aws/round7-oracle-gold-hotpot/base/r50/hotpotqa.json,50,50,0.54,0.718,0.609,0.826,0.718
+../../Orb-testing/Results/aws/round7-oracle-gold-musique/base/r50/musique.json,50,47,0.3,0.357,0.238,0.48,0.357
+"../../Orb-testing/Results/aws/round8-hotpot100/INDEX_RAW_PASSAGES=False,PASSAGE_KEYWORD_SEARCH=False,PASSAGE_TITLE_HEADER=False,FIRST_SEARCH_IS_QUESTION=False,CONTEXT_ORDER=rank/r100/hotpotqa.json",100,100,0.56,0.696,0.617,0.775,0.696
+../../Orb-testing/Results/aws/round8-hotpot100/base/r100/hotpotqa.json,100,100,0.57,0.716,0.635,0.791,0.716
+"../../Orb-testing/Results/aws/round8-hotpot100/chat_model=qwen35-9b-q4,ENABLE_THINKING=False/r100/hotpotqa.json",100,100,0.6,0.748,0.674,0.822,0.748
+../../Orb-testing/Results/base-e4b/hotpotqa.json,20,20,0.45,0.704,0.535,0.866,0.704
+../../Orb-testing/Results/modal/round9-musique/base/r50/musique.json,50,50,0.24,0.342,0.226,0.467,0.342
+../../Orb-testing/Results/modal/round9-musique/chat_model=gemma4-12b-q4/r50/musique.json,50,50,0.34,0.414,0.288,0.544,0.414
+"../../Orb-testing/Results/modal/round9-musique/chat_model=qwen35-9b-q4,ENABLE_THINKING=False/r50/musique.json",50,50,0.34,0.407,0.278,0.539,0.407
+../../Orb-testing/Results/modal/round9-musique-control/base/r50/musique.json,50,50,0.18,0.223,0.124,0.329,0.223
+../../Orb-testing/Results/runpod/live-check/replay/hotpotqa.json,1,1,1.0,1.0,1.0,1.0,1.0
+../../Orb-testing/Results/runpod/live-check/strict/hotpotqa.json,1,1,1.0,1.0,1.0,1.0,1.0
+../../Orb-testing/Results/runpod/live-check/synth/synthesis.json,1,1,1.0,1.0,1.0,1.0,1.0
+../../Orb-testing/Results/runpod/round0-speed/JSON_CONSTRAINED_DECODING=False/r1/hotpotqa.json,1,1,0.0,0.0,0.0,0.0,0.0
+"../../Orb-testing/Results/runpod/round0-speed/JSON_CONSTRAINED_DECODING=False,LLAMA_FLASH_ATTN=True/r1/hotpotqa.json",1,1,0.0,0.0,0.0,0.0,0.0
+../../Orb-testing/Results/runpod/round0-speed/LLAMA_FLASH_ATTN=True/r1/hotpotqa.json,1,1,1.0,1.0,1.0,1.0,1.0
+../../Orb-testing/Results/runpod/round0-speed/base/r1/hotpotqa.json,1,1,1.0,1.0,1.0,1.0,1.0
+../../Orb-testing/Results/runpod/round1-extraction/EXTRACTION_JSON_CONSTRAINED=True/r20/hotpotqa.json,20,20,0.15,0.211,0.073,0.386,0.211
+../../Orb-testing/Results/runpod/round1-extraction/EXTRACTION_MODE=task_split/r20/hotpotqa.json,20,20,0.3,0.34,0.16,0.538,0.34
+../../Orb-testing/Results/runpod/round1-extraction/base/r20/hotpotqa.json,20,20,0.3,0.429,0.245,0.633,0.429
+../../Orb-testing/Results/runpod/round1-extraction/ingestion_model=gemma4-12b-q4/r20/hotpotqa.json,20,20,0.55,0.767,0.614,0.906,0.767
+../../Orb-testing/Results/runpod/round1-extraction/ingestion_model=gemma4-e2b-q4/r20/hotpotqa.json,20,20,0.15,0.322,0.142,0.516,0.322
+../../Orb-testing/Results/runpod/round2-answer/MAX_LOOP_ITERATIONS=5/r20/hotpotqa.json,20,20,0.55,0.745,0.584,0.89,0.745
+../../Orb-testing/Results/runpod/round2-answer/MAX_LOOP_ITERATIONS=8/r20/hotpotqa.json,20,20,0.55,0.723,0.545,0.871,0.723
+../../Orb-testing/Results/runpod/round2-answer/base/r20/hotpotqa.json,20,20,0.55,0.712,0.527,0.873,0.712
+../../Orb-testing/Results/runpod/round2-answer/chat_model=gemma4-12b-q4/r20/hotpotqa.json,20,20,0.55,0.722,0.545,0.872,0.722
+../../Orb-testing/Results/runpod/round2-answer/chat_model=gemma4-e2b-q4/r20/hotpotqa.json,20,20,0.3,0.466,0.277,0.662,0.466
+../../Orb-testing/Results/runpod/round2-index/EMBED_MODEL_ID=qwen3-embed-0.6b-q8/r20/hotpotqa.json,20,20,0.55,0.747,0.575,0.898,0.747
+../../Orb-testing/Results/runpod/round2-index/EMBED_MODEL_ID=qwen3-embed-4b-q4/r20/hotpotqa.json,20,20,0.45,0.712,0.544,0.857,0.712
+../../Orb-testing/Results/runpod/round2-index/base/r20/hotpotqa.json,20,20,0.55,0.764,0.6,0.907,0.764
+../../Orb-testing/Results/runpod/round2-index/communities=True/r20/hotpotqa.json,20,20,0.5,0.657,0.464,0.833,0.657
+../../Orb-testing/Results/runpod/round2-qwen-chat/base/r20/hotpotqa.json,20,19,0.5,0.603,0.407,0.787,0.603
+../../Orb-testing/Results/runpod/round2-qwen-chat/chat_model=qwen35-2b-q4/r20/hotpotqa.json,20,20,0.15,0.261,0.097,0.439,0.261
+../../Orb-testing/Results/runpod/round2-qwen-chat/chat_model=qwen35-9b-q4/r20/hotpotqa.json,20,19,0.55,0.738,0.558,0.893,0.738
+../../Orb-testing/Results/runpod/round2-qwen-extract/EXTRACTION_JSON_CONSTRAINED=True/r20/hotpotqa.json,20,20,0.25,0.439,0.258,0.625,0.439
+../../Orb-testing/Results/runpod/round2-qwen-extract/base/r20/hotpotqa.json,20,20,0.25,0.413,0.222,0.608,0.413
+../../Orb-testing/Results/runpod/round2-qwen-extract/ingestion_model=qwen35-2b-q4/r20/hotpotqa.json,20,20,0.2,0.298,0.127,0.474,0.298
+../../Orb-testing/Results/runpod/round2-qwen-extract/ingestion_model=qwen35-9b-q4/r20/hotpotqa.json,20,20,0.6,0.696,0.507,0.861,0.696
+../../Orb-testing/Results/runpod/round2-scale-hotpot/base/r50/hotpotqa.json,50,50,0.58,0.67,0.558,0.785,0.67
+../../Orb-testing/Results/runpod/round2-scale-hotpot/ingestion_model=gemma4-e4b-q4/r50/hotpotqa.json,50,50,0.32,0.416,0.293,0.545,0.416
+../../Orb-testing/Results/runpod/round2-scale-musique/base/r50/musique.json,50,50,0.12,0.165,0.081,0.263,0.165
+../../Orb-testing/Results/runpod/round3-hotpot/base/r50/hotpotqa.json,50,50,0.54,0.683,0.569,0.788,0.683
+"../../Orb-testing/Results/runpod/round3-hotpot/ingestion_model=qwen35-9b-q4,EXTRACTION_ENABLE_THINKING=False/r50/hotpotqa.json",50,50,0.46,0.555,0.429,0.692,0.555
+../../Orb-testing/Results/runpod/round3-musique/base/r50/musique.json,50,50,0.12,0.158,0.071,0.257,0.158
+"../../Orb-testing/Results/runpod/round3-musique/ingestion_model=qwen35-9b-q4,EXTRACTION_ENABLE_THINKING=False/r50/musique.json",50,50,0.04,0.062,0.012,0.127,0.062
+../../Orb-testing/Results/runpod/round3-repeat-a/base/r20/hotpotqa.json,20,20,0.55,0.673,0.483,0.864,0.673
+../../Orb-testing/Results/runpod/round3-repeat-b/base/r20/hotpotqa.json,20,20,0.5,0.7,0.531,0.862,0.7
+../../Orb-testing/Results/runpod/round4-cheap-retrieval/GRAPH_EXPAND_TOP_NEIGHBORS=0/r50/hotpotqa.json,50,50,0.46,0.595,0.477,0.711,0.595
+../../Orb-testing/Results/runpod/round4-cheap-retrieval/RERANK_MODEL_ID=qwen3-rerank-0.6b-q4/r50/hotpotqa.json,50,50,0.5,0.622,0.506,0.741,0.622
+"../../Orb-testing/Results/runpod/round4-cheap-retrieval/RERANK_MODEL_ID=qwen3-rerank-0.6b-q4,GRAPH_EXPAND_TOP_NEIGHBORS=0,EMBED_MODEL_ID=qwen3-embed-0.6b-q8/r50/hotpotqa.json",50,50,0.5,0.629,0.518,0.743,0.629
+../../Orb-testing/Results/runpod/round4-cheap-retrieval/base/r50/hotpotqa.json,50,50,0.56,0.672,0.555,0.79,0.672
+../../Orb-testing/Results/runpod/round4-musique/CHAT_MAX_CONTEXT_DOCS=12/r20/musique.json,20,20,0.05,0.096,0.003,0.233,0.096
+../../Orb-testing/Results/runpod/round4-musique/EXTRACTION_ATTEMPTS=2/r20/musique.json,20,20,0.15,0.198,0.053,0.388,0.198
+../../Orb-testing/Results/runpod/round4-musique/EXTRACTION_CHUNK_TOKENS=1000/r20/musique.json,20,20,0.1,0.148,0.011,0.318,0.148
+../../Orb-testing/Results/runpod/round4-musique/EXTRACTION_JSON_CONSTRAINED=True/r20/musique.json,20,20,0.2,0.251,0.076,0.446,0.251
+../../Orb-testing/Results/runpod/round4-musique/EXTRACTION_MODE=task_split/r20/musique.json,20,20,0.05,0.097,0.003,0.236,0.097
+../../Orb-testing/Results/runpod/round4-musique/EXTRACTION_PROMPT_SUFFIX=#e1451c73/r20/musique.json,20,20,0.1,0.15,0.014,0.305,0.15
+../../Orb-testing/Results/runpod/round4-musique/MAX_LOOP_ITERATIONS=8/r20/musique.json,20,20,0.1,0.154,0.016,0.321,0.154
+../../Orb-testing/Results/runpod/round4-musique/base/r20/musique.json,20,20,0.05,0.096,0.003,0.233,0.096
+../../Orb-testing/Results/runpod/round4-musique/chat_model=gemma4-12b-q4/r20/musique.json,20,20,0.15,0.171,0.03,0.327,0.171
+"../../Orb-testing/Results/runpod/round4-musique/chat_model=qwen35-9b-q4,ENABLE_THINKING=False/r20/musique.json",20,20,0.2,0.237,0.058,0.433,0.237
+../../Orb-testing/Results/runpod/round4-repeat-a/base/r20/hotpotqa.json,20,20,0.55,0.765,0.602,0.897,0.765
+../../Orb-testing/Results/runpod/round4-repeat-b/base/r20/hotpotqa.json,20,20,0.55,0.756,0.593,0.89,0.756
+../../Orb-testing/Results/runpod/round4-small-extract/EXTRACTION_ATTEMPTS=2/r20/hotpotqa.json,20,20,0.35,0.56,0.377,0.75,0.56
+../../Orb-testing/Results/runpod/round4-small-extract/EXTRACTION_PROMPT_SUFFIX=#e1451c73/r20/hotpotqa.json,20,20,0.3,0.437,0.256,0.639,0.437
+../../Orb-testing/Results/runpod/round4-small-extract/base/r20/hotpotqa.json,20,20,0.3,0.464,0.267,0.666,0.464
+"../../Orb-testing/Results/runpod/round4-small-extract/ingestion_model=qwen35-9b-q4,EXTRACTION_ENABLE_THINKING=False,EXTRACTION_PROMPT_SUFFIX=#e1451c73/r20/hotpotqa.json",20,20,0.45,0.626,0.433,0.806,0.626
+../../Orb-testing/Results/runpod/round5-hotpot/EXTRACTION_PROMPT_SUFFIX=#e1451c73/r50/hotpotqa.json,50,50,0.42,0.52,0.404,0.646,0.52
+../../Orb-testing/Results/runpod/round5-hotpot/base/r50/hotpotqa.json,50,50,0.46,0.558,0.431,0.683,0.558
+"../../Orb-testing/Results/runpod/round5-hotpot/chat_model=qwen35-9b-q4,ENABLE_THINKING=False/r50/hotpotqa.json",50,50,0.48,0.614,0.484,0.737,0.614
+../../Orb-testing/Results/runpod/round5-musique-a/MAX_LOOP_ITERATIONS=8/r50/musique.json,50,50,0.08,0.126,0.052,0.213,0.126
+../../Orb-testing/Results/runpod/round5-musique-a/QUERY_ATTRIBUTE_MODE=final/r50/musique.json,50,50,0.12,0.168,0.078,0.264,0.168
+../../Orb-testing/Results/runpod/round5-musique-a/QUERY_ATTRIBUTE_MODE=list/r50/musique.json,50,50,0.1,0.14,0.059,0.233,0.14
+../../Orb-testing/Results/runpod/round5-musique-a/base/r50/musique.json,50,50,0.08,0.125,0.052,0.213,0.125
+"../../Orb-testing/Results/runpod/round5-musique-a/chat_model=qwen35-9b-q4,ENABLE_THINKING=False/r50/musique.json",50,50,0.1,0.132,0.053,0.222,0.132
+../../Orb-testing/Results/runpod/round5-musique-b/EXTRACTION_JSON_CONSTRAINED=True/r50/musique.json,50,50,0.18,0.22,0.121,0.329,0.22
+../../Orb-testing/Results/runpod/round5-musique-b/base/r50/musique.json,50,50,0.14,0.198,0.104,0.301,0.198
+../../Orb-testing/Results/runpod/round5-parity/base/r20/hotpotqa.json,20,20,0.5,0.655,0.47,0.829,0.655
+../../Orb-testing/Results/runpod/round5-retrieval/GRAPH_EXPAND_TOP_NEIGHBORS=0/r100/hotpotqa.json,100,98,0.49,0.632,0.549,0.717,0.632
+../../Orb-testing/Results/runpod/round5-retrieval/RERANK_MODEL_ID=qwen3-rerank-0.6b-q4/r100/hotpotqa.json,100,100,0.5,0.625,0.537,0.711,0.625
+"../../Orb-testing/Results/runpod/round5-retrieval/RERANK_MODEL_ID=qwen3-rerank-0.6b-q4,GRAPH_EXPAND_TOP_NEIGHBORS=0,EMBED_MODEL_ID=qwen3-embed-0.6b-q8/r100/hotpotqa.json",100,100,0.44,0.573,0.486,0.661,0.573
+../../Orb-testing/Results/runpod/round5-retrieval/base/r100/hotpotqa.json,100,100,0.5,0.657,0.577,0.736,0.657
+../../Orb-testing/Results/runpod/round5-small/EXTRACTION_ATTEMPTS=2/r50/hotpotqa.json,50,48,0.34,0.447,0.322,0.574,0.447
+../../Orb-testing/Results/runpod/round5-small/base/r50/hotpotqa.json,50,50,0.32,0.423,0.297,0.551,0.423
+"../../Orb-testing/Results/runpod/round5-small/ingestion_model=qwen35-0.8b-q4,EXTRACTION_ENABLE_THINKING=False,EXTRACTION_PROMPT_SUFFIX=#e1451c73/r50/hotpotqa.json",50,50,0.12,0.214,0.123,0.309,0.214
+"../../Orb-testing/Results/runpod/round5-small/ingestion_model=qwen35-4b-q4,EXTRACTION_ENABLE_THINKING=False,EXTRACTION_PROMPT_SUFFIX=#e1451c73/r50/hotpotqa.json",50,50,0.34,0.444,0.325,0.569,0.444
+../../Orb-testing/Results/smoke-e4b/hotpotqa.json,1,1,1.0,1.0,1.0,1.0,1.0
