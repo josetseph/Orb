@@ -93,7 +93,7 @@ machine log in `orb/kaggle-t4/`. Both datasets finished in one session (01:32–
 3. Orb's own answering (arm 2) wins narrowly on HotpotQA (+0.03 F1 over grep, inside the ±0.03 run-to-run spread) and
    loses clearly on MuSiQue (−0.11), where its index and top-k retrieval miss passages that grep reads directly.
 4. Set B (summary questions, below): grep wins there too; adding Orb as a tool changes no grade. Orb answering alone is
-   reliable but partial.
+   reliable but partial, and an Opus-built index barely helps it (16 vs 15 of 24).
 
 ## Set B: summary questions over the owner's vault (2026-12-03)
 
@@ -125,6 +125,24 @@ per-arm scores `setb/scores-by-arm.json`.
 - **Blinding was imperfect:** the closed arm says it cannot see the notes, and the agents cite file names
   (`Untitled 8.md`) where Orb names lectures. Answers were not edited to hide this.
 - **Caveats:** n = 12, one grader, one run per arm; questions written by Claude, the same model family that answers.
+- **Does a stronger index builder help? Barely.** The index was rebuilt from the same 149 notes with Opus 5.5
+  extracting (`idx-ics-opus`, same code, only the extracting model changed; L4 on Modal, about 5.5 h in two sessions),
+  and the two Orb arms rerun on it (`setb-opus/`). The owner graded a second blind sheet holding all four Orb answers
+  per question (both arms on both indexes, shuffled; key `setb-opus/grading-key.json`, scores
+  `setb-opus/scores-by-arm.json`):
+
+  | Arm | Gemma index | Opus index |
+  | --- | --- | --- |
+  | 2 `orb` (Orb answers) | 15 (3 / 9 / 0) | 16 (4 / 8 / 0) |
+  | 3 `grep+orb` | 22 (11 / 0 / 1) | 22 (11 / 0 / 1) |
+
+  Orb alone on the Opus index is better on one question (`b06`) and worse on none; its answers are hardly longer
+  (median 3.9k vs 3.6k characters). Grep+Orb swaps one turn-limit failure for another (`b03` answered, `b06` not).
+  So the local extractor is not what holds Orb back on these questions: its answers stay partial with either index,
+  which points at retrieval and answering (top-10 candidates, shorter answers), not at the graph.
+- **Grader consistency:** the Gemma-index answers were graded twice, blind. Same grade on 21 of 24; the three changes
+  are all Orb-alone answers moving by one point (`b04` 2→1, `b07` and `b09` 1→2; round 1 total 14, round 2 15), so a
+  difference of 1–2 points between arms is within the grader's own noise.
 - **Fixed for this run** (in Orb, committed 2026-12-03): an entity's text was all its contexts joined, with no length
   bound, and overflowed the reranker's 8,192-token window on these long lecture notes (every Orb answer failed with a
   500). Each context is now reranked on its own and an entity keeps the contexts that pass.

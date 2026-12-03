@@ -1,0 +1,60 @@
+[setb 2026-12-03 18:22:06] start grep+orb
+[experiment] restored snapshot idx-ics-opus -> /root/orb/data
+[experiment] server up: chat=claude-opus-5-5 ingestion=claude-opus-5-5
+[experiment] $ /usr/local/bin/python tests/benchmark/agent_arms.py --dataset ics --snapshot idx-ics-opus --arm grep+orb --orb-url http://127.0.0.1:8000 --indexed-only --offset 0 --questions 12
+--indexed-only: 11 notes Orb failed to index are left out
+orb_tool.py search works: 14 notes for the first question
+grep+orb 1/12 f1=0.00 turns=27 166.7s $0.886 OUTSIDE
+grep+orb 2/12 f1=0.00 turns=37 211.4s $0.563
+grep+orb 3/12 f1=0.00 turns=75 336.5s $2.016 OUTSIDE
+grep+orb 4/12 f1=0.00 turns=60 303.0s $1.119 OUTSIDE
+grep+orb 5/12 f1=0.00 turns=30 77.3s $0.636
+grep+orb 6/12 f1=1.00 turns=31 185.0s $0.814
+grep+orb 7/12 f1=0.00 turns=28 105.5s $0.796
+grep+orb 8/12 f1=0.00 turns=40 229.7s $0.666
+grep+orb 9/12 f1=0.00 turns=12 62.4s $0.539
+grep+orb 10/12 f1=0.00 turns=42 110.7s $0.968 OUTSIDE
+grep+orb 11/12 f1=0.00 turns=24 204.0s $0.703
+grep+orb 12/12 f1=0.00 turns=33 295.6s $1.040
+grep+orb: finished, 0 errors
+[experiment] done -> /root/orb/Results/agentic-search/setb/grep+orb-server
+[setb 2026-12-03 19:01:50] end grep+orb (exit 0)
+[setb 2026-12-03 19:01:50] start orb
+[experiment] restored snapshot idx-ics-opus -> /root/orb/data
+[experiment] server up: chat=claude-opus-5-5 ingestion=claude-opus-5-5
+[experiment] $ /usr/local/bin/python tests/benchmark/evaluate.py --dataset ics --base-url http://127.0.0.1:8000 --output /root/orb/Results/agentic-search/setb/orb/ics.json --offset 0 --limit 12
+
+🧪 Evaluating 12 test cases from Intelligent Computing Systems vault (set B)
+   Endpoint: http://127.0.0.1:8000
+   Note title map: 160 notes loaded
+Evaluating:   0%|          | 0/12 [00:00<?, ?it/s]Evaluating:   8%|▊         | 1/12 [01:06<12:07, 66.17s/it]Evaluating:  17%|█▋        | 2/12 [02:34<13:09, 78.92s/it]Evaluating:  25%|██▌       | 3/12 [05:07<16:58, 113.16s/it]Evaluating:  33%|███▎      | 4/12 [07:29<16:34, 124.32s/it]Evaluating:  42%|████▏     | 5/12 [09:07<13:24, 114.89s/it]Evaluating:  50%|█████     | 6/12 [11:42<12:50, 128.39s/it]Evaluating:  58%|█████▊    | 7/12 [13:21<09:54, 118.97s/it]Evaluating:  67%|██████▋   | 8/12 [15:24<08:00, 120.13s/it]Evaluating:  75%|███████▌  | 9/12 [17:03<05:41, 113.70s/it]Evaluating:  83%|████████▎ | 10/12 [18:27<03:28, 104.38s/it]Evaluating:  92%|█████████▏| 11/12 [20:07<01:42, 102.98s/it]Evaluating: 100%|██████████| 12/12 [22:39<00:00, 117.86s/it]Evaluating: 100%|██████████| 12/12 [22:39<00:00, 113.26s/it]
+
+======================================================================
+📊 EVALUATION REPORT
+   Generated: 2026-12-03 19:24:44
+======================================================================
+
+📈 SUMMARY
+   Total Tests: 12
+   Valid Tests: 12
+   Errors: 0
+
+🎯 ANSWER QUALITY
+   Exact Match (EM): 0.0%
+   F1 Score:         0.0%  ⭐ (Standard QA Metric)
+   Fuzzy Match:      100.0%
+   Contains Answer:  100.0%
+
+🔍 RETRIEVAL QUALITY
+   Precision: 0.0%
+   Recall:    0.0%
+   F1 Score:  0.0%
+
+⏱️  PERFORMANCE
+   Avg Response Time: 113249ms
+
+======================================================================
+
+💾 Results saved to /root/orb/Results/agentic-search/setb/orb/ics.json
+[experiment] done -> /root/orb/Results/agentic-search/setb/orb
+[setb 2026-12-03 19:24:46] end orb (exit 0)

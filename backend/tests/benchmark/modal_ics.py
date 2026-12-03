@@ -1,14 +1,15 @@
-"""Set B's index build (kaggle_arm2.py MODE="ingest") on a Modal GPU, resuming from a saved partial.
+"""Set B on Modal: its index build (kaggle_arm2.py MODE="ingest") and its four arms.
 
-    modal volume put orb-bench <bundle>/backend.tar /ics/backend.tar        # the code the partial was built with
+    modal volume put orb-bench <bundle>/backend.tar /ics/backend.tar        # the code both indexes are built with
     modal volume put orb-bench <bundle>/ics_manifest.json /ics/ics_manifest.json
     modal volume put orb-bench <bundle>/ics_notes.tar /ics/ics_notes.tar
-    modal volume put orb-bench <partial>/ics-partial.tar /ics/ics-partial.tar
-    modal deploy tests/benchmark/modal_ics.py && python tests/benchmark/modal_ics.py [hours]   # from backend/
-    modal volume get orb-bench /ics/idx-ics-gemma.tar .                      # when finished
+    modal deploy tests/benchmark/modal_ics.py                                                  # from backend/
+    python tests/benchmark/modal_ics.py ingest <hours> gemma|opus            # build idx-ics-<extractor>
+    python tests/benchmark/modal_ics.py arms <questions> closed,grep,grep+orb,orb [snapshot] [out]
+    modal volume get orb-bench /ics/idx-ics-<extractor>.tar .                # when finished
 
-Each session starts from /ics/ics-partial-modal.tar if an earlier Modal session left one, else /ics/ics-partial.tar.
-Unfinished at the deadline: data/ and llm-cache/ are saved as /ics/ics-partial-modal.tar for the next session.
+An ingest session resumes from /ics/ics-partial-<extractor>-modal.tar when an earlier session left one (Gemma's first
+sessions ran on Kaggle: /ics/ics-partial.tar). Unfinished at the deadline: data/ and llm-cache/ are saved there.
 """
 
 from __future__ import annotations
@@ -27,7 +28,6 @@ from pathlib import Path
 import modal
 
 LLAMA_CPP_PYTHON = "0.3.35"
-NAME = "agentic-search/setb/ingest"  # the partial's data/.experiment: any other name and --fresh wipes it
 ROOT = Path("/root/orb")
 ICS = Path("/vol/ics")
 HERE = Path(__file__).resolve().parent
@@ -37,6 +37,13 @@ OVERRIDES = {  # kaggle_arm2.py's set B Gemma overrides, unchanged
     "MAX_LOOP_ITERATIONS": "5", "EMBEDDING_SERVER": "True", "EMBED_MODEL_ID": "embeddinggemma-2-q8",
     "RERANK_MODEL_ID": "qwen3-rerank-4b-q4", "EXTRACTION_SLOTS": "4", "VECTOR_PRE_RERANK_THRESHOLD": "0.69",
     "EMBEDDING_DIMENSIONS": "768",
+}
+# The run name must match a restored partial's data/.experiment, or --fresh wipes it (Gemma's keeps its Kaggle name).
+EXTRACTORS = {  # kaggle_arm2.ingest_ics, both builders: only the extracting model differs
+    "gemma": ("agentic-search/setb/ingest", OVERRIDES,
+              ["--provider", "local", "--ingestion-model", "gemma4-12b-q4", "--chat-model", "qwen35-9b-q4"]),
+    "opus": ("agentic-search/setb/ingest-opus", {**OVERRIDES, "EXTRACTION_SLOTS": "8", "ANTHROPIC_VIA_CLAUDE_CODE": "True"},
+             ["--provider", "anthropic", "--ingestion-model", "claude-opus-5-5", "--chat-model", "claude-opus-5-5"]),
 }
 REQUIREMENTS = [line.strip() for line in (Path(__file__).resolve().parents[2] / "requirements.txt").read_text().splitlines()
                 if line.strip() and not line.startswith("#") and not line.startswith("llama-cpp-python")
@@ -99,20 +106,37 @@ def require_gpu(env: dict) -> None:
 
 @app.function(gpu="L40S", cpu=8.0, memory=49152, volumes={"/vol": volume}, timeout=8 * 3600)
 def ingest(hours: float) -> str:
+    """Gemma extracts on this GPU."""
+    return _ingest(hours, "gemma")
+
+
+@app.function(gpu="L4", cpu=8.0, memory=32768, volumes={"/vol": volume}, timeout=8 * 3600,
+              secrets=[modal.Secret.from_name("claude-oauth")])
+def ingest_opus(hours: float) -> str:
+    """Opus extracts through `claude -p`; the GPU only embeds, so the cheaper L4."""
+    return _ingest(hours, "opus")
+
+
+def _ingest(hours: float, extractor: str) -> str:  # pylint: disable=too-many-locals
+    name, overrides, models = EXTRACTORS[extractor]
+    snap_name, saved = f"idx-ics-{extractor}", ICS / f"ics-partial-{extractor}-modal.tar"
     deadline = time.time() + hours * 3600
     ROOT.mkdir(parents=True, exist_ok=True)
     for tar, dest in (("backend.tar", ROOT), ("ics_notes.tar", ROOT / "backend/tests/benchmark")):
         with tarfile.open(ICS / tar) as tf:
             tf.extractall(dest, filter="tar")
     shutil.copyfile(ICS / "ics_manifest.json", ROOT / "backend/tests/benchmark/ics_manifest.json")
-    partial = next(p for p in (ICS / "ics-partial-modal.tar", ICS / "ics-partial.tar") if p.is_file())
-    with tarfile.open(partial) as tf:
-        tf.extractall(ROOT, filter="tar")
-    shutil.rmtree(ROOT / "data/bin", ignore_errors=True)  # Kaggle's download; Orb fetches its own again
-    marker = ROOT / "data/.experiment"
-    if not (marker.is_file() and marker.read_text().strip() == NAME):
-        sys.exit(f"{partial} is not a partial of {NAME}: stopping before --fresh wipes anything")
-    log(f"resume from {partial.name}; deadline in {hours} h")
+    partial = next((p for p in (saved, ICS / "ics-partial.tar") if p.is_file() and (extractor == "gemma" or p == saved)), None)
+    if partial:
+        with tarfile.open(partial) as tf:
+            tf.extractall(ROOT, filter="tar")
+        shutil.rmtree(ROOT / "data/bin", ignore_errors=True)  # an earlier machine's download; Orb fetches its own
+        marker = ROOT / "data/.experiment"
+        if not (marker.is_file() and marker.read_text().strip() == name):
+            sys.exit(f"{partial} is not a partial of {name}: stopping before --fresh wipes anything")
+    if extractor == "opus" and not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
+        sys.exit("the Modal secret claude-oauth has no CLAUDE_CODE_OAUTH_TOKEN")
+    log(f"{extractor}: {'resume from ' + partial.name if partial else 'fresh start'}; deadline in {hours} h")
 
     env = {k: v for k, v in os.environ.items() if k not in ("ANTHROPIC_API_KEY", "CLAUDE_API_KEY")}
     env.update(ORB_PATHS_FILE=str(ROOT / "paths.json"), PYTHONUNBUFFERED="1")
@@ -120,15 +144,15 @@ def ingest(hours: float) -> str:
 
     def commit_log() -> None:  # the log only: the live data dir is saved once, at the end
         while not stop.wait(600):
-            shutil.copyfile(ROOT / "data/prepare_progress.json", ICS / "prepare_progress.json")
+            if (ROOT / "data/prepare_progress.json").is_file():
+                shutil.copyfile(ROOT / "data/prepare_progress.json", ICS / f"prepare_progress-{extractor}.json")
             volume.commit()
 
     threading.Thread(target=commit_log, daemon=True).start()
     threading.Thread(target=require_gpu, args=(env,), daemon=True).start()
-    cmd = ["python", "tests/benchmark/experiment.py", NAME, "--dataset", "ics", "--fresh", "--ingest", "--no-eval",
-           "--download", "--snapshot", "idx-ics-gemma", "--provider", "local", "--ingestion-model", "gemma4-12b-q4",
-           "--chat-model", "qwen35-9b-q4", *(f"--set={k}={v}" for k, v in OVERRIDES.items())]
-    with open(ICS / "experiment.log", "a") as out:
+    cmd = ["python", "tests/benchmark/experiment.py", name, "--dataset", "ics", "--fresh", "--ingest", "--no-eval",
+           "--download", "--snapshot", snap_name, *models, *(f"--set={k}={v}" for k, v in overrides.items())]
+    with open(ICS / f"experiment-{extractor}.log", "a") as out:
         proc = subprocess.Popen(cmd, cwd=ROOT / "backend", env=env, stdout=out, stderr=subprocess.STDOUT,
                                 start_new_session=True)
         try:
@@ -142,20 +166,20 @@ def ingest(hours: float) -> str:
                 os.killpg(proc.pid, signal.SIGKILL)
                 proc.wait()
     stop.set()
-    snap = ROOT / "snapshots/idx-ics-gemma"
+    snap = ROOT / "snapshots" / snap_name
     if proc.returncode == 0 and snap.is_dir():
-        archive(ICS / "idx-ics-gemma.tar", ROOT / "snapshots", [snap.name])
-        result = "finished: /ics/idx-ics-gemma.tar"
+        archive(ICS / f"{snap_name}.tar", ROOT / "snapshots", [snap.name])
+        result = f"finished: /ics/{snap_name}.tar"
     else:
-        archive(ICS / "ics-partial-modal.tar", ROOT, ["data", "llm-cache"])
-        result = f"not finished (exit {proc.returncode}): saved /ics/ics-partial-modal.tar"
-    shutil.copyfile(ROOT / "data/prepare_progress.json", ICS / "prepare_progress.json")
+        archive(saved, ROOT, [p for p in ("data", "llm-cache") if (ROOT / p).exists()])
+        result = f"not finished (exit {proc.returncode}): saved /ics/{saved.name}"
+    if (ROOT / "data/prepare_progress.json").is_file():
+        shutil.copyfile(ROOT / "data/prepare_progress.json", ICS / f"prepare_progress-{extractor}.json")
     log(result)
     volume.commit()
     return result
 
 
-SNAP = "idx-ics-gemma"
 ARM_SETTINGS = {  # set A's arm 2 settings (kaggle_arm2.OVERRIDES), and Orb's normal answers: no short-answer mode
     "MAX_LOOP_ITERATIONS": "5", "EMBEDDING_SERVER": "True", "EMBED_MODEL_ID": "embeddinggemma-2-q8",
     "RERANK_MODEL_ID": "qwen3-rerank-4b-q4", "EXTRACTION_SLOTS": "8", "VECTOR_PRE_RERANK_THRESHOLD": "0.69",
@@ -165,10 +189,11 @@ ARM_SETTINGS = {  # set A's arm 2 settings (kaggle_arm2.OVERRIDES), and Orb's no
 
 @app.function(gpu="L40S", cpu=8.0, memory=49152, volumes={"/vol": volume}, timeout=8 * 3600,
               secrets=[modal.Secret.from_name("claude-oauth")])
-def setb_arms(questions: int, arms: list[str]) -> str:
-    """Set B's arms over idx-ics-gemma, every one answering with Opus 5.5: closed and grep (agent_arms.py), grep+orb
-    (the agent with Orb running here on the GPU) and orb (Orb answers). Rows land in /vol/setb/Results on the volume
+def setb_arms(questions: int, arms: list[str], snap: str = "idx-ics-gemma", out: str = "setb") -> str:
+    """Set B's arms over one index, every one answering with Opus 5.5: closed and grep (agent_arms.py), grep+orb
+    (the agent with Orb running here on the GPU) and orb (Orb answers). Rows land in /vol/<out>/Results on the volume
     and each runner skips the questions it already finished, so a rerun resumes."""
+    SNAP = snap  # pylint: disable=invalid-name
     ROOT.mkdir(parents=True, exist_ok=True)
     with tarfile.open(ICS / "backend.tar") as tf:
         tf.extractall(ROOT, filter="tar")
@@ -179,7 +204,7 @@ def setb_arms(questions: int, arms: list[str]) -> str:
     if not (ROOT / "snapshots" / SNAP / "orb.db").is_file():
         with tarfile.open(ICS / f"{SNAP}.tar", ignore_zeros=True) as tf:  # the archive with the stray end block
             tf.extractall(ROOT / "snapshots", filter="tar")
-    results = Path("/vol/setb/Results")
+    results = Path(f"/vol/{out}/Results")
     results.mkdir(parents=True, exist_ok=True)
     (ROOT / "Results").symlink_to(results)
     env = {k: v for k, v in os.environ.items() if k not in ("ANTHROPIC_API_KEY", "CLAUDE_API_KEY")}
@@ -223,8 +248,11 @@ def setb_arms(questions: int, arms: list[str]) -> str:
 
 
 if __name__ == "__main__":
-    if sys.argv[1:2] == ["arms"]:  # python modal_ics.py arms <questions> closed,grep,grep+orb,orb
-        call = modal.Function.from_name("orb-ics", "setb_arms").spawn(int(sys.argv[2]), sys.argv[3].split(","))
+    if sys.argv[1:2] == ["arms"]:  # arms <questions> closed,grep,grep+orb,orb [snapshot] [out]
+        call = modal.Function.from_name("orb-ics", "setb_arms").spawn(int(sys.argv[2]), sys.argv[3].split(","), *sys.argv[4:6])
+    elif sys.argv[1:2] == ["ingest"]:  # ingest <hours> gemma|opus
+        fn = "ingest_opus" if sys.argv[3:4] == ["opus"] else "ingest"
+        call = modal.Function.from_name("orb-ics", fn).spawn(float(sys.argv[2]))
     else:
-        call = modal.Function.from_name("orb-ics", "ingest").spawn(float(sys.argv[1]) if len(sys.argv) > 1 else 4.0)
+        sys.exit(__doc__)
     print(f"spawned {call.object_id}")
