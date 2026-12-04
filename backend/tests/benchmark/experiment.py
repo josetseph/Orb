@@ -151,6 +151,9 @@ def main() -> None:
     ap.add_argument("--base-url", dest="llm_base_url", help="endpoint for --provider openai_compat")
     ap.add_argument("--set", action="append", default=[], metavar="KEY=VALUE", help="env override for the server (repeatable)")
     ap.add_argument("--indexed-only", action="store_true", help="agent evaluator: leave out notes the index failed to ingest")
+    ap.add_argument("--agent-arm", default="grep+orb", choices=["grep+orb", "orb"],
+                    help="agent evaluator: the agent with Orb as a tool, or Orb answering alone (agent_arms.py)")
+    ap.add_argument("--workers", type=int, default=1, help="agent evaluator: questions in flight at once")
     args = ap.parse_args()
     if not args.synthesis_from and not args.dataset and not args.prefetch:
         ap.error("--dataset is required unless --synthesis-from or --prefetch is given")
@@ -255,7 +258,20 @@ def main() -> None:
             sys.exit("[experiment] the server reports no usable model (AI not configured); see server.log")
         print(f"[experiment] server up: chat={record['server'].get('chat_model')} ingestion={record['server'].get('ingestion_model')}")
 
-        if args.ingest:
+        manifest = json.loads((BENCH / f"{args.dataset}_manifest.json").read_text()) if args.dataset else {}
+        if args.ingest and "kbs" in manifest:  # one knowledge base per memory (memory_data.py: LoCoMo, LongMemEval)
+            t0 = time.monotonic()
+            pin_body = {"provider": args.provider, "model": args.chat_model, "ingestion_model": args.ingestion_model,
+                        "base_url": args.llm_base_url}
+            run([sys.executable, "tests/benchmark/memory_data.py", "ingest", args.dataset, BASE_URL,
+                 str(overrides.get("EXTRACTION_SLOTS", 1)), json.dumps(pin_body)], env)
+            record["ingest_seconds"] = round(time.monotonic() - t0)
+            states = list(json.loads((DATA / "prepare_progress.json").read_text()).get(args.dataset, {}).values())
+            record["notes"] = {"ingested": sum(v.startswith("done:") for v in states),
+                               "rejected": sum(v.startswith("failed:") for v in states),
+                               "total": sum(map(len, manifest["kbs"].values()))}
+            print(f"[experiment] notes {record['notes']}", flush=True)
+        elif args.ingest:
             cmd = [sys.executable, "tests/benchmark/prepare_dataset.py", "--dataset", args.dataset, "--resume", "--base-url", BASE_URL]
             if args.questions:
                 cmd += ["--questions", str(args.questions), "--question-offset", str(args.offset)]
@@ -289,7 +305,8 @@ def main() -> None:
                        "--mode", args.evaluator.removeprefix("oracle-"), "--output", str(out / f"{args.dataset}.json")]
             elif args.evaluator == "agent":  # arm 3 of Docs/plan-orb-vs-agentic-search.md: the agent queries this server
                 cmd = [sys.executable, "tests/benchmark/agent_arms.py", "--dataset", args.dataset, "--snapshot", args.restore,
-                       "--arm", "grep+orb", "--orb-url", BASE_URL, *(["--indexed-only"] if args.indexed_only else [])]
+                       "--arm", args.agent_arm, "--orb-url", BASE_URL, "--workers", str(args.workers),
+                       *(["--indexed-only"] if args.indexed_only else [])]
             elif args.evaluator == "retrieval":
                 cmd = [sys.executable, "tests/benchmark/retrieval_eval.py", "--dataset", args.dataset, "--base-url", BASE_URL,
                        "--output", str(out / "retrieval.json"), "--queries-from", *args.queries_from]

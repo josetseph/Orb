@@ -1,0 +1,1526 @@
+diff --git a/.gitignore b/.gitignore
+index 66ecc0e..fca3700 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -67,3 +67,5 @@ backend/tests/benchmark/musique_notes/
+ /models-lane*
+ backend/tests/benchmark/mac_probe_notes/
+ backend/tests/benchmark/mac_probe_manifest.json
++backend/tests/benchmark/ics_notes/
++/setb/vault/
+diff --git a/Docs/03-settings-and-long-notes-test-plan.md b/Docs/03-settings-and-long-notes-test-plan.md
+index c86eee7..7c6dbc0 100644
+--- a/Docs/03-settings-and-long-notes-test-plan.md
++++ b/Docs/03-settings-and-long-notes-test-plan.md
+@@ -1,7 +1,7 @@
+ # Test plan: runtime settings and long documents (October 2026)
+ 
+ Branch `orb-testing-2`, cut from main `fc9bc31`, Gemma 4 12B extracting. Quality (answers, extraction) runs on cloud
+-GPUs (Modal L40S): it depends on the model and its settings, not the hardware. Memory and speed run on the owner's
++GPUs (RunPod L40S; Modal originally): it depends on the model and its settings, not the hardware. Memory and speed run on the owner's
+ 24 GB Mac, as do the owner's own documents (private).
+ Goal: give every Local Runtime setting a measured default, then remove the setting from the app; and decide whether
+ chunking and the summary route for long documents can go, so lectures, PDFs and transcripts are extracted whole.
+@@ -74,21 +74,61 @@ passage first for both Gemma versions). EmbeddingGemma gets its task prompts (`t
+   `embedders-musique` (10 index builds; extraction replays from the call cache after the first).
+ - `mac_probe.py`: memory and minutes per document for each configuration on the Mac; `--own` adds the owner's files.
+ 
+-## How to run
++## Memory: the sliding-window cache (measured from the GGUF header, 2026-11-02)
+ 
+-Cloud (Modal): from `backend/`, `modal deploy tests/benchmark/modal_bench.py`, then
+-`python tests/benchmark/modal_bench.py sweeps/settings-repeat-penalty.json sweeps/long-32k.json sweeps/long-16k.json sweeps/long-64k.json sweeps/embedders-hotpotqa.json sweeps/embedders-musique.json`.
+-Mac: from `backend/`, `.venv/bin/python tests/benchmark/mac_probe.py --own <2-3 of your long notes>`.
++Gemma 4 12B has 48 layers: 40 sliding-window layers (window 1,024; 8 KV heads of 256) and 8 global layers (1 KV head
++of 512). In f16 the cache costs 16 KB per token on the global layers and 320 KB per token on the sliding ones when
++`--swa-full` keeps them at full length.
++
++| Extraction context | Without `--swa-full` | With `--swa-full` |
++| --- | --- | --- |
++| 2 slots x 98,304 (the whole-document specs) | about 3.2 GB | about 68 GB: does not fit a 48 GB GPU |
++| 1 slot x 80,000 (a 64k document) | about 1.3 GB | about 27 GB: does not fit a 24 GB Mac |
++| 1 slot x 40,000 (a 32k document) | about 0.7 GB | about 13.8 GB, plus 7.3 GB of weights: too tight on 24 GB |
++
++So the whole-document runs keep `--swa-full` off: every pass re-reads the document. Replies do not depend on it (a
++cached prefix gives the same reply), so quality runs are unaffected; it only changes speed, which the Mac probe
++measures.
++
++## Retrieval without the name-variant lookup (4744d6a)
++
++`sweeps/retrieval-no-variants.json` reruns retrieval only on the Opus MuSiQue index (`snapshots/idx-musique-482d75c1`,
++526 notes), replaying the queries Opus asked in `opus-musique-cc`. No answering model; each query's analysis call
++replays from `llm-cache`. Run it on this commit and on `c5f3ef7` (lookup still in) on the same machine, and compare
++recall and seconds per question.
++
++## How to run: everything on one pod (owner's decision, 2026-11-02: the laptop is away)
++
++From `backend/`, with `ORB_DATA_DIR` and `ORB_PATHS_FILE` set to scratch:
++
++1. Check: `python tests/benchmark/sweep.py sweeps/gpu-round.json --plan` (no model calls).
++2. Rent one 48 GB GPU, seeded with the Opus MuSiQue index, the merged call cache and the queries Opus asked
++   (`pod-seed/`, copy-on-write clones): `pod.py --account main up --gpu 'NVIDIA A40' --gpu 'NVIDIA RTX A6000'
++   --gpu 'NVIDIA L40S' --restore pod-seed`.
++3. One queue, in order of value, so a stop at the budget line keeps the most important results:
++   `pod.py run prefetch:sweeps/gpu-round.json sweeps/retrieval-ab-20.json at:c5f3ef7:sweeps/retrieval-ab-20.json
++   sweeps/long-32k.json sweeps/long-64k.json sweeps/long-16k.json probe sweeps/settings-repeat-penalty.json`,
++   with CLAUDE_CODE_OAUTH_TOKEN exported so a query-analysis cache miss goes to the subscription, not the paid API.
++   - `prefetch:` downloads every model of the round (Gemma 4 12B, Qwen 3.5 9B, EmbeddingGemma 2, Qwen3 reranker 4B)
++     before anything runs.
++   - `retrieval-ab-20` on today's app, then `at:c5f3ef7:` on the app before the lookup was removed (today's harness;
++     results in `Results/at-c5f3ef7/`). 20 questions: the old code spent about 1.4 h on them.
++   - Long documents: 32k first (all five variants), then 64k and 16k (main today against whole document).
++   - `probe`: minutes per document and GPU memory for main at 32k and 16k, flash attention off, whole document,
++     whole document with `--swa-full`. The pod's numbers, for comparing configurations with each other.
++   - Repeat penalty last.
++4. `pod.py follow` plus a health monitor from the start; compare the first build's minutes with the estimate before
++   the 32k and 64k builds run.
+ 
+ ## Where each part runs
+ 
+ | Part | Where | Size |
+ | --- | --- | --- |
+-| Repeat penalty 1.12 against 1.0 (HotpotQA) | cloud | 2 index builds |
+-| Main today (32k) and whole document, at 16k, 32k and 64k documents | cloud | 6 builds |
+-| Main at 16k context, chunks pinned at 8k, summary route, at 32k documents | cloud | 3 builds |
+-| Embedders, with Claude Opus 5.5 extracting and answering (base = the frontier run) | Mac + Claude API | 10 builds, one extraction per dataset |
+-| Memory and speed: context 16k/32k/64k, sliding-window cache, flash attention, CPU threads, whole document against today | Mac | about 5 long test documents plus 2-3 of the owner's own, one night |
+-
+-Cloud estimate: about 11 builds plus answering, roughly $70-85 on Modal. Claude API: measured by a 5-question pilot first. A speed setting that changes replies on the Mac
+-gets a cloud quality run too.
++| Repeat penalty 1.12 against 1.0 (HotpotQA) | pod | 2 index builds |
++| Main today (32k) and whole document, at 16k, 32k and 64k documents | pod | 6 builds |
++| Main at 16k context, chunks pinned at 8k, summary route, at 32k documents | pod | 3 builds |
++| Retrieval without the variant lookup, old app against new | pod | no builds, no paid calls |
++| Speed and GPU memory per extraction configuration | pod | 5 test documents x 5 configurations |
++| CPU threads; the Mac's own memory and speed | not run (no Mac); threads mean nothing on a GPU | |
++| The owner's own transcripts and lectures | not run: private, stays on the Mac | |
++| Embedders (Phase C) | done 2026-10-31 (HotpotQA); MuSiQue dropped by the owner | |
+diff --git a/Docs/paper-map.md b/Docs/paper-map.md
+index a14fab5..46b4b65 100644
+--- a/Docs/paper-map.md
++++ b/Docs/paper-map.md
+@@ -10,23 +10,15 @@ the dev slice with 2 gold and 8 distractor notes per question, and MuSiQue is 50
+ 
+ ## Before any paper: protect the data
+ 
+-Done 2026-12-03:
+-1. T2 `Results/` committed (T2 `c1ae79b`).
+-2. The early T1 runs deleted from `Results/` were exported from git into
+-   `T1/Results/Early runs (recovered from git)/` (65 files, T1 `69bf6a6`).
+-3. The bundle-only T2 results were copied into `T2/Results/from-published-bundle/` (T2 `affd663`).
+-4. Both repos' `Results/` were uploaded to the **private** HF dataset `josetseph/orb-agent-memory-results`
+-   (`orb-testing/Results`, `orb-testing-2/Results`). Zenodo gets one version per paper, at arXiv time.
+-
+-Re-scored 2026-12-03 (`backend/tests/benchmark/rescore.py`, output `Results/rescored-all.csv`, 218 result files
+-from both repos): today's token F1 reproduces every recorded F1 to within 0.02 (e.g. the E3 2×2: 0.502 / 0.760 /
+-0.750 / 0.530; E6: 0.705 / 0.383 / 0.737). So **F1 is comparable from February on; only "fuzzy" is not**, and EM
+-moved slightly on the Feb 6 runs (0.0 recorded, 0.07 now). Questions with an error now count as 0 (Looping Gemini:
+-0.757 over 100, vs 0.765 over the 99 valid). Each row has a 95% bootstrap interval; paired intervals between the
+-runs a paper compares are still to do.
+-
+-Original note:
+-5. **One scorer.** The scorer changed over time ("fuzzy" passes at F1 ≥ 0.5 from hop v4; retrieval recall by title
++1. **T2 `Results/` is not committed** (untracked, 121 MB), and nothing after 2026-11-09 is in the published bundle
++   (HF `josetseph/orb-graphrag-study`, Zenodo 10.5281/zenodo.24065851). One disk failure loses set A, the
++   decision-model trial and the entity-merge study. Archive it now (commit, or a new bundle version, private until
++   the papers go out).
++2. **The earliest T1 runs exist only in git history** (deleted from `Results/` in `3ab4f9d` and `6ed2eb0`). Export
++   them back to files: Feb harness runs, the hop pipeline v1–v6, the MuSiQue sub-question reports.
++3. **Some T2 results are only in the bundle** (Opus 5.5 HotpotQA and MuSiQue baselines, the long-32k round). Pull
++   them down and check they are complete.
++4. **One scorer.** The scorer changed over time ("fuzzy" passes at F1 ≥ 0.5 from hop v4; retrieval recall by title
+    substring until Oct 2). Per-question answers are saved for T1 E3–E7 and all of T2, so every number in a paper can
+    be re-scored with today's `evaluate.score_answer`, with paired confidence intervals. Do this before quoting any
+    early number.
+diff --git a/backend/app/api/benchmark.py b/backend/app/api/benchmark.py
+index 4783f81..b497ae9 100644
+--- a/backend/app/api/benchmark.py
++++ b/backend/app/api/benchmark.py
+@@ -25,6 +25,11 @@ KNOBS = (
+     "MAX_LOOP_ITERATIONS",
+     "EXTRACTION_MODEL",
+     "EXTRACTION_CHUNK_TOKENS",
++    "EXTRACTION_CHUNK_OVERLAP",
++    "EXTRACTION_GLOBAL_PASS",
++    "EXTRACTION_DRY_MULTIPLIER",
++    "ENTITY_MERGE",
++    "ENTITY_MERGE_THRESHOLD",
+     "LARGE_ATTACHMENT_TOKENS",
+     "LLAMA_FLASH_ATTN",
+     "LLAMA_N_CTX",
+@@ -65,6 +70,18 @@ async def benchmark_config(kb: KBContext = Depends(get_kb)):
+     }
+ 
+ 
++class TodayInput(BaseModel):
++    today: str | None = None  # "YYYY-MM-DD"; None = the real date
++
++
++@router.post("/api/v1/benchmark/today")
++async def set_benchmark_today(body: TodayInput):
++    """The date the next question is asked on: query analysis resolves "last week" against it. LongMemEval asks
++    each question on its own date; the runner sets it before each one and asks one question at a time."""
++    settings.BENCHMARK_TODAY = body.today
++    return {"today": settings.BENCHMARK_TODAY}
++
++
+ @router.get("/api/v1/benchmark/idle")
+ async def benchmark_idle(kb: KBContext = Depends(get_kb)):
+     """True once ingestion and any requested graph rebuild have drained: safe to evaluate or snapshot."""
+diff --git a/backend/app/core/config.py b/backend/app/core/config.py
+index 9fd4ae0..218312c 100644
+--- a/backend/app/core/config.py
++++ b/backend/app/core/config.py
+@@ -105,6 +105,17 @@ class Settings(BaseSettings):
+     EXTRACTION_WHOLE_DOCUMENT: bool = False
+     # plain chunk-and-merge for every note over the chunk budget (no task split)
+     EXTRACTION_CHUNKS_ONLY: bool = False
++    # each chunk after the first repeats this fraction of the chunk budget from the end of the one before
++    EXTRACTION_CHUNK_OVERLAP: float = 0.0
++    # one summary-and-key-entities call per chunked note, shown with every chunk to resolve references
++    EXTRACTION_GLOBAL_PASS: bool = False
++    # extraction server DRY sampler (--dry-multiplier); 0 = off, llama.cpp's default
++    EXTRACTION_DRY_MULTIPLIER: float = 0.0
++    # a new entity with no exact match is checked against existing ones with similar names, and the extraction
++    # model decides whether it is one of them (entity_resolution.py); off here so earlier baselines replay
++    ENTITY_MERGE: bool = False
++    # name-vector cosine a candidate needs; calibrated on 50 hand-labelled pairs (Results/entity-merge)
++    ENTITY_MERGE_THRESHOLD: float = 0.90
+     # extraction server: per-slot context and slot count (None = LLAMA_N_CTX, slots by RAM)
+     EXTRACTION_CTX: int | None = None
+     EXTRACTION_SLOTS: int | None = None
+diff --git a/backend/app/services/embedding.py b/backend/app/services/embedding.py
+index c2d2c47..faaf35e 100644
+--- a/backend/app/services/embedding.py
++++ b/backend/app/services/embedding.py
+@@ -23,9 +23,9 @@ class _ServerEmbeddings:
+         from openai import OpenAI
+ 
+         from app.services.extraction_server import embedding_server
+-        from app.services.local_models import gguf_paths_if_present
++        from app.services.local_models import embed_gguf_path
+ 
+-        embed = (gguf_paths_if_present() or {}).get("embed")
++        embed = embed_gguf_path()
+         if not embed:
+             raise RuntimeError("Local embed GGUF is not downloaded. Open Models to download one.")
+         gguf = Path(embed)
+@@ -111,12 +111,12 @@ class EmbeddingService:
+         elif self.is_gemma:
+             text = _GEMMA_QUERY + text
+         from app.services.call_cache import cached
+-        from app.services.local_models import gguf_paths_if_present
++        from app.services.local_models import embed_gguf_path
+ 
+         def model() -> str:
+-            paths = gguf_paths_if_present() or {}
++            embed = embed_gguf_path()
+             # The file name, not its path: each lane reaches the same file through its own folder.
+-            return paths["embed"].name if paths.get("embed") else "None"
++            return embed.name if embed else "None"
+ 
+         return _truncate(cached("embed_query", [model() if settings.LLM_CALL_CACHE_DIR else None, text],
+                                 lambda: self.embeddings.embed_query(text)))
+diff --git a/backend/app/services/extraction_server.py b/backend/app/services/extraction_server.py
+index 990c919..f6cacc5 100644
+--- a/backend/app/services/extraction_server.py
++++ b/backend/app/services/extraction_server.py
+@@ -211,6 +211,10 @@ class ExtractionServer:
+             # load (llama.cpp #27148): off.
+             "--cache-ram", "0",
+         ]
++        if settings.EXTRACTION_DRY_MULTIPLIER:
++            # Penalises extending a repeated token run: the backstop against runaway lists (benchmark switch).
++            # Its default sequence breakers include '"' and ':', so in JSON it acts within strings, not across entries.
++            cmd += ["--dry-multiplier", str(settings.EXTRACTION_DRY_MULTIPLIER)]
+         if settings.EXTRACTION_SWA_FULL:
+             # Full-size cache on sliding-window layers: a later pass over the same document can reuse its cached
+             # prefix instead of re-reading it, at a large memory cost on Gemma (benchmark switch).
+diff --git a/backend/app/services/graph.py b/backend/app/services/graph.py
+index 5592406..5b66963 100644
+--- a/backend/app/services/graph.py
++++ b/backend/app/services/graph.py
+@@ -11,12 +11,16 @@ Relationship tables:
+     REFERENCES(FROM Node TO Node, note_id STRING)
+     MEMBER_OF(FROM Node TO Node, level INT64)
+     CONTAINS(FROM Node TO Node)
++    Alias(name STRING PRIMARY KEY, node_id STRING)
+     SEMANTIC_REL(FROM Node TO Node,
+         rel_type STRING, confidence DOUBLE, strength DOUBLE,
+         relevance DOUBLE, edge_weight DOUBLE, relationship_id STRING,
+         ingested_at STRING, last_updated STRING, mention_count INT64,
+         note_id STRING)
+ 
++  ``Alias`` maps a name merged away to the entity it now means (entity_resolution.py).
++  A row whose node has since gone is simply never returned.
++
+   ``pos_x/pos_y/pos_z``, ``is_similarity`` and ``created_at`` may still exist
+   in databases created before they were dropped; nothing reads or writes them.
+   Layout is computed per request by ``get_full_3d_graph``.
+@@ -59,6 +63,11 @@ _SCHEMA_STMTS = [
+         type STRING,
+         PRIMARY KEY(id)
+     )""",
++    """CREATE NODE TABLE IF NOT EXISTS Alias(
++        name STRING,
++        node_id STRING,
++        PRIMARY KEY(name)
++    )""",
+     """CREATE REL TABLE IF NOT EXISTS REFERENCES(
+         FROM Node TO Node,
+         note_id STRING
+@@ -120,7 +129,11 @@ class GraphService:
+ 
+     def resolve_node_id(self, name: str) -> str | None:
+         """Resolve a node name to its stable node_id via Qdrant node_cores."""
+-        return self._qdrant.find_node_id_by_name(name)
++        found = self._qdrant.find_node_id_by_name(name)
++        if found:
++            return found
++        alias = self.resolve_aliases([name.lower().strip()]).get(name.lower().strip())
++        return alias["id"] if alias else None
+ 
+     def execute_query(self, query: str, params: dict = None):
+         """Execute a Cypher query and return results as a list of row dictionaries."""
+@@ -201,8 +214,36 @@ class GraphService:
+             nm = row.get("name")
+             if nm and nm not in name_to_id:
+                 name_to_id[nm] = row["id"]
++        for nm, alias in self.resolve_aliases(normalized).items():
++            name_to_id.setdefault(nm, alias["id"])
+         return name_to_id
+ 
++    # ---- Aliases (entity_resolution.py) -------------------------------------
++
++    def resolve_aliases(self, names: list[str]) -> dict[str, dict]:
++        """For each name that was merged away: ``{name: {"id", "name"}}`` of the entity it means."""
++        if not names:
++            return {}
++        rows = self.execute_query(
++            "UNWIND $names AS q MATCH (a:Alias {name: q}) MATCH (n:Node {id: a.node_id}) "
++            "WHERE n.kind = 'indexable' RETURN a.name AS alias, n.id AS id, n.name AS name",
++            {"names": list(names)},
++        )
++        return {r["alias"]: {"id": r["id"], "name": r["name"]} for r in rows}
++
++    def aliases_of(self, node_id: str) -> list[str]:
++        rows = self.execute_query(
++            "MATCH (a:Alias) WHERE a.node_id = $id RETURN a.name AS name ORDER BY name", {"id": node_id}
++        )
++        return [r["name"] for r in rows]
++
++    def set_aliases(self, names: list[str], node_id: str) -> None:
++        if names:
++            self.execute_query(
++                "UNWIND $names AS x MERGE (a:Alias {name: x}) SET a.node_id = $id",
++                {"names": names, "id": node_id},
++            )
++
+     def get_indexable_nodes_for_communities(self) -> list[dict]:
+         """Return all indexable (non-community, non-note) nodes for community detection input."""
+         query = """
+diff --git a/backend/app/services/llm.py b/backend/app/services/llm.py
+index 63bd46d..4547b71 100644
+--- a/backend/app/services/llm.py
++++ b/backend/app/services/llm.py
+@@ -141,6 +141,8 @@ def extraction_server_fingerprint() -> str:
+ 
+     flags = {name: getattr(settings, name, None) for name in (
+         "LLAMA_N_CTX", "LLAMA_FLASH_ATTN", "LLAMA_REPEAT_PENALTY", "EXTRACTION_CTX", "EXTRACTION_SWA_FULL")}
++    if settings.EXTRACTION_DRY_MULTIPLIER:  # only when on, so replies recorded before it existed still replay
++        flags["EXTRACTION_DRY_MULTIPLIER"] = settings.EXTRACTION_DRY_MULTIPLIER
+     # pylint: disable-next=protected-access
+     return json.dumps([extraction_server.BUILD, extraction_server._TEMPLATE_KWARGS, flags], sort_keys=True)
+ 
+diff --git a/backend/app/services/local_models.py b/backend/app/services/local_models.py
+index 6fa82a8..324ddf5 100644
+--- a/backend/app/services/local_models.py
++++ b/backend/app/services/local_models.py
+@@ -918,6 +918,11 @@ def gguf_paths_if_present() -> dict[str, Path] | None:
+     return None
+ 
+ 
++def embed_gguf_path() -> Path | None:
++    """The selected embedder's file, whether or not a chat GGUF is downloaded (a cloud chat model needs none)."""
++    return selected_gguf((load_manifest().get("selection") or {}).get("embed_path")) or (gguf_paths_if_present() or {}).get("embed")
++
++
+ def reranker_gguf_path() -> Path | None:
+     man = load_manifest()
+     sel = man.get("selection") or {}
+@@ -1501,13 +1506,13 @@ class LocalLlamaRuntime:
+             if self._embed is not None and self._embed is not self._chat:
+                 self._touch()
+                 return
+-            present = gguf_paths_if_present()
+-            if not present or not present.get("embed"):
++            embed = embed_gguf_path()
++            if not embed:
+                 raise RuntimeError(
+                     "Local embed GGUF is not downloaded. "
+                     "Open Models to download one."
+                 )
+-            embed_path = Path(present["embed"])
++            embed_path = Path(embed)
+             self._unload_peers_for_gguf()
+             self._unload_chat_unlocked(release=True)
+             self._load_embed_unlocked(embed_path)
+diff --git a/backend/app/services/model_catalog.py b/backend/app/services/model_catalog.py
+index f5a077e..0bab79f 100644
+--- a/backend/app/services/model_catalog.py
++++ b/backend/app/services/model_catalog.py
+@@ -11,7 +11,7 @@ from functools import lru_cache
+ from typing import Literal
+ 
+ Role = Literal["chat", "embed", "reranker"]
+-Family = Literal["gemma4", "qwen35", "qwen36", "qwen3-embed", "embeddinggemma", "qwen3-rerank"]
++Family = Literal["gemma4", "qwen35", "qwen36", "laguna", "mellum", "qwen3-embed", "embeddinggemma", "qwen3-rerank"]
+ 
+ 
+ @dataclass(frozen=True)
+@@ -199,6 +199,20 @@ CHAT_MODELS: list[ModelOption] = [
+         size_gb=15.9,
+         params="35B-A3B",
+     ),
++    # Benchmark candidates (2026-11): Qwen 3.5 9B fine-tunes, a looped 9B, and small-active MoEs.
++    ModelOption("ornith15-9b-q4", "chat", "qwen35", "Ornith 1.5 9B (Q4)", "ornith-ai/Ornith-1.5-9B-GGUF",
++                "Ornith-1.5-9B-Q4_K_M.gguf", min_ram_gb=10, size_gb=5.8, params="9B"),
++    ModelOption("omnicoder-9b-q4", "chat", "qwen35", "OmniCoder 9B (Q4)", "bartowski/Tesslate_OmniCoder-9B-GGUF",
++                "Tesslate_OmniCoder-9B-Q4_K_M.gguf", min_ram_gb=10, size_gb=5.9, params="9B"),
++    # A community GGUF labelled plain qwen35: whether llama.cpp runs its shared layers twice is unconfirmed.
++    ModelOption("sensenova-loop-9b-q4", "chat", "qwen35", "SenseNova Loop 9B Preview (Q4)",
++                "AtomicChat/SenseNova-Loop-9B-Preview-GGUF", "SenseNova-Loop-9B-Preview-Q4_K_M.gguf",
++                min_ram_gb=10, size_gb=5.6, params="9B"),
++    ModelOption("laguna-xs21-q4", "chat", "laguna", "Laguna XS 2.1 33B-A3B MoE (Q4)", "bartowski/Laguna-XS-2.1-GGUF",
++                "Laguna-XS-2.1-Q4_K_M.gguf", min_ram_gb=25, size_gb=20.6, params="33B-A3B"),
++    ModelOption("mellum2-12b-a2.5b-q4", "chat", "mellum", "Mellum 2 12B-A2.5B MoE (Q4)",
++                "JetBrains/Mellum2-12B-A2.5B-Instruct-GGUF-Q4_K_M", "Mellum2-12B-A2.5B-Instruct-Q4_K_M.gguf",
++                min_ram_gb=11, size_gb=8.1, params="12B-A2.5B"),
+ ]
+ 
+ EMBED_MODELS: list[ModelOption] = [
+diff --git a/backend/app/services/qdrant_service.py b/backend/app/services/qdrant_service.py
+index 203d51d..5cfcc39 100644
+--- a/backend/app/services/qdrant_service.py
++++ b/backend/app/services/qdrant_service.py
+@@ -50,6 +50,8 @@ class QdrantService:
+         )
+         # Each note's own text, searched beside the graph (written before extraction).
+         self._col_passages = f"{self._col_contexts}_passages"
++        # Each entity's name alone: where a new entity looks for an existing one it may be (entity_resolution.py).
++        self._col_names = f"{self._col_cores}_names"
+         self._client: QdrantClient | None = None
+         self._retry_at = 0.0
+         self._connect()
+@@ -109,7 +111,7 @@ class QdrantService:
+         try:
+             existing = {c.name for c in self.client.get_collections().collections}
+             want_size = int(settings.EMBEDDING_DIMENSIONS) or 1024
+-            names = (self._col_cores, self._col_rels, self._col_contexts, self._col_passages)
++            names = (self._col_cores, self._col_rels, self._col_contexts, self._col_passages, self._col_names)
+ 
+             nonempty_mismatch: list[tuple[str, int, int]] = []
+             empty_mismatch: list[str] = []
+@@ -263,7 +265,7 @@ class QdrantService:
+         """Delete and recreate all Qdrant collections for this KB, wiping all vectors."""
+         if not self.client:
+             return
+-        for name in (self._col_cores, self._col_rels, self._col_contexts, self._col_passages):
++        for name in (self._col_cores, self._col_rels, self._col_contexts, self._col_passages, self._col_names):
+             try:
+                 self.client.delete_collection(name)
+                 logger.info(f"[Qdrant] Deleted collection '{name}'")
+@@ -1099,6 +1101,11 @@ class QdrantService:
+                 collection_name=self._col_cores,
+                 points_selector=[str(uuid.uuid5(uuid.NAMESPACE_OID, node_id))],
+             )
++            if self.client.collection_exists(self._col_names):
++                self.client.delete(
++                    collection_name=self._col_names,
++                    points_selector=[str(uuid.uuid5(uuid.NAMESPACE_OID, node_id))],
++                )
+             self.client.delete(
+                 collection_name=self._col_contexts,
+                 points_selector=FilterSelector(
+@@ -1211,6 +1218,39 @@ class QdrantService:
+             return []
+         return [{**(p.payload or {}), "score": p.score} for p in result.points]
+ 
++    def upsert_node_names(self, items: list[dict[str, Any]]) -> None:
++        """One name-only vector per entity (``node_id``, ``name``, ``type``, ``vector``); its id follows the node's,
++        so writing it again replaces it. Raises on failure: a missing name vector hides the entity from merging."""
++        if not items:
++            return
++        if self.client is None:
++            raise RuntimeError("Qdrant unavailable: entity name vectors not stored")
++        self._upsert_batched(
++            self._col_names,
++            [
++                PointStruct(
++                    id=str(uuid.uuid5(uuid.NAMESPACE_OID, it["node_id"])),
++                    vector=self._prepare_vector(it["vector"]),
++                    payload={"node_id": it["node_id"], "name": it["name"], "type": it["type"]},
++                )
++                for it in items
++            ],
++        )
++
++    def search_node_names(self, vector: list[float], limit: int, min_score: float) -> list[dict[str, Any]]:
++        """Entities whose name vector scores at least ``min_score``, best first; [] before any was stored."""
++        client = self.client
++        if client is None or not client.collection_exists(self._col_names):
++            return []
++        result = client.query_points(
++            collection_name=self._col_names,
++            query=vector,
++            limit=limit,
++            score_threshold=min_score,
++            with_payload=True,
++        )
++        return [{**(p.payload or {}), "score": p.score} for p in result.points]
++
+     def delete_note_passages(self, note_id: str) -> None:
+         """Drop a deleted note's passages."""
+         if not self.is_available() or not self.client or not note_id:
+diff --git a/backend/app/services/retrieval.py b/backend/app/services/retrieval.py
+index 8967b5d..c6db7b8 100644
+--- a/backend/app/services/retrieval.py
++++ b/backend/app/services/retrieval.py
+@@ -2,7 +2,6 @@
+ 
+ # pylint: disable=too-many-lines,import-outside-toplevel
+ import asyncio
+-import calendar
+ import json
+ import logging
+ import time
+@@ -16,7 +15,7 @@ from app.services import trace
+ from app.services.graph import GraphService, graph_service
+ from app.services.qdrant_service import QdrantService, qdrant_service
+ from app.services.meilisearch_service import MeilisearchService, meilisearch_service
+-from qdrant_client.models import FieldCondition, Filter, MatchAny, MatchValue
++from qdrant_client.models import DatetimeRange, FieldCondition, Filter
+ 
+ # Suppress noisy tokenizer warnings
+ logging.getLogger("transformers.tokenization_utils_base").setLevel(logging.ERROR)
+@@ -24,6 +23,24 @@ logging.getLogger("transformers.tokenization_utils_base").setLevel(logging.ERROR
+ logger = get_logger("RetrievalService")
+ 
+ 
++def note_date_filter(day: str | None, month: str | None) -> Filter:
++    """Contexts written by notes from one day ("YYYY-MM-DD") or one month ("YYYY-MM").
++
++    ``note_created_at`` holds the note's full timestamp ("2023-05-20T02:21:00+00:00"), so an exact match on a
++    bare date never hit: a range over the stored datetime does.
++    """
++    from datetime import date, timedelta
++
++    if day:
++        start = date.fromisoformat(day)
++        end = start + timedelta(days=1)
++    else:
++        start = date(int(month[:4]), int(month[5:7]), 1)
++        end = date(start.year + start.month // 12, start.month % 12 + 1, 1)
++    return Filter(must=[FieldCondition(key="note_created_at", range=DatetimeRange(
++        gte=f"{start.isoformat()}T00:00:00Z", lt=f"{end.isoformat()}T00:00:00Z"))])
++
++
+ def fold_vector_hits(
+     known_nodes: list[dict], vector_results: list[dict], names_found: set[str]
+ ) -> list[dict]:
+@@ -697,15 +714,9 @@ class RetrievalService:
+         _period_key_filter: str | None = None
+         _day_only: bool = False
+         if date_filter:
+-            # Specific day — exact match on isolated_contexts; exclude month-level
++            # Specific day — isolated_contexts from that day only; exclude month-level
+             # summaries (communities, temporal_digests) from node_cores.
+-            _contexts_filter = Filter(
+-                must=[
+-                    FieldCondition(
+-                        key="note_created_at", match=MatchValue(value=date_filter)
+-                    )
+-                ]
+-            )
++            _contexts_filter = note_date_filter(date_filter, None)
+             _day_only = True
+             logger.info(
+                 f"  [Qdrant] Applying day filter: note_created_at={date_filter}"
+@@ -714,22 +725,9 @@ class RetrievalService:
+             # Month range — match all dates in the month; include communities and
+             # temporal_digests with the matching period_key.
+             try:
+-                year, month_num = int(period_filter[:4]), int(period_filter[5:7])
+-                _, last_day = calendar.monthrange(year, month_num)
+-                month_dates = [
+-                    f"{year}-{month_num:02d}-{d:02d}" for d in range(1, last_day + 1)
+-                ]
+-                _contexts_filter = Filter(
+-                    must=[
+-                        FieldCondition(
+-                            key="note_created_at", match=MatchAny(any=month_dates)
+-                        )
+-                    ]
+-                )
++                _contexts_filter = note_date_filter(None, period_filter)
+                 _period_key_filter = period_filter
+-                logger.info(
+-                    f"  [Qdrant] Applying month filter: period={period_filter} ({len(month_dates)} dates)"
+-                )
++                logger.info(f"  [Qdrant] Applying month filter: period={period_filter}")
+             except (ValueError, IndexError) as exc:
+                 logger.warning(
+                     f"  [Qdrant] Invalid period_filter '{period_filter}': {exc}"
+diff --git a/backend/app/workflows/agents/ingestion_agent.py b/backend/app/workflows/agents/ingestion_agent.py
+index fefdfd0..e090f76 100644
+--- a/backend/app/workflows/agents/ingestion_agent.py
++++ b/backend/app/workflows/agents/ingestion_agent.py
+@@ -10,6 +10,7 @@ from typing import Any, List, Optional, TypedDict
+ from app.core.config import settings
+ from app.core.log import get_logger
+ from app.services import ingestion_checkpoint as checkpoint
++from app.services.entity_resolution import resolve_new_entities
+ from app.schemas.extraction import (
+     RELATIONSHIP_TYPES,
+     ContextPass,
+@@ -266,8 +267,14 @@ _ENDPOINT_REMINDER = (
+ )
+ 
+ 
+-def _build_extraction_prompt(extraction_content: str) -> str:
+-    """Knowledge Architect prompt for one note (or one chunk of a long note)."""
++def _build_extraction_prompt(extraction_content: str, background: str = "") -> str:
++    """Knowledge Architect prompt for one note (or one chunk of a long note). ``background`` (the global
++    pass) goes before the closing instruction, so the note stays the last thing the model reads."""
++    background = (
++        "BACKGROUND — a summary of the whole document this note is part of. Use it only to tell who or what "
++        "the note refers to; extract only what the note itself says.\n\n"
++        f"{background}\n\n---\n\n"
++    ) if background else ""
+     return f"""You are a precision knowledge extraction engine. Your sole function is to decompose any input note into a fully structured knowledge graph — extracting every entity, every relationship, and generating an isolated contextual description for each entity as it exists *within the note only*.  # pylint: disable=line-too-long
+ 
+ ---
+@@ -403,7 +410,7 @@ Return a single JSON object structured exactly like this:
+ 
+ ---
+ 
+-Now apply this entire process to the following note and return only the JSON output, nothing else:
++{background}Now apply this entire process to the following note and return only the JSON output, nothing else:
+ 
+ {extraction_content}
+ 
+@@ -584,14 +591,14 @@ _MAX_SPLIT_DEPTH = 3
+ 
+ 
+ async def _extract_chunk(
+-    llm, text: str, count_tokens, depth: int = 0, budget: int = 0
++    llm, text: str, count_tokens, depth: int = 0, budget: int = 0, background: str = ""
+ ) -> Extraction:
+     """Extract one chunk. Truncated output → split in half and merge, so a
+     long note never yields a silently repaired, half-empty graph."""
+     last_error: Exception | None = None
+     for attempt in range(_MAX_EXTRACTION_ATTEMPTS):
+         try:
+-            prompt = _build_extraction_prompt(text)
++            prompt = _build_extraction_prompt(text, background)
+             raw, meta = await checkpoint.generate_with_meta(llm, prompt, temperature=0.1, json_mode=True)
+             tokens = count_tokens(text)
+             model_name = llm.get_ingestion_model()
+@@ -609,7 +616,7 @@ async def _extract_chunk(
+                     if len(halves) > 1:
+                         parts = [
+                             await _extract_chunk(
+-                                llm, half, count_tokens, depth + 1, budget
++                                llm, half, count_tokens, depth + 1, budget, background
+                             )
+                             for half in halves
+                         ]
+@@ -775,7 +782,16 @@ async def _extract_by_chunks(
+     llm, content: str, count, budget: int, logs: list[str]
+ ) -> tuple[Extraction, int]:
+     """The original path: split the text, extract each piece whole, merge."""
+-    chunks = split_for_extraction(content, budget, count) or [content]
++    background = ""
++    if settings.EXTRACTION_GLOBAL_PASS and count(content) > budget:
++        background = await _document_background(llm, content)
++        # The background rides in every chunk's prompt: the chunk must still fit beside it.
++        budget = min(budget, chunk_token_budget(
++            llm.ingestion_context_tokens(), count(_build_extraction_prompt("", background)), llm.get_ingestion_model()))
++        logs.append(f"[{datetime.now().strftime('%H:%M:%S')}] [Extraction] Global pass: "
++                    f"~{count(background)}-token background shown with every chunk")
++    overlap = int(budget * settings.EXTRACTION_CHUNK_OVERLAP)
++    chunks = split_for_extraction(content, budget, count, overlap) or [content]
+     if len(chunks) > 1:
+         note = (
+             f"[Extraction] Note is ~{count(content)} tokens — extracting in "
+@@ -787,10 +803,26 @@ async def _extract_by_chunks(
+     for i, chunk in enumerate(chunks, 1):
+         if len(chunks) > 1:
+             logger.info(f"[Extraction] chunk {i}/{len(chunks)} (~{count(chunk)} tokens)")
+-        parts.append(await _extract_chunk(llm, chunk, count, budget=budget))
++        parts.append(await _extract_chunk(llm, chunk, count, budget=budget, background=background))
+     return (parts[0] if len(parts) == 1 else merge_extractions(parts)), len(chunks)
+ 
+ 
++async def _document_background(llm, content: str) -> str:
++    """EXTRACTION_GLOBAL_PASS: a short summary of the note and its key entities, written once and shown with
++    every chunk, so a chunk can resolve "he" or "the company" to a name it does not contain. The reply is
++    plain text, used as written. A note too long for one call is read in pieces whose backgrounds are joined."""
++    async def _one(text: str) -> str:
++        return (await checkpoint.generate(llm, (
++            "Read the text below. Write at most 150 words summarising what it is about, then a line "
++            "\"Key entities:\" with at most 20 of its most important named people, places, organisations, works "
++            "and events, comma-separated, each by its fullest name in the text. Use only the text. No preamble."
++            f"\n\nTEXT:\n{text}"
++        ), temperature=0.0)).strip()
++
++    # pylint: disable-next=protected-access
++    return "\n\n".join([await _one(piece) for piece in llm._pieces(content)])
++
++
+ #: Source entities per relationship call in whole-document mode: bounds each reply, since one call for every
+ #: relationship of a 64k-token document would outrun any output budget.
+ _REL_BATCH = 40
+@@ -1539,6 +1571,13 @@ async def storage_node(state: IngestionState):
+     custom_title = state.get("input").title  # May be None
+ 
+     try:
++        if settings.ENTITY_MERGE:
++            # In write order, before the write: a new entity that is an existing one takes its id.
++            merges = await resolve_new_entities(
++                _wf._graph, _wf._qdrant, _wf._llm, state["extraction"],
++                lambda n: (n or "").lstrip("#").strip().lower(),
++            )
++            logger.info("[EntityMerge] note=%s %s", note_id, " ".join(f"{k}={v}" for k, v in merges.items()))
+         # 1. Write ontology to Kuzu / Qdrant / Meili
+         title = await asyncio.to_thread(
+             _wf._write_ontology,
+diff --git a/backend/app/workflows/extraction_chunking.py b/backend/app/workflows/extraction_chunking.py
+index 495cc71..6cc90d9 100644
+--- a/backend/app/workflows/extraction_chunking.py
++++ b/backend/app/workflows/extraction_chunking.py
+@@ -134,14 +134,26 @@ def _split_oversized(unit: str, max_tokens: int, count: Callable[[str], int]) ->
+     return [unit[i : i + approx_chars] for i in range(0, len(unit), approx_chars)]
+ 
+ 
++def _tail(text: str, max_tokens: int, count: Callable[[str], int]) -> str:
++    """The last whole sentences of ``text`` that fit in ``max_tokens``."""
++    picked: list[str] = []
++    for sentence in reversed([s for s in _SENTENCE_RE.split(text) if s.strip()]):
++        if count(" ".join([sentence, *picked])) > max_tokens:
++            break
++        picked.insert(0, sentence)
++    return " ".join(picked)
++
++
+ def split_for_extraction(
+-    text: str, max_tokens: int, count: Callable[[str], int]
++    text: str, max_tokens: int, count: Callable[[str], int], overlap: int = 0
+ ) -> list[str]:
+     """Split ``text`` on paragraph boundaries into chunks of at most ``max_tokens``.
+ 
+     Returns ``[text]`` unchanged when it already fits, and never returns empty
+     chunks. Paragraphs are kept whole where possible so entity context is not
+-    cut mid-thought.
++    cut mid-thought. With ``overlap``, each chunk after the first starts with up
++    to that many tokens of whole sentences from the end of the one before, and
++    the rest is packed to ``max_tokens - overlap``, so no chunk exceeds the budget.
+     """
+     text = (text or "").strip()
+     if not text:
+@@ -149,11 +161,18 @@ def split_for_extraction(
+     max_tokens = max(1, int(max_tokens))
+     if count(text) <= max_tokens:
+         return [text]
++    overlap = max(0, min(int(overlap), max_tokens // 2))
++    body = max_tokens - overlap
+     paragraphs = [p.strip() for p in re.split(r"\n\s*\n", text) if p.strip()]
+     units: list[str] = []
+     for para in paragraphs:
+-        units.extend(_split_oversized(para, max_tokens, count))
+-    return [c.strip() for c in _pack(units, max_tokens, count, "\n\n") if c.strip()]
++        units.extend(_split_oversized(para, body, count))
++    chunks = [c.strip() for c in _pack(units, body, count, "\n\n") if c.strip()]
++    if not overlap:
++        return chunks
++    return chunks[:1] + [
++        "\n\n".join(x for x in (_tail(prev, overlap, count), cur) if x) for prev, cur in zip(chunks, chunks[1:])
++    ]
+ 
+ 
+ def normalize_entity_name(name: str) -> str:
+diff --git a/backend/app/workflows/ingestion.py b/backend/app/workflows/ingestion.py
+index dda7fae..723870f 100644
+--- a/backend/app/workflows/ingestion.py
++++ b/backend/app/workflows/ingestion.py
+@@ -467,6 +467,33 @@ class IngestionWorkflow:
+             processing_model=None,
+         )
+ 
++    def _use_merged_names(self, extraction: Extraction, content: str, normalize) -> None:
++        """A name merged into another entity means that entity (entity_resolution.py): from here
++        on the note is written exactly as if it had used the entity's own name."""
++        mentioned = {normalize(n.name) for n in extraction.nodes}
++        for rel in extraction.relationships:
++            mentioned |= {normalize(rel.source_name), normalize(rel.target_name)}
++        merged = self._graph.resolve_aliases(sorted(m for m in mentioned if m))
++        if not merged:
++            return
++        for node in extraction.nodes:
++            hit = merged.get(normalize(node.name))
++            if hit:
++                # The fallback context searches the note for the name it actually used.
++                node.isolated_context = node.isolated_context or sentences_about(node.name, content)
++                node.name = hit["name"]
++        kept = []
++        for rel in extraction.relationships:
++            was_loop = normalize(rel.source_name) == normalize(rel.target_name)
++            for field in ("source_name", "target_name"):
++                hit = merged.get(normalize(getattr(rel, field)))
++                if hit:
++                    setattr(rel, field, hit["name"])
++            # "the denver post" -> "denver post" is now an entity related to itself.
++            if was_loop or normalize(rel.source_name) != normalize(rel.target_name):
++                kept.append(rel)
++        extraction.relationships = kept
++
+     def _write_ontology(  # pylint: disable=too-many-locals,too-many-branches,too-many-statements
+         self,
+         note_id: str,
+@@ -513,6 +540,8 @@ class IngestionWorkflow:
+                 return ""
+             return name.lstrip("#").strip().lower()
+ 
++        self._use_merged_names(extraction, content, normalize_name)
++
+         # 1. NODES (Batch — unified single type)
+         name_to_id: dict[str, str] = (
+             {}
+@@ -679,6 +708,13 @@ class IngestionWorkflow:
+                         f"stub(s) — aborting ingest to avoid Kuzu/Qdrant ID "
+                         f"split-brain. Qdrant said: {detail}"
+                     )
++                fresh = [d for d in node_data if d["is_new"]]
++                if settings.ENTITY_MERGE and fresh:
++                    # The name alone, so a later entity can find this one by name (entity_resolution.py).
++                    self._qdrant.upsert_node_names([
++                        {"node_id": d["id"], "name": d["name"], "type": d["type"], "vector": v}
++                        for d, v in zip(fresh, embedding_service.embed_documents([d["name"] for d in fresh]))
++                    ])
+ 
+         # 6. RELATIONSHIPS (New - Inter-node connections)
+         if extraction.relationships:
+diff --git a/backend/sweeps/long-16k.json b/backend/sweeps/long-16k.json
+index 4555f2f..c5cf95d 100644
+--- a/backend/sweeps/long-16k.json
++++ b/backend/sweeps/long-16k.json
+@@ -9,17 +9,22 @@
+   "metric": "answer_f1",
+   "design": "one-at-a-time",
+   "baseline": {
+-    "chat_model": "gemma4-e4b-q4",
++    "chat_model": "qwen35-9b-q4",
+     "ingestion_model": "gemma4-12b-q4",
+     "MAX_LOOP_ITERATIONS": 5,
+-    "LLAMA_N_CTX": 32768
++    "LLAMA_N_CTX": 32768,
++    "EMBEDDING_SERVER": true,
++    "EMBED_MODEL_ID": "embeddinggemma-2-q8",
++    "RERANK_MODEL_ID": "qwen3-rerank-4b-q4",
++    "VECTOR_PRE_RERANK_THRESHOLD": 0.69,
++    "EXTRACTION_SLOTS": 6
+   },
+   "also": [
+     {
+       "EXTRACTION_WHOLE_DOCUMENT": true,
+       "EXTRACTION_CTX": 98304,
+-      "EXTRACTION_SLOTS": 2
++      "EXTRACTION_SLOTS": 6
+     }
+   ],
+-  "_note": "Phase B: main today (32k context) against whole-document extraction, documents of about 16k tokens."
+-}
+\ No newline at end of file
++  "_note": "Phase B: main today (32k context) against whole-document extraction, documents of about 16k tokens. Embedder EmbeddingGemma 2 (768 dims, cutoff 0.69), main's default since 5e65c14. Answering model Qwen 3.5 9B, main's recommended chat model. EXTRACTION_SLOTS 6 everywhere: the harness keeps that many notes in flight and defaults to 1, which on 2026-11-02 left the pod's six llama-server slots idle (one 32k note, calls one after another, about an hour per note)."
++}
+diff --git a/backend/sweeps/long-32k.json b/backend/sweeps/long-32k.json
+index beb8e9c..27b0f80 100644
+--- a/backend/sweeps/long-32k.json
++++ b/backend/sweeps/long-32k.json
+@@ -9,16 +9,21 @@
+   "metric": "answer_f1",
+   "design": "one-at-a-time",
+   "baseline": {
+-    "chat_model": "gemma4-e4b-q4",
++    "chat_model": "qwen35-9b-q4",
+     "ingestion_model": "gemma4-12b-q4",
+     "MAX_LOOP_ITERATIONS": 5,
+-    "LLAMA_N_CTX": 32768
++    "LLAMA_N_CTX": 32768,
++    "EMBEDDING_SERVER": true,
++    "EMBED_MODEL_ID": "embeddinggemma-2-q8",
++    "RERANK_MODEL_ID": "qwen3-rerank-4b-q4",
++    "VECTOR_PRE_RERANK_THRESHOLD": 0.69,
++    "EXTRACTION_SLOTS": 6
+   },
+   "also": [
+     {
+       "EXTRACTION_WHOLE_DOCUMENT": true,
+       "EXTRACTION_CTX": 98304,
+-      "EXTRACTION_SLOTS": 2
++      "EXTRACTION_SLOTS": 6
+     },
+     {
+       "LLAMA_N_CTX": 16384
+@@ -31,5 +36,5 @@
+       "EXTRACTION_SUMMARY_OVER": 20000
+     }
+   ],
+-  "_note": "Phase B: at about 32k-token documents, main today (32k context), whole document, main at the 16k default context, chunks pinned at 8k, and the summary route."
+-}
+\ No newline at end of file
++  "_note": "Phase B: at about 32k-token documents, main today (32k context), whole document, main at the 16k default context, chunks pinned at 8k, and the summary route. Embedder EmbeddingGemma 2 (768 dims, cutoff 0.69), main's default since 5e65c14. Answering model Qwen 3.5 9B, main's recommended chat model. EXTRACTION_SLOTS 6 everywhere: the harness keeps that many notes in flight and defaults to 1, which on 2026-11-02 left the pod's six llama-server slots idle (one 32k note, calls one after another, about an hour per note)."
++}
+diff --git a/backend/sweeps/long-64k.json b/backend/sweeps/long-64k.json
+index 0e49a9d..bc022e4 100644
+--- a/backend/sweeps/long-64k.json
++++ b/backend/sweeps/long-64k.json
+@@ -9,17 +9,16 @@
+   "metric": "answer_f1",
+   "design": "one-at-a-time",
+   "baseline": {
+-    "chat_model": "gemma4-e4b-q4",
++    "chat_model": "qwen35-9b-q4",
+     "ingestion_model": "gemma4-12b-q4",
+     "MAX_LOOP_ITERATIONS": 5,
+-    "LLAMA_N_CTX": 32768
++    "LLAMA_N_CTX": 32768,
++    "EMBEDDING_SERVER": true,
++    "EMBED_MODEL_ID": "embeddinggemma-2-q8",
++    "RERANK_MODEL_ID": "qwen3-rerank-4b-q4",
++    "VECTOR_PRE_RERANK_THRESHOLD": 0.69,
++    "EXTRACTION_SLOTS": 6
+   },
+-  "also": [
+-    {
+-      "EXTRACTION_WHOLE_DOCUMENT": true,
+-      "EXTRACTION_CTX": 98304,
+-      "EXTRACTION_SLOTS": 2
+-    }
+-  ],
+-  "_note": "Phase B: main today (32k context) against whole-document extraction, documents of about 64k tokens."
+-}
+\ No newline at end of file
++  "also": [],
++  "_note": "Phase B: main today (32k context) against whole-document extraction, documents of about 64k tokens. Embedder EmbeddingGemma 2 (768 dims, cutoff 0.69), main's default since 5e65c14. Answering model Qwen 3.5 9B, main's recommended chat model. EXTRACTION_SLOTS 6 everywhere: the harness keeps that many notes in flight and defaults to 1, which on 2026-11-02 left the pod's six llama-server slots idle (one 32k note, calls one after another, about an hour per note). Whole-document variant dropped 2026-11-02 (owner's OK): at 32k its single entity pass ran away on 4 of the first 6 documents (55-60k generated tokens, cancelled at the 1 h client timeout); at 64k it would mostly re-measure that."
++}
+diff --git a/backend/sweeps/settings-repeat-penalty.json b/backend/sweeps/settings-repeat-penalty.json
+index 5d594cb..f32639a 100644
+--- a/backend/sweeps/settings-repeat-penalty.json
++++ b/backend/sweeps/settings-repeat-penalty.json
+@@ -9,16 +9,21 @@
+   "metric": "answer_f1",
+   "design": "one-at-a-time",
+   "baseline": {
+-    "chat_model": "gemma4-e4b-q4",
++    "chat_model": "qwen35-9b-q4",
+     "ingestion_model": "gemma4-12b-q4",
+     "MAX_LOOP_ITERATIONS": 5,
+     "LLAMA_N_CTX": 32768,
+-    "LLAMA_REPEAT_PENALTY": 1.12
++    "LLAMA_REPEAT_PENALTY": 1.12,
++    "EMBEDDING_SERVER": true,
++    "EMBED_MODEL_ID": "embeddinggemma-2-q8",
++    "RERANK_MODEL_ID": "qwen3-rerank-4b-q4",
++    "VECTOR_PRE_RERANK_THRESHOLD": 0.69,
++    "EXTRACTION_SLOTS": 6
+   },
+   "vary": {
+     "LLAMA_REPEAT_PENALTY": [
+       1.0
+     ]
+   },
+-  "_note": "Phase A: the extraction server's repeat penalty, 1.12 (main) against 1.0, on ordinary short notes."
+-}
+\ No newline at end of file
++  "_note": "Phase A: the extraction server's repeat penalty, 1.12 (main) against 1.0, on ordinary short notes. Embedder EmbeddingGemma 2 (768 dims, cutoff 0.69), main's default since 5e65c14. Answering model Qwen 3.5 9B, main's recommended chat model. EXTRACTION_SLOTS 6 everywhere: the harness keeps that many notes in flight and defaults to 1, which on 2026-11-02 left the pod's six llama-server slots idle (one 32k note, calls one after another, about an hour per note)."
++}
+diff --git a/backend/tests/benchmark/agent_arms.py b/backend/tests/benchmark/agent_arms.py
+index 023ae8e..877fc63 100644
+--- a/backend/tests/benchmark/agent_arms.py
++++ b/backend/tests/benchmark/agent_arms.py
+@@ -22,7 +22,10 @@ import sqlite3
+ import subprocess
+ import sys
+ import tempfile
++import threading
+ import time
++import urllib.request
++from concurrent.futures import ThreadPoolExecutor
+ from pathlib import Path
+ 
+ HERE = Path(__file__).resolve().parent
+@@ -32,9 +35,11 @@ from evaluate import score_answer  # noqa: E402
+ 
+ MODEL = "claude-opus-5-5"
+ SCHEMA = {"type": "object", "properties": {"answer": {"type": "string"}}, "required": ["answer"], "additionalProperties": False}
+-TOOLS = {"closed": [], "grep": ["Grep", "Glob", "Read"], "grep+orb": ["Grep", "Glob", "Read", "Bash"]}
++TOOLS = {"closed": [], "full": [], "grep": ["Grep", "Glob", "Read"], "grep+orb": ["Grep", "Glob", "Read", "Bash"],
++         "orb": None}  # orb: Orb answers alone (its /api/v1/chat), no agent
+ SHORT = "Answer with the shortest span that answers it, as a short-answer benchmark expects (a name, date, number, or yes/no)."
+ SUMMARY = "Answer in full, from what the notes say."  # set B: no gold span; the owner grades the answer 0-2
++BRIEF = "Answer briefly and directly."  # LoCoMo / LongMemEval: an LLM judge compares the answer with the gold one
+ 
+ 
+ def prompt_for(arm: str, question: str, tool: str, summary: bool = False) -> str:
+@@ -49,12 +54,68 @@ def prompt_for(arm: str, question: str, tool: str, summary: bool = False) -> str
+     return "\n".join(lines)
+ 
+ 
++def memory_prompt(arm: str, tc: dict, preamble: str, tool: str, vault: Path, skip: set[str]) -> str:
++    """LoCoMo / LongMemEval (memory_data.py): the record is the memory's sessions, as Orb's vault holds them."""
++    asked = f"The question is asked on {tc['question_date']}.\n" if tc.get("question_date") else ""
++    question = f"{asked}Question: {tc['question']}\n\n{BRIEF}"
++    if arm == "full":
++        files = sorted(f for f in vault.glob("*.md") if f.name not in skip)
++        record = "\n\n".join(f"=== {f.stem}\n{f.read_text(encoding='utf-8').strip()}" for f in files)
++        return f"Answer the question from the record below. {preamble}\n\n<record>\n{record}\n</record>\n\n{question}"
++    if arm == "closed":
++        return question
++    lines = [f"Answer the question from the files in this folder. {preamble}", "", question]
++    if arm == "grep+orb":
++        lines += ["", "You can also query Orb, a memory built over these same files:",
++                  f'- `python3 {tool} search "QUERY"` prints the files Orb finds for the query, in full.',
++                  f'- `python3 {tool} ask "QUESTION"` prints Orb\'s own answer and the files it cited.']
++    return "\n".join(lines)
++
++
++def set_today(args, tc: dict) -> None:
++    """The date the question is asked on, for Orb's query analysis (LongMemEval); one question at a time."""
++    if tc.get("today"):
++        req = urllib.request.Request(f"{args.orb_url}/api/v1/benchmark/today", data=json.dumps({"today": tc["today"]}).encode(),
++                                     headers={"Content-Type": "application/json"})
++        urllib.request.urlopen(req, timeout=60).read()  # noqa: S310 — loopback
++
++
++def run_orb(args, tc: dict) -> dict:
++    """Orb answering alone: one /api/v1/chat on the question's knowledge base."""
++    set_today(args, tc)
++    asked = f"The question is asked on {tc['question_date']}.\n" if tc.get("question_date") else ""
++    start = time.perf_counter()
++    req = urllib.request.Request(f"{args.orb_url}/api/v1/chat?kb={tc.get('kb', 'default')}",
++                                 data=json.dumps({"query": asked + tc["question"]}).encode(),
++                                 headers={"Content-Type": "application/json"})
++    with urllib.request.urlopen(req, timeout=3600) as r:  # noqa: S310 — loopback; an error is raised: retried on resume
++        reply = json.load(r)
++    answer = reply.get("answer")
++    if not isinstance(answer, str):
++        raise RuntimeError(f"no answer: {str(reply)[:200]}")
++    return {"id": tc["id"], "question": tc["question"], "expected": tc["answer"], "hop_count": tc.get("hop_count"),
++            "answer": answer, "malformed": False, "turn_limit": False,
++            **{k: v for k, v in score_answer(tc["answer"], answer).items() if k in ("answer_f1", "exact_match")},
++            "turns": None, "seconds": round(time.perf_counter() - start, 1), "cost_usd": None,
++            "sources": [s.get("title") if isinstance(s, dict) else s for s in reply.get("sources") or []]}
++
++
+ def run_one(args, tc: dict, vault: Path, transcripts: Path) -> dict:
+-    tool = f"{HERE / 'orb_tool.py'} --base-url {args.orb_url}"
++    if args.arm == "orb":
++        return run_orb(args, tc)
++    tool = f"{HERE / 'orb_tool.py'} --base-url {args.orb_url}" + (f" --kb {tc['kb']}" if tc.get("kb") else "")
++    skip = args.skip_by_kb.get(tc.get("kb"), set()) if tc.get("kb") else args.skip
++    if tc.get("kb"):
++        vault = vault.parent / tc["kb"]
++        prompt = memory_prompt(args.arm, tc, args.preamble, tool, vault, skip)
++    else:
++        prompt = prompt_for(args.arm, tc["question"], tool, bool(tc.get("summary_question")))
++    if args.arm == "grep+orb":
++        set_today(args, tc)
+     cmd = ["claude", "-p", "--model", MODEL, "--setting-sources", "", "--strict-mcp-config", "--disable-slash-commands",
+            "--no-session-persistence", "--output-format", "stream-json", "--verbose", "--json-schema", json.dumps(SCHEMA),
+            "--max-turns", str(args.max_turns), "--tools", ",".join(TOOLS[args.arm])]
+-    if args.arm != "closed":
++    if TOOLS[args.arm]:
+         allowed = TOOLS[args.arm][:3] + ([f"Bash(python3 {HERE / 'orb_tool.py'}:*)"] if args.arm == "grep+orb" else [])
+         cmd += ["--allowedTools", ",".join(allowed)]
+     env = {k: v for k, v in os.environ.items() if k not in ("ANTHROPIC_API_KEY", "CLAUDE_API_KEY")}
+@@ -62,11 +123,11 @@ def run_one(args, tc: dict, vault: Path, transcripts: Path) -> dict:
+     env["BASH_DEFAULT_TIMEOUT_MS"] = env["BASH_MAX_TIMEOUT_MS"] = str(30 * 60 * 1000)
+     with tempfile.TemporaryDirectory(prefix="orb-arm-") as tmp:
+         work = Path(tmp).resolve()
+-        if args.arm != "closed":
++        if args.arm not in ("closed", "full"):
+             shutil.copytree(vault, work, dirs_exist_ok=True,
+-                            ignore=lambda _d, names: [n for n in names if n in args.skip])
++                            ignore=lambda _d, names: [n for n in names if n in skip])
+         start = time.perf_counter()
+-        proc = subprocess.run(cmd, input=prompt_for(args.arm, tc["question"], tool, bool(tc.get("summary_question"))), capture_output=True, text=True, cwd=work,
++        proc = subprocess.run(cmd, input=prompt, capture_output=True, text=True, cwd=work,
+                               env=env, timeout=3600, check=False)
+         seconds = round(time.perf_counter() - start, 1)
+     events = [json.loads(line) for line in proc.stdout.splitlines() if line.startswith("{")]
+@@ -107,39 +168,53 @@ def main() -> None:
+     ap.add_argument("--max-turns", type=int, default=30)
+     ap.add_argument("--orb-url", default="http://127.0.0.1:8701")
+     ap.add_argument("--indexed-only", action="store_true", help="leave out notes the snapshot's index failed to ingest")
++    ap.add_argument("--workers", type=int, default=1, help="questions in flight at once")
+     args = ap.parse_args()
+     manifest = json.loads((HERE / f"{args.dataset}_manifest.json").read_text(encoding="utf-8"))
+     cases = manifest["test_cases"][args.offset: args.offset + args.questions]
+     vault = REPO / "snapshots" / args.snapshot / "vaults" / "default"
+-    args.skip = set()
+-    if args.indexed_only:  # set B: every arm sees exactly the notes Orb indexed (failed notes are left out of all)
++    args.preamble = manifest.get("preamble", "")
++    args.skip, args.skip_by_kb = set(), {}
++    if args.indexed_only:  # every arm sees exactly the notes Orb indexed (failed notes are left out of all)
+         with sqlite3.connect(f"file:{REPO / 'snapshots' / args.snapshot / 'orb.db'}?mode=ro", uri=True) as db:
+-            args.skip = {Path(p).name for (p,) in db.execute("SELECT rel_path FROM notes WHERE failed = 1")}
+-        print(f"--indexed-only: {len(args.skip)} notes Orb failed to index are left out", flush=True)
++            rows = db.execute("SELECT k.name, n.rel_path FROM notes n JOIN knowledge_bases k ON k.id = n.kb_id "
++                              "WHERE n.failed = 1").fetchall()
++        for kb, rel in rows:
++            args.skip_by_kb.setdefault(kb, set()).add(Path(rel).name)
++        args.skip = args.skip_by_kb.get("Default", set()) | args.skip_by_kb.get("default", set())
++        print(f"--indexed-only: {len(rows)} notes Orb failed to index are left out", flush=True)
+     path = REPO / "Results" / "agentic-search" / args.dataset / f"{args.arm}.jsonl"
+     path.parent.mkdir(parents=True, exist_ok=True)
+     done = {json.loads(line)["id"] for line in path.read_text(encoding="utf-8").splitlines()} if path.is_file() else set()
+     if args.arm == "grep+orb":  # the tool must work, or "the agent never used Orb" could hide a broken tool
+-        check = subprocess.run([sys.executable, str(HERE / "orb_tool.py"), "--base-url", args.orb_url, "search", cases[0]["question"]],
++        kb = ["--kb", cases[0]["kb"]] if cases[0].get("kb") else []
++        check = subprocess.run([sys.executable, str(HERE / "orb_tool.py"), "--base-url", args.orb_url, *kb, "search", cases[0]["question"]],
+                                capture_output=True, text=True, timeout=600, check=False)
+         if check.returncode or not check.stdout.startswith("=== [1]"):
+             sys.exit(f"orb_tool.py search failed: {(check.stderr or check.stdout)[-300:]}")
+         print(f"orb_tool.py search works: {check.stdout.count('=== [')} notes for the first question", flush=True)
+-    errors = 0
+-    for n, tc in enumerate(cases, 1):
+-        if tc["id"] in done:
+-            continue
++    # Orb's "today" is one server-wide value: questions asked on their own dates go to Orb one at a time.
++    workers = 1 if args.arm in ("orb", "grep+orb") and any(tc.get("today") for tc in cases) else args.workers
++    lock, errors = threading.Lock(), []
++
++    def one(n: int, tc: dict) -> None:
+         try:
+             row = run_one(args, tc, vault, path.parent / "transcripts" / args.arm)
+         except Exception as e:  # pylint: disable=broad-exception-caught
+-            errors += 1
++            errors.append(tc["id"])
+             print(f"{args.arm} {n}/{len(cases)} error (retried on resume): {str(e)[:200]}", flush=True)
+-            continue
+-        with open(path, "a", encoding="utf-8") as f:
++            return
++        row.update({k: tc[k] for k in ("kb", "category", "question_type", "abstention") if k in tc})
++        with lock, open(path, "a", encoding="utf-8") as f:
+             f.write(json.dumps(row, ensure_ascii=False) + "\n")
+         print(f"{args.arm} {n}/{len(cases)} f1={row['answer_f1']:.2f} turns={row['turns']} {row['seconds']}s "
+-              f"${row['cost_usd'] or 0:.3f}{' OUTSIDE' if row['outside_paths'] else ''}", flush=True)
+-    print(f"{args.arm}: finished, {errors} errors")
++              f"${row['cost_usd'] or 0:.3f}{' OUTSIDE' if row.get('outside_paths') else ''}", flush=True)
++
++    with ThreadPoolExecutor(max_workers=workers) as pool:
++        for n, tc in enumerate(cases, 1):
++            if tc["id"] not in done:
++                pool.submit(one, n, tc)
++    print(f"{args.arm}: finished, {len(errors)} errors")
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/backend/tests/benchmark/experiment.py b/backend/tests/benchmark/experiment.py
+index 50693f8..47fa7a7 100755
+--- a/backend/tests/benchmark/experiment.py
++++ b/backend/tests/benchmark/experiment.py
+@@ -151,6 +151,9 @@ def main() -> None:
+     ap.add_argument("--base-url", dest="llm_base_url", help="endpoint for --provider openai_compat")
+     ap.add_argument("--set", action="append", default=[], metavar="KEY=VALUE", help="env override for the server (repeatable)")
+     ap.add_argument("--indexed-only", action="store_true", help="agent evaluator: leave out notes the index failed to ingest")
++    ap.add_argument("--agent-arm", default="grep+orb", choices=["grep+orb", "orb"],
++                    help="agent evaluator: the agent with Orb as a tool, or Orb answering alone (agent_arms.py)")
++    ap.add_argument("--workers", type=int, default=1, help="agent evaluator: questions in flight at once")
+     args = ap.parse_args()
+     if not args.synthesis_from and not args.dataset and not args.prefetch:
+         ap.error("--dataset is required unless --synthesis-from or --prefetch is given")
+@@ -255,7 +258,20 @@ def main() -> None:
+             sys.exit("[experiment] the server reports no usable model (AI not configured); see server.log")
+         print(f"[experiment] server up: chat={record['server'].get('chat_model')} ingestion={record['server'].get('ingestion_model')}")
+ 
+-        if args.ingest:
++        manifest = json.loads((BENCH / f"{args.dataset}_manifest.json").read_text()) if args.dataset else {}
++        if args.ingest and "kbs" in manifest:  # one knowledge base per memory (memory_data.py: LoCoMo, LongMemEval)
++            t0 = time.monotonic()
++            pin_body = {"provider": args.provider, "model": args.chat_model, "ingestion_model": args.ingestion_model,
++                        "base_url": args.llm_base_url}
++            run([sys.executable, "tests/benchmark/memory_data.py", "ingest", args.dataset, BASE_URL,
++                 str(overrides.get("EXTRACTION_SLOTS", 1)), json.dumps(pin_body)], env)
++            record["ingest_seconds"] = round(time.monotonic() - t0)
++            states = list(json.loads((DATA / "prepare_progress.json").read_text()).get(args.dataset, {}).values())
++            record["notes"] = {"ingested": sum(v.startswith("done:") for v in states),
++                               "rejected": sum(v.startswith("failed:") for v in states),
++                               "total": sum(map(len, manifest["kbs"].values()))}
++            print(f"[experiment] notes {record['notes']}", flush=True)
++        elif args.ingest:
+             cmd = [sys.executable, "tests/benchmark/prepare_dataset.py", "--dataset", args.dataset, "--resume", "--base-url", BASE_URL]
+             if args.questions:
+                 cmd += ["--questions", str(args.questions), "--question-offset", str(args.offset)]
+@@ -289,7 +305,8 @@ def main() -> None:
+                        "--mode", args.evaluator.removeprefix("oracle-"), "--output", str(out / f"{args.dataset}.json")]
+             elif args.evaluator == "agent":  # arm 3 of Docs/plan-orb-vs-agentic-search.md: the agent queries this server
+                 cmd = [sys.executable, "tests/benchmark/agent_arms.py", "--dataset", args.dataset, "--snapshot", args.restore,
+-                       "--arm", "grep+orb", "--orb-url", BASE_URL, *(["--indexed-only"] if args.indexed_only else [])]
++                       "--arm", args.agent_arm, "--orb-url", BASE_URL, "--workers", str(args.workers),
++                       *(["--indexed-only"] if args.indexed_only else [])]
+             elif args.evaluator == "retrieval":
+                 cmd = [sys.executable, "tests/benchmark/retrieval_eval.py", "--dataset", args.dataset, "--base-url", BASE_URL,
+                        "--output", str(out / "retrieval.json"), "--queries-from", *args.queries_from]
+diff --git a/backend/tests/benchmark/levers.py b/backend/tests/benchmark/levers.py
+index be03aa1..ae26e7c 100644
+--- a/backend/tests/benchmark/levers.py
++++ b/backend/tests/benchmark/levers.py
+@@ -22,7 +22,8 @@ from dataclasses import dataclass
+ STAGES = ("extract", "index", "retrieve", "loop", "answer")
+ LOCAL_CHAT = ("gemma4-e2b-q4", "gemma4-e4b-q4", "gemma4-12b-q4", "gemma4-31b-q4", "qwen35-0.8b-q4", "qwen35-2b-q4",
+               "qwen35-4b-q4", "qwen35-9b-q4", "qwen35-27b-q4", "qwen35-35b-a3b-q4", "qwen36-27b-q4", "qwen36-27b-q3",
+-              "qwen36-35b-a3b-q4", "qwen36-35b-a3b-q3")  # the app's model catalogue (model_catalog.CHAT_MODELS)
++              "qwen36-35b-a3b-q4", "qwen36-35b-a3b-q3", "ornith15-9b-q4", "omnicoder-9b-q4", "sensenova-loop-9b-q4",
++              "laguna-xs21-q4", "mellum2-12b-a2.5b-q4")  # the app's model catalogue (model_catalog.CHAT_MODELS)
+ 
+ 
+ @dataclass(frozen=True)
+@@ -46,6 +47,11 @@ LEVERS = (
+     Lever("LARGE_ATTACHMENT_TOKENS", "extract", "set", 20000, (20000, 100000), "attachment text above which it is parked for the user to choose"),
+     Lever("EXTRACTION_WHOLE_DOCUMENT", "extract", "set", False, (False, True), "every extraction pass reads the whole document; no chunking"),
+     Lever("EXTRACTION_CHUNKS_ONLY", "extract", "set", False, (False, True), "chunk-and-merge every note over the chunk budget (no task split)"),
++    Lever("EXTRACTION_CHUNK_OVERLAP", "extract", "set", 0.0, (0.0, 0.15), "fraction of the chunk budget each chunk repeats from the one before"),
++    Lever("EXTRACTION_GLOBAL_PASS", "extract", "set", False, (False, True), "one summary-and-key-entities call per chunked note, shown with every chunk"),
++    Lever("EXTRACTION_DRY_MULTIPLIER", "extract", "set", 0.0, (0.0, 0.8), "extraction server DRY sampler strength; 0 = off"),
++    Lever("ENTITY_MERGE", "extract", "set", False, (False, True), "a new entity similar in name to an existing one is merged into it when the extraction model says they are the same"),
++    Lever("ENTITY_MERGE_THRESHOLD", "extract", "set", 0.90, (0.90, 0.93), "name-vector cosine a merge candidate needs"),
+     Lever("EXTRACTION_CTX", "extract", "set", None, (32768, 81920), "extraction server context per slot; unset = LLAMA_N_CTX"),
+     Lever("EXTRACTION_SLOTS", "extract", "set", None, (1, 2, 8), "extraction server slots; unset = by RAM"),
+     Lever("EXTRACTION_SWA_FULL", "extract", "set", False, (False, True), "extraction server --swa-full: reuse a cached document across passes"),
+diff --git a/backend/tests/benchmark/mac_probe.py b/backend/tests/benchmark/mac_probe.py
+index ecf8904..275c31c 100644
+--- a/backend/tests/benchmark/mac_probe.py
++++ b/backend/tests/benchmark/mac_probe.py
+@@ -8,6 +8,8 @@ per document, peak memory, and notes ingested, failed or fallen back. Answers ar
+     python tests/benchmark/mac_probe.py                       # 5 packed test documents, every configuration
+     python tests/benchmark/mac_probe.py --own ~/notes/a.md ~/notes/b.md --configs main32 whole
+ Own documents are copied into tests/benchmark/mac_probe_notes/ (git-ignored) and never leave the machine.
++On a Linux GPU pod (queue item "probe"), memory is the card's used memory instead: speed and memory there are the
++pod's, useful to compare configurations with each other, not as the Mac's numbers. CPU threads mean nothing there.
+ """
+ 
+ from __future__ import annotations
+@@ -34,6 +36,8 @@ CONFIGS = {
+     "whole": dict(WHOLE),
+     "whole-swafull": dict(WHOLE, EXTRACTION_SWA_FULL="true"),
+ }
++# main's embedder since 5e65c14
++EMBEDDER = {"EMBEDDING_SERVER": "true", "EMBED_MODEL_ID": "embeddinggemma-2-q8", "RERANK_MODEL_ID": "qwen3-rerank-4b-q4"}
+ DEFAULT_DOCS = ["musique_long16k_notes/musique_long16k_doc001.md", "musique_long32k_notes/musique_long32k_doc001.md",
+                 "musique_long32k_notes/musique_long32k_doc002.md", "musique_long64k_notes/musique_long64k_doc001.md",
+                 "musique_long64k_notes/musique_long64k_doc002.md"]
+@@ -54,8 +58,18 @@ def pids(pattern: str) -> list[int]:
+     return [int(p) for p in out.split()]
+ 
+ 
++def gpu_used_mb() -> float:
++    """Memory in use on the GPU, all processes (on a pod only ours run); 0 without nvidia-smi."""
++    out = subprocess.run(["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits"],
++                         capture_output=True, text=True, check=False).stdout
++    return sum(float(x) for x in out.split()) if out.strip() else 0.0
++
++
+ def sample(stop: threading.Event, peak: dict) -> None:
+     while not stop.wait(2):
++        if sys.platform != "darwin":
++            peak["gpu_mb"] = max(peak.get("gpu_mb", 0), gpu_used_mb())
++            continue
+         server = sum(footprint_mb(p) for p in pids("llama-server"))
+         backend = sum(footprint_mb(p) for p in pids(f"{BACKEND}/run.py"))
+         peak["llama_server_mb"] = max(peak.get("llama_server_mb", 0), server)
+@@ -85,7 +99,7 @@ def main() -> None:
+ 
+     report = {}
+     for name in args.configs:
+-        sets = [a for k, v in CONFIGS[name].items() for a in ("--set", f"{k}={v}")]
++        sets = [a for k, v in {**EMBEDDER, **CONFIGS[name]}.items() for a in ("--set", f"{k}={v}")]
+         run = f"mac-probe/{name}"
+         stop, peak = threading.Event(), {}
+         sampler = threading.Thread(target=sample, args=(stop, peak), daemon=True)
+@@ -103,7 +117,8 @@ def main() -> None:
+             "ingested": len(seconds), "failed": log.count("[Ingestion] FAILURE"),
+             "minutes_per_document": [round(s / 60, 1) for s in seconds],
+             "fallbacks": log.count("falling back to chunking"), "truncations": log.count("truncated"),
+-            "peak_llama_server_mb": round(peak.get("llama_server_mb", 0)), "peak_total_mb": round(peak.get("total_mb", 0)),
++            **({"peak_llama_server_mb": round(peak.get("llama_server_mb", 0)), "peak_total_mb": round(peak.get("total_mb", 0))}
++               if sys.platform == "darwin" else {"peak_gpu_mb": round(peak.get("gpu_mb", 0))}),
+         }
+         print(name, json.dumps(report[name]), flush=True)
+         (REPO / "Results" / "mac-probe").mkdir(parents=True, exist_ok=True)
+diff --git a/backend/tests/benchmark/modal_bench.py b/backend/tests/benchmark/modal_bench.py
+index 96ed73b..3092b3b 100644
+--- a/backend/tests/benchmark/modal_bench.py
++++ b/backend/tests/benchmark/modal_bench.py
+@@ -57,7 +57,7 @@ volume = modal.Volume.from_name("orb-bench", create_if_missing=True)
+ app = modal.App("orb-bench", image=image)
+ 
+ 
+-@app.function(gpu=GPU, cpu=8.0, memory=49152, volumes={"/vol": volume}, timeout=12 * 3600)
++@app.function(gpu=GPU, cpu=8.0, memory=49152, volumes={"/vol": volume}, timeout=24 * 3600)
+ def run_specs(specs: list[str]) -> str:
+     """Run each sweep spec in turn, like the pod queue; the log is Results/modal-queue.log on the volume."""
+     for name in KEPT:
+diff --git a/backend/tests/benchmark/pack_long_notes.py b/backend/tests/benchmark/pack_long_notes.py
+index f46eed5..9c24479 100644
+--- a/backend/tests/benchmark/pack_long_notes.py
++++ b/backend/tests/benchmark/pack_long_notes.py
+@@ -46,6 +46,7 @@ def main() -> None:
+     ap.add_argument("--questions", type=int, default=25)
+     ap.add_argument("--tokens", type=int, nargs="+", default=[16000, 32000, 64000])
+     ap.add_argument("--seed", type=int, default=7)
++    ap.add_argument("--suffix", default="", help="appended to the dataset name, so a new pack keeps the old one")
+     args = ap.parse_args()
+ 
+     manifest = json.loads((HERE / f"{args.source}_manifest.json").read_text())
+@@ -56,7 +57,7 @@ def main() -> None:
+     random.Random(args.seed).shuffle(passages)
+ 
+     for target in args.tokens:
+-        name = f"{args.source}_long{target // 1000}k"
++        name = f"{args.source}_long{target // 1000}k{args.suffix}"
+         out_dir = HERE / f"{name}_notes"
+         out_dir.mkdir(exist_ok=True)
+         where: dict[str, tuple[str, float]] = {}  # passage -> (document file, relative position of its middle)
+diff --git a/backend/tests/benchmark/pod.py b/backend/tests/benchmark/pod.py
+index de138d9..a86806e 100644
+--- a/backend/tests/benchmark/pod.py
++++ b/backend/tests/benchmark/pod.py
+@@ -4,6 +4,7 @@
+     python tests/benchmark/pod.py up                          # rent, upload code, install (about 20 min), leave it ready
+     python tests/benchmark/pod.py setup                       # redo upload + install on the recorded pod
+     python tests/benchmark/pod.py run live-check sweeps/round1-retrieval.json sweeps/round1-loop.json
++    python tests/benchmark/pod.py run sweeps/x.json at:c5f3ef7:sweeps/x.json   # the same spec on the app as of a commit
+     python tests/benchmark/pod.py follow                      # copy progress home every 15 min; stop before credit runs out
+     python tests/benchmark/pod.py --account main up --restore # continue on another account from the saved progress
+     python tests/benchmark/pod.py status                      # state, $/hr and spend so far, tail of the queue log
+@@ -394,6 +395,26 @@ def cmd_up(args) -> None:
+     print("  ready. Start work with: pod.py run live-check sweeps/<spec>.json ...")
+ 
+ 
++def push_app_at(endpoint: tuple[str, int], commit: str) -> None:
++    """A second tree, /workspace/orb-at-COMMIT: today's harness with backend/app as it was at COMMIT, for a
++    before/after on the same pod (queue item at:COMMIT:spec). Models, snapshots, cache and venv are shared links;
++    its results land in Results/at-COMMIT, so `pull` brings them home and they never collide with today's."""
++    tree = f"/workspace/orb-at-{commit}"
++    link = 'for e in $(ls -A "$1"); do [ -e "$2/$e" ] || [ -L "$2/$e" ] || ln -s "$1/$e" "$2/$e"; done'
++    ssh(endpoint, f"rm -rf {tree} && mkdir -p {tree} && cd {REMOTE} && tar -cf - -T .uploaded | tar -xf - -C {tree} && "
++                  f"rm -rf {tree}/backend/app && mkdir -p {REMOTE}/Results/at-{commit} {REMOTE}/data/bin {tree}/data && "
++                  f"ln -s {REMOTE}/Results/at-{commit} {tree}/Results && ln -s {REMOTE}/data/bin {tree}/data/bin")
++    archive = subprocess.Popen(["git", "archive", commit, "backend/app"], cwd=REPO, stdout=subprocess.PIPE)
++    untar = subprocess.run(["ssh", *ssh_args(endpoint), f"tar -xf - -C {tree}"], stdin=archive.stdout, check=False)
++    if untar.returncode != 0 or archive.wait() != 0:
++        raise PodError(f"uploading backend/app at {commit} failed")
++    # Links last: made before the old app is in place, one would point backend/app at today's tree and the
++    # archive would unpack through it, over today's code.
++    ssh(endpoint, f"link() {{ {link}; }} && link {REMOTE} {tree} && link {REMOTE}/backend {tree}/backend && "
++                  f"link {REMOTE}/backend/tests/benchmark {tree}/backend/tests/benchmark")
++    print(f"  backend/app at {commit} -> {tree}", flush=True)
++
++
+ def restore(endpoint: tuple[str, int]) -> None:
+     """Put what earlier pods produced (results, model-call cache) onto this one, so finished runs are skipped."""
+     if not HOME_STATE.is_dir():
+@@ -431,10 +452,20 @@ def cmd_run(args) -> None:
+                check=False, capture=True).strip()
+     if busy:
+         raise PodError("a queue is already running on the pod (pod.py logs)")
+-    for item in args.items:
+-        if item != "live-check" and not (BACKEND / item).is_file():
+-            raise PodError(f"no such spec: {BACKEND / item}")
+-    push_code(endpoint, [str(BACKEND / i) for i in args.items if i != "live-check"])
++    specs = [i.split(":", 2)[2] if i.startswith("at:") else i.removeprefix("prefetch:")
++             for i in args.items if i not in ("live-check", "probe")]
++    for spec in specs:
++        if not (BACKEND / spec).is_file():
++            raise PodError(f"no such spec: {BACKEND / spec}")
++    # A bundle's specs go up with it: untracked ones would otherwise be missing on the pod.
++    specs += [str(Path(s).parent / m) for s in list(specs) for m in json.loads((BACKEND / s).read_text()).get("specs", [])]
++    # So does each spec's dataset (a new pack is untracked): its manifest and notes.
++    bench = BACKEND / "tests/benchmark"
++    sets = {json.loads((BACKEND / s).read_text()).get("dataset") for s in specs} - {None}
++    data = [p for d in sets for p in [bench / f"{d}_manifest.json", *sorted((bench / f"{d}_notes").glob("*"))] if p.is_file()]
++    push_code(endpoint, [str(BACKEND / s) for s in specs] + [str(p) for p in data])
++    for commit in {i.split(":", 2)[1] for i in args.items if i.startswith("at:")}:
++        push_app_at(endpoint, commit)
+     # A cloud model's key and run settings go in a root-only file the queue sources, never on a command line.
+     forwarded = "".join(f"export {k}={json.dumps(os.environ[k])}\n" for k in FORWARDED_ENV if os.environ.get(k))
+     subprocess.run(["ssh", *ssh_args(endpoint), f"umask 077 && cat > {REMOTE}/.run-env"], input=forwarded.encode(), check=True)
+@@ -589,7 +620,7 @@ def main() -> None:
+     up.add_argument("--restore", nargs="?", const=True, metavar="DIR",
+                     help=f"put {STATE_DIR.name}/ (or DIR, e.g. pod-state-musique-b) - results + model-call cache - onto the new pod")
+     run = sub.add_parser("run")
+-    run.add_argument("items", nargs="+", help='"live-check" or sweep spec paths relative to backend/')
++    run.add_argument("items", nargs="+", help='"live-check", "probe", sweep spec paths relative to backend/, or at:COMMIT:spec')
+     for name in ("setup", "status", "logs", "pull"):
+         sub.add_parser(name)
+     follow = sub.add_parser("follow")
+diff --git a/backend/tests/benchmark/pod/queue.sh b/backend/tests/benchmark/pod/queue.sh
+index c698d5a..e9aad2c 100755
+--- a/backend/tests/benchmark/pod/queue.sh
++++ b/backend/tests/benchmark/pod/queue.sh
+@@ -8,6 +8,12 @@ trap 'echo "[queue $(date "+%F %T")] interrupted"; rm -f $R/queue.pid; exit 130'
+ for item in "$@"; do
+   echo "[queue $(date '+%F %T')] start $item"
+   if [ "$item" = "live-check" ]; then PYTHON=.venv/bin/python tests/benchmark/live_check.sh
++  elif [ "${item#prefetch:}" != "$item" ]; then  # prefetch:spec — every model a spec or bundle needs, nothing run
++    .venv/bin/python tests/benchmark/sweep.py "${item#prefetch:}" --prefetch-only
++  elif [ "$item" = "probe" ]; then  # speed and GPU memory per extraction configuration (threads mean nothing on a GPU)
++    .venv/bin/python tests/benchmark/mac_probe.py --configs main32 main16 main32-noflash whole whole-swafull
++  elif [ "${item#at:}" != "$item" ]; then  # at:COMMIT:spec, from the tree pod.py run made (backend/app as of COMMIT)
++    c=${item#at:}; ( cd /workspace/orb-at-${c%%:*}/backend && .venv/bin/python tests/benchmark/sweep.py "${c#*:}" )
+   else .venv/bin/python tests/benchmark/sweep.py "$item"; fi
+   rc=$?
+   echo "[queue $(date '+%F %T')] end $item (exit $rc)"
+diff --git a/backend/tests/benchmark/sweep.py b/backend/tests/benchmark/sweep.py
+index 5a8bcd7..832271e 100644
+--- a/backend/tests/benchmark/sweep.py
++++ b/backend/tests/benchmark/sweep.py
+@@ -13,7 +13,8 @@ A spec names a baseline, the levers to vary and how:
+      "design": "one-at-a-time",        // or "grid"
+      "evaluator": "full",              // or "retrieval": no answering model, scored on the gold notes
+      "rungs": [5, 10, 20], "keep": 0.5, "metric": "answer_f1",
+-     "index": "hp20-e4b"}              // optional: reuse this snapshot as the baseline's index
++     "index": "hp20-e4b",              // optional: reuse this snapshot as the baseline's index
++     "queries_from": ["Results/x/base/r50/hotpotqa.json"]}  // retrieval evaluator: also replay these runs' recorded queries (repo-relative)
+ 
+ Everything runs in sequence: one machine, one model in memory at a time. Breadth comes from not repeating
+ work. Variants that share their extract and index levers share one index, built once. Unchanged model calls
+@@ -185,6 +186,7 @@ def evaluate(variant: dict, spec: dict, label: str, offset: int, questions: int,
+     args = ["--dataset", spec["dataset"], "--offset", str(offset), "--questions", str(questions),
+             *([] if oracle else ["--restore", index_name(variant["levers"], spec)]),
+             "--download", "--evaluator", spec.get("evaluator", "full"),
++            *(["--queries-from", *(str(REPO / q) for q in spec["queries_from"])] if spec.get("queries_from") else []),
+             *lever_args({k: v for k, v in variant["levers"].items() if k != "communities"})]
+     experiment(run_name, args, result_file(spec, run_name), plan, lane)
+     return result_file(spec, run_name)
+@@ -283,7 +285,8 @@ def prefetch(specs: list[dict], plan: bool) -> None:
+             continue
+         # Downloads from Hugging Face sometimes stop short; the backend resumes them on the next attempt.
+         for attempt in range(1, 4):
+-            done = subprocess.run([sys.executable, "tests/benchmark/experiment.py", "_prefetch", "--prefetch", *sorted(models), *sets],
++            # --fresh: not the data dir a previous run left behind (a KB pinned to a cloud model needs that model's key)
++            done = subprocess.run([sys.executable, "tests/benchmark/experiment.py", "_prefetch", "--fresh", "--prefetch", *sorted(models), *sets],
+                                   cwd=BACKEND).returncode == 0
+             if done:
+                 break
+@@ -356,6 +359,7 @@ def main() -> None:
+     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+     ap.add_argument("spec", help="a sweep spec, or a bundle of specs")
+     ap.add_argument("--plan", action="store_true", help="print what would run and stop")
++    ap.add_argument("--prefetch-only", action="store_true", help="download every model the spec or bundle needs, then stop")
+     ap.add_argument("--lanes", type=int, help="experiments at once on this machine (overrides the bundle)")
+     ap.add_argument("--first-lane", type=int, default=0, help="number of the first lane (beside another sweep, or a desktop Orb on lane 0's ports)")
+     args = ap.parse_args()
+@@ -365,6 +369,8 @@ def main() -> None:
+         _lanes.put(lane)
+     print(f"== {len(specs)} spec(s) on {lanes} lane(s)", flush=True)
+     prefetch(specs, args.plan)
++    if args.prefetch_only:
++        return
+     with ThreadPoolExecutor(max_workers=lanes) as pool, ThreadPoolExecutor(max_workers=len(specs)) as drivers:
+         futures = [drivers.submit(run_spec, spec, pool, args.plan) for spec in specs]
+         try:
+diff --git a/backend/tests/unit/test_extraction_chunking.py b/backend/tests/unit/test_extraction_chunking.py
+index 23043b4..c5dc812 100644
+--- a/backend/tests/unit/test_extraction_chunking.py
++++ b/backend/tests/unit/test_extraction_chunking.py
+@@ -115,3 +115,13 @@ class TestMergeExtractions:
+     def test_none_parts_are_skipped(self):
+         merged = merge_extractions([None, Extraction(nodes=[Node(name="A")])])
+         assert [n.name for n in merged.nodes] == ["A"]
++
++
++def test_overlap_repeats_the_previous_chunks_last_sentences_within_budget():
++    text = "\n\n".join(" ".join(f"s{p}w{w}" for w in range(5)) + "." for p in range(8))  # 8 one-sentence paragraphs
++    chunks = split_for_extraction(text, 12, _words, overlap=5)
++    assert len(chunks) > 1 and all(_words(c) <= 12 for c in chunks)
++    for prev, cur in zip(chunks, chunks[1:]):
++        last = prev.split("\n\n")[-1]
++        assert cur.startswith(last)  # the previous chunk's last sentence, whole
++    assert split_for_extraction(text, 12, _words) == split_for_extraction(text, 12, _words, overlap=0)
+diff --git a/backend/tests/unit/test_extraction_server.py b/backend/tests/unit/test_extraction_server.py
+index a2a0ec2..b98dd1a 100644
+--- a/backend/tests/unit/test_extraction_server.py
++++ b/backend/tests/unit/test_extraction_server.py
+@@ -133,3 +133,13 @@ def test_extraction_model_choice(monkeypatch):
+     svc.ingestion_provider = "openai_compat"
+     monkeypatch.setattr(settings, "EXTRACTION_MODEL", "gemma4-12b-q4")
+     assert svc.get_ingestion_model() == "qwen35-9b-q4"  # a cloud endpoint ingests with its own model
++
++
++def test_dry_joins_the_cache_key_only_when_on(monkeypatch):
++    from app.core.config import settings
++    from app.services.llm import extraction_server_fingerprint
++
++    off = extraction_server_fingerprint()
++    assert "DRY" not in off  # replies recorded before the switch existed still replay
++    monkeypatch.setattr(settings, "EXTRACTION_DRY_MULTIPLIER", 0.8)
++    assert extraction_server_fingerprint() != off
+diff --git a/backend/tests/unit/test_ingestion_chunked_extraction.py b/backend/tests/unit/test_ingestion_chunked_extraction.py
+index 8da3876..3f01079 100644
+--- a/backend/tests/unit/test_ingestion_chunked_extraction.py
++++ b/backend/tests/unit/test_ingestion_chunked_extraction.py
+@@ -135,3 +135,30 @@ async def test_batch_image_titles_maps_tokens_and_falls_back():
+             raise RuntimeError("model down")
+ 
+     assert await agent._batch_image_titles(_BrokenLLM(), items) == {}
++
++
++@pytest.mark.asyncio
++async def test_global_pass_shows_one_background_with_every_chunk(monkeypatch):
++    monkeypatch.setattr(config.settings, "EXTRACTION_GLOBAL_PASS", True)
++    prompts: list[str] = []
++
++    class _BackgroundLLM(_StubLLM):
++        def _pieces(self, text):
++            return [text]
++
++        async def ingestion_generate_with_meta(self, prompt, temperature=0.1, max_tokens=None, **kw):
++            prompts.append(prompt)
++            if prompt.startswith("Read the text below"):
++                return "About p-words.\nKey entities: p0w0", {"truncated": False}
++            return await super().ingestion_generate_with_meta(prompt, temperature, max_tokens, **kw)
++
++    note = "\n\n".join("\n".join(f"p{p}w{w}" for w in range(50)) for p in range(20))
++    llm = _BackgroundLLM(truncate_over=10_000)
++    extraction, chunks = await agent._extract_by_chunks(llm, note, llm.ingestion_count_tokens, 400, [])
++    assert chunks >= 3 and len(prompts) == chunks + 1  # one background call, then one call per chunk
++    assert all("BACKGROUND" in p and "Key entities: p0w0" in p for p in prompts[1:])
++    assert len(extraction.nodes) == 1000  # background names are not extracted as the note's own
++
++
++def test_background_off_leaves_the_prompt_unchanged():
++    assert "BACKGROUND" not in agent._build_extraction_prompt("x")
+diff --git a/backend/tests/unit/test_qdrant_contract.py b/backend/tests/unit/test_qdrant_contract.py
+index dde6598..a9c4be4 100644
+--- a/backend/tests/unit/test_qdrant_contract.py
++++ b/backend/tests/unit/test_qdrant_contract.py
+@@ -216,6 +216,7 @@ def _svc_all():
+     svc = _make_service()
+     svc._col_rels = "kb_node_relationships"
+     svc._col_contexts = "kb_node_isolated_contexts"
++    svc._col_names = "kb_node_cores_names"
+     svc._last_upsert_error = None
+     return svc
+ 
+@@ -257,7 +258,7 @@ class TestRelationshipPoints:
+         svc.delete_node("n1")
+         by_col = {c.kwargs["collection_name"]: c.kwargs["points_selector"]
+                   for c in svc.client.delete.call_args_list}
+-        assert set(by_col) == {svc._col_cores, svc._col_contexts, svc._col_rels}
++        assert set(by_col) == {svc._col_cores, svc._col_contexts, svc._col_rels, svc._col_names}
+         conds = by_col[svc._col_rels].filter.should
+         assert {(c.key, c.match.value) for c in conds} == {
+             ("source_node_id", "n1"), ("target_node_id", "n1")}

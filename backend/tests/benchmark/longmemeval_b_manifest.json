@@ -1,0 +1,5081 @@
+{
+ "dataset": "LongMemEval S (longmemeval_s_cleaned.json), 10 questions of each type — memories 41-60 (built in a second process beside 1-40)",
+ "preamble": "The record holds your past chats with the user, one session at a time, each dated. \"I\" and \"my\" in the question mean the user.",
+ "judge": "longmemeval",
+ "notes_dir": "tests/benchmark/longmemeval_notes",
+ "num_examples": 20,
+ "kbs": {
+  "lme-7527f7e2": [
+   {
+    "file": "lme-7527f7e2/Session 001 - 2023-05-20 05.24.md",
+    "title": "Session 001 - 2023-05-20 05.24",
+    "created_at": "2023-05-20T05:24:00"
+   },
+   {
+    "file": "lme-7527f7e2/Session 002 - 2023-05-20 05.56.md",
+    "title": "Session 002 - 2023-05-20 05.56",
+    "created_at": "2023-05-20T05:56:00"
+   },
+   {
+    "file": "lme-7527f7e2/Session 003 - 2023-05-20 08.02.md",
+    "title": "Session 003 - 2023-05-20 08.02",
+    "created_at": "2023-05-20T08:02:00"
+   },
+   {
+    "file": "lme-7527f7e2/Session 004 - 2023-05-20 20.33.md",
+    "title": "Session 004 - 2023-05-20 20.33",
+    "created_at": "2023-05-20T20:33:00"
+   },
+   {
+    "file": "lme-7527f7e2/Session 005 - 2023-05-20 20.59.md",
+    "title": "Session 005 - 2023-05-20 20.59",
+    "created_at": "2023-05-20T20:59:00"
+   },
+   {
+    "file": "lme-7527f7e2/Session 006 - 2023-05-20 21.28.md",
+    "title": "Session 006 - 2023-05-20 21.28",
+    "created_at": "2023-05-20T21:28:00"
+   },
+   {
+    "file": "lme-7527f7e2/Session 007 - 2023-05-21 03.22.md",
+    "title": "Session 007 - 2023-05-21 03.22",
+    "created_at": "2023-05-21T03:22:00"
+   },
+   {
+    "file": "lme-7527f7e2/Session 008 - 2023-05-21 04.23.md",
+    "title": "Session 008 - 2023-05-21 04.23",
+    "created_at": "2023-05-21T04:23:00"
+   },
+   {
+    "file": "lme-7527f7e2/Session 009 - 2023-05-21 22.18.md",
+    "title": "Session 009 - 2023-05-21 22.18",
+    "created_at": "2023-05-21T22:18:00"
+   },
+   {
+    "file": "lme-7527f7e2/Session 010 - 2023-05-21 22.29.md",
+    "title": "Session 010 - 2023-05-21 22.29",
+    "created_at": "2023-05-21T22:29:00"
+   },
+   {
+    "file": "lme-7527f7e2/Session 011 - 2023-05-21 23.39.md",
+    "title": "Session 011 - 2023-05-21 23.39",
+    "created_at": "2023-05-21T23:39:00"
+   },
+   {
+    "file": "lme-7527f7e2/Session 012 - 2023-05-22 01.40.md",
+    "title": "Session 012 - 2023-05-22 01.40",
+    "created_at": "2023-05-22T01:40:00"
+   },
+   {
+    "file": "lme-7527f7e2/Session 013 - 2023-05-22 15.51.md",
+    "title": "Session 013 - 2023-05-22 15.51",
+    "created_at": "2023-05-22T15:51:00"
+   },
+   {
+    "file": "lme-7527f7e2/Session 014 - 2023-05-22 19.22.md",
+    "title": "Session 014 - 2023-05-22 19.22",
+    "created_at": "2023-05-22T19:22:00"
+   },
+   {
+    "file": "lme-7527f7e2/Session 015 - 2023-05-23 07.21.md",
+    "title": "Session 015 - 2023-05-23 07.21",
+    "created_at": "2023-05-23T07:21:00"
+   },
+   {
+    "file": "lme-7527f7e2/Session 016 - 2023-05-23 08.15.md",
+    "title": "Session 016 - 2023-05-23 08.15",
+    "created_at": "2023-05-23T08:15:00"
+   },
+   {
+    "file": "lme-7527f7e2/Session 017 - 2023-05-23 17.16.md",
+    "title": "Session 017 - 2023-05-23 17.16",
+    "created_at": "2023-05-23T17:16:00"
+   },
+   {
+    "file": "lme-7527f7e2/Session 018 - 2023-05-24 05.08.md",
+    "title": "Session 018 - 2023-05-24 05.08",
+    "created_at": "2023-05-24T05:08:00"
+   },
+   {
+    "file": "lme-7527f7e2/Session 019 - 2023-05-24 23.46.md",
+    "title": "Session 019 - 2023-05-24 23.46",
+    "created_at": "2023-05-24T23:46:00"
+   },
+   {
+    "file": "lme-7527f7e2/Session 020 - 2023-05-25 03.23.md",
+    "title": "Session 020 - 2023-05-25 03.23",
+    "created_at": "2023-05-25T03:23:00"
+   },
+   {
+    "file": "lme-7527f7e2/Session 021 - 2023-05-25 07.27.md",
+    "title": "Session 021 - 2023-05-25 07.27",
+    "created_at": "2023-05-25T07:27:00"
+   },
+   {
+    "file": "lme-7527f7e2/Session 022 - 2023-05-25 21.38.md",
+    "title": "Session 022 - 2023-05-25 21.38",
+    "created_at": "2023-05-25T21:38:00"
+   },
+   {
+    "file": "lme-7527f7e2/Session 023 - 2023-05-25 22.32.md",
+    "title": "Session 023 - 2023-05-25 22.32",
+    "created_at": "2023-05-25T22:32:00"
+   },
+   {
+    "file": "lme-7527f7e2/Session 024 - 2023-05-25 23.09.md",
+    "title": "Session 024 - 2023-05-25 23.09",
+    "created_at": "2023-05-25T23:09:00"
+   },
+   {
+    "file": "lme-7527f7e2/Session 025 - 2023-05-25 23.35.md",
+    "title": "Session 025 - 2023-05-25 23.35",
+    "created_at": "2023-05-25T23:35:00"
+   },
+   {
+    "file": "lme-7527f7e2/Session 026 - 2023-05-26 05.08.md",
+    "title": "Session 026 - 2023-05-26 05.08",
+    "created_at": "2023-05-26T05:08:00"
+   },
+   {
+    "file": "lme-7527f7e2/Session 027 - 2023-05-26 06.40.md",
+    "title": "Session 027 - 2023-05-26 06.40",
+    "created_at": "2023-05-26T06:40:00"
+   },
+   {
+    "file": "lme-7527f7e2/Session 028 - 2023-05-26 15.58.md",
+    "title": "Session 028 - 2023-05-26 15.58",
+    "created_at": "2023-05-26T15:58:00"
+   },
+   {
+    "file": "lme-7527f7e2/Session 029 - 2023-05-26 21.07.md",
+    "title": "Session 029 - 2023-05-26 21.07",
+    "created_at": "2023-05-26T21:07:00"
+   },
+   {
+    "file": "lme-7527f7e2/Session 030 - 2023-05-27 11.38.md",
+    "title": "Session 030 - 2023-05-27 11.38",
+    "created_at": "2023-05-27T11:38:00"
+   },
+   {
+    "file": "lme-7527f7e2/Session 031 - 2023-05-27 22.58.md",
+    "title": "Session 031 - 2023-05-27 22.58",
+    "created_at": "2023-05-27T22:58:00"
+   },
+   {
+    "file": "lme-7527f7e2/Session 032 - 2023-05-27 23.23.md",
+    "title": "Session 032 - 2023-05-27 23.23",
+    "created_at": "2023-05-27T23:23:00"
+   },
+   {
+    "file": "lme-7527f7e2/Session 033 - 2023-05-27 23.54.md",
+    "title": "Session 033 - 2023-05-27 23.54",
+    "created_at": "2023-05-27T23:54:00"
+   },
+   {
+    "file": "lme-7527f7e2/Session 034 - 2023-05-28 08.14.md",
+    "title": "Session 034 - 2023-05-28 08.14",
+    "created_at": "2023-05-28T08:14:00"
+   },
+   {
+    "file": "lme-7527f7e2/Session 035 - 2023-05-28 12.27.md",
+    "title": "Session 035 - 2023-05-28 12.27",
+    "created_at": "2023-05-28T12:27:00"
+   },
+   {
+    "file": "lme-7527f7e2/Session 036 - 2023-05-28 17.21.md",
+    "title": "Session 036 - 2023-05-28 17.21",
+    "created_at": "2023-05-28T17:21:00"
+   },
+   {
+    "file": "lme-7527f7e2/Session 037 - 2023-05-29 00.20.md",
+    "title": "Session 037 - 2023-05-29 00.20",
+    "created_at": "2023-05-29T00:20:00"
+   },
+   {
+    "file": "lme-7527f7e2/Session 038 - 2023-05-29 12.57.md",
+    "title": "Session 038 - 2023-05-29 12.57",
+    "created_at": "2023-05-29T12:57:00"
+   },
+   {
+    "file": "lme-7527f7e2/Session 039 - 2023-05-29 13.09.md",
+    "title": "Session 039 - 2023-05-29 13.09",
+    "created_at": "2023-05-29T13:09:00"
+   },
+   {
+    "file": "lme-7527f7e2/Session 040 - 2023-05-29 13.30.md",
+    "title": "Session 040 - 2023-05-29 13.30",
+    "created_at": "2023-05-29T13:30:00"
+   },
+   {
+    "file": "lme-7527f7e2/Session 041 - 2023-05-29 15.27.md",
+    "title": "Session 041 - 2023-05-29 15.27",
+    "created_at": "2023-05-29T15:27:00"
+   },
+   {
+    "file": "lme-7527f7e2/Session 042 - 2023-05-30 00.21.md",
+    "title": "Session 042 - 2023-05-30 00.21",
+    "created_at": "2023-05-30T00:21:00"
+   },
+   {
+    "file": "lme-7527f7e2/Session 043 - 2023-05-30 15.49.md",
+    "title": "Session 043 - 2023-05-30 15.49",
+    "created_at": "2023-05-30T15:49:00"
+   },
+   {
+    "file": "lme-7527f7e2/Session 044 - 2023-05-30 18.17.md",
+    "title": "Session 044 - 2023-05-30 18.17",
+    "created_at": "2023-05-30T18:17:00"
+   },
+   {
+    "file": "lme-7527f7e2/Session 045 - 2023-05-30 22.18.md",
+    "title": "Session 045 - 2023-05-30 22.18",
+    "created_at": "2023-05-30T22:18:00"
+   }
+  ],
+  "lme-86f00804": [
+   {
+    "file": "lme-86f00804/Session 001 - 2023-05-20 10.59.md",
+    "title": "Session 001 - 2023-05-20 10.59",
+    "created_at": "2023-05-20T10:59:00"
+   },
+   {
+    "file": "lme-86f00804/Session 002 - 2023-05-20 18.52.md",
+    "title": "Session 002 - 2023-05-20 18.52",
+    "created_at": "2023-05-20T18:52:00"
+   },
+   {
+    "file": "lme-86f00804/Session 003 - 2023-05-20 20.21.md",
+    "title": "Session 003 - 2023-05-20 20.21",
+    "created_at": "2023-05-20T20:21:00"
+   },
+   {
+    "file": "lme-86f00804/Session 004 - 2023-05-20 21.48.md",
+    "title": "Session 004 - 2023-05-20 21.48",
+    "created_at": "2023-05-20T21:48:00"
+   },
+   {
+    "file": "lme-86f00804/Session 005 - 2023-05-20 22.54.md",
+    "title": "Session 005 - 2023-05-20 22.54",
+    "created_at": "2023-05-20T22:54:00"
+   },
+   {
+    "file": "lme-86f00804/Session 006 - 2023-05-21 08.04.md",
+    "title": "Session 006 - 2023-05-21 08.04",
+    "created_at": "2023-05-21T08:04:00"
+   },
+   {
+    "file": "lme-86f00804/Session 007 - 2023-05-21 09.41.md",
+    "title": "Session 007 - 2023-05-21 09.41",
+    "created_at": "2023-05-21T09:41:00"
+   },
+   {
+    "file": "lme-86f00804/Session 008 - 2023-05-21 13.42.md",
+    "title": "Session 008 - 2023-05-21 13.42",
+    "created_at": "2023-05-21T13:42:00"
+   },
+   {
+    "file": "lme-86f00804/Session 009 - 2023-05-23 02.22.md",
+    "title": "Session 009 - 2023-05-23 02.22",
+    "created_at": "2023-05-23T02:22:00"
+   },
+   {
+    "file": "lme-86f00804/Session 010 - 2023-05-23 11.27.md",
+    "title": "Session 010 - 2023-05-23 11.27",
+    "created_at": "2023-05-23T11:27:00"
+   },
+   {
+    "file": "lme-86f00804/Session 011 - 2023-05-23 23.34.md",
+    "title": "Session 011 - 2023-05-23 23.34",
+    "created_at": "2023-05-23T23:34:00"
+   },
+   {
+    "file": "lme-86f00804/Session 012 - 2023-05-24 03.12.md",
+    "title": "Session 012 - 2023-05-24 03.12",
+    "created_at": "2023-05-24T03:12:00"
+   },
+   {
+    "file": "lme-86f00804/Session 013 - 2023-05-24 05.43.md",
+    "title": "Session 013 - 2023-05-24 05.43",
+    "created_at": "2023-05-24T05:43:00"
+   },
+   {
+    "file": "lme-86f00804/Session 014 - 2023-05-24 07.31.md",
+    "title": "Session 014 - 2023-05-24 07.31",
+    "created_at": "2023-05-24T07:31:00"
+   },
+   {
+    "file": "lme-86f00804/Session 015 - 2023-05-24 11.06.md",
+    "title": "Session 015 - 2023-05-24 11.06",
+    "created_at": "2023-05-24T11:06:00"
+   },
+   {
+    "file": "lme-86f00804/Session 016 - 2023-05-24 17.56.md",
+    "title": "Session 016 - 2023-05-24 17.56",
+    "created_at": "2023-05-24T17:56:00"
+   },
+   {
+    "file": "lme-86f00804/Session 017 - 2023-05-24 19.28.md",
+    "title": "Session 017 - 2023-05-24 19.28",
+    "created_at": "2023-05-24T19:28:00"
+   },
+   {
+    "file": "lme-86f00804/Session 018 - 2023-05-24 22.27.md",
+    "title": "Session 018 - 2023-05-24 22.27",
+    "created_at": "2023-05-24T22:27:00"
+   },
+   {
+    "file": "lme-86f00804/Session 019 - 2023-05-25 04.23.md",
+    "title": "Session 019 - 2023-05-25 04.23",
+    "created_at": "2023-05-25T04:23:00"
+   },
+   {
+    "file": "lme-86f00804/Session 020 - 2023-05-25 09.46.md",
+    "title": "Session 020 - 2023-05-25 09.46",
+    "created_at": "2023-05-25T09:46:00"
+   },
+   {
+    "file": "lme-86f00804/Session 021 - 2023-05-25 12.00.md",
+    "title": "Session 021 - 2023-05-25 12.00",
+    "created_at": "2023-05-25T12:00:00"
+   },
+   {
+    "file": "lme-86f00804/Session 022 - 2023-05-25 16.36.md",
+    "title": "Session 022 - 2023-05-25 16.36",
+    "created_at": "2023-05-25T16:36:00"
+   },
+   {
+    "file": "lme-86f00804/Session 023 - 2023-05-25 18.35.md",
+    "title": "Session 023 - 2023-05-25 18.35",
+    "created_at": "2023-05-25T18:35:00"
+   },
+   {
+    "file": "lme-86f00804/Session 024 - 2023-05-25 23.25.md",
+    "title": "Session 024 - 2023-05-25 23.25",
+    "created_at": "2023-05-25T23:25:00"
+   },
+   {
+    "file": "lme-86f00804/Session 025 - 2023-05-26 20.53.md",
+    "title": "Session 025 - 2023-05-26 20.53",
+    "created_at": "2023-05-26T20:53:00"
+   },
+   {
+    "file": "lme-86f00804/Session 026 - 2023-05-26 21.13.md",
+    "title": "Session 026 - 2023-05-26 21.13",
+    "created_at": "2023-05-26T21:13:00"
+   },
+   {
+    "file": "lme-86f00804/Session 027 - 2023-05-27 03.23.md",
+    "title": "Session 027 - 2023-05-27 03.23",
+    "created_at": "2023-05-27T03:23:00"
+   },
+   {
+    "file": "lme-86f00804/Session 028 - 2023-05-27 04.30.md",
+    "title": "Session 028 - 2023-05-27 04.30",
+    "created_at": "2023-05-27T04:30:00"
+   },
+   {
+    "file": "lme-86f00804/Session 029 - 2023-05-27 11.57.md",
+    "title": "Session 029 - 2023-05-27 11.57",
+    "created_at": "2023-05-27T11:57:00"
+   },
+   {
+    "file": "lme-86f00804/Session 030 - 2023-05-27 15.44.md",
+    "title": "Session 030 - 2023-05-27 15.44",
+    "created_at": "2023-05-27T15:44:00"
+   },
+   {
+    "file": "lme-86f00804/Session 031 - 2023-05-28 02.30.md",
+    "title": "Session 031 - 2023-05-28 02.30",
+    "created_at": "2023-05-28T02:30:00"
+   },
+   {
+    "file": "lme-86f00804/Session 032 - 2023-05-28 21.15.md",
+    "title": "Session 032 - 2023-05-28 21.15",
+    "created_at": "2023-05-28T21:15:00"
+   },
+   {
+    "file": "lme-86f00804/Session 033 - 2023-05-29 03.41.md",
+    "title": "Session 033 - 2023-05-29 03.41",
+    "created_at": "2023-05-29T03:41:00"
+   },
+   {
+    "file": "lme-86f00804/Session 034 - 2023-05-29 11.30.md",
+    "title": "Session 034 - 2023-05-29 11.30",
+    "created_at": "2023-05-29T11:30:00"
+   },
+   {
+    "file": "lme-86f00804/Session 035 - 2023-05-29 12.43.md",
+    "title": "Session 035 - 2023-05-29 12.43",
+    "created_at": "2023-05-29T12:43:00"
+   },
+   {
+    "file": "lme-86f00804/Session 036 - 2023-05-29 17.33.md",
+    "title": "Session 036 - 2023-05-29 17.33",
+    "created_at": "2023-05-29T17:33:00"
+   },
+   {
+    "file": "lme-86f00804/Session 037 - 2023-05-29 18.11.md",
+    "title": "Session 037 - 2023-05-29 18.11",
+    "created_at": "2023-05-29T18:11:00"
+   },
+   {
+    "file": "lme-86f00804/Session 038 - 2023-05-29 20.07.md",
+    "title": "Session 038 - 2023-05-29 20.07",
+    "created_at": "2023-05-29T20:07:00"
+   },
+   {
+    "file": "lme-86f00804/Session 039 - 2023-05-30 06.35.md",
+    "title": "Session 039 - 2023-05-30 06.35",
+    "created_at": "2023-05-30T06:35:00"
+   },
+   {
+    "file": "lme-86f00804/Session 040 - 2023-05-30 08.31.md",
+    "title": "Session 040 - 2023-05-30 08.31",
+    "created_at": "2023-05-30T08:31:00"
+   },
+   {
+    "file": "lme-86f00804/Session 041 - 2023-05-30 09.14.md",
+    "title": "Session 041 - 2023-05-30 09.14",
+    "created_at": "2023-05-30T09:14:00"
+   },
+   {
+    "file": "lme-86f00804/Session 042 - 2023-05-30 12.54.md",
+    "title": "Session 042 - 2023-05-30 12.54",
+    "created_at": "2023-05-30T12:54:00"
+   },
+   {
+    "file": "lme-86f00804/Session 043 - 2023-05-30 15.15.md",
+    "title": "Session 043 - 2023-05-30 15.15",
+    "created_at": "2023-05-30T15:15:00"
+   }
+  ],
+  "lme-e47becba": [
+   {
+    "file": "lme-e47becba/Session 001 - 2023-05-20 02.21.md",
+    "title": "Session 001 - 2023-05-20 02.21",
+    "created_at": "2023-05-20T02:21:00"
+   },
+   {
+    "file": "lme-e47becba/Session 002 - 2023-05-20 02.57.md",
+    "title": "Session 002 - 2023-05-20 02.57",
+    "created_at": "2023-05-20T02:57:00"
+   },
+   {
+    "file": "lme-e47becba/Session 003 - 2023-05-20 03.51.md",
+    "title": "Session 003 - 2023-05-20 03.51",
+    "created_at": "2023-05-20T03:51:00"
+   },
+   {
+    "file": "lme-e47becba/Session 004 - 2023-05-20 05.50.md",
+    "title": "Session 004 - 2023-05-20 05.50",
+    "created_at": "2023-05-20T05:50:00"
+   },
+   {
+    "file": "lme-e47becba/Session 005 - 2023-05-20 10.58.md",
+    "title": "Session 005 - 2023-05-20 10.58",
+    "created_at": "2023-05-20T10:58:00"
+   },
+   {
+    "file": "lme-e47becba/Session 006 - 2023-05-20 15.03.md",
+    "title": "Session 006 - 2023-05-20 15.03",
+    "created_at": "2023-05-20T15:03:00"
+   },
+   {
+    "file": "lme-e47becba/Session 007 - 2023-05-20 20.47.md",
+    "title": "Session 007 - 2023-05-20 20.47",
+    "created_at": "2023-05-20T20:47:00"
+   },
+   {
+    "file": "lme-e47becba/Session 008 - 2023-05-21 03.24.md",
+    "title": "Session 008 - 2023-05-21 03.24",
+    "created_at": "2023-05-21T03:24:00"
+   },
+   {
+    "file": "lme-e47becba/Session 009 - 2023-05-21 09.27.md",
+    "title": "Session 009 - 2023-05-21 09.27",
+    "created_at": "2023-05-21T09:27:00"
+   },
+   {
+    "file": "lme-e47becba/Session 010 - 2023-05-21 13.12.md",
+    "title": "Session 010 - 2023-05-21 13.12",
+    "created_at": "2023-05-21T13:12:00"
+   },
+   {
+    "file": "lme-e47becba/Session 011 - 2023-05-21 17.10.md",
+    "title": "Session 011 - 2023-05-21 17.10",
+    "created_at": "2023-05-21T17:10:00"
+   },
+   {
+    "file": "lme-e47becba/Session 012 - 2023-05-21 22.48.md",
+    "title": "Session 012 - 2023-05-21 22.48",
+    "created_at": "2023-05-21T22:48:00"
+   },
+   {
+    "file": "lme-e47becba/Session 013 - 2023-05-22 04.25.md",
+    "title": "Session 013 - 2023-05-22 04.25",
+    "created_at": "2023-05-22T04:25:00"
+   },
+   {
+    "file": "lme-e47becba/Session 014 - 2023-05-22 09.23.md",
+    "title": "Session 014 - 2023-05-22 09.23",
+    "created_at": "2023-05-22T09:23:00"
+   },
+   {
+    "file": "lme-e47becba/Session 015 - 2023-05-22 11.21.md",
+    "title": "Session 015 - 2023-05-22 11.21",
+    "created_at": "2023-05-22T11:21:00"
+   },
+   {
+    "file": "lme-e47becba/Session 016 - 2023-05-22 11.37.md",
+    "title": "Session 016 - 2023-05-22 11.37",
+    "created_at": "2023-05-22T11:37:00"
+   },
+   {
+    "file": "lme-e47becba/Session 017 - 2023-05-22 14.27.md",
+    "title": "Session 017 - 2023-05-22 14.27",
+    "created_at": "2023-05-22T14:27:00"
+   },
+   {
+    "file": "lme-e47becba/Session 018 - 2023-05-22 14.37.md",
+    "title": "Session 018 - 2023-05-22 14.37",
+    "created_at": "2023-05-22T14:37:00"
+   },
+   {
+    "file": "lme-e47becba/Session 019 - 2023-05-22 18.02.md",
+    "title": "Session 019 - 2023-05-22 18.02",
+    "created_at": "2023-05-22T18:02:00"
+   },
+   {
+    "file": "lme-e47becba/Session 020 - 2023-05-23 01.23.md",
+    "title": "Session 020 - 2023-05-23 01.23",
+    "created_at": "2023-05-23T01:23:00"
+   },
+   {
+    "file": "lme-e47becba/Session 021 - 2023-05-23 03.04.md",
+    "title": "Session 021 - 2023-05-23 03.04",
+    "created_at": "2023-05-23T03:04:00"
+   },
+   {
+    "file": "lme-e47becba/Session 022 - 2023-05-23 09.46.md",
+    "title": "Session 022 - 2023-05-23 09.46",
+    "created_at": "2023-05-23T09:46:00"
+   },
+   {
+    "file": "lme-e47becba/Session 023 - 2023-05-23 13.25.md",
+    "title": "Session 023 - 2023-05-23 13.25",
+    "created_at": "2023-05-23T13:25:00"
+   },
+   {
+    "file": "lme-e47becba/Session 024 - 2023-05-23 21.24.md",
+    "title": "Session 024 - 2023-05-23 21.24",
+    "created_at": "2023-05-23T21:24:00"
+   },
+   {
+    "file": "lme-e47becba/Session 025 - 2023-05-24 13.03.md",
+    "title": "Session 025 - 2023-05-24 13.03",
+    "created_at": "2023-05-24T13:03:00"
+   },
+   {
+    "file": "lme-e47becba/Session 026 - 2023-05-25 03.27.md",
+    "title": "Session 026 - 2023-05-25 03.27",
+    "created_at": "2023-05-25T03:27:00"
+   },
+   {
+    "file": "lme-e47becba/Session 027 - 2023-05-25 03.43.md",
+    "title": "Session 027 - 2023-05-25 03.43",
+    "created_at": "2023-05-25T03:43:00"
+   },
+   {
+    "file": "lme-e47becba/Session 028 - 2023-05-25 09.47.md",
+    "title": "Session 028 - 2023-05-25 09.47",
+    "created_at": "2023-05-25T09:47:00"
+   },
+   {
+    "file": "lme-e47becba/Session 029 - 2023-05-25 22.20.md",
+    "title": "Session 029 - 2023-05-25 22.20",
+    "created_at": "2023-05-25T22:20:00"
+   },
+   {
+    "file": "lme-e47becba/Session 030 - 2023-05-26 04.41.md",
+    "title": "Session 030 - 2023-05-26 04.41",
+    "created_at": "2023-05-26T04:41:00"
+   },
+   {
+    "file": "lme-e47becba/Session 031 - 2023-05-26 04.52.md",
+    "title": "Session 031 - 2023-05-26 04.52",
+    "created_at": "2023-05-26T04:52:00"
+   },
+   {
+    "file": "lme-e47becba/Session 032 - 2023-05-26 10.02.md",
+    "title": "Session 032 - 2023-05-26 10.02",
+    "created_at": "2023-05-26T10:02:00"
+   },
+   {
+    "file": "lme-e47becba/Session 033 - 2023-05-26 22.47.md",
+    "title": "Session 033 - 2023-05-26 22.47",
+    "created_at": "2023-05-26T22:47:00"
+   },
+   {
+    "file": "lme-e47becba/Session 034 - 2023-05-27 05.50.md",
+    "title": "Session 034 - 2023-05-27 05.50",
+    "created_at": "2023-05-27T05:50:00"
+   },
+   {
+    "file": "lme-e47becba/Session 035 - 2023-05-27 16.34.md",
+    "title": "Session 035 - 2023-05-27 16.34",
+    "created_at": "2023-05-27T16:34:00"
+   },
+   {
+    "file": "lme-e47becba/Session 036 - 2023-05-28 02.37.md",
+    "title": "Session 036 - 2023-05-28 02.37",
+    "created_at": "2023-05-28T02:37:00"
+   },
+   {
+    "file": "lme-e47becba/Session 037 - 2023-05-28 03.47.md",
+    "title": "Session 037 - 2023-05-28 03.47",
+    "created_at": "2023-05-28T03:47:00"
+   },
+   {
+    "file": "lme-e47becba/Session 038 - 2023-05-28 17.31.md",
+    "title": "Session 038 - 2023-05-28 17.31",
+    "created_at": "2023-05-28T17:31:00"
+   },
+   {
+    "file": "lme-e47becba/Session 039 - 2023-05-28 19.10.md",
+    "title": "Session 039 - 2023-05-28 19.10",
+    "created_at": "2023-05-28T19:10:00"
+   },
+   {
+    "file": "lme-e47becba/Session 040 - 2023-05-29 01.39.md",
+    "title": "Session 040 - 2023-05-29 01.39",
+    "created_at": "2023-05-29T01:39:00"
+   },
+   {
+    "file": "lme-e47becba/Session 041 - 2023-05-29 10.53.md",
+    "title": "Session 041 - 2023-05-29 10.53",
+    "created_at": "2023-05-29T10:53:00"
+   },
+   {
+    "file": "lme-e47becba/Session 042 - 2023-05-29 13.27.md",
+    "title": "Session 042 - 2023-05-29 13.27",
+    "created_at": "2023-05-29T13:27:00"
+   },
+   {
+    "file": "lme-e47becba/Session 043 - 2023-05-29 14.48.md",
+    "title": "Session 043 - 2023-05-29 14.48",
+    "created_at": "2023-05-29T14:48:00"
+   },
+   {
+    "file": "lme-e47becba/Session 044 - 2023-05-29 19.30.md",
+    "title": "Session 044 - 2023-05-29 19.30",
+    "created_at": "2023-05-29T19:30:00"
+   },
+   {
+    "file": "lme-e47becba/Session 045 - 2023-05-29 21.50.md",
+    "title": "Session 045 - 2023-05-29 21.50",
+    "created_at": "2023-05-29T21:50:00"
+   },
+   {
+    "file": "lme-e47becba/Session 046 - 2023-05-30 02.51.md",
+    "title": "Session 046 - 2023-05-30 02.51",
+    "created_at": "2023-05-30T02:51:00"
+   },
+   {
+    "file": "lme-e47becba/Session 047 - 2023-05-30 09.50.md",
+    "title": "Session 047 - 2023-05-30 09.50",
+    "created_at": "2023-05-30T09:50:00"
+   },
+   {
+    "file": "lme-e47becba/Session 048 - 2023-05-30 11.24.md",
+    "title": "Session 048 - 2023-05-30 11.24",
+    "created_at": "2023-05-30T11:24:00"
+   },
+   {
+    "file": "lme-e47becba/Session 049 - 2023-05-30 11.27.md",
+    "title": "Session 049 - 2023-05-30 11.27",
+    "created_at": "2023-05-30T11:27:00"
+   },
+   {
+    "file": "lme-e47becba/Session 050 - 2023-05-30 12.08.md",
+    "title": "Session 050 - 2023-05-30 12.08",
+    "created_at": "2023-05-30T12:08:00"
+   },
+   {
+    "file": "lme-e47becba/Session 051 - 2023-05-30 14.00.md",
+    "title": "Session 051 - 2023-05-30 14.00",
+    "created_at": "2023-05-30T14:00:00"
+   },
+   {
+    "file": "lme-e47becba/Session 052 - 2023-05-30 17.27.md",
+    "title": "Session 052 - 2023-05-30 17.27",
+    "created_at": "2023-05-30T17:27:00"
+   },
+   {
+    "file": "lme-e47becba/Session 053 - 2023-05-30 21.40.md",
+    "title": "Session 053 - 2023-05-30 21.40",
+    "created_at": "2023-05-30T21:40:00"
+   }
+  ],
+  "lme-a82c026e": [
+   {
+    "file": "lme-a82c026e/Session 001 - 2023-05-20 01.24.md",
+    "title": "Session 001 - 2023-05-20 01.24",
+    "created_at": "2023-05-20T01:24:00"
+   },
+   {
+    "file": "lme-a82c026e/Session 002 - 2023-05-20 04.20.md",
+    "title": "Session 002 - 2023-05-20 04.20",
+    "created_at": "2023-05-20T04:20:00"
+   },
+   {
+    "file": "lme-a82c026e/Session 003 - 2023-05-20 05.37.md",
+    "title": "Session 003 - 2023-05-20 05.37",
+    "created_at": "2023-05-20T05:37:00"
+   },
+   {
+    "file": "lme-a82c026e/Session 004 - 2023-05-21 01.19.md",
+    "title": "Session 004 - 2023-05-21 01.19",
+    "created_at": "2023-05-21T01:19:00"
+   },
+   {
+    "file": "lme-a82c026e/Session 005 - 2023-05-21 05.19.md",
+    "title": "Session 005 - 2023-05-21 05.19",
+    "created_at": "2023-05-21T05:19:00"
+   },
+   {
+    "file": "lme-a82c026e/Session 006 - 2023-05-21 07.54.md",
+    "title": "Session 006 - 2023-05-21 07.54",
+    "created_at": "2023-05-21T07:54:00"
+   },
+   {
+    "file": "lme-a82c026e/Session 007 - 2023-05-21 16.18.md",
+    "title": "Session 007 - 2023-05-21 16.18",
+    "created_at": "2023-05-21T16:18:00"
+   },
+   {
+    "file": "lme-a82c026e/Session 008 - 2023-05-21 21.39.md",
+    "title": "Session 008 - 2023-05-21 21.39",
+    "created_at": "2023-05-21T21:39:00"
+   },
+   {
+    "file": "lme-a82c026e/Session 009 - 2023-05-22 01.36.md",
+    "title": "Session 009 - 2023-05-22 01.36",
+    "created_at": "2023-05-22T01:36:00"
+   },
+   {
+    "file": "lme-a82c026e/Session 010 - 2023-05-22 07.35.md",
+    "title": "Session 010 - 2023-05-22 07.35",
+    "created_at": "2023-05-22T07:35:00"
+   },
+   {
+    "file": "lme-a82c026e/Session 011 - 2023-05-22 21.32.md",
+    "title": "Session 011 - 2023-05-22 21.32",
+    "created_at": "2023-05-22T21:32:00"
+   },
+   {
+    "file": "lme-a82c026e/Session 012 - 2023-05-23 15.11.md",
+    "title": "Session 012 - 2023-05-23 15.11",
+    "created_at": "2023-05-23T15:11:00"
+   },
+   {
+    "file": "lme-a82c026e/Session 013 - 2023-05-23 19.31.md",
+    "title": "Session 013 - 2023-05-23 19.31",
+    "created_at": "2023-05-23T19:31:00"
+   },
+   {
+    "file": "lme-a82c026e/Session 014 - 2023-05-24 03.16.md",
+    "title": "Session 014 - 2023-05-24 03.16",
+    "created_at": "2023-05-24T03:16:00"
+   },
+   {
+    "file": "lme-a82c026e/Session 015 - 2023-05-24 07.13.md",
+    "title": "Session 015 - 2023-05-24 07.13",
+    "created_at": "2023-05-24T07:13:00"
+   },
+   {
+    "file": "lme-a82c026e/Session 016 - 2023-05-24 21.55.md",
+    "title": "Session 016 - 2023-05-24 21.55",
+    "created_at": "2023-05-24T21:55:00"
+   },
+   {
+    "file": "lme-a82c026e/Session 017 - 2023-05-25 01.21.md",
+    "title": "Session 017 - 2023-05-25 01.21",
+    "created_at": "2023-05-25T01:21:00"
+   },
+   {
+    "file": "lme-a82c026e/Session 018 - 2023-05-25 06.00.md",
+    "title": "Session 018 - 2023-05-25 06.00",
+    "created_at": "2023-05-25T06:00:00"
+   },
+   {
+    "file": "lme-a82c026e/Session 019 - 2023-05-25 06.43.md",
+    "title": "Session 019 - 2023-05-25 06.43",
+    "created_at": "2023-05-25T06:43:00"
+   },
+   {
+    "file": "lme-a82c026e/Session 020 - 2023-05-25 10.50.md",
+    "title": "Session 020 - 2023-05-25 10.50",
+    "created_at": "2023-05-25T10:50:00"
+   },
+   {
+    "file": "lme-a82c026e/Session 021 - 2023-05-25 12.11.md",
+    "title": "Session 021 - 2023-05-25 12.11",
+    "created_at": "2023-05-25T12:11:00"
+   },
+   {
+    "file": "lme-a82c026e/Session 022 - 2023-05-25 14.42.md",
+    "title": "Session 022 - 2023-05-25 14.42",
+    "created_at": "2023-05-25T14:42:00"
+   },
+   {
+    "file": "lme-a82c026e/Session 023 - 2023-05-25 18.15.md",
+    "title": "Session 023 - 2023-05-25 18.15",
+    "created_at": "2023-05-25T18:15:00"
+   },
+   {
+    "file": "lme-a82c026e/Session 024 - 2023-05-25 19.56.md",
+    "title": "Session 024 - 2023-05-25 19.56",
+    "created_at": "2023-05-25T19:56:00"
+   },
+   {
+    "file": "lme-a82c026e/Session 025 - 2023-05-25 23.43.md",
+    "title": "Session 025 - 2023-05-25 23.43",
+    "created_at": "2023-05-25T23:43:00"
+   },
+   {
+    "file": "lme-a82c026e/Session 026 - 2023-05-26 00.56.md",
+    "title": "Session 026 - 2023-05-26 00.56",
+    "created_at": "2023-05-26T00:56:00"
+   },
+   {
+    "file": "lme-a82c026e/Session 027 - 2023-05-26 04.44.md",
+    "title": "Session 027 - 2023-05-26 04.44",
+    "created_at": "2023-05-26T04:44:00"
+   },
+   {
+    "file": "lme-a82c026e/Session 028 - 2023-05-26 08.53.md",
+    "title": "Session 028 - 2023-05-26 08.53",
+    "created_at": "2023-05-26T08:53:00"
+   },
+   {
+    "file": "lme-a82c026e/Session 029 - 2023-05-26 14.11.md",
+    "title": "Session 029 - 2023-05-26 14.11",
+    "created_at": "2023-05-26T14:11:00"
+   },
+   {
+    "file": "lme-a82c026e/Session 030 - 2023-05-26 16.41.md",
+    "title": "Session 030 - 2023-05-26 16.41",
+    "created_at": "2023-05-26T16:41:00"
+   },
+   {
+    "file": "lme-a82c026e/Session 031 - 2023-05-26 21.23.md",
+    "title": "Session 031 - 2023-05-26 21.23",
+    "created_at": "2023-05-26T21:23:00"
+   },
+   {
+    "file": "lme-a82c026e/Session 032 - 2023-05-26 22.24.md",
+    "title": "Session 032 - 2023-05-26 22.24",
+    "created_at": "2023-05-26T22:24:00"
+   },
+   {
+    "file": "lme-a82c026e/Session 033 - 2023-05-27 05.07.md",
+    "title": "Session 033 - 2023-05-27 05.07",
+    "created_at": "2023-05-27T05:07:00"
+   },
+   {
+    "file": "lme-a82c026e/Session 034 - 2023-05-27 17.21.md",
+    "title": "Session 034 - 2023-05-27 17.21",
+    "created_at": "2023-05-27T17:21:00"
+   },
+   {
+    "file": "lme-a82c026e/Session 035 - 2023-05-28 04.16.md",
+    "title": "Session 035 - 2023-05-28 04.16",
+    "created_at": "2023-05-28T04:16:00"
+   },
+   {
+    "file": "lme-a82c026e/Session 036 - 2023-05-28 07.45.md",
+    "title": "Session 036 - 2023-05-28 07.45",
+    "created_at": "2023-05-28T07:45:00"
+   },
+   {
+    "file": "lme-a82c026e/Session 037 - 2023-05-28 08.18.md",
+    "title": "Session 037 - 2023-05-28 08.18",
+    "created_at": "2023-05-28T08:18:00"
+   },
+   {
+    "file": "lme-a82c026e/Session 038 - 2023-05-28 15.36.md",
+    "title": "Session 038 - 2023-05-28 15.36",
+    "created_at": "2023-05-28T15:36:00"
+   },
+   {
+    "file": "lme-a82c026e/Session 039 - 2023-05-28 21.12.md",
+    "title": "Session 039 - 2023-05-28 21.12",
+    "created_at": "2023-05-28T21:12:00"
+   },
+   {
+    "file": "lme-a82c026e/Session 040 - 2023-05-29 09.39.md",
+    "title": "Session 040 - 2023-05-29 09.39",
+    "created_at": "2023-05-29T09:39:00"
+   },
+   {
+    "file": "lme-a82c026e/Session 041 - 2023-05-29 17.02.md",
+    "title": "Session 041 - 2023-05-29 17.02",
+    "created_at": "2023-05-29T17:02:00"
+   },
+   {
+    "file": "lme-a82c026e/Session 042 - 2023-05-29 18.44.md",
+    "title": "Session 042 - 2023-05-29 18.44",
+    "created_at": "2023-05-29T18:44:00"
+   },
+   {
+    "file": "lme-a82c026e/Session 043 - 2023-05-29 18.53.md",
+    "title": "Session 043 - 2023-05-29 18.53",
+    "created_at": "2023-05-29T18:53:00"
+   },
+   {
+    "file": "lme-a82c026e/Session 044 - 2023-05-29 23.48.md",
+    "title": "Session 044 - 2023-05-29 23.48",
+    "created_at": "2023-05-29T23:48:00"
+   },
+   {
+    "file": "lme-a82c026e/Session 045 - 2023-05-30 00.01.md",
+    "title": "Session 045 - 2023-05-30 00.01",
+    "created_at": "2023-05-30T00:01:00"
+   },
+   {
+    "file": "lme-a82c026e/Session 046 - 2023-05-30 04.50.md",
+    "title": "Session 046 - 2023-05-30 04.50",
+    "created_at": "2023-05-30T04:50:00"
+   },
+   {
+    "file": "lme-a82c026e/Session 047 - 2023-05-30 10.31.md",
+    "title": "Session 047 - 2023-05-30 10.31",
+    "created_at": "2023-05-30T10:31:00"
+   }
+  ],
+  "lme-bc8a6e93": [
+   {
+    "file": "lme-bc8a6e93/Session 001 - 2023-05-20 08.34.md",
+    "title": "Session 001 - 2023-05-20 08.34",
+    "created_at": "2023-05-20T08:34:00"
+   },
+   {
+    "file": "lme-bc8a6e93/Session 002 - 2023-05-20 10.50.md",
+    "title": "Session 002 - 2023-05-20 10.50",
+    "created_at": "2023-05-20T10:50:00"
+   },
+   {
+    "file": "lme-bc8a6e93/Session 003 - 2023-05-20 12.22.md",
+    "title": "Session 003 - 2023-05-20 12.22",
+    "created_at": "2023-05-20T12:22:00"
+   },
+   {
+    "file": "lme-bc8a6e93/Session 004 - 2023-05-20 18.45.md",
+    "title": "Session 004 - 2023-05-20 18.45",
+    "created_at": "2023-05-20T18:45:00"
+   },
+   {
+    "file": "lme-bc8a6e93/Session 005 - 2023-05-20 19.06.md",
+    "title": "Session 005 - 2023-05-20 19.06",
+    "created_at": "2023-05-20T19:06:00"
+   },
+   {
+    "file": "lme-bc8a6e93/Session 006 - 2023-05-20 22.40.md",
+    "title": "Session 006 - 2023-05-20 22.40",
+    "created_at": "2023-05-20T22:40:00"
+   },
+   {
+    "file": "lme-bc8a6e93/Session 007 - 2023-05-21 10.06.md",
+    "title": "Session 007 - 2023-05-21 10.06",
+    "created_at": "2023-05-21T10:06:00"
+   },
+   {
+    "file": "lme-bc8a6e93/Session 008 - 2023-05-21 11.19.md",
+    "title": "Session 008 - 2023-05-21 11.19",
+    "created_at": "2023-05-21T11:19:00"
+   },
+   {
+    "file": "lme-bc8a6e93/Session 009 - 2023-05-21 16.30.md",
+    "title": "Session 009 - 2023-05-21 16.30",
+    "created_at": "2023-05-21T16:30:00"
+   },
+   {
+    "file": "lme-bc8a6e93/Session 010 - 2023-05-21 20.32.md",
+    "title": "Session 010 - 2023-05-21 20.32",
+    "created_at": "2023-05-21T20:32:00"
+   },
+   {
+    "file": "lme-bc8a6e93/Session 011 - 2023-05-22 03.03.md",
+    "title": "Session 011 - 2023-05-22 03.03",
+    "created_at": "2023-05-22T03:03:00"
+   },
+   {
+    "file": "lme-bc8a6e93/Session 012 - 2023-05-22 19.09.md",
+    "title": "Session 012 - 2023-05-22 19.09",
+    "created_at": "2023-05-22T19:09:00"
+   },
+   {
+    "file": "lme-bc8a6e93/Session 013 - 2023-05-22 20.07.md",
+    "title": "Session 013 - 2023-05-22 20.07",
+    "created_at": "2023-05-22T20:07:00"
+   },
+   {
+    "file": "lme-bc8a6e93/Session 014 - 2023-05-22 21.54.md",
+    "title": "Session 014 - 2023-05-22 21.54",
+    "created_at": "2023-05-22T21:54:00"
+   },
+   {
+    "file": "lme-bc8a6e93/Session 015 - 2023-05-22 22.53.md",
+    "title": "Session 015 - 2023-05-22 22.53",
+    "created_at": "2023-05-22T22:53:00"
+   },
+   {
+    "file": "lme-bc8a6e93/Session 016 - 2023-05-23 01.36.md",
+    "title": "Session 016 - 2023-05-23 01.36",
+    "created_at": "2023-05-23T01:36:00"
+   },
+   {
+    "file": "lme-bc8a6e93/Session 017 - 2023-05-23 03.54.md",
+    "title": "Session 017 - 2023-05-23 03.54",
+    "created_at": "2023-05-23T03:54:00"
+   },
+   {
+    "file": "lme-bc8a6e93/Session 018 - 2023-05-23 12.06.md",
+    "title": "Session 018 - 2023-05-23 12.06",
+    "created_at": "2023-05-23T12:06:00"
+   },
+   {
+    "file": "lme-bc8a6e93/Session 019 - 2023-05-23 17.12.md",
+    "title": "Session 019 - 2023-05-23 17.12",
+    "created_at": "2023-05-23T17:12:00"
+   },
+   {
+    "file": "lme-bc8a6e93/Session 020 - 2023-05-23 20.33.md",
+    "title": "Session 020 - 2023-05-23 20.33",
+    "created_at": "2023-05-23T20:33:00"
+   },
+   {
+    "file": "lme-bc8a6e93/Session 021 - 2023-05-24 03.55.md",
+    "title": "Session 021 - 2023-05-24 03.55",
+    "created_at": "2023-05-24T03:55:00"
+   },
+   {
+    "file": "lme-bc8a6e93/Session 022 - 2023-05-24 18.49.md",
+    "title": "Session 022 - 2023-05-24 18.49",
+    "created_at": "2023-05-24T18:49:00"
+   },
+   {
+    "file": "lme-bc8a6e93/Session 023 - 2023-05-24 23.25.md",
+    "title": "Session 023 - 2023-05-24 23.25",
+    "created_at": "2023-05-24T23:25:00"
+   },
+   {
+    "file": "lme-bc8a6e93/Session 024 - 2023-05-25 00.59.md",
+    "title": "Session 024 - 2023-05-25 00.59",
+    "created_at": "2023-05-25T00:59:00"
+   },
+   {
+    "file": "lme-bc8a6e93/Session 025 - 2023-05-25 11.03.md",
+    "title": "Session 025 - 2023-05-25 11.03",
+    "created_at": "2023-05-25T11:03:00"
+   },
+   {
+    "file": "lme-bc8a6e93/Session 026 - 2023-05-26 03.14.md",
+    "title": "Session 026 - 2023-05-26 03.14",
+    "created_at": "2023-05-26T03:14:00"
+   },
+   {
+    "file": "lme-bc8a6e93/Session 027 - 2023-05-26 07.30.md",
+    "title": "Session 027 - 2023-05-26 07.30",
+    "created_at": "2023-05-26T07:30:00"
+   },
+   {
+    "file": "lme-bc8a6e93/Session 028 - 2023-05-26 14.00.md",
+    "title": "Session 028 - 2023-05-26 14.00",
+    "created_at": "2023-05-26T14:00:00"
+   },
+   {
+    "file": "lme-bc8a6e93/Session 029 - 2023-05-26 20.57.md",
+    "title": "Session 029 - 2023-05-26 20.57",
+    "created_at": "2023-05-26T20:57:00"
+   },
+   {
+    "file": "lme-bc8a6e93/Session 030 - 2023-05-26 23.59.md",
+    "title": "Session 030 - 2023-05-26 23.59",
+    "created_at": "2023-05-26T23:59:00"
+   },
+   {
+    "file": "lme-bc8a6e93/Session 031 - 2023-05-27 02.55.md",
+    "title": "Session 031 - 2023-05-27 02.55",
+    "created_at": "2023-05-27T02:55:00"
+   },
+   {
+    "file": "lme-bc8a6e93/Session 032 - 2023-05-27 09.55.md",
+    "title": "Session 032 - 2023-05-27 09.55",
+    "created_at": "2023-05-27T09:55:00"
+   },
+   {
+    "file": "lme-bc8a6e93/Session 033 - 2023-05-27 14.01.md",
+    "title": "Session 033 - 2023-05-27 14.01",
+    "created_at": "2023-05-27T14:01:00"
+   },
+   {
+    "file": "lme-bc8a6e93/Session 034 - 2023-05-27 17.39.md",
+    "title": "Session 034 - 2023-05-27 17.39",
+    "created_at": "2023-05-27T17:39:00"
+   },
+   {
+    "file": "lme-bc8a6e93/Session 035 - 2023-05-27 18.32.md",
+    "title": "Session 035 - 2023-05-27 18.32",
+    "created_at": "2023-05-27T18:32:00"
+   },
+   {
+    "file": "lme-bc8a6e93/Session 036 - 2023-05-28 07.56.md",
+    "title": "Session 036 - 2023-05-28 07.56",
+    "created_at": "2023-05-28T07:56:00"
+   },
+   {
+    "file": "lme-bc8a6e93/Session 037 - 2023-05-28 08.15.md",
+    "title": "Session 037 - 2023-05-28 08.15",
+    "created_at": "2023-05-28T08:15:00"
+   },
+   {
+    "file": "lme-bc8a6e93/Session 038 - 2023-05-28 09.59.md",
+    "title": "Session 038 - 2023-05-28 09.59",
+    "created_at": "2023-05-28T09:59:00"
+   },
+   {
+    "file": "lme-bc8a6e93/Session 039 - 2023-05-28 12.28.md",
+    "title": "Session 039 - 2023-05-28 12.28",
+    "created_at": "2023-05-28T12:28:00"
+   },
+   {
+    "file": "lme-bc8a6e93/Session 040 - 2023-05-28 18.38.md",
+    "title": "Session 040 - 2023-05-28 18.38",
+    "created_at": "2023-05-28T18:38:00"
+   },
+   {
+    "file": "lme-bc8a6e93/Session 041 - 2023-05-28 23.06.md",
+    "title": "Session 041 - 2023-05-28 23.06",
+    "created_at": "2023-05-28T23:06:00"
+   },
+   {
+    "file": "lme-bc8a6e93/Session 042 - 2023-05-28 23.36.md",
+    "title": "Session 042 - 2023-05-28 23.36",
+    "created_at": "2023-05-28T23:36:00"
+   },
+   {
+    "file": "lme-bc8a6e93/Session 043 - 2023-05-29 05.19.md",
+    "title": "Session 043 - 2023-05-29 05.19",
+    "created_at": "2023-05-29T05:19:00"
+   },
+   {
+    "file": "lme-bc8a6e93/Session 044 - 2023-05-29 07.28.md",
+    "title": "Session 044 - 2023-05-29 07.28",
+    "created_at": "2023-05-29T07:28:00"
+   },
+   {
+    "file": "lme-bc8a6e93/Session 045 - 2023-05-29 11.32.md",
+    "title": "Session 045 - 2023-05-29 11.32",
+    "created_at": "2023-05-29T11:32:00"
+   },
+   {
+    "file": "lme-bc8a6e93/Session 046 - 2023-05-29 14.24.md",
+    "title": "Session 046 - 2023-05-29 14.24",
+    "created_at": "2023-05-29T14:24:00"
+   },
+   {
+    "file": "lme-bc8a6e93/Session 047 - 2023-05-29 16.42.md",
+    "title": "Session 047 - 2023-05-29 16.42",
+    "created_at": "2023-05-29T16:42:00"
+   },
+   {
+    "file": "lme-bc8a6e93/Session 048 - 2023-05-29 21.21.md",
+    "title": "Session 048 - 2023-05-29 21.21",
+    "created_at": "2023-05-29T21:21:00"
+   }
+  ],
+  "lme-d52b4f67": [
+   {
+    "file": "lme-d52b4f67/Session 001 - 2023-05-20 02.25.md",
+    "title": "Session 001 - 2023-05-20 02.25",
+    "created_at": "2023-05-20T02:25:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 002 - 2023-05-20 03.09.md",
+    "title": "Session 002 - 2023-05-20 03.09",
+    "created_at": "2023-05-20T03:09:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 003 - 2023-05-20 03.27.md",
+    "title": "Session 003 - 2023-05-20 03.27",
+    "created_at": "2023-05-20T03:27:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 004 - 2023-05-20 11.01.md",
+    "title": "Session 004 - 2023-05-20 11.01",
+    "created_at": "2023-05-20T11:01:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 005 - 2023-05-20 12.53.md",
+    "title": "Session 005 - 2023-05-20 12.53",
+    "created_at": "2023-05-20T12:53:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 006 - 2023-05-20 13.24.md",
+    "title": "Session 006 - 2023-05-20 13.24",
+    "created_at": "2023-05-20T13:24:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 007 - 2023-05-20 21.48.md",
+    "title": "Session 007 - 2023-05-20 21.48",
+    "created_at": "2023-05-20T21:48:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 008 - 2023-05-21 00.54.md",
+    "title": "Session 008 - 2023-05-21 00.54",
+    "created_at": "2023-05-21T00:54:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 009 - 2023-05-21 07.48.md",
+    "title": "Session 009 - 2023-05-21 07.48",
+    "created_at": "2023-05-21T07:48:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 010 - 2023-05-21 13.40.md",
+    "title": "Session 010 - 2023-05-21 13.40",
+    "created_at": "2023-05-21T13:40:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 011 - 2023-05-21 18.22.md",
+    "title": "Session 011 - 2023-05-21 18.22",
+    "created_at": "2023-05-21T18:22:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 012 - 2023-05-22 05.37.md",
+    "title": "Session 012 - 2023-05-22 05.37",
+    "created_at": "2023-05-22T05:37:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 013 - 2023-05-22 06.33.md",
+    "title": "Session 013 - 2023-05-22 06.33",
+    "created_at": "2023-05-22T06:33:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 014 - 2023-05-22 08.15.md",
+    "title": "Session 014 - 2023-05-22 08.15",
+    "created_at": "2023-05-22T08:15:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 015 - 2023-05-22 11.46.md",
+    "title": "Session 015 - 2023-05-22 11.46",
+    "created_at": "2023-05-22T11:46:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 016 - 2023-05-22 11.59.md",
+    "title": "Session 016 - 2023-05-22 11.59",
+    "created_at": "2023-05-22T11:59:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 017 - 2023-05-22 13.47.md",
+    "title": "Session 017 - 2023-05-22 13.47",
+    "created_at": "2023-05-22T13:47:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 018 - 2023-05-22 16.19.md",
+    "title": "Session 018 - 2023-05-22 16.19",
+    "created_at": "2023-05-22T16:19:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 019 - 2023-05-22 22.37.md",
+    "title": "Session 019 - 2023-05-22 22.37",
+    "created_at": "2023-05-22T22:37:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 020 - 2023-05-23 07.19.md",
+    "title": "Session 020 - 2023-05-23 07.19",
+    "created_at": "2023-05-23T07:19:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 021 - 2023-05-23 08.13.md",
+    "title": "Session 021 - 2023-05-23 08.13",
+    "created_at": "2023-05-23T08:13:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 022 - 2023-05-23 12.34.md",
+    "title": "Session 022 - 2023-05-23 12.34",
+    "created_at": "2023-05-23T12:34:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 023 - 2023-05-23 15.15.md",
+    "title": "Session 023 - 2023-05-23 15.15",
+    "created_at": "2023-05-23T15:15:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 024 - 2023-05-23 19.21.md",
+    "title": "Session 024 - 2023-05-23 19.21",
+    "created_at": "2023-05-23T19:21:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 025 - 2023-05-23 21.10.md",
+    "title": "Session 025 - 2023-05-23 21.10",
+    "created_at": "2023-05-23T21:10:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 026 - 2023-05-23 21.30.md",
+    "title": "Session 026 - 2023-05-23 21.30",
+    "created_at": "2023-05-23T21:30:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 027 - 2023-05-23 23.20.md",
+    "title": "Session 027 - 2023-05-23 23.20",
+    "created_at": "2023-05-23T23:20:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 028 - 2023-05-24 06.00.md",
+    "title": "Session 028 - 2023-05-24 06.00",
+    "created_at": "2023-05-24T06:00:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 029 - 2023-05-24 15.34.md",
+    "title": "Session 029 - 2023-05-24 15.34",
+    "created_at": "2023-05-24T15:34:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 030 - 2023-05-24 18.22.md",
+    "title": "Session 030 - 2023-05-24 18.22",
+    "created_at": "2023-05-24T18:22:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 031 - 2023-05-24 22.21.md",
+    "title": "Session 031 - 2023-05-24 22.21",
+    "created_at": "2023-05-24T22:21:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 032 - 2023-05-25 05.43.md",
+    "title": "Session 032 - 2023-05-25 05.43",
+    "created_at": "2023-05-25T05:43:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 033 - 2023-05-25 17.21.md",
+    "title": "Session 033 - 2023-05-25 17.21",
+    "created_at": "2023-05-25T17:21:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 034 - 2023-05-26 07.00.md",
+    "title": "Session 034 - 2023-05-26 07.00",
+    "created_at": "2023-05-26T07:00:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 035 - 2023-05-26 13.18.md",
+    "title": "Session 035 - 2023-05-26 13.18",
+    "created_at": "2023-05-26T13:18:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 036 - 2023-05-26 14.18.md",
+    "title": "Session 036 - 2023-05-26 14.18",
+    "created_at": "2023-05-26T14:18:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 037 - 2023-05-26 15.49.md",
+    "title": "Session 037 - 2023-05-26 15.49",
+    "created_at": "2023-05-26T15:49:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 038 - 2023-05-26 16.02.md",
+    "title": "Session 038 - 2023-05-26 16.02",
+    "created_at": "2023-05-26T16:02:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 039 - 2023-05-26 19.17.md",
+    "title": "Session 039 - 2023-05-26 19.17",
+    "created_at": "2023-05-26T19:17:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 040 - 2023-05-26 20.13.md",
+    "title": "Session 040 - 2023-05-26 20.13",
+    "created_at": "2023-05-26T20:13:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 041 - 2023-05-26 21.54.md",
+    "title": "Session 041 - 2023-05-26 21.54",
+    "created_at": "2023-05-26T21:54:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 042 - 2023-05-26 23.23.md",
+    "title": "Session 042 - 2023-05-26 23.23",
+    "created_at": "2023-05-26T23:23:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 043 - 2023-05-27 01.23.md",
+    "title": "Session 043 - 2023-05-27 01.23",
+    "created_at": "2023-05-27T01:23:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 044 - 2023-05-27 02.53.md",
+    "title": "Session 044 - 2023-05-27 02.53",
+    "created_at": "2023-05-27T02:53:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 045 - 2023-05-27 15.31.md",
+    "title": "Session 045 - 2023-05-27 15.31",
+    "created_at": "2023-05-27T15:31:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 046 - 2023-05-28 11.27.md",
+    "title": "Session 046 - 2023-05-28 11.27",
+    "created_at": "2023-05-28T11:27:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 047 - 2023-05-28 17.57.md",
+    "title": "Session 047 - 2023-05-28 17.57",
+    "created_at": "2023-05-28T17:57:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 048 - 2023-05-28 19.17.md",
+    "title": "Session 048 - 2023-05-28 19.17",
+    "created_at": "2023-05-28T19:17:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 049 - 2023-05-28 22.32.md",
+    "title": "Session 049 - 2023-05-28 22.32",
+    "created_at": "2023-05-28T22:32:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 050 - 2023-05-29 16.46.md",
+    "title": "Session 050 - 2023-05-29 16.46",
+    "created_at": "2023-05-29T16:46:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 051 - 2023-05-29 17.04.md",
+    "title": "Session 051 - 2023-05-29 17.04",
+    "created_at": "2023-05-29T17:04:00"
+   },
+   {
+    "file": "lme-d52b4f67/Session 052 - 2023-05-29 17.49.md",
+    "title": "Session 052 - 2023-05-29 17.49",
+    "created_at": "2023-05-29T17:49:00"
+   }
+  ],
+  "lme-e01b8e2f": [
+   {
+    "file": "lme-e01b8e2f/Session 001 - 2023-05-20 01.10.md",
+    "title": "Session 001 - 2023-05-20 01.10",
+    "created_at": "2023-05-20T01:10:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 002 - 2023-05-20 02.50.md",
+    "title": "Session 002 - 2023-05-20 02.50",
+    "created_at": "2023-05-20T02:50:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 003 - 2023-05-20 10.53.md",
+    "title": "Session 003 - 2023-05-20 10.53",
+    "created_at": "2023-05-20T10:53:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 004 - 2023-05-20 15.34.md",
+    "title": "Session 004 - 2023-05-20 15.34",
+    "created_at": "2023-05-20T15:34:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 005 - 2023-05-20 20.31.md",
+    "title": "Session 005 - 2023-05-20 20.31",
+    "created_at": "2023-05-20T20:31:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 006 - 2023-05-20 20.35.md",
+    "title": "Session 006 - 2023-05-20 20.35",
+    "created_at": "2023-05-20T20:35:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 007 - 2023-05-20 21.52.md",
+    "title": "Session 007 - 2023-05-20 21.52",
+    "created_at": "2023-05-20T21:52:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 008 - 2023-05-20 23.44.md",
+    "title": "Session 008 - 2023-05-20 23.44",
+    "created_at": "2023-05-20T23:44:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 009 - 2023-05-21 00.23.md",
+    "title": "Session 009 - 2023-05-21 00.23",
+    "created_at": "2023-05-21T00:23:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 010 - 2023-05-21 05.18.md",
+    "title": "Session 010 - 2023-05-21 05.18",
+    "created_at": "2023-05-21T05:18:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 011 - 2023-05-21 05.26.md",
+    "title": "Session 011 - 2023-05-21 05.26",
+    "created_at": "2023-05-21T05:26:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 012 - 2023-05-21 06.32.md",
+    "title": "Session 012 - 2023-05-21 06.32",
+    "created_at": "2023-05-21T06:32:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 013 - 2023-05-21 12.40.md",
+    "title": "Session 013 - 2023-05-21 12.40",
+    "created_at": "2023-05-21T12:40:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 014 - 2023-05-21 17.39.md",
+    "title": "Session 014 - 2023-05-21 17.39",
+    "created_at": "2023-05-21T17:39:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 015 - 2023-05-22 11.12.md",
+    "title": "Session 015 - 2023-05-22 11.12",
+    "created_at": "2023-05-22T11:12:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 016 - 2023-05-22 13.00.md",
+    "title": "Session 016 - 2023-05-22 13.00",
+    "created_at": "2023-05-22T13:00:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 017 - 2023-05-22 13.05.md",
+    "title": "Session 017 - 2023-05-22 13.05",
+    "created_at": "2023-05-22T13:05:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 018 - 2023-05-22 22.01.md",
+    "title": "Session 018 - 2023-05-22 22.01",
+    "created_at": "2023-05-22T22:01:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 019 - 2023-05-22 23.20.md",
+    "title": "Session 019 - 2023-05-22 23.20",
+    "created_at": "2023-05-22T23:20:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 020 - 2023-05-23 09.16.md",
+    "title": "Session 020 - 2023-05-23 09.16",
+    "created_at": "2023-05-23T09:16:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 021 - 2023-05-23 14.04.md",
+    "title": "Session 021 - 2023-05-23 14.04",
+    "created_at": "2023-05-23T14:04:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 022 - 2023-05-24 02.33.md",
+    "title": "Session 022 - 2023-05-24 02.33",
+    "created_at": "2023-05-24T02:33:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 023 - 2023-05-24 03.29.md",
+    "title": "Session 023 - 2023-05-24 03.29",
+    "created_at": "2023-05-24T03:29:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 024 - 2023-05-24 07.19.md",
+    "title": "Session 024 - 2023-05-24 07.19",
+    "created_at": "2023-05-24T07:19:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 025 - 2023-05-24 11.49.md",
+    "title": "Session 025 - 2023-05-24 11.49",
+    "created_at": "2023-05-24T11:49:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 026 - 2023-05-24 12.53.md",
+    "title": "Session 026 - 2023-05-24 12.53",
+    "created_at": "2023-05-24T12:53:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 027 - 2023-05-24 23.16.md",
+    "title": "Session 027 - 2023-05-24 23.16",
+    "created_at": "2023-05-24T23:16:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 028 - 2023-05-24 23.50.md",
+    "title": "Session 028 - 2023-05-24 23.50",
+    "created_at": "2023-05-24T23:50:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 029 - 2023-05-25 06.59.md",
+    "title": "Session 029 - 2023-05-25 06.59",
+    "created_at": "2023-05-25T06:59:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 030 - 2023-05-25 07.16.md",
+    "title": "Session 030 - 2023-05-25 07.16",
+    "created_at": "2023-05-25T07:16:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 031 - 2023-05-25 11.18.md",
+    "title": "Session 031 - 2023-05-25 11.18",
+    "created_at": "2023-05-25T11:18:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 032 - 2023-05-25 15.28.md",
+    "title": "Session 032 - 2023-05-25 15.28",
+    "created_at": "2023-05-25T15:28:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 033 - 2023-05-25 21.32.md",
+    "title": "Session 033 - 2023-05-25 21.32",
+    "created_at": "2023-05-25T21:32:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 034 - 2023-05-25 22.47.md",
+    "title": "Session 034 - 2023-05-25 22.47",
+    "created_at": "2023-05-25T22:47:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 035 - 2023-05-27 00.37.md",
+    "title": "Session 035 - 2023-05-27 00.37",
+    "created_at": "2023-05-27T00:37:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 036 - 2023-05-27 02.39.md",
+    "title": "Session 036 - 2023-05-27 02.39",
+    "created_at": "2023-05-27T02:39:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 037 - 2023-05-27 05.58.md",
+    "title": "Session 037 - 2023-05-27 05.58",
+    "created_at": "2023-05-27T05:58:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 038 - 2023-05-28 01.58.md",
+    "title": "Session 038 - 2023-05-28 01.58",
+    "created_at": "2023-05-28T01:58:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 039 - 2023-05-28 03.32.md",
+    "title": "Session 039 - 2023-05-28 03.32",
+    "created_at": "2023-05-28T03:32:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 040 - 2023-05-28 04.18.md",
+    "title": "Session 040 - 2023-05-28 04.18",
+    "created_at": "2023-05-28T04:18:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 041 - 2023-05-28 06.20.md",
+    "title": "Session 041 - 2023-05-28 06.20",
+    "created_at": "2023-05-28T06:20:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 042 - 2023-05-28 09.05.md",
+    "title": "Session 042 - 2023-05-28 09.05",
+    "created_at": "2023-05-28T09:05:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 043 - 2023-05-28 12.02.md",
+    "title": "Session 043 - 2023-05-28 12.02",
+    "created_at": "2023-05-28T12:02:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 044 - 2023-05-28 15.42.md",
+    "title": "Session 044 - 2023-05-28 15.42",
+    "created_at": "2023-05-28T15:42:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 045 - 2023-05-28 20.24.md",
+    "title": "Session 045 - 2023-05-28 20.24",
+    "created_at": "2023-05-28T20:24:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 046 - 2023-05-28 21.48.md",
+    "title": "Session 046 - 2023-05-28 21.48",
+    "created_at": "2023-05-28T21:48:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 047 - 2023-05-29 02.13.md",
+    "title": "Session 047 - 2023-05-29 02.13",
+    "created_at": "2023-05-29T02:13:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 048 - 2023-05-29 03.11.md",
+    "title": "Session 048 - 2023-05-29 03.11",
+    "created_at": "2023-05-29T03:11:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 049 - 2023-05-29 05.59.md",
+    "title": "Session 049 - 2023-05-29 05.59",
+    "created_at": "2023-05-29T05:59:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 050 - 2023-05-29 12.45.md",
+    "title": "Session 050 - 2023-05-29 12.45",
+    "created_at": "2023-05-29T12:45:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 051 - 2023-05-30 10.03.md",
+    "title": "Session 051 - 2023-05-30 10.03",
+    "created_at": "2023-05-30T10:03:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 052 - 2023-05-30 11.09.md",
+    "title": "Session 052 - 2023-05-30 11.09",
+    "created_at": "2023-05-30T11:09:00"
+   },
+   {
+    "file": "lme-e01b8e2f/Session 053 - 2023-05-30 20.50.md",
+    "title": "Session 053 - 2023-05-30 20.50",
+    "created_at": "2023-05-30T20:50:00"
+   }
+  ],
+  "lme-b320f3f8": [
+   {
+    "file": "lme-b320f3f8/Session 001 - 2023-05-20 01.24.md",
+    "title": "Session 001 - 2023-05-20 01.24",
+    "created_at": "2023-05-20T01:24:00"
+   },
+   {
+    "file": "lme-b320f3f8/Session 002 - 2023-05-20 08.53.md",
+    "title": "Session 002 - 2023-05-20 08.53",
+    "created_at": "2023-05-20T08:53:00"
+   },
+   {
+    "file": "lme-b320f3f8/Session 003 - 2023-05-20 08.53.md",
+    "title": "Session 003 - 2023-05-20 08.53",
+    "created_at": "2023-05-20T08:53:00"
+   },
+   {
+    "file": "lme-b320f3f8/Session 004 - 2023-05-20 19.44.md",
+    "title": "Session 004 - 2023-05-20 19.44",
+    "created_at": "2023-05-20T19:44:00"
+   },
+   {
+    "file": "lme-b320f3f8/Session 005 - 2023-05-21 06.37.md",
+    "title": "Session 005 - 2023-05-21 06.37",
+    "created_at": "2023-05-21T06:37:00"
+   },
+   {
+    "file": "lme-b320f3f8/Session 006 - 2023-05-21 20.53.md",
+    "title": "Session 006 - 2023-05-21 20.53",
+    "created_at": "2023-05-21T20:53:00"
+   },
+   {
+    "file": "lme-b320f3f8/Session 007 - 2023-05-22 02.44.md",
+    "title": "Session 007 - 2023-05-22 02.44",
+    "created_at": "2023-05-22T02:44:00"
+   },
+   {
+    "file": "lme-b320f3f8/Session 008 - 2023-05-22 02.46.md",
+    "title": "Session 008 - 2023-05-22 02.46",
+    "created_at": "2023-05-22T02:46:00"
+   },
+   {
+    "file": "lme-b320f3f8/Session 009 - 2023-05-22 04.38.md",
+    "title": "Session 009 - 2023-05-22 04.38",
+    "created_at": "2023-05-22T04:38:00"
+   },
+   {
+    "file": "lme-b320f3f8/Session 010 - 2023-05-22 23.06.md",
+    "title": "Session 010 - 2023-05-22 23.06",
+    "created_at": "2023-05-22T23:06:00"
+   },
+   {
+    "file": "lme-b320f3f8/Session 011 - 2023-05-23 10.09.md",
+    "title": "Session 011 - 2023-05-23 10.09",
+    "created_at": "2023-05-23T10:09:00"
+   },
+   {
+    "file": "lme-b320f3f8/Session 012 - 2023-05-23 17.02.md",
+    "title": "Session 012 - 2023-05-23 17.02",
+    "created_at": "2023-05-23T17:02:00"
+   },
+   {
+    "file": "lme-b320f3f8/Session 013 - 2023-05-23 18.32.md",
+    "title": "Session 013 - 2023-05-23 18.32",
+    "created_at": "2023-05-23T18:32:00"
+   },
+   {
+    "file": "lme-b320f3f8/Session 014 - 2023-05-23 20.06.md",
+    "title": "Session 014 - 2023-05-23 20.06",
+    "created_at": "2023-05-23T20:06:00"
+   },
+   {
+    "file": "lme-b320f3f8/Session 015 - 2023-05-24 01.43.md",
+    "title": "Session 015 - 2023-05-24 01.43",
+    "created_at": "2023-05-24T01:43:00"
+   },
+   {
+    "file": "lme-b320f3f8/Session 016 - 2023-05-24 07.06.md",
+    "title": "Session 016 - 2023-05-24 07.06",
+    "created_at": "2023-05-24T07:06:00"
+   },
+   {
+    "file": "lme-b320f3f8/Session 017 - 2023-05-24 08.51.md",
+    "title": "Session 017 - 2023-05-24 08.51",
+    "created_at": "2023-05-24T08:51:00"
+   },
+   {
+    "file": "lme-b320f3f8/Session 018 - 2023-05-24 14.44.md",
+    "title": "Session 018 - 2023-05-24 14.44",
+    "created_at": "2023-05-24T14:44:00"
+   },
+   {
+    "file": "lme-b320f3f8/Session 019 - 2023-05-24 16.40.md",
+    "title": "Session 019 - 2023-05-24 16.40",
+    "created_at": "2023-05-24T16:40:00"
+   },
+   {
+    "file": "lme-b320f3f8/Session 020 - 2023-05-24 19.30.md",
+    "title": "Session 020 - 2023-05-24 19.30",
+    "created_at": "2023-05-24T19:30:00"
+   },
+   {
+    "file": "lme-b320f3f8/Session 021 - 2023-05-24 21.40.md",
+    "title": "Session 021 - 2023-05-24 21.40",
+    "created_at": "2023-05-24T21:40:00"
+   },
+   {
+    "file": "lme-b320f3f8/Session 022 - 2023-05-24 22.44.md",
+    "title": "Session 022 - 2023-05-24 22.44",
+    "created_at": "2023-05-24T22:44:00"
+   },
+   {
+    "file": "lme-b320f3f8/Session 023 - 2023-05-25 01.18.md",
+    "title": "Session 023 - 2023-05-25 01.18",
+    "created_at": "2023-05-25T01:18:00"
+   },
+   {
+    "file": "lme-b320f3f8/Session 024 - 2023-05-25 07.43.md",
+    "title": "Session 024 - 2023-05-25 07.43",
+    "created_at": "2023-05-25T07:43:00"
+   },
+   {
+    "file": "lme-b320f3f8/Session 025 - 2023-05-25 13.44.md",
+    "title": "Session 025 - 2023-05-25 13.44",
+    "created_at": "2023-05-25T13:44:00"
+   },
+   {
+    "file": "lme-b320f3f8/Session 026 - 2023-05-25 20.05.md",
+    "title": "Session 026 - 2023-05-25 20.05",
+    "created_at": "2023-05-25T20:05:00"
+   },
+   {
+    "file": "lme-b320f3f8/Session 027 - 2023-05-26 12.22.md",
+    "title": "Session 027 - 2023-05-26 12.22",
+    "created_at": "2023-05-26T12:22:00"
+   },
+   {
+    "file": "lme-b320f3f8/Session 028 - 2023-05-26 14.32.md",
+    "title": "Session 028 - 2023-05-26 14.32",
+    "created_at": "2023-05-26T14:32:00"
+   },
+   {
+    "file": "lme-b320f3f8/Session 029 - 2023-05-26 15.18.md",
+    "title": "Session 029 - 2023-05-26 15.18",
+    "created_at": "2023-05-26T15:18:00"
+   },
+   {
+    "file": "lme-b320f3f8/Session 030 - 2023-05-26 15.36.md",
+    "title": "Session 030 - 2023-05-26 15.36",
+    "created_at": "2023-05-26T15:36:00"
+   },
+   {
+    "file": "lme-b320f3f8/Session 031 - 2023-05-26 21.37.md",
+    "title": "Session 031 - 2023-05-26 21.37",
+    "created_at": "2023-05-26T21:37:00"
+   },
+   {
+    "file": "lme-b320f3f8/Session 032 - 2023-05-27 08.39.md",
+    "title": "Session 032 - 2023-05-27 08.39",
+    "created_at": "2023-05-27T08:39:00"
+   },
+   {
+    "file": "lme-b320f3f8/Session 033 - 2023-05-27 17.07.md",
+    "title": "Session 033 - 2023-05-27 17.07",
+    "created_at": "2023-05-27T17:07:00"
+   },
+   {
+    "file": "lme-b320f3f8/Session 034 - 2023-05-28 08.17.md",
+    "title": "Session 034 - 2023-05-28 08.17",
+    "created_at": "2023-05-28T08:17:00"
+   },
+   {
+    "file": "lme-b320f3f8/Session 035 - 2023-05-28 08.53.md",
+    "title": "Session 035 - 2023-05-28 08.53",
+    "created_at": "2023-05-28T08:53:00"
+   },
+   {
+    "file": "lme-b320f3f8/Session 036 - 2023-05-28 21.28.md",
+    "title": "Session 036 - 2023-05-28 21.28",
+    "created_at": "2023-05-28T21:28:00"
+   },
+   {
+    "file": "lme-b320f3f8/Session 037 - 2023-05-29 04.49.md",
+    "title": "Session 037 - 2023-05-29 04.49",
+    "created_at": "2023-05-29T04:49:00"
+   },
+   {
+    "file": "lme-b320f3f8/Session 038 - 2023-05-29 08.39.md",
+    "title": "Session 038 - 2023-05-29 08.39",
+    "created_at": "2023-05-29T08:39:00"
+   },
+   {
+    "file": "lme-b320f3f8/Session 039 - 2023-05-29 11.32.md",
+    "title": "Session 039 - 2023-05-29 11.32",
+    "created_at": "2023-05-29T11:32:00"
+   },
+   {
+    "file": "lme-b320f3f8/Session 040 - 2023-05-29 13.48.md",
+    "title": "Session 040 - 2023-05-29 13.48",
+    "created_at": "2023-05-29T13:48:00"
+   },
+   {
+    "file": "lme-b320f3f8/Session 041 - 2023-05-29 15.24.md",
+    "title": "Session 041 - 2023-05-29 15.24",
+    "created_at": "2023-05-29T15:24:00"
+   },
+   {
+    "file": "lme-b320f3f8/Session 042 - 2023-05-29 16.07.md",
+    "title": "Session 042 - 2023-05-29 16.07",
+    "created_at": "2023-05-29T16:07:00"
+   },
+   {
+    "file": "lme-b320f3f8/Session 043 - 2023-05-29 16.30.md",
+    "title": "Session 043 - 2023-05-29 16.30",
+    "created_at": "2023-05-29T16:30:00"
+   },
+   {
+    "file": "lme-b320f3f8/Session 044 - 2023-05-29 19.36.md",
+    "title": "Session 044 - 2023-05-29 19.36",
+    "created_at": "2023-05-29T19:36:00"
+   },
+   {
+    "file": "lme-b320f3f8/Session 045 - 2023-05-30 05.10.md",
+    "title": "Session 045 - 2023-05-30 05.10",
+    "created_at": "2023-05-30T05:10:00"
+   },
+   {
+    "file": "lme-b320f3f8/Session 046 - 2023-05-30 13.34.md",
+    "title": "Session 046 - 2023-05-30 13.34",
+    "created_at": "2023-05-30T13:34:00"
+   }
+  ],
+  "lme-4100d0a0": [
+   {
+    "file": "lme-4100d0a0/Session 001 - 2023-05-20 02.52.md",
+    "title": "Session 001 - 2023-05-20 02.52",
+    "created_at": "2023-05-20T02:52:00"
+   },
+   {
+    "file": "lme-4100d0a0/Session 002 - 2023-05-20 13.43.md",
+    "title": "Session 002 - 2023-05-20 13.43",
+    "created_at": "2023-05-20T13:43:00"
+   },
+   {
+    "file": "lme-4100d0a0/Session 003 - 2023-05-20 15.15.md",
+    "title": "Session 003 - 2023-05-20 15.15",
+    "created_at": "2023-05-20T15:15:00"
+   },
+   {
+    "file": "lme-4100d0a0/Session 004 - 2023-05-21 00.38.md",
+    "title": "Session 004 - 2023-05-21 00.38",
+    "created_at": "2023-05-21T00:38:00"
+   },
+   {
+    "file": "lme-4100d0a0/Session 005 - 2023-05-21 07.52.md",
+    "title": "Session 005 - 2023-05-21 07.52",
+    "created_at": "2023-05-21T07:52:00"
+   },
+   {
+    "file": "lme-4100d0a0/Session 006 - 2023-05-21 08.39.md",
+    "title": "Session 006 - 2023-05-21 08.39",
+    "created_at": "2023-05-21T08:39:00"
+   },
+   {
+    "file": "lme-4100d0a0/Session 007 - 2023-05-21 09.42.md",
+    "title": "Session 007 - 2023-05-21 09.42",
+    "created_at": "2023-05-21T09:42:00"
+   },
+   {
+    "file": "lme-4100d0a0/Session 008 - 2023-05-21 10.47.md",
+    "title": "Session 008 - 2023-05-21 10.47",
+    "created_at": "2023-05-21T10:47:00"
+   },
+   {
+    "file": "lme-4100d0a0/Session 009 - 2023-05-22 04.41.md",
+    "title": "Session 009 - 2023-05-22 04.41",
+    "created_at": "2023-05-22T04:41:00"
+   },
+   {
+    "file": "lme-4100d0a0/Session 010 - 2023-05-22 04.48.md",
+    "title": "Session 010 - 2023-05-22 04.48",
+    "created_at": "2023-05-22T04:48:00"
+   },
+   {
+    "file": "lme-4100d0a0/Session 011 - 2023-05-22 05.25.md",
+    "title": "Session 011 - 2023-05-22 05.25",
+    "created_at": "2023-05-22T05:25:00"
+   },
+   {
+    "file": "lme-4100d0a0/Session 012 - 2023-05-22 06.32.md",
+    "title": "Session 012 - 2023-05-22 06.32",
+    "created_at": "2023-05-22T06:32:00"
+   },
+   {
+    "file": "lme-4100d0a0/Session 013 - 2023-05-22 09.23.md",
+    "title": "Session 013 - 2023-05-22 09.23",
+    "created_at": "2023-05-22T09:23:00"
+   },
+   {
+    "file": "lme-4100d0a0/Session 014 - 2023-05-22 10.43.md",
+    "title": "Session 014 - 2023-05-22 10.43",
+    "created_at": "2023-05-22T10:43:00"
+   },
+   {
+    "file": "lme-4100d0a0/Session 015 - 2023-05-23 05.25.md",
+    "title": "Session 015 - 2023-05-23 05.25",
+    "created_at": "2023-05-23T05:25:00"
+   },
+   {
+    "file": "lme-4100d0a0/Session 016 - 2023-05-23 07.23.md",
+    "title": "Session 016 - 2023-05-23 07.23",
+    "created_at": "2023-05-23T07:23:00"
+   },
+   {
+    "file": "lme-4100d0a0/Session 017 - 2023-05-23 10.34.md",
+    "title": "Session 017 - 2023-05-23 10.34",
+    "created_at": "2023-05-23T10:34:00"
+   },
+   {
+    "file": "lme-4100d0a0/Session 018 - 2023-05-23 15.42.md",
+    "title": "Session 018 - 2023-05-23 15.42",
+    "created_at": "2023-05-23T15:42:00"
+   },
+   {
+    "file": "lme-4100d0a0/Session 019 - 2023-05-24 01.27.md",
+    "title": "Session 019 - 2023-05-24 01.27",
+    "created_at": "2023-05-24T01:27:00"
+   },
+   {
+    "file": "lme-4100d0a0/Session 020 - 2023-05-24 05.09.md",
+    "title": "Session 020 - 2023-05-24 05.09",
+    "created_at": "2023-05-24T05:09:00"
+   },
+   {
+    "file": "lme-4100d0a0/Session 021 - 2023-05-24 14.09.md",
+    "title": "Session 021 - 2023-05-24 14.09",
+    "created_at": "2023-05-24T14:09:00"
+   },
+   {
+    "file": "lme-4100d0a0/Session 022 - 2023-05-24 16.18.md",
+    "title": "Session 022 - 2023-05-24 16.18",
+    "created_at": "2023-05-24T16:18:00"
+   },
+   {
+    "file": "lme-4100d0a0/Session 023 - 2023-05-24 22.37.md",
+    "title": "Session 023 - 2023-05-24 22.37",
+    "created_at": "2023-05-24T22:37:00"
+   },
+   {
+    "file": "lme-4100d0a0/Session 024 - 2023-05-25 00.07.md",
+    "title": "Session 024 - 2023-05-25 00.07",
+    "created_at": "2023-05-25T00:07:00"
+   },
+   {
+    "file": "lme-4100d0a0/Session 025 - 2023-05-25 09.20.md",
+    "title": "Session 025 - 2023-05-25 09.20",
+    "created_at": "2023-05-25T09:20:00"
+   },
+   {
+    "file": "lme-4100d0a0/Session 026 - 2023-05-25 14.03.md",
+    "title": "Session 026 - 2023-05-25 14.03",
+    "created_at": "2023-05-25T14:03:00"
+   },
+   {
+    "file": "lme-4100d0a0/Session 027 - 2023-05-25 17.37.md",
+    "title": "Session 027 - 2023-05-25 17.37",
+    "created_at": "2023-05-25T17:37:00"
+   },
+   {
+    "file": "lme-4100d0a0/Session 028 - 2023-05-25 23.36.md",
+    "title": "Session 028 - 2023-05-25 23.36",
+    "created_at": "2023-05-25T23:36:00"
+   },
+   {
+    "file": "lme-4100d0a0/Session 029 - 2023-05-26 10.32.md",
+    "title": "Session 029 - 2023-05-26 10.32",
+    "created_at": "2023-05-26T10:32:00"
+   },
+   {
+    "file": "lme-4100d0a0/Session 030 - 2023-05-26 12.14.md",
+    "title": "Session 030 - 2023-05-26 12.14",
+    "created_at": "2023-05-26T12:14:00"
+   },
+   {
+    "file": "lme-4100d0a0/Session 031 - 2023-05-26 16.31.md",
+    "title": "Session 031 - 2023-05-26 16.31",
+    "created_at": "2023-05-26T16:31:00"
+   },
+   {
+    "file": "lme-4100d0a0/Session 032 - 2023-05-27 01.41.md",
+    "title": "Session 032 - 2023-05-27 01.41",
+    "created_at": "2023-05-27T01:41:00"
+   },
+   {
+    "file": "lme-4100d0a0/Session 033 - 2023-05-27 09.49.md",
+    "title": "Session 033 - 2023-05-27 09.49",
+    "created_at": "2023-05-27T09:49:00"
+   },
+   {
+    "file": "lme-4100d0a0/Session 034 - 2023-05-27 13.20.md",
+    "title": "Session 034 - 2023-05-27 13.20",
+    "created_at": "2023-05-27T13:20:00"
+   },
+   {
+    "file": "lme-4100d0a0/Session 035 - 2023-05-27 18.52.md",
+    "title": "Session 035 - 2023-05-27 18.52",
+    "created_at": "2023-05-27T18:52:00"
+   },
+   {
+    "file": "lme-4100d0a0/Session 036 - 2023-05-27 20.23.md",
+    "title": "Session 036 - 2023-05-27 20.23",
+    "created_at": "2023-05-27T20:23:00"
+   },
+   {
+    "file": "lme-4100d0a0/Session 037 - 2023-05-28 10.35.md",
+    "title": "Session 037 - 2023-05-28 10.35",
+    "created_at": "2023-05-28T10:35:00"
+   },
+   {
+    "file": "lme-4100d0a0/Session 038 - 2023-05-28 12.07.md",
+    "title": "Session 038 - 2023-05-28 12.07",
+    "created_at": "2023-05-28T12:07:00"
+   },
+   {
+    "file": "lme-4100d0a0/Session 039 - 2023-05-28 15.16.md",
+    "title": "Session 039 - 2023-05-28 15.16",
+    "created_at": "2023-05-28T15:16:00"
+   },
+   {
+    "file": "lme-4100d0a0/Session 040 - 2023-05-28 23.20.md",
+    "title": "Session 040 - 2023-05-28 23.20",
+    "created_at": "2023-05-28T23:20:00"
+   },
+   {
+    "file": "lme-4100d0a0/Session 041 - 2023-05-29 01.01.md",
+    "title": "Session 041 - 2023-05-29 01.01",
+    "created_at": "2023-05-29T01:01:00"
+   },
+   {
+    "file": "lme-4100d0a0/Session 042 - 2023-05-29 04.38.md",
+    "title": "Session 042 - 2023-05-29 04.38",
+    "created_at": "2023-05-29T04:38:00"
+   },
+   {
+    "file": "lme-4100d0a0/Session 043 - 2023-05-29 06.57.md",
+    "title": "Session 043 - 2023-05-29 06.57",
+    "created_at": "2023-05-29T06:57:00"
+   },
+   {
+    "file": "lme-4100d0a0/Session 044 - 2023-05-29 08.23.md",
+    "title": "Session 044 - 2023-05-29 08.23",
+    "created_at": "2023-05-29T08:23:00"
+   },
+   {
+    "file": "lme-4100d0a0/Session 045 - 2023-05-29 14.08.md",
+    "title": "Session 045 - 2023-05-29 14.08",
+    "created_at": "2023-05-29T14:08:00"
+   },
+   {
+    "file": "lme-4100d0a0/Session 046 - 2023-05-29 18.07.md",
+    "title": "Session 046 - 2023-05-29 18.07",
+    "created_at": "2023-05-29T18:07:00"
+   },
+   {
+    "file": "lme-4100d0a0/Session 047 - 2023-05-29 19.42.md",
+    "title": "Session 047 - 2023-05-29 19.42",
+    "created_at": "2023-05-29T19:42:00"
+   },
+   {
+    "file": "lme-4100d0a0/Session 048 - 2023-05-30 02.55.md",
+    "title": "Session 048 - 2023-05-30 02.55",
+    "created_at": "2023-05-30T02:55:00"
+   },
+   {
+    "file": "lme-4100d0a0/Session 049 - 2023-05-30 07.01.md",
+    "title": "Session 049 - 2023-05-30 07.01",
+    "created_at": "2023-05-30T07:01:00"
+   },
+   {
+    "file": "lme-4100d0a0/Session 050 - 2023-05-30 15.59.md",
+    "title": "Session 050 - 2023-05-30 15.59",
+    "created_at": "2023-05-30T15:59:00"
+   }
+  ],
+  "lme-1e043500": [
+   {
+    "file": "lme-1e043500/Session 001 - 2023-05-20 00.27.md",
+    "title": "Session 001 - 2023-05-20 00.27",
+    "created_at": "2023-05-20T00:27:00"
+   },
+   {
+    "file": "lme-1e043500/Session 002 - 2023-05-20 01.12.md",
+    "title": "Session 002 - 2023-05-20 01.12",
+    "created_at": "2023-05-20T01:12:00"
+   },
+   {
+    "file": "lme-1e043500/Session 003 - 2023-05-20 02.10.md",
+    "title": "Session 003 - 2023-05-20 02.10",
+    "created_at": "2023-05-20T02:10:00"
+   },
+   {
+    "file": "lme-1e043500/Session 004 - 2023-05-20 05.08.md",
+    "title": "Session 004 - 2023-05-20 05.08",
+    "created_at": "2023-05-20T05:08:00"
+   },
+   {
+    "file": "lme-1e043500/Session 005 - 2023-05-20 06.10.md",
+    "title": "Session 005 - 2023-05-20 06.10",
+    "created_at": "2023-05-20T06:10:00"
+   },
+   {
+    "file": "lme-1e043500/Session 006 - 2023-05-20 07.28.md",
+    "title": "Session 006 - 2023-05-20 07.28",
+    "created_at": "2023-05-20T07:28:00"
+   },
+   {
+    "file": "lme-1e043500/Session 007 - 2023-05-20 11.07.md",
+    "title": "Session 007 - 2023-05-20 11.07",
+    "created_at": "2023-05-20T11:07:00"
+   },
+   {
+    "file": "lme-1e043500/Session 008 - 2023-05-20 19.57.md",
+    "title": "Session 008 - 2023-05-20 19.57",
+    "created_at": "2023-05-20T19:57:00"
+   },
+   {
+    "file": "lme-1e043500/Session 009 - 2023-05-20 22.35.md",
+    "title": "Session 009 - 2023-05-20 22.35",
+    "created_at": "2023-05-20T22:35:00"
+   },
+   {
+    "file": "lme-1e043500/Session 010 - 2023-05-20 22.59.md",
+    "title": "Session 010 - 2023-05-20 22.59",
+    "created_at": "2023-05-20T22:59:00"
+   },
+   {
+    "file": "lme-1e043500/Session 011 - 2023-05-21 08.59.md",
+    "title": "Session 011 - 2023-05-21 08.59",
+    "created_at": "2023-05-21T08:59:00"
+   },
+   {
+    "file": "lme-1e043500/Session 012 - 2023-05-21 11.42.md",
+    "title": "Session 012 - 2023-05-21 11.42",
+    "created_at": "2023-05-21T11:42:00"
+   },
+   {
+    "file": "lme-1e043500/Session 013 - 2023-05-21 12.57.md",
+    "title": "Session 013 - 2023-05-21 12.57",
+    "created_at": "2023-05-21T12:57:00"
+   },
+   {
+    "file": "lme-1e043500/Session 014 - 2023-05-21 13.13.md",
+    "title": "Session 014 - 2023-05-21 13.13",
+    "created_at": "2023-05-21T13:13:00"
+   },
+   {
+    "file": "lme-1e043500/Session 015 - 2023-05-21 18.22.md",
+    "title": "Session 015 - 2023-05-21 18.22",
+    "created_at": "2023-05-21T18:22:00"
+   },
+   {
+    "file": "lme-1e043500/Session 016 - 2023-05-22 03.36.md",
+    "title": "Session 016 - 2023-05-22 03.36",
+    "created_at": "2023-05-22T03:36:00"
+   },
+   {
+    "file": "lme-1e043500/Session 017 - 2023-05-22 08.25.md",
+    "title": "Session 017 - 2023-05-22 08.25",
+    "created_at": "2023-05-22T08:25:00"
+   },
+   {
+    "file": "lme-1e043500/Session 018 - 2023-05-22 23.43.md",
+    "title": "Session 018 - 2023-05-22 23.43",
+    "created_at": "2023-05-22T23:43:00"
+   },
+   {
+    "file": "lme-1e043500/Session 019 - 2023-05-23 05.20.md",
+    "title": "Session 019 - 2023-05-23 05.20",
+    "created_at": "2023-05-23T05:20:00"
+   },
+   {
+    "file": "lme-1e043500/Session 020 - 2023-05-23 11.50.md",
+    "title": "Session 020 - 2023-05-23 11.50",
+    "created_at": "2023-05-23T11:50:00"
+   },
+   {
+    "file": "lme-1e043500/Session 021 - 2023-05-23 13.58.md",
+    "title": "Session 021 - 2023-05-23 13.58",
+    "created_at": "2023-05-23T13:58:00"
+   },
+   {
+    "file": "lme-1e043500/Session 022 - 2023-05-23 18.05.md",
+    "title": "Session 022 - 2023-05-23 18.05",
+    "created_at": "2023-05-23T18:05:00"
+   },
+   {
+    "file": "lme-1e043500/Session 023 - 2023-05-23 19.58.md",
+    "title": "Session 023 - 2023-05-23 19.58",
+    "created_at": "2023-05-23T19:58:00"
+   },
+   {
+    "file": "lme-1e043500/Session 024 - 2023-05-23 20.15.md",
+    "title": "Session 024 - 2023-05-23 20.15",
+    "created_at": "2023-05-23T20:15:00"
+   },
+   {
+    "file": "lme-1e043500/Session 025 - 2023-05-23 22.02.md",
+    "title": "Session 025 - 2023-05-23 22.02",
+    "created_at": "2023-05-23T22:02:00"
+   },
+   {
+    "file": "lme-1e043500/Session 026 - 2023-05-24 05.15.md",
+    "title": "Session 026 - 2023-05-24 05.15",
+    "created_at": "2023-05-24T05:15:00"
+   },
+   {
+    "file": "lme-1e043500/Session 027 - 2023-05-24 06.24.md",
+    "title": "Session 027 - 2023-05-24 06.24",
+    "created_at": "2023-05-24T06:24:00"
+   },
+   {
+    "file": "lme-1e043500/Session 028 - 2023-05-24 06.36.md",
+    "title": "Session 028 - 2023-05-24 06.36",
+    "created_at": "2023-05-24T06:36:00"
+   },
+   {
+    "file": "lme-1e043500/Session 029 - 2023-05-24 09.26.md",
+    "title": "Session 029 - 2023-05-24 09.26",
+    "created_at": "2023-05-24T09:26:00"
+   },
+   {
+    "file": "lme-1e043500/Session 030 - 2023-05-24 19.24.md",
+    "title": "Session 030 - 2023-05-24 19.24",
+    "created_at": "2023-05-24T19:24:00"
+   },
+   {
+    "file": "lme-1e043500/Session 031 - 2023-05-25 01.18.md",
+    "title": "Session 031 - 2023-05-25 01.18",
+    "created_at": "2023-05-25T01:18:00"
+   },
+   {
+    "file": "lme-1e043500/Session 032 - 2023-05-25 01.20.md",
+    "title": "Session 032 - 2023-05-25 01.20",
+    "created_at": "2023-05-25T01:20:00"
+   },
+   {
+    "file": "lme-1e043500/Session 033 - 2023-05-25 08.55.md",
+    "title": "Session 033 - 2023-05-25 08.55",
+    "created_at": "2023-05-25T08:55:00"
+   },
+   {
+    "file": "lme-1e043500/Session 034 - 2023-05-25 18.47.md",
+    "title": "Session 034 - 2023-05-25 18.47",
+    "created_at": "2023-05-25T18:47:00"
+   },
+   {
+    "file": "lme-1e043500/Session 035 - 2023-05-25 19.04.md",
+    "title": "Session 035 - 2023-05-25 19.04",
+    "created_at": "2023-05-25T19:04:00"
+   },
+   {
+    "file": "lme-1e043500/Session 036 - 2023-05-26 06.34.md",
+    "title": "Session 036 - 2023-05-26 06.34",
+    "created_at": "2023-05-26T06:34:00"
+   },
+   {
+    "file": "lme-1e043500/Session 037 - 2023-05-27 14.03.md",
+    "title": "Session 037 - 2023-05-27 14.03",
+    "created_at": "2023-05-27T14:03:00"
+   },
+   {
+    "file": "lme-1e043500/Session 038 - 2023-05-27 21.14.md",
+    "title": "Session 038 - 2023-05-27 21.14",
+    "created_at": "2023-05-27T21:14:00"
+   },
+   {
+    "file": "lme-1e043500/Session 039 - 2023-05-27 22.34.md",
+    "title": "Session 039 - 2023-05-27 22.34",
+    "created_at": "2023-05-27T22:34:00"
+   },
+   {
+    "file": "lme-1e043500/Session 040 - 2023-05-28 08.25.md",
+    "title": "Session 040 - 2023-05-28 08.25",
+    "created_at": "2023-05-28T08:25:00"
+   },
+   {
+    "file": "lme-1e043500/Session 041 - 2023-05-28 10.13.md",
+    "title": "Session 041 - 2023-05-28 10.13",
+    "created_at": "2023-05-28T10:13:00"
+   },
+   {
+    "file": "lme-1e043500/Session 042 - 2023-05-28 10.35.md",
+    "title": "Session 042 - 2023-05-28 10.35",
+    "created_at": "2023-05-28T10:35:00"
+   },
+   {
+    "file": "lme-1e043500/Session 043 - 2023-05-28 21.07.md",
+    "title": "Session 043 - 2023-05-28 21.07",
+    "created_at": "2023-05-28T21:07:00"
+   },
+   {
+    "file": "lme-1e043500/Session 044 - 2023-05-28 22.20.md",
+    "title": "Session 044 - 2023-05-28 22.20",
+    "created_at": "2023-05-28T22:20:00"
+   },
+   {
+    "file": "lme-1e043500/Session 045 - 2023-05-29 00.18.md",
+    "title": "Session 045 - 2023-05-29 00.18",
+    "created_at": "2023-05-29T00:18:00"
+   },
+   {
+    "file": "lme-1e043500/Session 046 - 2023-05-29 01.51.md",
+    "title": "Session 046 - 2023-05-29 01.51",
+    "created_at": "2023-05-29T01:51:00"
+   },
+   {
+    "file": "lme-1e043500/Session 047 - 2023-05-29 05.08.md",
+    "title": "Session 047 - 2023-05-29 05.08",
+    "created_at": "2023-05-29T05:08:00"
+   },
+   {
+    "file": "lme-1e043500/Session 048 - 2023-05-29 08.31.md",
+    "title": "Session 048 - 2023-05-29 08.31",
+    "created_at": "2023-05-29T08:31:00"
+   },
+   {
+    "file": "lme-1e043500/Session 049 - 2023-05-29 22.49.md",
+    "title": "Session 049 - 2023-05-29 22.49",
+    "created_at": "2023-05-29T22:49:00"
+   },
+   {
+    "file": "lme-1e043500/Session 050 - 2023-05-30 01.43.md",
+    "title": "Session 050 - 2023-05-30 01.43",
+    "created_at": "2023-05-30T01:43:00"
+   }
+  ],
+  "lme-gpt4_b0863698": [
+   {
+    "file": "lme-gpt4_b0863698/Session 001 - 2023-02-17 04.23.md",
+    "title": "Session 001 - 2023-02-17 04.23",
+    "created_at": "2023-02-17T04:23:00"
+   },
+   {
+    "file": "lme-gpt4_b0863698/Session 002 - 2023-02-18 00.26.md",
+    "title": "Session 002 - 2023-02-18 00.26",
+    "created_at": "2023-02-18T00:26:00"
+   },
+   {
+    "file": "lme-gpt4_b0863698/Session 003 - 2023-02-19 22.14.md",
+    "title": "Session 003 - 2023-02-19 22.14",
+    "created_at": "2023-02-19T22:14:00"
+   },
+   {
+    "file": "lme-gpt4_b0863698/Session 004 - 2023-02-21 16.14.md",
+    "title": "Session 004 - 2023-02-21 16.14",
+    "created_at": "2023-02-21T16:14:00"
+   },
+   {
+    "file": "lme-gpt4_b0863698/Session 005 - 2023-02-22 05.24.md",
+    "title": "Session 005 - 2023-02-22 05.24",
+    "created_at": "2023-02-22T05:24:00"
+   },
+   {
+    "file": "lme-gpt4_b0863698/Session 006 - 2023-02-23 12.53.md",
+    "title": "Session 006 - 2023-02-23 12.53",
+    "created_at": "2023-02-23T12:53:00"
+   },
+   {
+    "file": "lme-gpt4_b0863698/Session 007 - 2023-02-25 01.20.md",
+    "title": "Session 007 - 2023-02-25 01.20",
+    "created_at": "2023-02-25T01:20:00"
+   },
+   {
+    "file": "lme-gpt4_b0863698/Session 008 - 2023-02-25 17.00.md",
+    "title": "Session 008 - 2023-02-25 17.00",
+    "created_at": "2023-02-25T17:00:00"
+   },
+   {
+    "file": "lme-gpt4_b0863698/Session 009 - 2023-02-26 15.37.md",
+    "title": "Session 009 - 2023-02-26 15.37",
+    "created_at": "2023-02-26T15:37:00"
+   },
+   {
+    "file": "lme-gpt4_b0863698/Session 010 - 2023-02-26 15.49.md",
+    "title": "Session 010 - 2023-02-26 15.49",
+    "created_at": "2023-02-26T15:49:00"
+   },
+   {
+    "file": "lme-gpt4_b0863698/Session 011 - 2023-02-27 23.34.md",
+    "title": "Session 011 - 2023-02-27 23.34",
+    "created_at": "2023-02-27T23:34:00"
+   },
+   {
+    "file": "lme-gpt4_b0863698/Session 012 - 2023-02-28 12.58.md",
+    "title": "Session 012 - 2023-02-28 12.58",
+    "created_at": "2023-02-28T12:58:00"
+   },
+   {
+    "file": "lme-gpt4_b0863698/Session 013 - 2023-03-02 15.18.md",
+    "title": "Session 013 - 2023-03-02 15.18",
+    "created_at": "2023-03-02T15:18:00"
+   },
+   {
+    "file": "lme-gpt4_b0863698/Session 014 - 2023-03-03 06.17.md",
+    "title": "Session 014 - 2023-03-03 06.17",
+    "created_at": "2023-03-03T06:17:00"
+   },
+   {
+    "file": "lme-gpt4_b0863698/Session 015 - 2023-03-04 19.37.md",
+    "title": "Session 015 - 2023-03-04 19.37",
+    "created_at": "2023-03-04T19:37:00"
+   },
+   {
+    "file": "lme-gpt4_b0863698/Session 016 - 2023-03-05 09.06.md",
+    "title": "Session 016 - 2023-03-05 09.06",
+    "created_at": "2023-03-05T09:06:00"
+   },
+   {
+    "file": "lme-gpt4_b0863698/Session 017 - 2023-03-05 09.38.md",
+    "title": "Session 017 - 2023-03-05 09.38",
+    "created_at": "2023-03-05T09:38:00"
+   },
+   {
+    "file": "lme-gpt4_b0863698/Session 018 - 2023-03-05 12.57.md",
+    "title": "Session 018 - 2023-03-05 12.57",
+    "created_at": "2023-03-05T12:57:00"
+   },
+   {
+    "file": "lme-gpt4_b0863698/Session 019 - 2023-03-05 13.01.md",
+    "title": "Session 019 - 2023-03-05 13.01",
+    "created_at": "2023-03-05T13:01:00"
+   },
+   {
+    "file": "lme-gpt4_b0863698/Session 020 - 2023-03-06 22.12.md",
+    "title": "Session 020 - 2023-03-06 22.12",
+    "created_at": "2023-03-06T22:12:00"
+   },
+   {
+    "file": "lme-gpt4_b0863698/Session 021 - 2023-03-09 06.23.md",
+    "title": "Session 021 - 2023-03-09 06.23",
+    "created_at": "2023-03-09T06:23:00"
+   },
+   {
+    "file": "lme-gpt4_b0863698/Session 022 - 2023-03-09 10.31.md",
+    "title": "Session 022 - 2023-03-09 10.31",
+    "created_at": "2023-03-09T10:31:00"
+   },
+   {
+    "file": "lme-gpt4_b0863698/Session 023 - 2023-03-10 23.10.md",
+    "title": "Session 023 - 2023-03-10 23.10",
+    "created_at": "2023-03-10T23:10:00"
+   },
+   {
+    "file": "lme-gpt4_b0863698/Session 024 - 2023-03-11 04.51.md",
+    "title": "Session 024 - 2023-03-11 04.51",
+    "created_at": "2023-03-11T04:51:00"
+   },
+   {
+    "file": "lme-gpt4_b0863698/Session 025 - 2023-03-12 15.26.md",
+    "title": "Session 025 - 2023-03-12 15.26",
+    "created_at": "2023-03-12T15:26:00"
+   },
+   {
+    "file": "lme-gpt4_b0863698/Session 026 - 2023-03-13 12.13.md",
+    "title": "Session 026 - 2023-03-13 12.13",
+    "created_at": "2023-03-13T12:13:00"
+   },
+   {
+    "file": "lme-gpt4_b0863698/Session 027 - 2023-03-14 01.30.md",
+    "title": "Session 027 - 2023-03-14 01.30",
+    "created_at": "2023-03-14T01:30:00"
+   },
+   {
+    "file": "lme-gpt4_b0863698/Session 028 - 2023-03-14 14.17.md",
+    "title": "Session 028 - 2023-03-14 14.17",
+    "created_at": "2023-03-14T14:17:00"
+   },
+   {
+    "file": "lme-gpt4_b0863698/Session 029 - 2023-03-15 05.50.md",
+    "title": "Session 029 - 2023-03-15 05.50",
+    "created_at": "2023-03-15T05:50:00"
+   },
+   {
+    "file": "lme-gpt4_b0863698/Session 030 - 2023-03-15 14.04.md",
+    "title": "Session 030 - 2023-03-15 14.04",
+    "created_at": "2023-03-15T14:04:00"
+   },
+   {
+    "file": "lme-gpt4_b0863698/Session 031 - 2023-03-16 06.00.md",
+    "title": "Session 031 - 2023-03-16 06.00",
+    "created_at": "2023-03-16T06:00:00"
+   },
+   {
+    "file": "lme-gpt4_b0863698/Session 032 - 2023-03-17 07.34.md",
+    "title": "Session 032 - 2023-03-17 07.34",
+    "created_at": "2023-03-17T07:34:00"
+   },
+   {
+    "file": "lme-gpt4_b0863698/Session 033 - 2023-03-17 17.50.md",
+    "title": "Session 033 - 2023-03-17 17.50",
+    "created_at": "2023-03-17T17:50:00"
+   },
+   {
+    "file": "lme-gpt4_b0863698/Session 034 - 2023-03-17 20.24.md",
+    "title": "Session 034 - 2023-03-17 20.24",
+    "created_at": "2023-03-17T20:24:00"
+   },
+   {
+    "file": "lme-gpt4_b0863698/Session 035 - 2023-03-18 10.34.md",
+    "title": "Session 035 - 2023-03-18 10.34",
+    "created_at": "2023-03-18T10:34:00"
+   },
+   {
+    "file": "lme-gpt4_b0863698/Session 036 - 2023-03-19 00.12.md",
+    "title": "Session 036 - 2023-03-19 00.12",
+    "created_at": "2023-03-19T00:12:00"
+   },
+   {
+    "file": "lme-gpt4_b0863698/Session 037 - 2023-03-19 00.29.md",
+    "title": "Session 037 - 2023-03-19 00.29",
+    "created_at": "2023-03-19T00:29:00"
+   },
+   {
+    "file": "lme-gpt4_b0863698/Session 038 - 2023-03-19 08.04.md",
+    "title": "Session 038 - 2023-03-19 08.04",
+    "created_at": "2023-03-19T08:04:00"
+   },
+   {
+    "file": "lme-gpt4_b0863698/Session 039 - 2023-03-19 11.05.md",
+    "title": "Session 039 - 2023-03-19 11.05",
+    "created_at": "2023-03-19T11:05:00"
+   },
+   {
+    "file": "lme-gpt4_b0863698/Session 040 - 2023-03-19 12.13.md",
+    "title": "Session 040 - 2023-03-19 12.13",
+    "created_at": "2023-03-19T12:13:00"
+   },
+   {
+    "file": "lme-gpt4_b0863698/Session 041 - 2023-03-19 17.18.md",
+    "title": "Session 041 - 2023-03-19 17.18",
+    "created_at": "2023-03-19T17:18:00"
+   },
+   {
+    "file": "lme-gpt4_b0863698/Session 042 - 2023-03-19 17.21.md",
+    "title": "Session 042 - 2023-03-19 17.21",
+    "created_at": "2023-03-19T17:21:00"
+   }
+  ],
+  "lme-b46e15ee": [
+   {
+    "file": "lme-b46e15ee/Session 001 - 2023-01-27 15.15.md",
+    "title": "Session 001 - 2023-01-27 15.15",
+    "created_at": "2023-01-27T15:15:00"
+   },
+   {
+    "file": "lme-b46e15ee/Session 002 - 2023-01-30 00.07.md",
+    "title": "Session 002 - 2023-01-30 00.07",
+    "created_at": "2023-01-30T00:07:00"
+   },
+   {
+    "file": "lme-b46e15ee/Session 003 - 2023-01-30 13.19.md",
+    "title": "Session 003 - 2023-01-30 13.19",
+    "created_at": "2023-01-30T13:19:00"
+   },
+   {
+    "file": "lme-b46e15ee/Session 004 - 2023-01-31 06.16.md",
+    "title": "Session 004 - 2023-01-31 06.16",
+    "created_at": "2023-01-31T06:16:00"
+   },
+   {
+    "file": "lme-b46e15ee/Session 005 - 2023-01-31 16.34.md",
+    "title": "Session 005 - 2023-01-31 16.34",
+    "created_at": "2023-01-31T16:34:00"
+   },
+   {
+    "file": "lme-b46e15ee/Session 006 - 2023-02-01 04.02.md",
+    "title": "Session 006 - 2023-02-01 04.02",
+    "created_at": "2023-02-01T04:02:00"
+   },
+   {
+    "file": "lme-b46e15ee/Session 007 - 2023-02-02 07.32.md",
+    "title": "Session 007 - 2023-02-02 07.32",
+    "created_at": "2023-02-02T07:32:00"
+   },
+   {
+    "file": "lme-b46e15ee/Session 008 - 2023-02-07 09.12.md",
+    "title": "Session 008 - 2023-02-07 09.12",
+    "created_at": "2023-02-07T09:12:00"
+   },
+   {
+    "file": "lme-b46e15ee/Session 009 - 2023-02-12 10.22.md",
+    "title": "Session 009 - 2023-02-12 10.22",
+    "created_at": "2023-02-12T10:22:00"
+   },
+   {
+    "file": "lme-b46e15ee/Session 010 - 2023-02-13 11.54.md",
+    "title": "Session 010 - 2023-02-13 11.54",
+    "created_at": "2023-02-13T11:54:00"
+   },
+   {
+    "file": "lme-b46e15ee/Session 011 - 2023-02-14 03.43.md",
+    "title": "Session 011 - 2023-02-14 03.43",
+    "created_at": "2023-02-14T03:43:00"
+   },
+   {
+    "file": "lme-b46e15ee/Session 012 - 2023-02-14 06.22.md",
+    "title": "Session 012 - 2023-02-14 06.22",
+    "created_at": "2023-02-14T06:22:00"
+   },
+   {
+    "file": "lme-b46e15ee/Session 013 - 2023-02-14 12.18.md",
+    "title": "Session 013 - 2023-02-14 12.18",
+    "created_at": "2023-02-14T12:18:00"
+   },
+   {
+    "file": "lme-b46e15ee/Session 014 - 2023-02-14 13.39.md",
+    "title": "Session 014 - 2023-02-14 13.39",
+    "created_at": "2023-02-14T13:39:00"
+   },
+   {
+    "file": "lme-b46e15ee/Session 015 - 2023-02-14 14.13.md",
+    "title": "Session 015 - 2023-02-14 14.13",
+    "created_at": "2023-02-14T14:13:00"
+   },
+   {
+    "file": "lme-b46e15ee/Session 016 - 2023-02-14 18.58.md",
+    "title": "Session 016 - 2023-02-14 18.58",
+    "created_at": "2023-02-14T18:58:00"
+   },
+   {
+    "file": "lme-b46e15ee/Session 017 - 2023-02-15 00.05.md",
+    "title": "Session 017 - 2023-02-15 00.05",
+    "created_at": "2023-02-15T00:05:00"
+   },
+   {
+    "file": "lme-b46e15ee/Session 018 - 2023-02-15 03.17.md",
+    "title": "Session 018 - 2023-02-15 03.17",
+    "created_at": "2023-02-15T03:17:00"
+   },
+   {
+    "file": "lme-b46e15ee/Session 019 - 2023-02-15 04.27.md",
+    "title": "Session 019 - 2023-02-15 04.27",
+    "created_at": "2023-02-15T04:27:00"
+   },
+   {
+    "file": "lme-b46e15ee/Session 020 - 2023-02-15 08.51.md",
+    "title": "Session 020 - 2023-02-15 08.51",
+    "created_at": "2023-02-15T08:51:00"
+   },
+   {
+    "file": "lme-b46e15ee/Session 021 - 2023-02-15 11.08.md",
+    "title": "Session 021 - 2023-02-15 11.08",
+    "created_at": "2023-02-15T11:08:00"
+   },
+   {
+    "file": "lme-b46e15ee/Session 022 - 2023-02-15 13.33.md",
+    "title": "Session 022 - 2023-02-15 13.33",
+    "created_at": "2023-02-15T13:33:00"
+   },
+   {
+    "file": "lme-b46e15ee/Session 023 - 2023-02-15 20.56.md",
+    "title": "Session 023 - 2023-02-15 20.56",
+    "created_at": "2023-02-15T20:56:00"
+   },
+   {
+    "file": "lme-b46e15ee/Session 024 - 2023-02-18 11.38.md",
+    "title": "Session 024 - 2023-02-18 11.38",
+    "created_at": "2023-02-18T11:38:00"
+   },
+   {
+    "file": "lme-b46e15ee/Session 025 - 2023-02-18 22.53.md",
+    "title": "Session 025 - 2023-02-18 22.53",
+    "created_at": "2023-02-18T22:53:00"
+   },
+   {
+    "file": "lme-b46e15ee/Session 026 - 2023-03-02 09.48.md",
+    "title": "Session 026 - 2023-03-02 09.48",
+    "created_at": "2023-03-02T09:48:00"
+   },
+   {
+    "file": "lme-b46e15ee/Session 027 - 2023-03-04 17.42.md",
+    "title": "Session 027 - 2023-03-04 17.42",
+    "created_at": "2023-03-04T17:42:00"
+   },
+   {
+    "file": "lme-b46e15ee/Session 028 - 2023-03-19 04.13.md",
+    "title": "Session 028 - 2023-03-19 04.13",
+    "created_at": "2023-03-19T04:13:00"
+   },
+   {
+    "file": "lme-b46e15ee/Session 029 - 2023-03-19 04.24.md",
+    "title": "Session 029 - 2023-03-19 04.24",
+    "created_at": "2023-03-19T04:24:00"
+   },
+   {
+    "file": "lme-b46e15ee/Session 030 - 2023-03-19 05.43.md",
+    "title": "Session 030 - 2023-03-19 05.43",
+    "created_at": "2023-03-19T05:43:00"
+   },
+   {
+    "file": "lme-b46e15ee/Session 031 - 2023-03-19 07.29.md",
+    "title": "Session 031 - 2023-03-19 07.29",
+    "created_at": "2023-03-19T07:29:00"
+   },
+   {
+    "file": "lme-b46e15ee/Session 032 - 2023-03-19 09.59.md",
+    "title": "Session 032 - 2023-03-19 09.59",
+    "created_at": "2023-03-19T09:59:00"
+   },
+   {
+    "file": "lme-b46e15ee/Session 033 - 2023-03-19 10.27.md",
+    "title": "Session 033 - 2023-03-19 10.27",
+    "created_at": "2023-03-19T10:27:00"
+   },
+   {
+    "file": "lme-b46e15ee/Session 034 - 2023-03-19 11.20.md",
+    "title": "Session 034 - 2023-03-19 11.20",
+    "created_at": "2023-03-19T11:20:00"
+   },
+   {
+    "file": "lme-b46e15ee/Session 035 - 2023-03-19 15.44.md",
+    "title": "Session 035 - 2023-03-19 15.44",
+    "created_at": "2023-03-19T15:44:00"
+   },
+   {
+    "file": "lme-b46e15ee/Session 036 - 2023-03-19 15.44.md",
+    "title": "Session 036 - 2023-03-19 15.44",
+    "created_at": "2023-03-19T15:44:00"
+   },
+   {
+    "file": "lme-b46e15ee/Session 037 - 2023-03-19 16.48.md",
+    "title": "Session 037 - 2023-03-19 16.48",
+    "created_at": "2023-03-19T16:48:00"
+   },
+   {
+    "file": "lme-b46e15ee/Session 038 - 2023-03-19 17.05.md",
+    "title": "Session 038 - 2023-03-19 17.05",
+    "created_at": "2023-03-19T17:05:00"
+   },
+   {
+    "file": "lme-b46e15ee/Session 039 - 2023-03-19 17.18.md",
+    "title": "Session 039 - 2023-03-19 17.18",
+    "created_at": "2023-03-19T17:18:00"
+   },
+   {
+    "file": "lme-b46e15ee/Session 040 - 2023-03-19 22.05.md",
+    "title": "Session 040 - 2023-03-19 22.05",
+    "created_at": "2023-03-19T22:05:00"
+   },
+   {
+    "file": "lme-b46e15ee/Session 041 - 2023-03-19 22.56.md",
+    "title": "Session 041 - 2023-03-19 22.56",
+    "created_at": "2023-03-19T22:56:00"
+   },
+   {
+    "file": "lme-b46e15ee/Session 042 - 2023-03-19 22.56.md",
+    "title": "Session 042 - 2023-03-19 22.56",
+    "created_at": "2023-03-19T22:56:00"
+   }
+  ],
+  "lme-gpt4_e414231f": [
+   {
+    "file": "lme-gpt4_e414231f/Session 001 - 2023-02-16 16.34.md",
+    "title": "Session 001 - 2023-02-16 16.34",
+    "created_at": "2023-02-16T16:34:00"
+   },
+   {
+    "file": "lme-gpt4_e414231f/Session 002 - 2023-02-17 01.04.md",
+    "title": "Session 002 - 2023-02-17 01.04",
+    "created_at": "2023-02-17T01:04:00"
+   },
+   {
+    "file": "lme-gpt4_e414231f/Session 003 - 2023-02-17 21.16.md",
+    "title": "Session 003 - 2023-02-17 21.16",
+    "created_at": "2023-02-17T21:16:00"
+   },
+   {
+    "file": "lme-gpt4_e414231f/Session 004 - 2023-02-18 12.25.md",
+    "title": "Session 004 - 2023-02-18 12.25",
+    "created_at": "2023-02-18T12:25:00"
+   },
+   {
+    "file": "lme-gpt4_e414231f/Session 005 - 2023-02-18 23.30.md",
+    "title": "Session 005 - 2023-02-18 23.30",
+    "created_at": "2023-02-18T23:30:00"
+   },
+   {
+    "file": "lme-gpt4_e414231f/Session 006 - 2023-02-19 21.38.md",
+    "title": "Session 006 - 2023-02-19 21.38",
+    "created_at": "2023-02-19T21:38:00"
+   },
+   {
+    "file": "lme-gpt4_e414231f/Session 007 - 2023-02-20 09.18.md",
+    "title": "Session 007 - 2023-02-20 09.18",
+    "created_at": "2023-02-20T09:18:00"
+   },
+   {
+    "file": "lme-gpt4_e414231f/Session 008 - 2023-02-21 01.13.md",
+    "title": "Session 008 - 2023-02-21 01.13",
+    "created_at": "2023-02-21T01:13:00"
+   },
+   {
+    "file": "lme-gpt4_e414231f/Session 009 - 2023-02-21 10.32.md",
+    "title": "Session 009 - 2023-02-21 10.32",
+    "created_at": "2023-02-21T10:32:00"
+   },
+   {
+    "file": "lme-gpt4_e414231f/Session 010 - 2023-02-21 14.32.md",
+    "title": "Session 010 - 2023-02-21 14.32",
+    "created_at": "2023-02-21T14:32:00"
+   },
+   {
+    "file": "lme-gpt4_e414231f/Session 011 - 2023-02-22 17.43.md",
+    "title": "Session 011 - 2023-02-22 17.43",
+    "created_at": "2023-02-22T17:43:00"
+   },
+   {
+    "file": "lme-gpt4_e414231f/Session 012 - 2023-02-23 21.55.md",
+    "title": "Session 012 - 2023-02-23 21.55",
+    "created_at": "2023-02-23T21:55:00"
+   },
+   {
+    "file": "lme-gpt4_e414231f/Session 013 - 2023-02-24 13.45.md",
+    "title": "Session 013 - 2023-02-24 13.45",
+    "created_at": "2023-02-24T13:45:00"
+   },
+   {
+    "file": "lme-gpt4_e414231f/Session 014 - 2023-02-25 00.04.md",
+    "title": "Session 014 - 2023-02-25 00.04",
+    "created_at": "2023-02-25T00:04:00"
+   },
+   {
+    "file": "lme-gpt4_e414231f/Session 015 - 2023-02-28 01.03.md",
+    "title": "Session 015 - 2023-02-28 01.03",
+    "created_at": "2023-02-28T01:03:00"
+   },
+   {
+    "file": "lme-gpt4_e414231f/Session 016 - 2023-02-28 14.39.md",
+    "title": "Session 016 - 2023-02-28 14.39",
+    "created_at": "2023-02-28T14:39:00"
+   },
+   {
+    "file": "lme-gpt4_e414231f/Session 017 - 2023-02-28 14.39.md",
+    "title": "Session 017 - 2023-02-28 14.39",
+    "created_at": "2023-02-28T14:39:00"
+   },
+   {
+    "file": "lme-gpt4_e414231f/Session 018 - 2023-03-03 14.22.md",
+    "title": "Session 018 - 2023-03-03 14.22",
+    "created_at": "2023-03-03T14:22:00"
+   },
+   {
+    "file": "lme-gpt4_e414231f/Session 019 - 2023-03-04 08.34.md",
+    "title": "Session 019 - 2023-03-04 08.34",
+    "created_at": "2023-03-04T08:34:00"
+   },
+   {
+    "file": "lme-gpt4_e414231f/Session 020 - 2023-03-04 13.39.md",
+    "title": "Session 020 - 2023-03-04 13.39",
+    "created_at": "2023-03-04T13:39:00"
+   },
+   {
+    "file": "lme-gpt4_e414231f/Session 021 - 2023-03-05 05.06.md",
+    "title": "Session 021 - 2023-03-05 05.06",
+    "created_at": "2023-03-05T05:06:00"
+   },
+   {
+    "file": "lme-gpt4_e414231f/Session 022 - 2023-03-05 05.52.md",
+    "title": "Session 022 - 2023-03-05 05.52",
+    "created_at": "2023-03-05T05:52:00"
+   },
+   {
+    "file": "lme-gpt4_e414231f/Session 023 - 2023-03-05 10.03.md",
+    "title": "Session 023 - 2023-03-05 10.03",
+    "created_at": "2023-03-05T10:03:00"
+   },
+   {
+    "file": "lme-gpt4_e414231f/Session 024 - 2023-03-08 04.07.md",
+    "title": "Session 024 - 2023-03-08 04.07",
+    "created_at": "2023-03-08T04:07:00"
+   },
+   {
+    "file": "lme-gpt4_e414231f/Session 025 - 2023-03-08 06.33.md",
+    "title": "Session 025 - 2023-03-08 06.33",
+    "created_at": "2023-03-08T06:33:00"
+   },
+   {
+    "file": "lme-gpt4_e414231f/Session 026 - 2023-03-08 10.46.md",
+    "title": "Session 026 - 2023-03-08 10.46",
+    "created_at": "2023-03-08T10:46:00"
+   },
+   {
+    "file": "lme-gpt4_e414231f/Session 027 - 2023-03-09 20.38.md",
+    "title": "Session 027 - 2023-03-09 20.38",
+    "created_at": "2023-03-09T20:38:00"
+   },
+   {
+    "file": "lme-gpt4_e414231f/Session 028 - 2023-03-10 09.50.md",
+    "title": "Session 028 - 2023-03-10 09.50",
+    "created_at": "2023-03-10T09:50:00"
+   },
+   {
+    "file": "lme-gpt4_e414231f/Session 029 - 2023-03-10 18.42.md",
+    "title": "Session 029 - 2023-03-10 18.42",
+    "created_at": "2023-03-10T18:42:00"
+   },
+   {
+    "file": "lme-gpt4_e414231f/Session 030 - 2023-03-10 21.16.md",
+    "title": "Session 030 - 2023-03-10 21.16",
+    "created_at": "2023-03-10T21:16:00"
+   },
+   {
+    "file": "lme-gpt4_e414231f/Session 031 - 2023-03-12 07.13.md",
+    "title": "Session 031 - 2023-03-12 07.13",
+    "created_at": "2023-03-12T07:13:00"
+   },
+   {
+    "file": "lme-gpt4_e414231f/Session 032 - 2023-03-13 05.29.md",
+    "title": "Session 032 - 2023-03-13 05.29",
+    "created_at": "2023-03-13T05:29:00"
+   },
+   {
+    "file": "lme-gpt4_e414231f/Session 033 - 2023-03-13 15.43.md",
+    "title": "Session 033 - 2023-03-13 15.43",
+    "created_at": "2023-03-13T15:43:00"
+   },
+   {
+    "file": "lme-gpt4_e414231f/Session 034 - 2023-03-15 08.43.md",
+    "title": "Session 034 - 2023-03-15 08.43",
+    "created_at": "2023-03-15T08:43:00"
+   },
+   {
+    "file": "lme-gpt4_e414231f/Session 035 - 2023-03-19 00.04.md",
+    "title": "Session 035 - 2023-03-19 00.04",
+    "created_at": "2023-03-19T00:04:00"
+   },
+   {
+    "file": "lme-gpt4_e414231f/Session 036 - 2023-03-19 01.01.md",
+    "title": "Session 036 - 2023-03-19 01.01",
+    "created_at": "2023-03-19T01:01:00"
+   },
+   {
+    "file": "lme-gpt4_e414231f/Session 037 - 2023-03-19 02.54.md",
+    "title": "Session 037 - 2023-03-19 02.54",
+    "created_at": "2023-03-19T02:54:00"
+   },
+   {
+    "file": "lme-gpt4_e414231f/Session 038 - 2023-03-19 05.01.md",
+    "title": "Session 038 - 2023-03-19 05.01",
+    "created_at": "2023-03-19T05:01:00"
+   },
+   {
+    "file": "lme-gpt4_e414231f/Session 039 - 2023-03-19 07.08.md",
+    "title": "Session 039 - 2023-03-19 07.08",
+    "created_at": "2023-03-19T07:08:00"
+   },
+   {
+    "file": "lme-gpt4_e414231f/Session 040 - 2023-03-19 07.18.md",
+    "title": "Session 040 - 2023-03-19 07.18",
+    "created_at": "2023-03-19T07:18:00"
+   },
+   {
+    "file": "lme-gpt4_e414231f/Session 041 - 2023-03-19 09.17.md",
+    "title": "Session 041 - 2023-03-19 09.17",
+    "created_at": "2023-03-19T09:17:00"
+   },
+   {
+    "file": "lme-gpt4_e414231f/Session 042 - 2023-03-19 09.31.md",
+    "title": "Session 042 - 2023-03-19 09.31",
+    "created_at": "2023-03-19T09:31:00"
+   },
+   {
+    "file": "lme-gpt4_e414231f/Session 043 - 2023-03-19 13.03.md",
+    "title": "Session 043 - 2023-03-19 13.03",
+    "created_at": "2023-03-19T13:03:00"
+   },
+   {
+    "file": "lme-gpt4_e414231f/Session 044 - 2023-03-19 17.09.md",
+    "title": "Session 044 - 2023-03-19 17.09",
+    "created_at": "2023-03-19T17:09:00"
+   },
+   {
+    "file": "lme-gpt4_e414231f/Session 045 - 2023-03-19 19.59.md",
+    "title": "Session 045 - 2023-03-19 19.59",
+    "created_at": "2023-03-19T19:59:00"
+   },
+   {
+    "file": "lme-gpt4_e414231f/Session 046 - 2023-03-19 22.23.md",
+    "title": "Session 046 - 2023-03-19 22.23",
+    "created_at": "2023-03-19T22:23:00"
+   }
+  ],
+  "lme-gpt4_f420262c": [
+   {
+    "file": "lme-gpt4_f420262c/Session 001 - 2022-10-20 00.52.md",
+    "title": "Session 001 - 2022-10-20 00.52",
+    "created_at": "2022-10-20T00:52:00"
+   },
+   {
+    "file": "lme-gpt4_f420262c/Session 002 - 2022-10-24 04.45.md",
+    "title": "Session 002 - 2022-10-24 04.45",
+    "created_at": "2022-10-24T04:45:00"
+   },
+   {
+    "file": "lme-gpt4_f420262c/Session 003 - 2022-10-24 11.21.md",
+    "title": "Session 003 - 2022-10-24 11.21",
+    "created_at": "2022-10-24T11:21:00"
+   },
+   {
+    "file": "lme-gpt4_f420262c/Session 004 - 2022-10-25 04.55.md",
+    "title": "Session 004 - 2022-10-25 04.55",
+    "created_at": "2022-10-25T04:55:00"
+   },
+   {
+    "file": "lme-gpt4_f420262c/Session 005 - 2022-10-27 02.14.md",
+    "title": "Session 005 - 2022-10-27 02.14",
+    "created_at": "2022-10-27T02:14:00"
+   },
+   {
+    "file": "lme-gpt4_f420262c/Session 006 - 2022-10-29 15.29.md",
+    "title": "Session 006 - 2022-10-29 15.29",
+    "created_at": "2022-10-29T15:29:00"
+   },
+   {
+    "file": "lme-gpt4_f420262c/Session 007 - 2022-11-01 10.11.md",
+    "title": "Session 007 - 2022-11-01 10.11",
+    "created_at": "2022-11-01T10:11:00"
+   },
+   {
+    "file": "lme-gpt4_f420262c/Session 008 - 2022-11-02 01.21.md",
+    "title": "Session 008 - 2022-11-02 01.21",
+    "created_at": "2022-11-02T01:21:00"
+   },
+   {
+    "file": "lme-gpt4_f420262c/Session 009 - 2022-11-03 11.55.md",
+    "title": "Session 009 - 2022-11-03 11.55",
+    "created_at": "2022-11-03T11:55:00"
+   },
+   {
+    "file": "lme-gpt4_f420262c/Session 010 - 2022-11-08 18.26.md",
+    "title": "Session 010 - 2022-11-08 18.26",
+    "created_at": "2022-11-08T18:26:00"
+   },
+   {
+    "file": "lme-gpt4_f420262c/Session 011 - 2022-11-10 16.18.md",
+    "title": "Session 011 - 2022-11-10 16.18",
+    "created_at": "2022-11-10T16:18:00"
+   },
+   {
+    "file": "lme-gpt4_f420262c/Session 012 - 2022-11-13 02.32.md",
+    "title": "Session 012 - 2022-11-13 02.32",
+    "created_at": "2022-11-13T02:32:00"
+   },
+   {
+    "file": "lme-gpt4_f420262c/Session 013 - 2022-11-13 04.34.md",
+    "title": "Session 013 - 2022-11-13 04.34",
+    "created_at": "2022-11-13T04:34:00"
+   },
+   {
+    "file": "lme-gpt4_f420262c/Session 014 - 2022-11-13 12.47.md",
+    "title": "Session 014 - 2022-11-13 12.47",
+    "created_at": "2022-11-13T12:47:00"
+   },
+   {
+    "file": "lme-gpt4_f420262c/Session 015 - 2022-11-14 18.18.md",
+    "title": "Session 015 - 2022-11-14 18.18",
+    "created_at": "2022-11-14T18:18:00"
+   },
+   {
+    "file": "lme-gpt4_f420262c/Session 016 - 2022-11-15 05.28.md",
+    "title": "Session 016 - 2022-11-15 05.28",
+    "created_at": "2022-11-15T05:28:00"
+   },
+   {
+    "file": "lme-gpt4_f420262c/Session 017 - 2022-11-15 15.21.md",
+    "title": "Session 017 - 2022-11-15 15.21",
+    "created_at": "2022-11-15T15:21:00"
+   },
+   {
+    "file": "lme-gpt4_f420262c/Session 018 - 2022-11-16 03.33.md",
+    "title": "Session 018 - 2022-11-16 03.33",
+    "created_at": "2022-11-16T03:33:00"
+   },
+   {
+    "file": "lme-gpt4_f420262c/Session 019 - 2022-11-16 05.50.md",
+    "title": "Session 019 - 2022-11-16 05.50",
+    "created_at": "2022-11-16T05:50:00"
+   },
+   {
+    "file": "lme-gpt4_f420262c/Session 020 - 2022-11-17 20.36.md",
+    "title": "Session 020 - 2022-11-17 20.36",
+    "created_at": "2022-11-17T20:36:00"
+   },
+   {
+    "file": "lme-gpt4_f420262c/Session 021 - 2022-11-22 06.17.md",
+    "title": "Session 021 - 2022-11-22 06.17",
+    "created_at": "2022-11-22T06:17:00"
+   },
+   {
+    "file": "lme-gpt4_f420262c/Session 022 - 2022-11-29 08.56.md",
+    "title": "Session 022 - 2022-11-29 08.56",
+    "created_at": "2022-11-29T08:56:00"
+   },
+   {
+    "file": "lme-gpt4_f420262c/Session 023 - 2022-12-09 01.09.md",
+    "title": "Session 023 - 2022-12-09 01.09",
+    "created_at": "2022-12-09T01:09:00"
+   },
+   {
+    "file": "lme-gpt4_f420262c/Session 024 - 2022-12-12 13.39.md",
+    "title": "Session 024 - 2022-12-12 13.39",
+    "created_at": "2022-12-12T13:39:00"
+   },
+   {
+    "file": "lme-gpt4_f420262c/Session 025 - 2022-12-14 09.56.md",
+    "title": "Session 025 - 2022-12-14 09.56",
+    "created_at": "2022-12-14T09:56:00"
+   },
+   {
+    "file": "lme-gpt4_f420262c/Session 026 - 2022-12-20 08.13.md",
+    "title": "Session 026 - 2022-12-20 08.13",
+    "created_at": "2022-12-20T08:13:00"
+   },
+   {
+    "file": "lme-gpt4_f420262c/Session 027 - 2022-12-22 17.41.md",
+    "title": "Session 027 - 2022-12-22 17.41",
+    "created_at": "2022-12-22T17:41:00"
+   },
+   {
+    "file": "lme-gpt4_f420262c/Session 028 - 2023-01-03 15.04.md",
+    "title": "Session 028 - 2023-01-03 15.04",
+    "created_at": "2023-01-03T15:04:00"
+   },
+   {
+    "file": "lme-gpt4_f420262c/Session 029 - 2023-01-11 10.54.md",
+    "title": "Session 029 - 2023-01-11 10.54",
+    "created_at": "2023-01-11T10:54:00"
+   },
+   {
+    "file": "lme-gpt4_f420262c/Session 030 - 2023-01-15 22.07.md",
+    "title": "Session 030 - 2023-01-15 22.07",
+    "created_at": "2023-01-15T22:07:00"
+   },
+   {
+    "file": "lme-gpt4_f420262c/Session 031 - 2023-01-19 22.18.md",
+    "title": "Session 031 - 2023-01-19 22.18",
+    "created_at": "2023-01-19T22:18:00"
+   },
+   {
+    "file": "lme-gpt4_f420262c/Session 032 - 2023-01-20 02.33.md",
+    "title": "Session 032 - 2023-01-20 02.33",
+    "created_at": "2023-01-20T02:33:00"
+   },
+   {
+    "file": "lme-gpt4_f420262c/Session 033 - 2023-01-20 15.10.md",
+    "title": "Session 033 - 2023-01-20 15.10",
+    "created_at": "2023-01-20T15:10:00"
+   },
+   {
+    "file": "lme-gpt4_f420262c/Session 034 - 2023-01-24 00.58.md",
+    "title": "Session 034 - 2023-01-24 00.58",
+    "created_at": "2023-01-24T00:58:00"
+   },
+   {
+    "file": "lme-gpt4_f420262c/Session 035 - 2023-01-24 09.53.md",
+    "title": "Session 035 - 2023-01-24 09.53",
+    "created_at": "2023-01-24T09:53:00"
+   },
+   {
+    "file": "lme-gpt4_f420262c/Session 036 - 2023-01-24 14.09.md",
+    "title": "Session 036 - 2023-01-24 14.09",
+    "created_at": "2023-01-24T14:09:00"
+   },
+   {
+    "file": "lme-gpt4_f420262c/Session 037 - 2023-01-27 01.11.md",
+    "title": "Session 037 - 2023-01-27 01.11",
+    "created_at": "2023-01-27T01:11:00"
+   },
+   {
+    "file": "lme-gpt4_f420262c/Session 038 - 2023-01-28 01.32.md",
+    "title": "Session 038 - 2023-01-28 01.32",
+    "created_at": "2023-01-28T01:32:00"
+   },
+   {
+    "file": "lme-gpt4_f420262c/Session 039 - 2023-01-28 05.49.md",
+    "title": "Session 039 - 2023-01-28 05.49",
+    "created_at": "2023-01-28T05:49:00"
+   },
+   {
+    "file": "lme-gpt4_f420262c/Session 040 - 2023-01-29 17.19.md",
+    "title": "Session 040 - 2023-01-29 17.19",
+    "created_at": "2023-01-29T17:19:00"
+   },
+   {
+    "file": "lme-gpt4_f420262c/Session 041 - 2023-02-01 13.43.md",
+    "title": "Session 041 - 2023-02-01 13.43",
+    "created_at": "2023-02-01T13:43:00"
+   },
+   {
+    "file": "lme-gpt4_f420262c/Session 042 - 2023-02-08 12.57.md",
+    "title": "Session 042 - 2023-02-08 12.57",
+    "created_at": "2023-02-08T12:57:00"
+   },
+   {
+    "file": "lme-gpt4_f420262c/Session 043 - 2023-02-09 07.56.md",
+    "title": "Session 043 - 2023-02-09 07.56",
+    "created_at": "2023-02-09T07:56:00"
+   },
+   {
+    "file": "lme-gpt4_f420262c/Session 044 - 2023-02-10 17.40.md",
+    "title": "Session 044 - 2023-02-10 17.40",
+    "created_at": "2023-02-10T17:40:00"
+   },
+   {
+    "file": "lme-gpt4_f420262c/Session 045 - 2023-02-14 07.01.md",
+    "title": "Session 045 - 2023-02-14 07.01",
+    "created_at": "2023-02-14T07:01:00"
+   },
+   {
+    "file": "lme-gpt4_f420262c/Session 046 - 2023-02-14 13.31.md",
+    "title": "Session 046 - 2023-02-14 13.31",
+    "created_at": "2023-02-14T13:31:00"
+   },
+   {
+    "file": "lme-gpt4_f420262c/Session 047 - 2023-02-14 21.54.md",
+    "title": "Session 047 - 2023-02-14 21.54",
+    "created_at": "2023-02-14T21:54:00"
+   }
+  ],
+  "lme-gpt4_93f6379c": [
+   {
+    "file": "lme-gpt4_93f6379c/Session 001 - 2023-05-25 00.03.md",
+    "title": "Session 001 - 2023-05-25 00.03",
+    "created_at": "2023-05-25T00:03:00"
+   },
+   {
+    "file": "lme-gpt4_93f6379c/Session 002 - 2023-05-25 01.50.md",
+    "title": "Session 002 - 2023-05-25 01.50",
+    "created_at": "2023-05-25T01:50:00"
+   },
+   {
+    "file": "lme-gpt4_93f6379c/Session 003 - 2023-05-25 02.15.md",
+    "title": "Session 003 - 2023-05-25 02.15",
+    "created_at": "2023-05-25T02:15:00"
+   },
+   {
+    "file": "lme-gpt4_93f6379c/Session 004 - 2023-05-25 02.41.md",
+    "title": "Session 004 - 2023-05-25 02.41",
+    "created_at": "2023-05-25T02:41:00"
+   },
+   {
+    "file": "lme-gpt4_93f6379c/Session 005 - 2023-05-25 03.01.md",
+    "title": "Session 005 - 2023-05-25 03.01",
+    "created_at": "2023-05-25T03:01:00"
+   },
+   {
+    "file": "lme-gpt4_93f6379c/Session 006 - 2023-05-25 03.12.md",
+    "title": "Session 006 - 2023-05-25 03.12",
+    "created_at": "2023-05-25T03:12:00"
+   },
+   {
+    "file": "lme-gpt4_93f6379c/Session 007 - 2023-05-25 03.33.md",
+    "title": "Session 007 - 2023-05-25 03.33",
+    "created_at": "2023-05-25T03:33:00"
+   },
+   {
+    "file": "lme-gpt4_93f6379c/Session 008 - 2023-05-25 04.14.md",
+    "title": "Session 008 - 2023-05-25 04.14",
+    "created_at": "2023-05-25T04:14:00"
+   },
+   {
+    "file": "lme-gpt4_93f6379c/Session 009 - 2023-05-25 05.03.md",
+    "title": "Session 009 - 2023-05-25 05.03",
+    "created_at": "2023-05-25T05:03:00"
+   },
+   {
+    "file": "lme-gpt4_93f6379c/Session 010 - 2023-05-25 05.11.md",
+    "title": "Session 010 - 2023-05-25 05.11",
+    "created_at": "2023-05-25T05:11:00"
+   },
+   {
+    "file": "lme-gpt4_93f6379c/Session 011 - 2023-05-25 05.43.md",
+    "title": "Session 011 - 2023-05-25 05.43",
+    "created_at": "2023-05-25T05:43:00"
+   },
+   {
+    "file": "lme-gpt4_93f6379c/Session 012 - 2023-05-25 06.05.md",
+    "title": "Session 012 - 2023-05-25 06.05",
+    "created_at": "2023-05-25T06:05:00"
+   },
+   {
+    "file": "lme-gpt4_93f6379c/Session 013 - 2023-05-25 06.13.md",
+    "title": "Session 013 - 2023-05-25 06.13",
+    "created_at": "2023-05-25T06:13:00"
+   },
+   {
+    "file": "lme-gpt4_93f6379c/Session 014 - 2023-05-25 06.57.md",
+    "title": "Session 014 - 2023-05-25 06.57",
+    "created_at": "2023-05-25T06:57:00"
+   },
+   {
+    "file": "lme-gpt4_93f6379c/Session 015 - 2023-05-25 07.49.md",
+    "title": "Session 015 - 2023-05-25 07.49",
+    "created_at": "2023-05-25T07:49:00"
+   },
+   {
+    "file": "lme-gpt4_93f6379c/Session 016 - 2023-05-25 08.30.md",
+    "title": "Session 016 - 2023-05-25 08.30",
+    "created_at": "2023-05-25T08:30:00"
+   },
+   {
+    "file": "lme-gpt4_93f6379c/Session 017 - 2023-05-25 09.00.md",
+    "title": "Session 017 - 2023-05-25 09.00",
+    "created_at": "2023-05-25T09:00:00"
+   },
+   {
+    "file": "lme-gpt4_93f6379c/Session 018 - 2023-05-25 10.38.md",
+    "title": "Session 018 - 2023-05-25 10.38",
+    "created_at": "2023-05-25T10:38:00"
+   },
+   {
+    "file": "lme-gpt4_93f6379c/Session 019 - 2023-05-25 10.39.md",
+    "title": "Session 019 - 2023-05-25 10.39",
+    "created_at": "2023-05-25T10:39:00"
+   },
+   {
+    "file": "lme-gpt4_93f6379c/Session 020 - 2023-05-25 12.04.md",
+    "title": "Session 020 - 2023-05-25 12.04",
+    "created_at": "2023-05-25T12:04:00"
+   },
+   {
+    "file": "lme-gpt4_93f6379c/Session 021 - 2023-05-25 12.13.md",
+    "title": "Session 021 - 2023-05-25 12.13",
+    "created_at": "2023-05-25T12:13:00"
+   },
+   {
+    "file": "lme-gpt4_93f6379c/Session 022 - 2023-05-25 12.23.md",
+    "title": "Session 022 - 2023-05-25 12.23",
+    "created_at": "2023-05-25T12:23:00"
+   },
+   {
+    "file": "lme-gpt4_93f6379c/Session 023 - 2023-05-25 12.33.md",
+    "title": "Session 023 - 2023-05-25 12.33",
+    "created_at": "2023-05-25T12:33:00"
+   },
+   {
+    "file": "lme-gpt4_93f6379c/Session 024 - 2023-05-25 12.41.md",
+    "title": "Session 024 - 2023-05-25 12.41",
+    "created_at": "2023-05-25T12:41:00"
+   },
+   {
+    "file": "lme-gpt4_93f6379c/Session 025 - 2023-05-25 13.35.md",
+    "title": "Session 025 - 2023-05-25 13.35",
+    "created_at": "2023-05-25T13:35:00"
+   },
+   {
+    "file": "lme-gpt4_93f6379c/Session 026 - 2023-05-25 13.57.md",
+    "title": "Session 026 - 2023-05-25 13.57",
+    "created_at": "2023-05-25T13:57:00"
+   },
+   {
+    "file": "lme-gpt4_93f6379c/Session 027 - 2023-05-25 14.22.md",
+    "title": "Session 027 - 2023-05-25 14.22",
+    "created_at": "2023-05-25T14:22:00"
+   },
+   {
+    "file": "lme-gpt4_93f6379c/Session 028 - 2023-05-25 14.25.md",
+    "title": "Session 028 - 2023-05-25 14.25",
+    "created_at": "2023-05-25T14:25:00"
+   },
+   {
+    "file": "lme-gpt4_93f6379c/Session 029 - 2023-05-25 15.28.md",
+    "title": "Session 029 - 2023-05-25 15.28",
+    "created_at": "2023-05-25T15:28:00"
+   },
+   {
+    "file": "lme-gpt4_93f6379c/Session 030 - 2023-05-25 16.09.md",
+    "title": "Session 030 - 2023-05-25 16.09",
+    "created_at": "2023-05-25T16:09:00"
+   },
+   {
+    "file": "lme-gpt4_93f6379c/Session 031 - 2023-05-25 17.21.md",
+    "title": "Session 031 - 2023-05-25 17.21",
+    "created_at": "2023-05-25T17:21:00"
+   },
+   {
+    "file": "lme-gpt4_93f6379c/Session 032 - 2023-05-25 17.59.md",
+    "title": "Session 032 - 2023-05-25 17.59",
+    "created_at": "2023-05-25T17:59:00"
+   },
+   {
+    "file": "lme-gpt4_93f6379c/Session 033 - 2023-05-25 18.32.md",
+    "title": "Session 033 - 2023-05-25 18.32",
+    "created_at": "2023-05-25T18:32:00"
+   },
+   {
+    "file": "lme-gpt4_93f6379c/Session 034 - 2023-05-25 18.40.md",
+    "title": "Session 034 - 2023-05-25 18.40",
+    "created_at": "2023-05-25T18:40:00"
+   },
+   {
+    "file": "lme-gpt4_93f6379c/Session 035 - 2023-05-25 19.28.md",
+    "title": "Session 035 - 2023-05-25 19.28",
+    "created_at": "2023-05-25T19:28:00"
+   },
+   {
+    "file": "lme-gpt4_93f6379c/Session 036 - 2023-05-25 19.31.md",
+    "title": "Session 036 - 2023-05-25 19.31",
+    "created_at": "2023-05-25T19:31:00"
+   },
+   {
+    "file": "lme-gpt4_93f6379c/Session 037 - 2023-05-25 20.10.md",
+    "title": "Session 037 - 2023-05-25 20.10",
+    "created_at": "2023-05-25T20:10:00"
+   },
+   {
+    "file": "lme-gpt4_93f6379c/Session 038 - 2023-05-25 20.20.md",
+    "title": "Session 038 - 2023-05-25 20.20",
+    "created_at": "2023-05-25T20:20:00"
+   },
+   {
+    "file": "lme-gpt4_93f6379c/Session 039 - 2023-05-25 22.35.md",
+    "title": "Session 039 - 2023-05-25 22.35",
+    "created_at": "2023-05-25T22:35:00"
+   },
+   {
+    "file": "lme-gpt4_93f6379c/Session 040 - 2023-05-25 23.41.md",
+    "title": "Session 040 - 2023-05-25 23.41",
+    "created_at": "2023-05-25T23:41:00"
+   },
+   {
+    "file": "lme-gpt4_93f6379c/Session 041 - 2023-05-25 23.43.md",
+    "title": "Session 041 - 2023-05-25 23.43",
+    "created_at": "2023-05-25T23:43:00"
+   },
+   {
+    "file": "lme-gpt4_93f6379c/Session 042 - 2023-05-25 23.56.md",
+    "title": "Session 042 - 2023-05-25 23.56",
+    "created_at": "2023-05-25T23:56:00"
+   }
+  ],
+  "lme-gpt4_1e4a8aeb": [
+   {
+    "file": "lme-gpt4_1e4a8aeb/Session 001 - 2023-03-20 20.20.md",
+    "title": "Session 001 - 2023-03-20 20.20",
+    "created_at": "2023-03-20T20:20:00"
+   },
+   {
+    "file": "lme-gpt4_1e4a8aeb/Session 002 - 2023-04-15 02.56.md",
+    "title": "Session 002 - 2023-04-15 02.56",
+    "created_at": "2023-04-15T02:56:00"
+   },
+   {
+    "file": "lme-gpt4_1e4a8aeb/Session 003 - 2023-04-15 11.40.md",
+    "title": "Session 003 - 2023-04-15 11.40",
+    "created_at": "2023-04-15T11:40:00"
+   },
+   {
+    "file": "lme-gpt4_1e4a8aeb/Session 004 - 2023-04-15 17.15.md",
+    "title": "Session 004 - 2023-04-15 17.15",
+    "created_at": "2023-04-15T17:15:00"
+   },
+   {
+    "file": "lme-gpt4_1e4a8aeb/Session 005 - 2023-04-15 17.32.md",
+    "title": "Session 005 - 2023-04-15 17.32",
+    "created_at": "2023-04-15T17:32:00"
+   },
+   {
+    "file": "lme-gpt4_1e4a8aeb/Session 006 - 2023-04-15 17.41.md",
+    "title": "Session 006 - 2023-04-15 17.41",
+    "created_at": "2023-04-15T17:41:00"
+   },
+   {
+    "file": "lme-gpt4_1e4a8aeb/Session 007 - 2023-04-15 18.03.md",
+    "title": "Session 007 - 2023-04-15 18.03",
+    "created_at": "2023-04-15T18:03:00"
+   },
+   {
+    "file": "lme-gpt4_1e4a8aeb/Session 008 - 2023-04-15 23.05.md",
+    "title": "Session 008 - 2023-04-15 23.05",
+    "created_at": "2023-04-15T23:05:00"
+   },
+   {
+    "file": "lme-gpt4_1e4a8aeb/Session 009 - 2023-04-15 23.18.md",
+    "title": "Session 009 - 2023-04-15 23.18",
+    "created_at": "2023-04-15T23:18:00"
+   },
+   {
+    "file": "lme-gpt4_1e4a8aeb/Session 010 - 2023-04-16 02.00.md",
+    "title": "Session 010 - 2023-04-16 02.00",
+    "created_at": "2023-04-16T02:00:00"
+   },
+   {
+    "file": "lme-gpt4_1e4a8aeb/Session 011 - 2023-04-16 06.57.md",
+    "title": "Session 011 - 2023-04-16 06.57",
+    "created_at": "2023-04-16T06:57:00"
+   },
+   {
+    "file": "lme-gpt4_1e4a8aeb/Session 012 - 2023-04-16 11.40.md",
+    "title": "Session 012 - 2023-04-16 11.40",
+    "created_at": "2023-04-16T11:40:00"
+   },
+   {
+    "file": "lme-gpt4_1e4a8aeb/Session 013 - 2023-04-16 20.35.md",
+    "title": "Session 013 - 2023-04-16 20.35",
+    "created_at": "2023-04-16T20:35:00"
+   },
+   {
+    "file": "lme-gpt4_1e4a8aeb/Session 014 - 2023-04-17 00.04.md",
+    "title": "Session 014 - 2023-04-17 00.04",
+    "created_at": "2023-04-17T00:04:00"
+   },
+   {
+    "file": "lme-gpt4_1e4a8aeb/Session 015 - 2023-04-17 01.36.md",
+    "title": "Session 015 - 2023-04-17 01.36",
+    "created_at": "2023-04-17T01:36:00"
+   },
+   {
+    "file": "lme-gpt4_1e4a8aeb/Session 016 - 2023-04-17 19.24.md",
+    "title": "Session 016 - 2023-04-17 19.24",
+    "created_at": "2023-04-17T19:24:00"
+   },
+   {
+    "file": "lme-gpt4_1e4a8aeb/Session 017 - 2023-04-18 02.23.md",
+    "title": "Session 017 - 2023-04-18 02.23",
+    "created_at": "2023-04-18T02:23:00"
+   },
+   {
+    "file": "lme-gpt4_1e4a8aeb/Session 018 - 2023-04-18 03.19.md",
+    "title": "Session 018 - 2023-04-18 03.19",
+    "created_at": "2023-04-18T03:19:00"
+   },
+   {
+    "file": "lme-gpt4_1e4a8aeb/Session 019 - 2023-04-18 05.48.md",
+    "title": "Session 019 - 2023-04-18 05.48",
+    "created_at": "2023-04-18T05:48:00"
+   },
+   {
+    "file": "lme-gpt4_1e4a8aeb/Session 020 - 2023-04-18 07.28.md",
+    "title": "Session 020 - 2023-04-18 07.28",
+    "created_at": "2023-04-18T07:28:00"
+   },
+   {
+    "file": "lme-gpt4_1e4a8aeb/Session 021 - 2023-04-18 16.22.md",
+    "title": "Session 021 - 2023-04-18 16.22",
+    "created_at": "2023-04-18T16:22:00"
+   },
+   {
+    "file": "lme-gpt4_1e4a8aeb/Session 022 - 2023-04-18 19.35.md",
+    "title": "Session 022 - 2023-04-18 19.35",
+    "created_at": "2023-04-18T19:35:00"
+   },
+   {
+    "file": "lme-gpt4_1e4a8aeb/Session 023 - 2023-04-18 21.33.md",
+    "title": "Session 023 - 2023-04-18 21.33",
+    "created_at": "2023-04-18T21:33:00"
+   },
+   {
+    "file": "lme-gpt4_1e4a8aeb/Session 024 - 2023-04-18 21.56.md",
+    "title": "Session 024 - 2023-04-18 21.56",
+    "created_at": "2023-04-18T21:56:00"
+   },
+   {
+    "file": "lme-gpt4_1e4a8aeb/Session 025 - 2023-04-19 00.50.md",
+    "title": "Session 025 - 2023-04-19 00.50",
+    "created_at": "2023-04-19T00:50:00"
+   },
+   {
+    "file": "lme-gpt4_1e4a8aeb/Session 026 - 2023-04-19 02.33.md",
+    "title": "Session 026 - 2023-04-19 02.33",
+    "created_at": "2023-04-19T02:33:00"
+   },
+   {
+    "file": "lme-gpt4_1e4a8aeb/Session 027 - 2023-04-19 04.38.md",
+    "title": "Session 027 - 2023-04-19 04.38",
+    "created_at": "2023-04-19T04:38:00"
+   },
+   {
+    "file": "lme-gpt4_1e4a8aeb/Session 028 - 2023-04-19 14.22.md",
+    "title": "Session 028 - 2023-04-19 14.22",
+    "created_at": "2023-04-19T14:22:00"
+   },
+   {
+    "file": "lme-gpt4_1e4a8aeb/Session 029 - 2023-04-19 19.48.md",
+    "title": "Session 029 - 2023-04-19 19.48",
+    "created_at": "2023-04-19T19:48:00"
+   },
+   {
+    "file": "lme-gpt4_1e4a8aeb/Session 030 - 2023-04-19 23.57.md",
+    "title": "Session 030 - 2023-04-19 23.57",
+    "created_at": "2023-04-19T23:57:00"
+   },
+   {
+    "file": "lme-gpt4_1e4a8aeb/Session 031 - 2023-04-20 01.53.md",
+    "title": "Session 031 - 2023-04-20 01.53",
+    "created_at": "2023-04-20T01:53:00"
+   },
+   {
+    "file": "lme-gpt4_1e4a8aeb/Session 032 - 2023-04-20 04.51.md",
+    "title": "Session 032 - 2023-04-20 04.51",
+    "created_at": "2023-04-20T04:51:00"
+   },
+   {
+    "file": "lme-gpt4_1e4a8aeb/Session 033 - 2023-04-20 06.37.md",
+    "title": "Session 033 - 2023-04-20 06.37",
+    "created_at": "2023-04-20T06:37:00"
+   },
+   {
+    "file": "lme-gpt4_1e4a8aeb/Session 034 - 2023-04-20 10.10.md",
+    "title": "Session 034 - 2023-04-20 10.10",
+    "created_at": "2023-04-20T10:10:00"
+   },
+   {
+    "file": "lme-gpt4_1e4a8aeb/Session 035 - 2023-04-20 21.04.md",
+    "title": "Session 035 - 2023-04-20 21.04",
+    "created_at": "2023-04-20T21:04:00"
+   },
+   {
+    "file": "lme-gpt4_1e4a8aeb/Session 036 - 2023-04-21 00.45.md",
+    "title": "Session 036 - 2023-04-21 00.45",
+    "created_at": "2023-04-21T00:45:00"
+   },
+   {
+    "file": "lme-gpt4_1e4a8aeb/Session 037 - 2023-04-21 06.17.md",
+    "title": "Session 037 - 2023-04-21 06.17",
+    "created_at": "2023-04-21T06:17:00"
+   },
+   {
+    "file": "lme-gpt4_1e4a8aeb/Session 038 - 2023-04-21 07.36.md",
+    "title": "Session 038 - 2023-04-21 07.36",
+    "created_at": "2023-04-21T07:36:00"
+   },
+   {
+    "file": "lme-gpt4_1e4a8aeb/Session 039 - 2023-04-21 08.46.md",
+    "title": "Session 039 - 2023-04-21 08.46",
+    "created_at": "2023-04-21T08:46:00"
+   },
+   {
+    "file": "lme-gpt4_1e4a8aeb/Session 040 - 2023-04-21 11.01.md",
+    "title": "Session 040 - 2023-04-21 11.01",
+    "created_at": "2023-04-21T11:01:00"
+   },
+   {
+    "file": "lme-gpt4_1e4a8aeb/Session 041 - 2023-04-21 13.19.md",
+    "title": "Session 041 - 2023-04-21 13.19",
+    "created_at": "2023-04-21T13:19:00"
+   },
+   {
+    "file": "lme-gpt4_1e4a8aeb/Session 042 - 2023-04-21 14.54.md",
+    "title": "Session 042 - 2023-04-21 14.54",
+    "created_at": "2023-04-21T14:54:00"
+   },
+   {
+    "file": "lme-gpt4_1e4a8aeb/Session 043 - 2023-04-21 14.59.md",
+    "title": "Session 043 - 2023-04-21 14.59",
+    "created_at": "2023-04-21T14:59:00"
+   },
+   {
+    "file": "lme-gpt4_1e4a8aeb/Session 044 - 2023-04-21 18.06.md",
+    "title": "Session 044 - 2023-04-21 18.06",
+    "created_at": "2023-04-21T18:06:00"
+   },
+   {
+    "file": "lme-gpt4_1e4a8aeb/Session 045 - 2023-04-21 18.28.md",
+    "title": "Session 045 - 2023-04-21 18.28",
+    "created_at": "2023-04-21T18:28:00"
+   },
+   {
+    "file": "lme-gpt4_1e4a8aeb/Session 046 - 2023-04-21 18.47.md",
+    "title": "Session 046 - 2023-04-21 18.47",
+    "created_at": "2023-04-21T18:47:00"
+   },
+   {
+    "file": "lme-gpt4_1e4a8aeb/Session 047 - 2023-04-21 20.27.md",
+    "title": "Session 047 - 2023-04-21 20.27",
+    "created_at": "2023-04-21T20:27:00"
+   },
+   {
+    "file": "lme-gpt4_1e4a8aeb/Session 048 - 2023-04-21 22.18.md",
+    "title": "Session 048 - 2023-04-21 22.18",
+    "created_at": "2023-04-21T22:18:00"
+   }
+  ],
+  "lme-gpt4_7a0daae1": [
+   {
+    "file": "lme-gpt4_7a0daae1/Session 001 - 2023-02-14 23.22.md",
+    "title": "Session 001 - 2023-02-14 23.22",
+    "created_at": "2023-02-14T23:22:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 002 - 2023-02-16 19.16.md",
+    "title": "Session 002 - 2023-02-16 19.16",
+    "created_at": "2023-02-16T19:16:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 003 - 2023-02-20 17.06.md",
+    "title": "Session 003 - 2023-02-20 17.06",
+    "created_at": "2023-02-20T17:06:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 004 - 2023-02-26 08.55.md",
+    "title": "Session 004 - 2023-02-26 08.55",
+    "created_at": "2023-02-26T08:55:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 005 - 2023-03-01 17.04.md",
+    "title": "Session 005 - 2023-03-01 17.04",
+    "created_at": "2023-03-01T17:04:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 006 - 2023-03-02 00.58.md",
+    "title": "Session 006 - 2023-03-02 00.58",
+    "created_at": "2023-03-02T00:58:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 007 - 2023-03-03 20.52.md",
+    "title": "Session 007 - 2023-03-03 20.52",
+    "created_at": "2023-03-03T20:52:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 008 - 2023-03-08 04.51.md",
+    "title": "Session 008 - 2023-03-08 04.51",
+    "created_at": "2023-03-08T04:51:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 009 - 2023-03-09 19.50.md",
+    "title": "Session 009 - 2023-03-09 19.50",
+    "created_at": "2023-03-09T19:50:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 010 - 2023-03-10 12.43.md",
+    "title": "Session 010 - 2023-03-10 12.43",
+    "created_at": "2023-03-10T12:43:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 011 - 2023-03-15 06.57.md",
+    "title": "Session 011 - 2023-03-15 06.57",
+    "created_at": "2023-03-15T06:57:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 012 - 2023-03-17 00.46.md",
+    "title": "Session 012 - 2023-03-17 00.46",
+    "created_at": "2023-03-17T00:46:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 013 - 2023-03-17 01.03.md",
+    "title": "Session 013 - 2023-03-17 01.03",
+    "created_at": "2023-03-17T01:03:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 014 - 2023-03-17 01.35.md",
+    "title": "Session 014 - 2023-03-17 01.35",
+    "created_at": "2023-03-17T01:35:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 015 - 2023-03-17 01.36.md",
+    "title": "Session 015 - 2023-03-17 01.36",
+    "created_at": "2023-03-17T01:36:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 016 - 2023-03-17 02.54.md",
+    "title": "Session 016 - 2023-03-17 02.54",
+    "created_at": "2023-03-17T02:54:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 017 - 2023-03-17 03.12.md",
+    "title": "Session 017 - 2023-03-17 03.12",
+    "created_at": "2023-03-17T03:12:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 018 - 2023-03-17 03.27.md",
+    "title": "Session 018 - 2023-03-17 03.27",
+    "created_at": "2023-03-17T03:27:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 019 - 2023-03-17 05.02.md",
+    "title": "Session 019 - 2023-03-17 05.02",
+    "created_at": "2023-03-17T05:02:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 020 - 2023-03-17 05.06.md",
+    "title": "Session 020 - 2023-03-17 05.06",
+    "created_at": "2023-03-17T05:06:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 021 - 2023-03-17 05.21.md",
+    "title": "Session 021 - 2023-03-17 05.21",
+    "created_at": "2023-03-17T05:21:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 022 - 2023-03-17 05.44.md",
+    "title": "Session 022 - 2023-03-17 05.44",
+    "created_at": "2023-03-17T05:44:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 023 - 2023-03-17 06.41.md",
+    "title": "Session 023 - 2023-03-17 06.41",
+    "created_at": "2023-03-17T06:41:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 024 - 2023-03-17 06.57.md",
+    "title": "Session 024 - 2023-03-17 06.57",
+    "created_at": "2023-03-17T06:57:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 025 - 2023-03-17 07.18.md",
+    "title": "Session 025 - 2023-03-17 07.18",
+    "created_at": "2023-03-17T07:18:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 026 - 2023-03-17 07.27.md",
+    "title": "Session 026 - 2023-03-17 07.27",
+    "created_at": "2023-03-17T07:27:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 027 - 2023-03-17 07.36.md",
+    "title": "Session 027 - 2023-03-17 07.36",
+    "created_at": "2023-03-17T07:36:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 028 - 2023-03-17 08.07.md",
+    "title": "Session 028 - 2023-03-17 08.07",
+    "created_at": "2023-03-17T08:07:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 029 - 2023-03-17 08.14.md",
+    "title": "Session 029 - 2023-03-17 08.14",
+    "created_at": "2023-03-17T08:14:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 030 - 2023-03-17 08.25.md",
+    "title": "Session 030 - 2023-03-17 08.25",
+    "created_at": "2023-03-17T08:25:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 031 - 2023-03-17 08.45.md",
+    "title": "Session 031 - 2023-03-17 08.45",
+    "created_at": "2023-03-17T08:45:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 032 - 2023-03-17 09.08.md",
+    "title": "Session 032 - 2023-03-17 09.08",
+    "created_at": "2023-03-17T09:08:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 033 - 2023-03-17 09.19.md",
+    "title": "Session 033 - 2023-03-17 09.19",
+    "created_at": "2023-03-17T09:19:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 034 - 2023-03-17 09.23.md",
+    "title": "Session 034 - 2023-03-17 09.23",
+    "created_at": "2023-03-17T09:23:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 035 - 2023-03-17 09.25.md",
+    "title": "Session 035 - 2023-03-17 09.25",
+    "created_at": "2023-03-17T09:25:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 036 - 2023-03-17 09.54.md",
+    "title": "Session 036 - 2023-03-17 09.54",
+    "created_at": "2023-03-17T09:54:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 037 - 2023-03-17 11.32.md",
+    "title": "Session 037 - 2023-03-17 11.32",
+    "created_at": "2023-03-17T11:32:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 038 - 2023-03-17 11.46.md",
+    "title": "Session 038 - 2023-03-17 11.46",
+    "created_at": "2023-03-17T11:46:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 039 - 2023-03-17 12.04.md",
+    "title": "Session 039 - 2023-03-17 12.04",
+    "created_at": "2023-03-17T12:04:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 040 - 2023-03-17 12.08.md",
+    "title": "Session 040 - 2023-03-17 12.08",
+    "created_at": "2023-03-17T12:08:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 041 - 2023-03-17 12.36.md",
+    "title": "Session 041 - 2023-03-17 12.36",
+    "created_at": "2023-03-17T12:36:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 042 - 2023-03-17 12.47.md",
+    "title": "Session 042 - 2023-03-17 12.47",
+    "created_at": "2023-03-17T12:47:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 043 - 2023-03-17 13.15.md",
+    "title": "Session 043 - 2023-03-17 13.15",
+    "created_at": "2023-03-17T13:15:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 044 - 2023-03-17 13.34.md",
+    "title": "Session 044 - 2023-03-17 13.34",
+    "created_at": "2023-03-17T13:34:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 045 - 2023-03-17 14.23.md",
+    "title": "Session 045 - 2023-03-17 14.23",
+    "created_at": "2023-03-17T14:23:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 046 - 2023-03-17 14.41.md",
+    "title": "Session 046 - 2023-03-17 14.41",
+    "created_at": "2023-03-17T14:41:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 047 - 2023-03-17 14.48.md",
+    "title": "Session 047 - 2023-03-17 14.48",
+    "created_at": "2023-03-17T14:48:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 048 - 2023-03-17 14.52.md",
+    "title": "Session 048 - 2023-03-17 14.52",
+    "created_at": "2023-03-17T14:52:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 049 - 2023-03-17 16.08.md",
+    "title": "Session 049 - 2023-03-17 16.08",
+    "created_at": "2023-03-17T16:08:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 050 - 2023-03-17 16.41.md",
+    "title": "Session 050 - 2023-03-17 16.41",
+    "created_at": "2023-03-17T16:41:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 051 - 2023-03-17 16.46.md",
+    "title": "Session 051 - 2023-03-17 16.46",
+    "created_at": "2023-03-17T16:46:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 052 - 2023-03-17 17.25.md",
+    "title": "Session 052 - 2023-03-17 17.25",
+    "created_at": "2023-03-17T17:25:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 053 - 2023-03-17 19.49.md",
+    "title": "Session 053 - 2023-03-17 19.49",
+    "created_at": "2023-03-17T19:49:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 054 - 2023-03-17 20.56.md",
+    "title": "Session 054 - 2023-03-17 20.56",
+    "created_at": "2023-03-17T20:56:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 055 - 2023-03-17 21.31.md",
+    "title": "Session 055 - 2023-03-17 21.31",
+    "created_at": "2023-03-17T21:31:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 056 - 2023-03-17 21.43.md",
+    "title": "Session 056 - 2023-03-17 21.43",
+    "created_at": "2023-03-17T21:43:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 057 - 2023-03-17 21.50.md",
+    "title": "Session 057 - 2023-03-17 21.50",
+    "created_at": "2023-03-17T21:50:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 058 - 2023-03-17 22.00.md",
+    "title": "Session 058 - 2023-03-17 22.00",
+    "created_at": "2023-03-17T22:00:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 059 - 2023-03-17 23.09.md",
+    "title": "Session 059 - 2023-03-17 23.09",
+    "created_at": "2023-03-17T23:09:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 060 - 2023-03-17 23.10.md",
+    "title": "Session 060 - 2023-03-17 23.10",
+    "created_at": "2023-03-17T23:10:00"
+   },
+   {
+    "file": "lme-gpt4_7a0daae1/Session 061 - 2023-03-17 23.16.md",
+    "title": "Session 061 - 2023-03-17 23.16",
+    "created_at": "2023-03-17T23:16:00"
+   }
+  ],
+  "lme-2a1811e2": [
+   {
+    "file": "lme-2a1811e2/Session 001 - 2023-03-26 00.28.md",
+    "title": "Session 001 - 2023-03-26 00.28",
+    "created_at": "2023-03-26T00:28:00"
+   },
+   {
+    "file": "lme-2a1811e2/Session 002 - 2023-03-26 00.29.md",
+    "title": "Session 002 - 2023-03-26 00.29",
+    "created_at": "2023-03-26T00:29:00"
+   },
+   {
+    "file": "lme-2a1811e2/Session 003 - 2023-03-26 00.55.md",
+    "title": "Session 003 - 2023-03-26 00.55",
+    "created_at": "2023-03-26T00:55:00"
+   },
+   {
+    "file": "lme-2a1811e2/Session 004 - 2023-03-26 01.09.md",
+    "title": "Session 004 - 2023-03-26 01.09",
+    "created_at": "2023-03-26T01:09:00"
+   },
+   {
+    "file": "lme-2a1811e2/Session 005 - 2023-03-26 01.13.md",
+    "title": "Session 005 - 2023-03-26 01.13",
+    "created_at": "2023-03-26T01:13:00"
+   },
+   {
+    "file": "lme-2a1811e2/Session 006 - 2023-03-26 01.21.md",
+    "title": "Session 006 - 2023-03-26 01.21",
+    "created_at": "2023-03-26T01:21:00"
+   },
+   {
+    "file": "lme-2a1811e2/Session 007 - 2023-03-26 01.39.md",
+    "title": "Session 007 - 2023-03-26 01.39",
+    "created_at": "2023-03-26T01:39:00"
+   },
+   {
+    "file": "lme-2a1811e2/Session 008 - 2023-03-26 01.51.md",
+    "title": "Session 008 - 2023-03-26 01.51",
+    "created_at": "2023-03-26T01:51:00"
+   },
+   {
+    "file": "lme-2a1811e2/Session 009 - 2023-03-26 02.02.md",
+    "title": "Session 009 - 2023-03-26 02.02",
+    "created_at": "2023-03-26T02:02:00"
+   },
+   {
+    "file": "lme-2a1811e2/Session 010 - 2023-03-26 02.41.md",
+    "title": "Session 010 - 2023-03-26 02.41",
+    "created_at": "2023-03-26T02:41:00"
+   },
+   {
+    "file": "lme-2a1811e2/Session 011 - 2023-03-26 04.28.md",
+    "title": "Session 011 - 2023-03-26 04.28",
+    "created_at": "2023-03-26T04:28:00"
+   },
+   {
+    "file": "lme-2a1811e2/Session 012 - 2023-03-26 04.28.md",
+    "title": "Session 012 - 2023-03-26 04.28",
+    "created_at": "2023-03-26T04:28:00"
+   },
+   {
+    "file": "lme-2a1811e2/Session 013 - 2023-03-26 05.12.md",
+    "title": "Session 013 - 2023-03-26 05.12",
+    "created_at": "2023-03-26T05:12:00"
+   },
+   {
+    "file": "lme-2a1811e2/Session 014 - 2023-03-26 05.37.md",
+    "title": "Session 014 - 2023-03-26 05.37",
+    "created_at": "2023-03-26T05:37:00"
+   },
+   {
+    "file": "lme-2a1811e2/Session 015 - 2023-03-26 06.10.md",
+    "title": "Session 015 - 2023-03-26 06.10",
+    "created_at": "2023-03-26T06:10:00"
+   },
+   {
+    "file": "lme-2a1811e2/Session 016 - 2023-03-26 07.26.md",
+    "title": "Session 016 - 2023-03-26 07.26",
+    "created_at": "2023-03-26T07:26:00"
+   },
+   {
+    "file": "lme-2a1811e2/Session 017 - 2023-03-26 07.35.md",
+    "title": "Session 017 - 2023-03-26 07.35",
+    "created_at": "2023-03-26T07:35:00"
+   },
+   {
+    "file": "lme-2a1811e2/Session 018 - 2023-03-26 08.38.md",
+    "title": "Session 018 - 2023-03-26 08.38",
+    "created_at": "2023-03-26T08:38:00"
+   },
+   {
+    "file": "lme-2a1811e2/Session 019 - 2023-03-26 11.05.md",
+    "title": "Session 019 - 2023-03-26 11.05",
+    "created_at": "2023-03-26T11:05:00"
+   },
+   {
+    "file": "lme-2a1811e2/Session 020 - 2023-03-26 11.16.md",
+    "title": "Session 020 - 2023-03-26 11.16",
+    "created_at": "2023-03-26T11:16:00"
+   },
+   {
+    "file": "lme-2a1811e2/Session 021 - 2023-03-26 11.21.md",
+    "title": "Session 021 - 2023-03-26 11.21",
+    "created_at": "2023-03-26T11:21:00"
+   },
+   {
+    "file": "lme-2a1811e2/Session 022 - 2023-03-26 11.56.md",
+    "title": "Session 022 - 2023-03-26 11.56",
+    "created_at": "2023-03-26T11:56:00"
+   },
+   {
+    "file": "lme-2a1811e2/Session 023 - 2023-03-26 12.04.md",
+    "title": "Session 023 - 2023-03-26 12.04",
+    "created_at": "2023-03-26T12:04:00"
+   },
+   {
+    "file": "lme-2a1811e2/Session 024 - 2023-03-26 12.13.md",
+    "title": "Session 024 - 2023-03-26 12.13",
+    "created_at": "2023-03-26T12:13:00"
+   },
+   {
+    "file": "lme-2a1811e2/Session 025 - 2023-03-26 12.18.md",
+    "title": "Session 025 - 2023-03-26 12.18",
+    "created_at": "2023-03-26T12:18:00"
+   },
+   {
+    "file": "lme-2a1811e2/Session 026 - 2023-03-26 12.45.md",
+    "title": "Session 026 - 2023-03-26 12.45",
+    "created_at": "2023-03-26T12:45:00"
+   },
+   {
+    "file": "lme-2a1811e2/Session 027 - 2023-03-26 12.48.md",
+    "title": "Session 027 - 2023-03-26 12.48",
+    "created_at": "2023-03-26T12:48:00"
+   },
+   {
+    "file": "lme-2a1811e2/Session 028 - 2023-03-26 13.12.md",
+    "title": "Session 028 - 2023-03-26 13.12",
+    "created_at": "2023-03-26T13:12:00"
+   },
+   {
+    "file": "lme-2a1811e2/Session 029 - 2023-03-26 13.53.md",
+    "title": "Session 029 - 2023-03-26 13.53",
+    "created_at": "2023-03-26T13:53:00"
+   },
+   {
+    "file": "lme-2a1811e2/Session 030 - 2023-03-26 14.29.md",
+    "title": "Session 030 - 2023-03-26 14.29",
+    "created_at": "2023-03-26T14:29:00"
+   },
+   {
+    "file": "lme-2a1811e2/Session 031 - 2023-03-26 14.49.md",
+    "title": "Session 031 - 2023-03-26 14.49",
+    "created_at": "2023-03-26T14:49:00"
+   },
+   {
+    "file": "lme-2a1811e2/Session 032 - 2023-03-26 15.07.md",
+    "title": "Session 032 - 2023-03-26 15.07",
+    "created_at": "2023-03-26T15:07:00"
+   },
+   {
+    "file": "lme-2a1811e2/Session 033 - 2023-03-26 16.04.md",
+    "title": "Session 033 - 2023-03-26 16.04",
+    "created_at": "2023-03-26T16:04:00"
+   },
+   {
+    "file": "lme-2a1811e2/Session 034 - 2023-03-26 17.09.md",
+    "title": "Session 034 - 2023-03-26 17.09",
+    "created_at": "2023-03-26T17:09:00"
+   },
+   {
+    "file": "lme-2a1811e2/Session 035 - 2023-03-26 17.20.md",
+    "title": "Session 035 - 2023-03-26 17.20",
+    "created_at": "2023-03-26T17:20:00"
+   },
+   {
+    "file": "lme-2a1811e2/Session 036 - 2023-03-26 17.30.md",
+    "title": "Session 036 - 2023-03-26 17.30",
+    "created_at": "2023-03-26T17:30:00"
+   },
+   {
+    "file": "lme-2a1811e2/Session 037 - 2023-03-26 17.41.md",
+    "title": "Session 037 - 2023-03-26 17.41",
+    "created_at": "2023-03-26T17:41:00"
+   },
+   {
+    "file": "lme-2a1811e2/Session 038 - 2023-03-26 18.04.md",
+    "title": "Session 038 - 2023-03-26 18.04",
+    "created_at": "2023-03-26T18:04:00"
+   },
+   {
+    "file": "lme-2a1811e2/Session 039 - 2023-03-26 18.55.md",
+    "title": "Session 039 - 2023-03-26 18.55",
+    "created_at": "2023-03-26T18:55:00"
+   },
+   {
+    "file": "lme-2a1811e2/Session 040 - 2023-03-26 20.47.md",
+    "title": "Session 040 - 2023-03-26 20.47",
+    "created_at": "2023-03-26T20:47:00"
+   },
+   {
+    "file": "lme-2a1811e2/Session 041 - 2023-03-26 21.02.md",
+    "title": "Session 041 - 2023-03-26 21.02",
+    "created_at": "2023-03-26T21:02:00"
+   },
+   {
+    "file": "lme-2a1811e2/Session 042 - 2023-03-26 22.22.md",
+    "title": "Session 042 - 2023-03-26 22.22",
+    "created_at": "2023-03-26T22:22:00"
+   },
+   {
+    "file": "lme-2a1811e2/Session 043 - 2023-03-26 22.44.md",
+    "title": "Session 043 - 2023-03-26 22.44",
+    "created_at": "2023-03-26T22:44:00"
+   },
+   {
+    "file": "lme-2a1811e2/Session 044 - 2023-03-26 23.13.md",
+    "title": "Session 044 - 2023-03-26 23.13",
+    "created_at": "2023-03-26T23:13:00"
+   },
+   {
+    "file": "lme-2a1811e2/Session 045 - 2023-03-26 23.39.md",
+    "title": "Session 045 - 2023-03-26 23.39",
+    "created_at": "2023-03-26T23:39:00"
+   },
+   {
+    "file": "lme-2a1811e2/Session 046 - 2023-03-26 23.53.md",
+    "title": "Session 046 - 2023-03-26 23.53",
+    "created_at": "2023-03-26T23:53:00"
+   }
+  ],
+  "lme-c8090214_abs": [
+   {
+    "file": "lme-c8090214_abs/Session 001 - 2023-05-30 00.04.md",
+    "title": "Session 001 - 2023-05-30 00.04",
+    "created_at": "2023-05-30T00:04:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 002 - 2023-05-30 00.19.md",
+    "title": "Session 002 - 2023-05-30 00.19",
+    "created_at": "2023-05-30T00:19:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 003 - 2023-05-30 00.42.md",
+    "title": "Session 003 - 2023-05-30 00.42",
+    "created_at": "2023-05-30T00:42:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 004 - 2023-05-30 00.50.md",
+    "title": "Session 004 - 2023-05-30 00.50",
+    "created_at": "2023-05-30T00:50:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 005 - 2023-05-30 01.35.md",
+    "title": "Session 005 - 2023-05-30 01.35",
+    "created_at": "2023-05-30T01:35:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 006 - 2023-05-30 03.11.md",
+    "title": "Session 006 - 2023-05-30 03.11",
+    "created_at": "2023-05-30T03:11:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 007 - 2023-05-30 03.14.md",
+    "title": "Session 007 - 2023-05-30 03.14",
+    "created_at": "2023-05-30T03:14:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 008 - 2023-05-30 03.44.md",
+    "title": "Session 008 - 2023-05-30 03.44",
+    "created_at": "2023-05-30T03:44:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 009 - 2023-05-30 04.01.md",
+    "title": "Session 009 - 2023-05-30 04.01",
+    "created_at": "2023-05-30T04:01:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 010 - 2023-05-30 04.36.md",
+    "title": "Session 010 - 2023-05-30 04.36",
+    "created_at": "2023-05-30T04:36:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 011 - 2023-05-30 05.24.md",
+    "title": "Session 011 - 2023-05-30 05.24",
+    "created_at": "2023-05-30T05:24:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 012 - 2023-05-30 06.21.md",
+    "title": "Session 012 - 2023-05-30 06.21",
+    "created_at": "2023-05-30T06:21:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 013 - 2023-05-30 06.36.md",
+    "title": "Session 013 - 2023-05-30 06.36",
+    "created_at": "2023-05-30T06:36:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 014 - 2023-05-30 06.57.md",
+    "title": "Session 014 - 2023-05-30 06.57",
+    "created_at": "2023-05-30T06:57:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 015 - 2023-05-30 07.04.md",
+    "title": "Session 015 - 2023-05-30 07.04",
+    "created_at": "2023-05-30T07:04:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 016 - 2023-05-30 07.33.md",
+    "title": "Session 016 - 2023-05-30 07.33",
+    "created_at": "2023-05-30T07:33:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 017 - 2023-05-30 07.44.md",
+    "title": "Session 017 - 2023-05-30 07.44",
+    "created_at": "2023-05-30T07:44:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 018 - 2023-05-30 08.25.md",
+    "title": "Session 018 - 2023-05-30 08.25",
+    "created_at": "2023-05-30T08:25:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 019 - 2023-05-30 09.32.md",
+    "title": "Session 019 - 2023-05-30 09.32",
+    "created_at": "2023-05-30T09:32:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 020 - 2023-05-30 10.18.md",
+    "title": "Session 020 - 2023-05-30 10.18",
+    "created_at": "2023-05-30T10:18:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 021 - 2023-05-30 10.20.md",
+    "title": "Session 021 - 2023-05-30 10.20",
+    "created_at": "2023-05-30T10:20:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 022 - 2023-05-30 10.28.md",
+    "title": "Session 022 - 2023-05-30 10.28",
+    "created_at": "2023-05-30T10:28:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 023 - 2023-05-30 11.00.md",
+    "title": "Session 023 - 2023-05-30 11.00",
+    "created_at": "2023-05-30T11:00:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 024 - 2023-05-30 12.15.md",
+    "title": "Session 024 - 2023-05-30 12.15",
+    "created_at": "2023-05-30T12:15:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 025 - 2023-05-30 12.45.md",
+    "title": "Session 025 - 2023-05-30 12.45",
+    "created_at": "2023-05-30T12:45:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 026 - 2023-05-30 13.39.md",
+    "title": "Session 026 - 2023-05-30 13.39",
+    "created_at": "2023-05-30T13:39:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 027 - 2023-05-30 13.45.md",
+    "title": "Session 027 - 2023-05-30 13.45",
+    "created_at": "2023-05-30T13:45:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 028 - 2023-05-30 13.50.md",
+    "title": "Session 028 - 2023-05-30 13.50",
+    "created_at": "2023-05-30T13:50:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 029 - 2023-05-30 14.11.md",
+    "title": "Session 029 - 2023-05-30 14.11",
+    "created_at": "2023-05-30T14:11:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 030 - 2023-05-30 14.21.md",
+    "title": "Session 030 - 2023-05-30 14.21",
+    "created_at": "2023-05-30T14:21:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 031 - 2023-05-30 14.50.md",
+    "title": "Session 031 - 2023-05-30 14.50",
+    "created_at": "2023-05-30T14:50:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 032 - 2023-05-30 15.27.md",
+    "title": "Session 032 - 2023-05-30 15.27",
+    "created_at": "2023-05-30T15:27:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 033 - 2023-05-30 15.31.md",
+    "title": "Session 033 - 2023-05-30 15.31",
+    "created_at": "2023-05-30T15:31:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 034 - 2023-05-30 15.32.md",
+    "title": "Session 034 - 2023-05-30 15.32",
+    "created_at": "2023-05-30T15:32:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 035 - 2023-05-30 15.57.md",
+    "title": "Session 035 - 2023-05-30 15.57",
+    "created_at": "2023-05-30T15:57:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 036 - 2023-05-30 16.37.md",
+    "title": "Session 036 - 2023-05-30 16.37",
+    "created_at": "2023-05-30T16:37:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 037 - 2023-05-30 16.44.md",
+    "title": "Session 037 - 2023-05-30 16.44",
+    "created_at": "2023-05-30T16:44:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 038 - 2023-05-30 17.20.md",
+    "title": "Session 038 - 2023-05-30 17.20",
+    "created_at": "2023-05-30T17:20:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 039 - 2023-05-30 17.27.md",
+    "title": "Session 039 - 2023-05-30 17.27",
+    "created_at": "2023-05-30T17:27:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 040 - 2023-05-30 17.57.md",
+    "title": "Session 040 - 2023-05-30 17.57",
+    "created_at": "2023-05-30T17:57:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 041 - 2023-05-30 18.26.md",
+    "title": "Session 041 - 2023-05-30 18.26",
+    "created_at": "2023-05-30T18:26:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 042 - 2023-05-30 19.32.md",
+    "title": "Session 042 - 2023-05-30 19.32",
+    "created_at": "2023-05-30T19:32:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 043 - 2023-05-30 20.02.md",
+    "title": "Session 043 - 2023-05-30 20.02",
+    "created_at": "2023-05-30T20:02:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 044 - 2023-05-30 20.39.md",
+    "title": "Session 044 - 2023-05-30 20.39",
+    "created_at": "2023-05-30T20:39:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 045 - 2023-05-30 20.39.md",
+    "title": "Session 045 - 2023-05-30 20.39",
+    "created_at": "2023-05-30T20:39:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 046 - 2023-05-30 20.39.md",
+    "title": "Session 046 - 2023-05-30 20.39",
+    "created_at": "2023-05-30T20:39:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 047 - 2023-05-30 21.03.md",
+    "title": "Session 047 - 2023-05-30 21.03",
+    "created_at": "2023-05-30T21:03:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 048 - 2023-05-30 21.35.md",
+    "title": "Session 048 - 2023-05-30 21.35",
+    "created_at": "2023-05-30T21:35:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 049 - 2023-05-30 21.57.md",
+    "title": "Session 049 - 2023-05-30 21.57",
+    "created_at": "2023-05-30T21:57:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 050 - 2023-05-30 22.42.md",
+    "title": "Session 050 - 2023-05-30 22.42",
+    "created_at": "2023-05-30T22:42:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 051 - 2023-05-30 23.23.md",
+    "title": "Session 051 - 2023-05-30 23.23",
+    "created_at": "2023-05-30T23:23:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 052 - 2023-05-30 23.27.md",
+    "title": "Session 052 - 2023-05-30 23.27",
+    "created_at": "2023-05-30T23:27:00"
+   },
+   {
+    "file": "lme-c8090214_abs/Session 053 - 2023-05-30 23.43.md",
+    "title": "Session 053 - 2023-05-30 23.43",
+    "created_at": "2023-05-30T23:43:00"
+   }
+  ],
+  "lme-gpt4_fe651585": [
+   {
+    "file": "lme-gpt4_fe651585/Session 001 - 2023-03-17 00.02.md",
+    "title": "Session 001 - 2023-03-17 00.02",
+    "created_at": "2023-03-17T00:02:00"
+   },
+   {
+    "file": "lme-gpt4_fe651585/Session 002 - 2023-03-17 00.24.md",
+    "title": "Session 002 - 2023-03-17 00.24",
+    "created_at": "2023-03-17T00:24:00"
+   },
+   {
+    "file": "lme-gpt4_fe651585/Session 003 - 2023-03-17 00.46.md",
+    "title": "Session 003 - 2023-03-17 00.46",
+    "created_at": "2023-03-17T00:46:00"
+   },
+   {
+    "file": "lme-gpt4_fe651585/Session 004 - 2023-03-17 00.50.md",
+    "title": "Session 004 - 2023-03-17 00.50",
+    "created_at": "2023-03-17T00:50:00"
+   },
+   {
+    "file": "lme-gpt4_fe651585/Session 005 - 2023-03-17 01.31.md",
+    "title": "Session 005 - 2023-03-17 01.31",
+    "created_at": "2023-03-17T01:31:00"
+   },
+   {
+    "file": "lme-gpt4_fe651585/Session 006 - 2023-03-17 01.51.md",
+    "title": "Session 006 - 2023-03-17 01.51",
+    "created_at": "2023-03-17T01:51:00"
+   },
+   {
+    "file": "lme-gpt4_fe651585/Session 007 - 2023-03-17 01.57.md",
+    "title": "Session 007 - 2023-03-17 01.57",
+    "created_at": "2023-03-17T01:57:00"
+   },
+   {
+    "file": "lme-gpt4_fe651585/Session 008 - 2023-03-17 02.19.md",
+    "title": "Session 008 - 2023-03-17 02.19",
+    "created_at": "2023-03-17T02:19:00"
+   },
+   {
+    "file": "lme-gpt4_fe651585/Session 009 - 2023-03-17 02.41.md",
+    "title": "Session 009 - 2023-03-17 02.41",
+    "created_at": "2023-03-17T02:41:00"
+   },
+   {
+    "file": "lme-gpt4_fe651585/Session 010 - 2023-03-17 02.43.md",
+    "title": "Session 010 - 2023-03-17 02.43",
+    "created_at": "2023-03-17T02:43:00"
+   },
+   {
+    "file": "lme-gpt4_fe651585/Session 011 - 2023-03-17 03.09.md",
+    "title": "Session 011 - 2023-03-17 03.09",
+    "created_at": "2023-03-17T03:09:00"
+   },
+   {
+    "file": "lme-gpt4_fe651585/Session 012 - 2023-03-17 03.33.md",
+    "title": "Session 012 - 2023-03-17 03.33",
+    "created_at": "2023-03-17T03:33:00"
+   },
+   {
+    "file": "lme-gpt4_fe651585/Session 013 - 2023-03-17 03.49.md",
+    "title": "Session 013 - 2023-03-17 03.49",
+    "created_at": "2023-03-17T03:49:00"
+   },
+   {
+    "file": "lme-gpt4_fe651585/Session 014 - 2023-03-17 04.08.md",
+    "title": "Session 014 - 2023-03-17 04.08",
+    "created_at": "2023-03-17T04:08:00"
+   },
+   {
+    "file": "lme-gpt4_fe651585/Session 015 - 2023-03-17 04.23.md",
+    "title": "Session 015 - 2023-03-17 04.23",
+    "created_at": "2023-03-17T04:23:00"
+   },
+   {
+    "file": "lme-gpt4_fe651585/Session 016 - 2023-03-17 05.02.md",
+    "title": "Session 016 - 2023-03-17 05.02",
+    "created_at": "2023-03-17T05:02:00"
+   },
+   {
+    "file": "lme-gpt4_fe651585/Session 017 - 2023-03-17 05.24.md",
+    "title": "Session 017 - 2023-03-17 05.24",
+    "created_at": "2023-03-17T05:24:00"
+   },
+   {
+    "file": "lme-gpt4_fe651585/Session 018 - 2023-03-17 05.43.md",
+    "title": "Session 018 - 2023-03-17 05.43",
+    "created_at": "2023-03-17T05:43:00"
+   },
+   {
+    "file": "lme-gpt4_fe651585/Session 019 - 2023-03-17 05.50.md",
+    "title": "Session 019 - 2023-03-17 05.50",
+    "created_at": "2023-03-17T05:50:00"
+   },
+   {
+    "file": "lme-gpt4_fe651585/Session 020 - 2023-03-17 06.08.md",
+    "title": "Session 020 - 2023-03-17 06.08",
+    "created_at": "2023-03-17T06:08:00"
+   },
+   {
+    "file": "lme-gpt4_fe651585/Session 021 - 2023-03-17 06.40.md",
+    "title": "Session 021 - 2023-03-17 06.40",
+    "created_at": "2023-03-17T06:40:00"
+   },
+   {
+    "file": "lme-gpt4_fe651585/Session 022 - 2023-03-17 07.24.md",
+    "title": "Session 022 - 2023-03-17 07.24",
+    "created_at": "2023-03-17T07:24:00"
+   },
+   {
+    "file": "lme-gpt4_fe651585/Session 023 - 2023-03-17 07.40.md",
+    "title": "Session 023 - 2023-03-17 07.40",
+    "created_at": "2023-03-17T07:40:00"
+   },
+   {
+    "file": "lme-gpt4_fe651585/Session 024 - 2023-03-17 07.50.md",
+    "title": "Session 024 - 2023-03-17 07.50",
+    "created_at": "2023-03-17T07:50:00"
+   },
+   {
+    "file": "lme-gpt4_fe651585/Session 025 - 2023-03-17 10.32.md",
+    "title": "Session 025 - 2023-03-17 10.32",
+    "created_at": "2023-03-17T10:32:00"
+   },
+   {
+    "file": "lme-gpt4_fe651585/Session 026 - 2023-03-17 12.25.md",
+    "title": "Session 026 - 2023-03-17 12.25",
+    "created_at": "2023-03-17T12:25:00"
+   },
+   {
+    "file": "lme-gpt4_fe651585/Session 027 - 2023-03-17 12.31.md",
+    "title": "Session 027 - 2023-03-17 12.31",
+    "created_at": "2023-03-17T12:31:00"
+   },
+   {
+    "file": "lme-gpt4_fe651585/Session 028 - 2023-03-17 12.52.md",
+    "title": "Session 028 - 2023-03-17 12.52",
+    "created_at": "2023-03-17T12:52:00"
+   },
+   {
+    "file": "lme-gpt4_fe651585/Session 029 - 2023-03-17 13.56.md",
+    "title": "Session 029 - 2023-03-17 13.56",
+    "created_at": "2023-03-17T13:56:00"
+   },
+   {
+    "file": "lme-gpt4_fe651585/Session 030 - 2023-03-17 14.25.md",
+    "title": "Session 030 - 2023-03-17 14.25",
+    "created_at": "2023-03-17T14:25:00"
+   },
+   {
+    "file": "lme-gpt4_fe651585/Session 031 - 2023-03-17 14.50.md",
+    "title": "Session 031 - 2023-03-17 14.50",
+    "created_at": "2023-03-17T14:50:00"
+   },
+   {
+    "file": "lme-gpt4_fe651585/Session 032 - 2023-03-17 15.18.md",
+    "title": "Session 032 - 2023-03-17 15.18",
+    "created_at": "2023-03-17T15:18:00"
+   },
+   {
+    "file": "lme-gpt4_fe651585/Session 033 - 2023-03-17 15.27.md",
+    "title": "Session 033 - 2023-03-17 15.27",
+    "created_at": "2023-03-17T15:27:00"
+   },
+   {
+    "file": "lme-gpt4_fe651585/Session 034 - 2023-03-17 15.28.md",
+    "title": "Session 034 - 2023-03-17 15.28",
+    "created_at": "2023-03-17T15:28:00"
+   },
+   {
+    "file": "lme-gpt4_fe651585/Session 035 - 2023-03-17 15.36.md",
+    "title": "Session 035 - 2023-03-17 15.36",
+    "created_at": "2023-03-17T15:36:00"
+   },
+   {
+    "file": "lme-gpt4_fe651585/Session 036 - 2023-03-17 16.47.md",
+    "title": "Session 036 - 2023-03-17 16.47",
+    "created_at": "2023-03-17T16:47:00"
+   },
+   {
+    "file": "lme-gpt4_fe651585/Session 037 - 2023-03-17 16.48.md",
+    "title": "Session 037 - 2023-03-17 16.48",
+    "created_at": "2023-03-17T16:48:00"
+   },
+   {
+    "file": "lme-gpt4_fe651585/Session 038 - 2023-03-17 17.24.md",
+    "title": "Session 038 - 2023-03-17 17.24",
+    "created_at": "2023-03-17T17:24:00"
+   },
+   {
+    "file": "lme-gpt4_fe651585/Session 039 - 2023-03-17 17.41.md",
+    "title": "Session 039 - 2023-03-17 17.41",
+    "created_at": "2023-03-17T17:41:00"
+   },
+   {
+    "file": "lme-gpt4_fe651585/Session 040 - 2023-03-17 17.43.md",
+    "title": "Session 040 - 2023-03-17 17.43",
+    "created_at": "2023-03-17T17:43:00"
+   },
+   {
+    "file": "lme-gpt4_fe651585/Session 041 - 2023-03-17 18.31.md",
+    "title": "Session 041 - 2023-03-17 18.31",
+    "created_at": "2023-03-17T18:31:00"
+   },
+   {
+    "file": "lme-gpt4_fe651585/Session 042 - 2023-03-17 18.54.md",
+    "title": "Session 042 - 2023-03-17 18.54",
+    "created_at": "2023-03-17T18:54:00"
+   },
+   {
+    "file": "lme-gpt4_fe651585/Session 043 - 2023-03-17 19.16.md",
+    "title": "Session 043 - 2023-03-17 19.16",
+    "created_at": "2023-03-17T19:16:00"
+   },
+   {
+    "file": "lme-gpt4_fe651585/Session 044 - 2023-03-17 19.52.md",
+    "title": "Session 044 - 2023-03-17 19.52",
+    "created_at": "2023-03-17T19:52:00"
+   },
+   {
+    "file": "lme-gpt4_fe651585/Session 045 - 2023-03-17 19.56.md",
+    "title": "Session 045 - 2023-03-17 19.56",
+    "created_at": "2023-03-17T19:56:00"
+   },
+   {
+    "file": "lme-gpt4_fe651585/Session 046 - 2023-03-17 20.33.md",
+    "title": "Session 046 - 2023-03-17 20.33",
+    "created_at": "2023-03-17T20:33:00"
+   },
+   {
+    "file": "lme-gpt4_fe651585/Session 047 - 2023-03-17 21.19.md",
+    "title": "Session 047 - 2023-03-17 21.19",
+    "created_at": "2023-03-17T21:19:00"
+   },
+   {
+    "file": "lme-gpt4_fe651585/Session 048 - 2023-03-17 23.22.md",
+    "title": "Session 048 - 2023-03-17 23.22",
+    "created_at": "2023-03-17T23:22:00"
+   }
+  ]
+ },
+ "test_cases": [
+  {
+   "id": "7527f7e2",
+   "kb": "lme-7527f7e2",
+   "question": "How much did I spend on a designer handbag?",
+   "answer": "$800",
+   "question_type": "single-session-user",
+   "abstention": false,
+   "question_date": "2023/05/30 (Tue) 23:20",
+   "today": "2023-05-30",
+   "hop_count": null
+  },
+  {
+   "id": "86f00804",
+   "kb": "lme-86f00804",
+   "question": "What book am I currently reading?",
+   "answer": "The Seven Husbands of Evelyn Hugo",
+   "question_type": "single-session-user",
+   "abstention": false,
+   "question_date": "2023/05/30 (Tue) 18:40",
+   "today": "2023-05-30",
+   "hop_count": null
+  },
+  {
+   "id": "e47becba",
+   "kb": "lme-e47becba",
+   "question": "What degree did I graduate with?",
+   "answer": "Business Administration",
+   "question_type": "single-session-user",
+   "abstention": false,
+   "question_date": "2023/05/30 (Tue) 23:40",
+   "today": "2023-05-30",
+   "hop_count": null
+  },
+  {
+   "id": "a82c026e",
+   "kb": "lme-a82c026e",
+   "question": "What game did I finally beat last weekend?",
+   "answer": "Dark Souls 3 DLC",
+   "question_type": "single-session-user",
+   "abstention": false,
+   "question_date": "2023/05/30 (Tue) 21:26",
+   "today": "2023-05-30",
+   "hop_count": null
+  },
+  {
+   "id": "bc8a6e93",
+   "kb": "lme-bc8a6e93",
+   "question": "What did I bake for my niece's birthday party?",
+   "answer": "a lemon blueberry cake",
+   "question_type": "single-session-user",
+   "abstention": false,
+   "question_date": "2023/05/30 (Tue) 13:46",
+   "today": "2023-05-30",
+   "hop_count": null
+  },
+  {
+   "id": "d52b4f67",
+   "kb": "lme-d52b4f67",
+   "question": "Where did I attend my cousin's wedding?",
+   "answer": "The Grand Ballroom",
+   "question_type": "single-session-user",
+   "abstention": false,
+   "question_date": "2023/05/30 (Tue) 23:57",
+   "today": "2023-05-30",
+   "hop_count": null
+  },
+  {
+   "id": "e01b8e2f",
+   "kb": "lme-e01b8e2f",
+   "question": "Where did I go on a week-long trip with my family?",
+   "answer": "Hawaii",
+   "question_type": "single-session-user",
+   "abstention": false,
+   "question_date": "2023/05/30 (Tue) 21:42",
+   "today": "2023-05-30",
+   "hop_count": null
+  },
+  {
+   "id": "b320f3f8",
+   "kb": "lme-b320f3f8",
+   "question": "What type of action figure did I buy from a thrift store?",
+   "answer": "a blue Snaggletooth",
+   "question_type": "single-session-user",
+   "abstention": false,
+   "question_date": "2023/05/30 (Tue) 17:49",
+   "today": "2023-05-30",
+   "hop_count": null
+  },
+  {
+   "id": "4100d0a0",
+   "kb": "lme-4100d0a0",
+   "question": "What is my ethnicity?",
+   "answer": "A mix of Irish and Italian",
+   "question_type": "single-session-user",
+   "abstention": false,
+   "question_date": "2023/05/30 (Tue) 18:19",
+   "today": "2023-05-30",
+   "hop_count": null
+  },
+  {
+   "id": "1e043500",
+   "kb": "lme-1e043500",
+   "question": "What is the name of the playlist I created on Spotify?",
+   "answer": "Summer Vibes",
+   "question_type": "single-session-user",
+   "abstention": false,
+   "question_date": "2023/05/30 (Tue) 19:19",
+   "today": "2023-05-30",
+   "hop_count": null
+  },
+  {
+   "id": "gpt4_b0863698",
+   "kb": "lme-gpt4_b0863698",
+   "question": "How many days ago did I participate in the 5K charity run?",
+   "answer": "7 days ago. 8 days (including the last day) is also acceptable.",
+   "question_type": "temporal-reasoning",
+   "abstention": false,
+   "question_date": "2023/03/26 (Sun) 04:13",
+   "today": "2023-03-26",
+   "hop_count": null
+  },
+  {
+   "id": "b46e15ee",
+   "kb": "lme-b46e15ee",
+   "question": "What charity event did I participate in a month ago?",
+   "answer": "the 'Walk for Hunger' charity event",
+   "question_type": "temporal-reasoning",
+   "abstention": false,
+   "question_date": "2023/04/18 (Tue) 18:34",
+   "today": "2023-04-18",
+   "hop_count": null
+  },
+  {
+   "id": "gpt4_e414231f",
+   "kb": "lme-gpt4_e414231f",
+   "question": "Which bike did I fixed or serviced the past weekend?",
+   "answer": "road bike",
+   "question_type": "temporal-reasoning",
+   "abstention": false,
+   "question_date": "2023/03/21 (Tue) 21:43",
+   "today": "2023-03-21",
+   "hop_count": null
+  },
+  {
+   "id": "gpt4_f420262c",
+   "kb": "lme-gpt4_f420262c",
+   "question": "What is the order of airlines I flew with from earliest to latest before today?",
+   "answer": "JetBlue, Delta, United, American Airlines",
+   "question_type": "temporal-reasoning",
+   "abstention": false,
+   "question_date": "2023/03/02 (Thu) 06:11",
+   "today": "2023-03-02",
+   "hop_count": null
+  },
+  {
+   "id": "gpt4_93f6379c",
+   "kb": "lme-gpt4_93f6379c",
+   "question": "Which group did I join first, 'Page Turners' or 'Marketing Professionals'?",
+   "answer": "Page Turners",
+   "question_type": "temporal-reasoning",
+   "abstention": false,
+   "question_date": "2023/05/25 (Thu) 08:24",
+   "today": "2023-05-25",
+   "hop_count": null
+  },
+  {
+   "id": "gpt4_1e4a8aeb",
+   "kb": "lme-gpt4_1e4a8aeb",
+   "question": "How many days passed between the day I attended the gardening workshop and the day I planted the tomato saplings?",
+   "answer": "6 days. 7 days (including the last day) is also acceptable.",
+   "question_type": "temporal-reasoning",
+   "abstention": false,
+   "question_date": "2023/05/08 (Mon) 06:05",
+   "today": "2023-05-08",
+   "hop_count": null
+  },
+  {
+   "id": "gpt4_7a0daae1",
+   "kb": "lme-gpt4_7a0daae1",
+   "question": "How many weeks passed between the day I bought my new tennis racket and the day I received it?",
+   "answer": "1 week",
+   "question_type": "temporal-reasoning",
+   "abstention": false,
+   "question_date": "2023/04/15 (Sat) 22:38",
+   "today": "2023-04-15",
+   "hop_count": null
+  },
+  {
+   "id": "2a1811e2",
+   "kb": "lme-2a1811e2",
+   "question": "How many days had passed between the Hindu festival of Holi and the Sunday mass at St. Mary's Church?",
+   "answer": "21 days. 22 days (including the last day) is also acceptable.",
+   "question_type": "temporal-reasoning",
+   "abstention": false,
+   "question_date": "2023/03/26 (Sun) 12:05",
+   "today": "2023-03-26",
+   "hop_count": null
+  },
+  {
+   "id": "c8090214_abs",
+   "kb": "lme-c8090214_abs",
+   "question": "How many days before I bought my iPad did I attend the Holiday Market?",
+   "answer": "The information provided is not enough. You mentioned getting the iPhone 13 Pro and attending the market, but you did not mention buying an iPad.",
+   "question_type": "temporal-reasoning",
+   "abstention": true,
+   "question_date": "2023/05/30 (Tue) 05:17",
+   "today": "2023-05-30",
+   "hop_count": null
+  },
+  {
+   "id": "gpt4_fe651585",
+   "kb": "lme-gpt4_fe651585",
+   "question": "Who became a parent first, Rachel or Alex?",
+   "answer": "Alex",
+   "question_type": "temporal-reasoning",
+   "abstention": false,
+   "question_date": "2023/03/17 (Fri) 17:52",
+   "today": "2023-03-17",
+   "hop_count": null
+  }
+ ]
+}

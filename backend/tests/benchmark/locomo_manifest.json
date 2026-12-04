@@ -1,0 +1,3191 @@
+{
+ "dataset": "LoCoMo (locomo10.json), 50 questions from each of categories 1-4",
+ "preamble": "The record holds past conversations between two people, one session at a time, each dated.",
+ "judge": "locomo",
+ "notes_dir": "tests/benchmark/locomo_notes",
+ "num_examples": 200,
+ "kbs": {
+  "conv-26": [
+   {
+    "file": "conv-26/Session 001 - 2023-05-08 13.56.md",
+    "title": "Session 001 - 2023-05-08 13.56",
+    "created_at": "2023-05-08T13:56:00"
+   },
+   {
+    "file": "conv-26/Session 002 - 2023-05-25 13.14.md",
+    "title": "Session 002 - 2023-05-25 13.14",
+    "created_at": "2023-05-25T13:14:00"
+   },
+   {
+    "file": "conv-26/Session 003 - 2023-06-09 19.55.md",
+    "title": "Session 003 - 2023-06-09 19.55",
+    "created_at": "2023-06-09T19:55:00"
+   },
+   {
+    "file": "conv-26/Session 004 - 2023-06-27 10.37.md",
+    "title": "Session 004 - 2023-06-27 10.37",
+    "created_at": "2023-06-27T10:37:00"
+   },
+   {
+    "file": "conv-26/Session 005 - 2023-07-03 13.36.md",
+    "title": "Session 005 - 2023-07-03 13.36",
+    "created_at": "2023-07-03T13:36:00"
+   },
+   {
+    "file": "conv-26/Session 006 - 2023-07-06 20.18.md",
+    "title": "Session 006 - 2023-07-06 20.18",
+    "created_at": "2023-07-06T20:18:00"
+   },
+   {
+    "file": "conv-26/Session 007 - 2023-07-12 16.33.md",
+    "title": "Session 007 - 2023-07-12 16.33",
+    "created_at": "2023-07-12T16:33:00"
+   },
+   {
+    "file": "conv-26/Session 008 - 2023-07-15 13.51.md",
+    "title": "Session 008 - 2023-07-15 13.51",
+    "created_at": "2023-07-15T13:51:00"
+   },
+   {
+    "file": "conv-26/Session 009 - 2023-07-17 14.31.md",
+    "title": "Session 009 - 2023-07-17 14.31",
+    "created_at": "2023-07-17T14:31:00"
+   },
+   {
+    "file": "conv-26/Session 010 - 2023-07-20 20.56.md",
+    "title": "Session 010 - 2023-07-20 20.56",
+    "created_at": "2023-07-20T20:56:00"
+   },
+   {
+    "file": "conv-26/Session 011 - 2023-08-14 14.24.md",
+    "title": "Session 011 - 2023-08-14 14.24",
+    "created_at": "2023-08-14T14:24:00"
+   },
+   {
+    "file": "conv-26/Session 012 - 2023-08-17 13.50.md",
+    "title": "Session 012 - 2023-08-17 13.50",
+    "created_at": "2023-08-17T13:50:00"
+   },
+   {
+    "file": "conv-26/Session 013 - 2023-08-23 15.31.md",
+    "title": "Session 013 - 2023-08-23 15.31",
+    "created_at": "2023-08-23T15:31:00"
+   },
+   {
+    "file": "conv-26/Session 014 - 2023-08-25 13.33.md",
+    "title": "Session 014 - 2023-08-25 13.33",
+    "created_at": "2023-08-25T13:33:00"
+   },
+   {
+    "file": "conv-26/Session 015 - 2023-08-28 15.19.md",
+    "title": "Session 015 - 2023-08-28 15.19",
+    "created_at": "2023-08-28T15:19:00"
+   },
+   {
+    "file": "conv-26/Session 016 - 2023-09-13 00.09.md",
+    "title": "Session 016 - 2023-09-13 00.09",
+    "created_at": "2023-09-13T00:09:00"
+   },
+   {
+    "file": "conv-26/Session 017 - 2023-10-13 10.31.md",
+    "title": "Session 017 - 2023-10-13 10.31",
+    "created_at": "2023-10-13T10:31:00"
+   },
+   {
+    "file": "conv-26/Session 018 - 2023-10-20 18.55.md",
+    "title": "Session 018 - 2023-10-20 18.55",
+    "created_at": "2023-10-20T18:55:00"
+   },
+   {
+    "file": "conv-26/Session 019 - 2023-10-22 09.55.md",
+    "title": "Session 019 - 2023-10-22 09.55",
+    "created_at": "2023-10-22T09:55:00"
+   }
+  ],
+  "conv-30": [
+   {
+    "file": "conv-30/Session 001 - 2023-01-20 16.04.md",
+    "title": "Session 001 - 2023-01-20 16.04",
+    "created_at": "2023-01-20T16:04:00"
+   },
+   {
+    "file": "conv-30/Session 002 - 2023-01-29 14.32.md",
+    "title": "Session 002 - 2023-01-29 14.32",
+    "created_at": "2023-01-29T14:32:00"
+   },
+   {
+    "file": "conv-30/Session 003 - 2023-02-01 00.48.md",
+    "title": "Session 003 - 2023-02-01 00.48",
+    "created_at": "2023-02-01T00:48:00"
+   },
+   {
+    "file": "conv-30/Session 004 - 2023-02-04 10.43.md",
+    "title": "Session 004 - 2023-02-04 10.43",
+    "created_at": "2023-02-04T10:43:00"
+   },
+   {
+    "file": "conv-30/Session 005 - 2023-02-08 09.32.md",
+    "title": "Session 005 - 2023-02-08 09.32",
+    "created_at": "2023-02-08T09:32:00"
+   },
+   {
+    "file": "conv-30/Session 006 - 2023-03-16 14.35.md",
+    "title": "Session 006 - 2023-03-16 14.35",
+    "created_at": "2023-03-16T14:35:00"
+   },
+   {
+    "file": "conv-30/Session 007 - 2023-03-23 19.28.md",
+    "title": "Session 007 - 2023-03-23 19.28",
+    "created_at": "2023-03-23T19:28:00"
+   },
+   {
+    "file": "conv-30/Session 008 - 2023-04-03 13.26.md",
+    "title": "Session 008 - 2023-04-03 13.26",
+    "created_at": "2023-04-03T13:26:00"
+   },
+   {
+    "file": "conv-30/Session 009 - 2023-04-09 10.33.md",
+    "title": "Session 009 - 2023-04-09 10.33",
+    "created_at": "2023-04-09T10:33:00"
+   },
+   {
+    "file": "conv-30/Session 010 - 2023-04-25 11.24.md",
+    "title": "Session 010 - 2023-04-25 11.24",
+    "created_at": "2023-04-25T11:24:00"
+   },
+   {
+    "file": "conv-30/Session 011 - 2023-05-11 15.14.md",
+    "title": "Session 011 - 2023-05-11 15.14",
+    "created_at": "2023-05-11T15:14:00"
+   },
+   {
+    "file": "conv-30/Session 012 - 2023-05-27 19.18.md",
+    "title": "Session 012 - 2023-05-27 19.18",
+    "created_at": "2023-05-27T19:18:00"
+   },
+   {
+    "file": "conv-30/Session 013 - 2023-06-13 20.29.md",
+    "title": "Session 013 - 2023-06-13 20.29",
+    "created_at": "2023-06-13T20:29:00"
+   },
+   {
+    "file": "conv-30/Session 014 - 2023-06-16 21.38.md",
+    "title": "Session 014 - 2023-06-16 21.38",
+    "created_at": "2023-06-16T21:38:00"
+   },
+   {
+    "file": "conv-30/Session 015 - 2023-06-19 10.04.md",
+    "title": "Session 015 - 2023-06-19 10.04",
+    "created_at": "2023-06-19T10:04:00"
+   },
+   {
+    "file": "conv-30/Session 016 - 2023-06-21 14.15.md",
+    "title": "Session 016 - 2023-06-21 14.15",
+    "created_at": "2023-06-21T14:15:00"
+   },
+   {
+    "file": "conv-30/Session 017 - 2023-07-09 13.25.md",
+    "title": "Session 017 - 2023-07-09 13.25",
+    "created_at": "2023-07-09T13:25:00"
+   },
+   {
+    "file": "conv-30/Session 018 - 2023-07-21 17.44.md",
+    "title": "Session 018 - 2023-07-21 17.44",
+    "created_at": "2023-07-21T17:44:00"
+   },
+   {
+    "file": "conv-30/Session 019 - 2023-07-23 18.46.md",
+    "title": "Session 019 - 2023-07-23 18.46",
+    "created_at": "2023-07-23T18:46:00"
+   }
+  ],
+  "conv-41": [
+   {
+    "file": "conv-41/Session 001 - 2022-12-17 11.01.md",
+    "title": "Session 001 - 2022-12-17 11.01",
+    "created_at": "2022-12-17T11:01:00"
+   },
+   {
+    "file": "conv-41/Session 002 - 2022-12-22 18.10.md",
+    "title": "Session 002 - 2022-12-22 18.10",
+    "created_at": "2022-12-22T18:10:00"
+   },
+   {
+    "file": "conv-41/Session 003 - 2023-01-01 20.30.md",
+    "title": "Session 003 - 2023-01-01 20.30",
+    "created_at": "2023-01-01T20:30:00"
+   },
+   {
+    "file": "conv-41/Session 004 - 2023-01-09 19.06.md",
+    "title": "Session 004 - 2023-01-09 19.06",
+    "created_at": "2023-01-09T19:06:00"
+   },
+   {
+    "file": "conv-41/Session 005 - 2023-01-28 13.17.md",
+    "title": "Session 005 - 2023-01-28 13.17",
+    "created_at": "2023-01-28T13:17:00"
+   },
+   {
+    "file": "conv-41/Session 006 - 2023-02-05 14.33.md",
+    "title": "Session 006 - 2023-02-05 14.33",
+    "created_at": "2023-02-05T14:33:00"
+   },
+   {
+    "file": "conv-41/Session 007 - 2023-02-25 20.55.md",
+    "title": "Session 007 - 2023-02-25 20.55",
+    "created_at": "2023-02-25T20:55:00"
+   },
+   {
+    "file": "conv-41/Session 008 - 2023-03-06 18.03.md",
+    "title": "Session 008 - 2023-03-06 18.03",
+    "created_at": "2023-03-06T18:03:00"
+   },
+   {
+    "file": "conv-41/Session 009 - 2023-04-02 09.36.md",
+    "title": "Session 009 - 2023-04-02 09.36",
+    "created_at": "2023-04-02T09:36:00"
+   },
+   {
+    "file": "conv-41/Session 010 - 2023-04-07 00.24.md",
+    "title": "Session 010 - 2023-04-07 00.24",
+    "created_at": "2023-04-07T00:24:00"
+   },
+   {
+    "file": "conv-41/Session 011 - 2023-04-10 18.13.md",
+    "title": "Session 011 - 2023-04-10 18.13",
+    "created_at": "2023-04-10T18:13:00"
+   },
+   {
+    "file": "conv-41/Session 012 - 2023-04-18 19.34.md",
+    "title": "Session 012 - 2023-04-18 19.34",
+    "created_at": "2023-04-18T19:34:00"
+   },
+   {
+    "file": "conv-41/Session 013 - 2023-05-04 15.18.md",
+    "title": "Session 013 - 2023-05-04 15.18",
+    "created_at": "2023-05-04T15:18:00"
+   },
+   {
+    "file": "conv-41/Session 014 - 2023-05-06 17.04.md",
+    "title": "Session 014 - 2023-05-06 17.04",
+    "created_at": "2023-05-06T17:04:00"
+   },
+   {
+    "file": "conv-41/Session 015 - 2023-05-20 19.38.md",
+    "title": "Session 015 - 2023-05-20 19.38",
+    "created_at": "2023-05-20T19:38:00"
+   },
+   {
+    "file": "conv-41/Session 016 - 2023-05-25 13.24.md",
+    "title": "Session 016 - 2023-05-25 13.24",
+    "created_at": "2023-05-25T13:24:00"
+   },
+   {
+    "file": "conv-41/Session 017 - 2023-06-03 11.51.md",
+    "title": "Session 017 - 2023-06-03 11.51",
+    "created_at": "2023-06-03T11:51:00"
+   },
+   {
+    "file": "conv-41/Session 018 - 2023-06-12 14.47.md",
+    "title": "Session 018 - 2023-06-12 14.47",
+    "created_at": "2023-06-12T14:47:00"
+   },
+   {
+    "file": "conv-41/Session 019 - 2023-06-16 19.20.md",
+    "title": "Session 019 - 2023-06-16 19.20",
+    "created_at": "2023-06-16T19:20:00"
+   },
+   {
+    "file": "conv-41/Session 020 - 2023-06-27 00.21.md",
+    "title": "Session 020 - 2023-06-27 00.21",
+    "created_at": "2023-06-27T00:21:00"
+   },
+   {
+    "file": "conv-41/Session 021 - 2023-07-03 20.43.md",
+    "title": "Session 021 - 2023-07-03 20.43",
+    "created_at": "2023-07-03T20:43:00"
+   },
+   {
+    "file": "conv-41/Session 022 - 2023-07-05 18.59.md",
+    "title": "Session 022 - 2023-07-05 18.59",
+    "created_at": "2023-07-05T18:59:00"
+   },
+   {
+    "file": "conv-41/Session 023 - 2023-07-07 18.29.md",
+    "title": "Session 023 - 2023-07-07 18.29",
+    "created_at": "2023-07-07T18:29:00"
+   },
+   {
+    "file": "conv-41/Session 024 - 2023-07-17 15.34.md",
+    "title": "Session 024 - 2023-07-17 15.34",
+    "created_at": "2023-07-17T15:34:00"
+   },
+   {
+    "file": "conv-41/Session 025 - 2023-07-22 18.21.md",
+    "title": "Session 025 - 2023-07-22 18.21",
+    "created_at": "2023-07-22T18:21:00"
+   },
+   {
+    "file": "conv-41/Session 026 - 2023-07-31 13.59.md",
+    "title": "Session 026 - 2023-07-31 13.59",
+    "created_at": "2023-07-31T13:59:00"
+   },
+   {
+    "file": "conv-41/Session 027 - 2023-08-03 18.20.md",
+    "title": "Session 027 - 2023-08-03 18.20",
+    "created_at": "2023-08-03T18:20:00"
+   },
+   {
+    "file": "conv-41/Session 028 - 2023-08-05 17.19.md",
+    "title": "Session 028 - 2023-08-05 17.19",
+    "created_at": "2023-08-05T17:19:00"
+   },
+   {
+    "file": "conv-41/Session 029 - 2023-08-09 20.06.md",
+    "title": "Session 029 - 2023-08-09 20.06",
+    "created_at": "2023-08-09T20:06:00"
+   },
+   {
+    "file": "conv-41/Session 030 - 2023-08-11 00.10.md",
+    "title": "Session 030 - 2023-08-11 00.10",
+    "created_at": "2023-08-11T00:10:00"
+   },
+   {
+    "file": "conv-41/Session 031 - 2023-08-13 15.14.md",
+    "title": "Session 031 - 2023-08-13 15.14",
+    "created_at": "2023-08-13T15:14:00"
+   },
+   {
+    "file": "conv-41/Session 032 - 2023-08-16 11.08.md",
+    "title": "Session 032 - 2023-08-16 11.08",
+    "created_at": "2023-08-16T11:08:00"
+   }
+  ],
+  "conv-42": [
+   {
+    "file": "conv-42/Session 001 - 2022-01-21 19.31.md",
+    "title": "Session 001 - 2022-01-21 19.31",
+    "created_at": "2022-01-21T19:31:00"
+   },
+   {
+    "file": "conv-42/Session 002 - 2022-01-23 14.01.md",
+    "title": "Session 002 - 2022-01-23 14.01",
+    "created_at": "2022-01-23T14:01:00"
+   },
+   {
+    "file": "conv-42/Session 003 - 2022-02-07 09.27.md",
+    "title": "Session 003 - 2022-02-07 09.27",
+    "created_at": "2022-02-07T09:27:00"
+   },
+   {
+    "file": "conv-42/Session 004 - 2022-02-25 13.07.md",
+    "title": "Session 004 - 2022-02-25 13.07",
+    "created_at": "2022-02-25T13:07:00"
+   },
+   {
+    "file": "conv-42/Session 005 - 2022-03-18 18.59.md",
+    "title": "Session 005 - 2022-03-18 18.59",
+    "created_at": "2022-03-18T18:59:00"
+   },
+   {
+    "file": "conv-42/Session 006 - 2022-03-24 13.43.md",
+    "title": "Session 006 - 2022-03-24 13.43",
+    "created_at": "2022-03-24T13:43:00"
+   },
+   {
+    "file": "conv-42/Session 007 - 2022-04-15 19.37.md",
+    "title": "Session 007 - 2022-04-15 19.37",
+    "created_at": "2022-04-15T19:37:00"
+   },
+   {
+    "file": "conv-42/Session 008 - 2022-04-17 18.44.md",
+    "title": "Session 008 - 2022-04-17 18.44",
+    "created_at": "2022-04-17T18:44:00"
+   },
+   {
+    "file": "conv-42/Session 009 - 2022-04-21 19.44.md",
+    "title": "Session 009 - 2022-04-21 19.44",
+    "created_at": "2022-04-21T19:44:00"
+   },
+   {
+    "file": "conv-42/Session 010 - 2022-05-02 11.54.md",
+    "title": "Session 010 - 2022-05-02 11.54",
+    "created_at": "2022-05-02T11:54:00"
+   },
+   {
+    "file": "conv-42/Session 011 - 2022-05-12 15.35.md",
+    "title": "Session 011 - 2022-05-12 15.35",
+    "created_at": "2022-05-12T15:35:00"
+   },
+   {
+    "file": "conv-42/Session 012 - 2022-05-20 19.49.md",
+    "title": "Session 012 - 2022-05-20 19.49",
+    "created_at": "2022-05-20T19:49:00"
+   },
+   {
+    "file": "conv-42/Session 013 - 2022-05-25 15.00.md",
+    "title": "Session 013 - 2022-05-25 15.00",
+    "created_at": "2022-05-25T15:00:00"
+   },
+   {
+    "file": "conv-42/Session 014 - 2022-06-03 17.44.md",
+    "title": "Session 014 - 2022-06-03 17.44",
+    "created_at": "2022-06-03T17:44:00"
+   },
+   {
+    "file": "conv-42/Session 015 - 2022-06-05 14.12.md",
+    "title": "Session 015 - 2022-06-05 14.12",
+    "created_at": "2022-06-05T14:12:00"
+   },
+   {
+    "file": "conv-42/Session 016 - 2022-06-24 10.55.md",
+    "title": "Session 016 - 2022-06-24 10.55",
+    "created_at": "2022-06-24T10:55:00"
+   },
+   {
+    "file": "conv-42/Session 017 - 2022-07-10 14.34.md",
+    "title": "Session 017 - 2022-07-10 14.34",
+    "created_at": "2022-07-10T14:34:00"
+   },
+   {
+    "file": "conv-42/Session 018 - 2022-08-14 18.12.md",
+    "title": "Session 018 - 2022-08-14 18.12",
+    "created_at": "2022-08-14T18:12:00"
+   },
+   {
+    "file": "conv-42/Session 019 - 2022-08-22 10.57.md",
+    "title": "Session 019 - 2022-08-22 10.57",
+    "created_at": "2022-08-22T10:57:00"
+   },
+   {
+    "file": "conv-42/Session 020 - 2022-09-05 18.03.md",
+    "title": "Session 020 - 2022-09-05 18.03",
+    "created_at": "2022-09-05T18:03:00"
+   },
+   {
+    "file": "conv-42/Session 021 - 2022-09-14 13.43.md",
+    "title": "Session 021 - 2022-09-14 13.43",
+    "created_at": "2022-09-14T13:43:00"
+   },
+   {
+    "file": "conv-42/Session 022 - 2022-10-06 11.15.md",
+    "title": "Session 022 - 2022-10-06 11.15",
+    "created_at": "2022-10-06T11:15:00"
+   },
+   {
+    "file": "conv-42/Session 023 - 2022-10-09 10.58.md",
+    "title": "Session 023 - 2022-10-09 10.58",
+    "created_at": "2022-10-09T10:58:00"
+   },
+   {
+    "file": "conv-42/Session 024 - 2022-10-21 14.01.md",
+    "title": "Session 024 - 2022-10-21 14.01",
+    "created_at": "2022-10-21T14:01:00"
+   },
+   {
+    "file": "conv-42/Session 025 - 2022-10-25 20.16.md",
+    "title": "Session 025 - 2022-10-25 20.16",
+    "created_at": "2022-10-25T20:16:00"
+   },
+   {
+    "file": "conv-42/Session 026 - 2022-11-04 15.56.md",
+    "title": "Session 026 - 2022-11-04 15.56",
+    "created_at": "2022-11-04T15:56:00"
+   },
+   {
+    "file": "conv-42/Session 027 - 2022-11-07 20.10.md",
+    "title": "Session 027 - 2022-11-07 20.10",
+    "created_at": "2022-11-07T20:10:00"
+   },
+   {
+    "file": "conv-42/Session 028 - 2022-11-09 17.54.md",
+    "title": "Session 028 - 2022-11-09 17.54",
+    "created_at": "2022-11-09T17:54:00"
+   },
+   {
+    "file": "conv-42/Session 029 - 2022-11-11 00.06.md",
+    "title": "Session 029 - 2022-11-11 00.06",
+    "created_at": "2022-11-11T00:06:00"
+   }
+  ],
+  "conv-43": [
+   {
+    "file": "conv-43/Session 001 - 2023-05-21 19.48.md",
+    "title": "Session 001 - 2023-05-21 19.48",
+    "created_at": "2023-05-21T19:48:00"
+   },
+   {
+    "file": "conv-43/Session 002 - 2023-06-15 17.08.md",
+    "title": "Session 002 - 2023-06-15 17.08",
+    "created_at": "2023-06-15T17:08:00"
+   },
+   {
+    "file": "conv-43/Session 003 - 2023-07-16 16.21.md",
+    "title": "Session 003 - 2023-07-16 16.21",
+    "created_at": "2023-07-16T16:21:00"
+   },
+   {
+    "file": "conv-43/Session 004 - 2023-08-02 16.17.md",
+    "title": "Session 004 - 2023-08-02 16.17",
+    "created_at": "2023-08-02T16:17:00"
+   },
+   {
+    "file": "conv-43/Session 005 - 2023-08-09 10.29.md",
+    "title": "Session 005 - 2023-08-09 10.29",
+    "created_at": "2023-08-09T10:29:00"
+   },
+   {
+    "file": "conv-43/Session 006 - 2023-08-11 13.08.md",
+    "title": "Session 006 - 2023-08-11 13.08",
+    "created_at": "2023-08-11T13:08:00"
+   },
+   {
+    "file": "conv-43/Session 007 - 2023-08-17 19.54.md",
+    "title": "Session 007 - 2023-08-17 19.54",
+    "created_at": "2023-08-17T19:54:00"
+   },
+   {
+    "file": "conv-43/Session 008 - 2023-08-21 16.29.md",
+    "title": "Session 008 - 2023-08-21 16.29",
+    "created_at": "2023-08-21T16:29:00"
+   },
+   {
+    "file": "conv-43/Session 009 - 2023-08-26 18.59.md",
+    "title": "Session 009 - 2023-08-26 18.59",
+    "created_at": "2023-08-26T18:59:00"
+   },
+   {
+    "file": "conv-43/Session 010 - 2023-08-31 14.52.md",
+    "title": "Session 010 - 2023-08-31 14.52",
+    "created_at": "2023-08-31T14:52:00"
+   },
+   {
+    "file": "conv-43/Session 011 - 2023-09-21 20.17.md",
+    "title": "Session 011 - 2023-09-21 20.17",
+    "created_at": "2023-09-21T20:17:00"
+   },
+   {
+    "file": "conv-43/Session 012 - 2023-10-02 15.00.md",
+    "title": "Session 012 - 2023-10-02 15.00",
+    "created_at": "2023-10-02T15:00:00"
+   },
+   {
+    "file": "conv-43/Session 013 - 2023-10-13 13.50.md",
+    "title": "Session 013 - 2023-10-13 13.50",
+    "created_at": "2023-10-13T13:50:00"
+   },
+   {
+    "file": "conv-43/Session 014 - 2023-10-17 13.50.md",
+    "title": "Session 014 - 2023-10-17 13.50",
+    "created_at": "2023-10-17T13:50:00"
+   },
+   {
+    "file": "conv-43/Session 015 - 2023-10-21 17.51.md",
+    "title": "Session 015 - 2023-10-21 17.51",
+    "created_at": "2023-10-21T17:51:00"
+   },
+   {
+    "file": "conv-43/Session 016 - 2023-11-06 11.41.md",
+    "title": "Session 016 - 2023-11-06 11.41",
+    "created_at": "2023-11-06T11:41:00"
+   },
+   {
+    "file": "conv-43/Session 017 - 2023-11-11 15.36.md",
+    "title": "Session 017 - 2023-11-11 15.36",
+    "created_at": "2023-11-11T15:36:00"
+   },
+   {
+    "file": "conv-43/Session 018 - 2023-11-16 15.59.md",
+    "title": "Session 018 - 2023-11-16 15.59",
+    "created_at": "2023-11-16T15:59:00"
+   },
+   {
+    "file": "conv-43/Session 019 - 2023-11-21 10.22.md",
+    "title": "Session 019 - 2023-11-21 10.22",
+    "created_at": "2023-11-21T10:22:00"
+   },
+   {
+    "file": "conv-43/Session 020 - 2023-12-01 09.52.md",
+    "title": "Session 020 - 2023-12-01 09.52",
+    "created_at": "2023-12-01T09:52:00"
+   },
+   {
+    "file": "conv-43/Session 021 - 2023-12-06 17.34.md",
+    "title": "Session 021 - 2023-12-06 17.34",
+    "created_at": "2023-12-06T17:34:00"
+   },
+   {
+    "file": "conv-43/Session 022 - 2023-12-08 19.42.md",
+    "title": "Session 022 - 2023-12-08 19.42",
+    "created_at": "2023-12-08T19:42:00"
+   },
+   {
+    "file": "conv-43/Session 023 - 2023-12-11 20.28.md",
+    "title": "Session 023 - 2023-12-11 20.28",
+    "created_at": "2023-12-11T20:28:00"
+   },
+   {
+    "file": "conv-43/Session 024 - 2023-12-16 15.37.md",
+    "title": "Session 024 - 2023-12-16 15.37",
+    "created_at": "2023-12-16T15:37:00"
+   },
+   {
+    "file": "conv-43/Session 025 - 2023-12-19 10.04.md",
+    "title": "Session 025 - 2023-12-19 10.04",
+    "created_at": "2023-12-19T10:04:00"
+   },
+   {
+    "file": "conv-43/Session 026 - 2023-12-26 15.35.md",
+    "title": "Session 026 - 2023-12-26 15.35",
+    "created_at": "2023-12-26T15:35:00"
+   },
+   {
+    "file": "conv-43/Session 027 - 2024-01-02 17.26.md",
+    "title": "Session 027 - 2024-01-02 17.26",
+    "created_at": "2024-01-02T17:26:00"
+   },
+   {
+    "file": "conv-43/Session 028 - 2024-01-07 17.24.md",
+    "title": "Session 028 - 2024-01-07 17.24",
+    "created_at": "2024-01-07T17:24:00"
+   },
+   {
+    "file": "conv-43/Session 029 - 2024-01-12 13.41.md",
+    "title": "Session 029 - 2024-01-12 13.41",
+    "created_at": "2024-01-12T13:41:00"
+   }
+  ],
+  "conv-44": [
+   {
+    "file": "conv-44/Session 001 - 2023-03-27 13.10.md",
+    "title": "Session 001 - 2023-03-27 13.10",
+    "created_at": "2023-03-27T13:10:00"
+   },
+   {
+    "file": "conv-44/Session 002 - 2023-04-02 14.42.md",
+    "title": "Session 002 - 2023-04-02 14.42",
+    "created_at": "2023-04-02T14:42:00"
+   },
+   {
+    "file": "conv-44/Session 003 - 2023-04-16 16.19.md",
+    "title": "Session 003 - 2023-04-16 16.19",
+    "created_at": "2023-04-16T16:19:00"
+   },
+   {
+    "file": "conv-44/Session 004 - 2023-05-03 17.41.md",
+    "title": "Session 004 - 2023-05-03 17.41",
+    "created_at": "2023-05-03T17:41:00"
+   },
+   {
+    "file": "conv-44/Session 005 - 2023-05-06 10.47.md",
+    "title": "Session 005 - 2023-05-06 10.47",
+    "created_at": "2023-05-06T10:47:00"
+   },
+   {
+    "file": "conv-44/Session 006 - 2023-05-11 14.03.md",
+    "title": "Session 006 - 2023-05-11 14.03",
+    "created_at": "2023-05-11T14:03:00"
+   },
+   {
+    "file": "conv-44/Session 007 - 2023-06-02 11.27.md",
+    "title": "Session 007 - 2023-06-02 11.27",
+    "created_at": "2023-06-02T11:27:00"
+   },
+   {
+    "file": "conv-44/Session 008 - 2023-06-13 17.23.md",
+    "title": "Session 008 - 2023-06-13 17.23",
+    "created_at": "2023-06-13T17:23:00"
+   },
+   {
+    "file": "conv-44/Session 009 - 2023-06-26 13.51.md",
+    "title": "Session 009 - 2023-06-26 13.51",
+    "created_at": "2023-06-26T13:51:00"
+   },
+   {
+    "file": "conv-44/Session 010 - 2023-07-03 20.32.md",
+    "title": "Session 010 - 2023-07-03 20.32",
+    "created_at": "2023-07-03T20:32:00"
+   },
+   {
+    "file": "conv-44/Session 011 - 2023-07-08 09.48.md",
+    "title": "Session 011 - 2023-07-08 09.48",
+    "created_at": "2023-07-08T09:48:00"
+   },
+   {
+    "file": "conv-44/Session 012 - 2023-07-11 10.05.md",
+    "title": "Session 012 - 2023-07-11 10.05",
+    "created_at": "2023-07-11T10:05:00"
+   },
+   {
+    "file": "conv-44/Session 013 - 2023-07-27 15.52.md",
+    "title": "Session 013 - 2023-07-27 15.52",
+    "created_at": "2023-07-27T15:52:00"
+   },
+   {
+    "file": "conv-44/Session 014 - 2023-08-04 11.05.md",
+    "title": "Session 014 - 2023-08-04 11.05",
+    "created_at": "2023-08-04T11:05:00"
+   },
+   {
+    "file": "conv-44/Session 015 - 2023-08-16 21.58.md",
+    "title": "Session 015 - 2023-08-16 21.58",
+    "created_at": "2023-08-16T21:58:00"
+   },
+   {
+    "file": "conv-44/Session 016 - 2023-08-19 21.19.md",
+    "title": "Session 016 - 2023-08-19 21.19",
+    "created_at": "2023-08-19T21:19:00"
+   },
+   {
+    "file": "conv-44/Session 017 - 2023-08-24 00.24.md",
+    "title": "Session 017 - 2023-08-24 00.24",
+    "created_at": "2023-08-24T00:24:00"
+   },
+   {
+    "file": "conv-44/Session 018 - 2023-09-06 19.49.md",
+    "title": "Session 018 - 2023-09-06 19.49",
+    "created_at": "2023-09-06T19:49:00"
+   },
+   {
+    "file": "conv-44/Session 019 - 2023-09-24 17.53.md",
+    "title": "Session 019 - 2023-09-24 17.53",
+    "created_at": "2023-09-24T17:53:00"
+   },
+   {
+    "file": "conv-44/Session 020 - 2023-10-01 19.09.md",
+    "title": "Session 020 - 2023-10-01 19.09",
+    "created_at": "2023-10-01T19:09:00"
+   },
+   {
+    "file": "conv-44/Session 021 - 2023-10-04 16.18.md",
+    "title": "Session 021 - 2023-10-04 16.18",
+    "created_at": "2023-10-04T16:18:00"
+   },
+   {
+    "file": "conv-44/Session 022 - 2023-10-06 21.41.md",
+    "title": "Session 022 - 2023-10-06 21.41",
+    "created_at": "2023-10-06T21:41:00"
+   },
+   {
+    "file": "conv-44/Session 023 - 2023-10-13 16.22.md",
+    "title": "Session 023 - 2023-10-13 16.22",
+    "created_at": "2023-10-13T16:22:00"
+   },
+   {
+    "file": "conv-44/Session 024 - 2023-10-19 18.12.md",
+    "title": "Session 024 - 2023-10-19 18.12",
+    "created_at": "2023-10-19T18:12:00"
+   },
+   {
+    "file": "conv-44/Session 025 - 2023-10-24 10.14.md",
+    "title": "Session 025 - 2023-10-24 10.14",
+    "created_at": "2023-10-24T10:14:00"
+   },
+   {
+    "file": "conv-44/Session 026 - 2023-10-28 14.36.md",
+    "title": "Session 026 - 2023-10-28 14.36",
+    "created_at": "2023-10-28T14:36:00"
+   },
+   {
+    "file": "conv-44/Session 027 - 2023-11-04 19.59.md",
+    "title": "Session 027 - 2023-11-04 19.59",
+    "created_at": "2023-11-04T19:59:00"
+   },
+   {
+    "file": "conv-44/Session 028 - 2023-11-22 09.02.md",
+    "title": "Session 028 - 2023-11-22 09.02",
+    "created_at": "2023-11-22T09:02:00"
+   }
+  ],
+  "conv-47": [
+   {
+    "file": "conv-47/Session 001 - 2022-03-17 15.47.md",
+    "title": "Session 001 - 2022-03-17 15.47",
+    "created_at": "2022-03-17T15:47:00"
+   },
+   {
+    "file": "conv-47/Session 002 - 2022-03-20 21.26.md",
+    "title": "Session 002 - 2022-03-20 21.26",
+    "created_at": "2022-03-20T21:26:00"
+   },
+   {
+    "file": "conv-47/Session 003 - 2022-03-27 00.40.md",
+    "title": "Session 003 - 2022-03-27 00.40",
+    "created_at": "2022-03-27T00:40:00"
+   },
+   {
+    "file": "conv-47/Session 004 - 2022-04-04 14.13.md",
+    "title": "Session 004 - 2022-04-04 14.13",
+    "created_at": "2022-04-04T14:13:00"
+   },
+   {
+    "file": "conv-47/Session 005 - 2022-04-12 09.52.md",
+    "title": "Session 005 - 2022-04-12 09.52",
+    "created_at": "2022-04-12T09:52:00"
+   },
+   {
+    "file": "conv-47/Session 006 - 2022-04-20 21.32.md",
+    "title": "Session 006 - 2022-04-20 21.32",
+    "created_at": "2022-04-20T21:32:00"
+   },
+   {
+    "file": "conv-47/Session 007 - 2022-04-23 11.04.md",
+    "title": "Session 007 - 2022-04-23 11.04",
+    "created_at": "2022-04-23T11:04:00"
+   },
+   {
+    "file": "conv-47/Session 008 - 2022-04-29 14.36.md",
+    "title": "Session 008 - 2022-04-29 14.36",
+    "created_at": "2022-04-29T14:36:00"
+   },
+   {
+    "file": "conv-47/Session 009 - 2022-05-04 19.01.md",
+    "title": "Session 009 - 2022-05-04 19.01",
+    "created_at": "2022-05-04T19:01:00"
+   },
+   {
+    "file": "conv-47/Session 010 - 2022-05-08 00.45.md",
+    "title": "Session 010 - 2022-05-08 00.45",
+    "created_at": "2022-05-08T00:45:00"
+   },
+   {
+    "file": "conv-47/Session 011 - 2022-05-11 17.00.md",
+    "title": "Session 011 - 2022-05-11 17.00",
+    "created_at": "2022-05-11T17:00:00"
+   },
+   {
+    "file": "conv-47/Session 012 - 2022-05-23 19.33.md",
+    "title": "Session 012 - 2022-05-23 19.33",
+    "created_at": "2022-05-23T19:33:00"
+   },
+   {
+    "file": "conv-47/Session 013 - 2022-06-13 16.30.md",
+    "title": "Session 013 - 2022-06-13 16.30",
+    "created_at": "2022-06-13T16:30:00"
+   },
+   {
+    "file": "conv-47/Session 014 - 2022-06-16 17.07.md",
+    "title": "Session 014 - 2022-06-16 17.07",
+    "created_at": "2022-06-16T17:07:00"
+   },
+   {
+    "file": "conv-47/Session 015 - 2022-06-19 21.59.md",
+    "title": "Session 015 - 2022-06-19 21.59",
+    "created_at": "2022-06-19T21:59:00"
+   },
+   {
+    "file": "conv-47/Session 016 - 2022-07-09 17.13.md",
+    "title": "Session 016 - 2022-07-09 17.13",
+    "created_at": "2022-07-09T17:13:00"
+   },
+   {
+    "file": "conv-47/Session 017 - 2022-07-22 09.49.md",
+    "title": "Session 017 - 2022-07-22 09.49",
+    "created_at": "2022-07-22T09:49:00"
+   },
+   {
+    "file": "conv-47/Session 018 - 2022-08-06 13.45.md",
+    "title": "Session 018 - 2022-08-06 13.45",
+    "created_at": "2022-08-06T13:45:00"
+   },
+   {
+    "file": "conv-47/Session 019 - 2022-08-10 09.16.md",
+    "title": "Session 019 - 2022-08-10 09.16",
+    "created_at": "2022-08-10T09:16:00"
+   },
+   {
+    "file": "conv-47/Session 020 - 2022-08-21 15.57.md",
+    "title": "Session 020 - 2022-08-21 15.57",
+    "created_at": "2022-08-21T15:57:00"
+   },
+   {
+    "file": "conv-47/Session 021 - 2022-08-26 21.18.md",
+    "title": "Session 021 - 2022-08-26 21.18",
+    "created_at": "2022-08-26T21:18:00"
+   },
+   {
+    "file": "conv-47/Session 022 - 2022-09-01 18.53.md",
+    "title": "Session 022 - 2022-09-01 18.53",
+    "created_at": "2022-09-01T18:53:00"
+   },
+   {
+    "file": "conv-47/Session 023 - 2022-09-04 21.23.md",
+    "title": "Session 023 - 2022-09-04 21.23",
+    "created_at": "2022-09-04T21:23:00"
+   },
+   {
+    "file": "conv-47/Session 024 - 2022-09-18 18.02.md",
+    "title": "Session 024 - 2022-09-18 18.02",
+    "created_at": "2022-09-18T18:02:00"
+   },
+   {
+    "file": "conv-47/Session 025 - 2022-09-20 20.56.md",
+    "title": "Session 025 - 2022-09-20 20.56",
+    "created_at": "2022-09-20T20:56:00"
+   },
+   {
+    "file": "conv-47/Session 026 - 2022-10-03 09.20.md",
+    "title": "Session 026 - 2022-10-03 09.20",
+    "created_at": "2022-10-03T09:20:00"
+   },
+   {
+    "file": "conv-47/Session 027 - 2022-10-13 14.14.md",
+    "title": "Session 027 - 2022-10-13 14.14",
+    "created_at": "2022-10-13T14:14:00"
+   },
+   {
+    "file": "conv-47/Session 028 - 2022-10-21 19.36.md",
+    "title": "Session 028 - 2022-10-21 19.36",
+    "created_at": "2022-10-21T19:36:00"
+   },
+   {
+    "file": "conv-47/Session 029 - 2022-10-31 00.37.md",
+    "title": "Session 029 - 2022-10-31 00.37",
+    "created_at": "2022-10-31T00:37:00"
+   },
+   {
+    "file": "conv-47/Session 030 - 2022-11-05 17.20.md",
+    "title": "Session 030 - 2022-11-05 17.20",
+    "created_at": "2022-11-05T17:20:00"
+   },
+   {
+    "file": "conv-47/Session 031 - 2022-11-07 20.57.md",
+    "title": "Session 031 - 2022-11-07 20.57",
+    "created_at": "2022-11-07T20:57:00"
+   }
+  ],
+  "conv-48": [
+   {
+    "file": "conv-48/Session 001 - 2023-01-23 16.06.md",
+    "title": "Session 001 - 2023-01-23 16.06",
+    "created_at": "2023-01-23T16:06:00"
+   },
+   {
+    "file": "conv-48/Session 002 - 2023-01-27 09.49.md",
+    "title": "Session 002 - 2023-01-27 09.49",
+    "created_at": "2023-01-27T09:49:00"
+   },
+   {
+    "file": "conv-48/Session 003 - 2023-02-01 19.03.md",
+    "title": "Session 003 - 2023-02-01 19.03",
+    "created_at": "2023-02-01T19:03:00"
+   },
+   {
+    "file": "conv-48/Session 004 - 2023-02-04 09.48.md",
+    "title": "Session 004 - 2023-02-04 09.48",
+    "created_at": "2023-02-04T09:48:00"
+   },
+   {
+    "file": "conv-48/Session 005 - 2023-02-09 21.03.md",
+    "title": "Session 005 - 2023-02-09 21.03",
+    "created_at": "2023-02-09T21:03:00"
+   },
+   {
+    "file": "conv-48/Session 006 - 2023-02-22 16.12.md",
+    "title": "Session 006 - 2023-02-22 16.12",
+    "created_at": "2023-02-22T16:12:00"
+   },
+   {
+    "file": "conv-48/Session 007 - 2023-02-25 16.50.md",
+    "title": "Session 007 - 2023-02-25 16.50",
+    "created_at": "2023-02-25T16:50:00"
+   },
+   {
+    "file": "conv-48/Session 008 - 2023-03-02 19.18.md",
+    "title": "Session 008 - 2023-03-02 19.18",
+    "created_at": "2023-03-02T19:18:00"
+   },
+   {
+    "file": "conv-48/Session 009 - 2023-03-13 11.22.md",
+    "title": "Session 009 - 2023-03-13 11.22",
+    "created_at": "2023-03-13T11:22:00"
+   },
+   {
+    "file": "conv-48/Session 010 - 2023-03-22 17.35.md",
+    "title": "Session 010 - 2023-03-22 17.35",
+    "created_at": "2023-03-22T17:35:00"
+   },
+   {
+    "file": "conv-48/Session 011 - 2023-03-28 16.03.md",
+    "title": "Session 011 - 2023-03-28 16.03",
+    "created_at": "2023-03-28T16:03:00"
+   },
+   {
+    "file": "conv-48/Session 012 - 2023-04-09 16.30.md",
+    "title": "Session 012 - 2023-04-09 16.30",
+    "created_at": "2023-04-09T16:30:00"
+   },
+   {
+    "file": "conv-48/Session 013 - 2023-06-06 15.56.md",
+    "title": "Session 013 - 2023-06-06 15.56",
+    "created_at": "2023-06-06T15:56:00"
+   },
+   {
+    "file": "conv-48/Session 014 - 2023-06-26 09.17.md",
+    "title": "Session 014 - 2023-06-26 09.17",
+    "created_at": "2023-06-26T09:17:00"
+   },
+   {
+    "file": "conv-48/Session 015 - 2023-07-09 19.37.md",
+    "title": "Session 015 - 2023-07-09 19.37",
+    "created_at": "2023-07-09T19:37:00"
+   },
+   {
+    "file": "conv-48/Session 016 - 2023-08-01 09.26.md",
+    "title": "Session 016 - 2023-08-01 09.26",
+    "created_at": "2023-08-01T09:26:00"
+   },
+   {
+    "file": "conv-48/Session 017 - 2023-08-12 20.50.md",
+    "title": "Session 017 - 2023-08-12 20.50",
+    "created_at": "2023-08-12T20:50:00"
+   },
+   {
+    "file": "conv-48/Session 018 - 2023-08-16 14.58.md",
+    "title": "Session 018 - 2023-08-16 14.58",
+    "created_at": "2023-08-16T14:58:00"
+   },
+   {
+    "file": "conv-48/Session 019 - 2023-08-19 00.52.md",
+    "title": "Session 019 - 2023-08-19 00.52",
+    "created_at": "2023-08-19T00:52:00"
+   },
+   {
+    "file": "conv-48/Session 020 - 2023-08-21 09.11.md",
+    "title": "Session 020 - 2023-08-21 09.11",
+    "created_at": "2023-08-21T09:11:00"
+   },
+   {
+    "file": "conv-48/Session 021 - 2023-08-24 09.34.md",
+    "title": "Session 021 - 2023-08-24 09.34",
+    "created_at": "2023-08-24T09:34:00"
+   },
+   {
+    "file": "conv-48/Session 022 - 2023-08-26 17.33.md",
+    "title": "Session 022 - 2023-08-26 17.33",
+    "created_at": "2023-08-26T17:33:00"
+   },
+   {
+    "file": "conv-48/Session 023 - 2023-08-30 11.46.md",
+    "title": "Session 023 - 2023-08-30 11.46",
+    "created_at": "2023-08-30T11:46:00"
+   },
+   {
+    "file": "conv-48/Session 024 - 2023-09-03 14.14.md",
+    "title": "Session 024 - 2023-09-03 14.14",
+    "created_at": "2023-09-03T14:14:00"
+   },
+   {
+    "file": "conv-48/Session 025 - 2023-09-06 20.31.md",
+    "title": "Session 025 - 2023-09-06 20.31",
+    "created_at": "2023-09-06T20:31:00"
+   },
+   {
+    "file": "conv-48/Session 026 - 2023-09-08 19.39.md",
+    "title": "Session 026 - 2023-09-08 19.39",
+    "created_at": "2023-09-08T19:39:00"
+   },
+   {
+    "file": "conv-48/Session 027 - 2023-09-12 14.18.md",
+    "title": "Session 027 - 2023-09-12 14.18",
+    "created_at": "2023-09-12T14:18:00"
+   },
+   {
+    "file": "conv-48/Session 028 - 2023-09-15 15.09.md",
+    "title": "Session 028 - 2023-09-15 15.09",
+    "created_at": "2023-09-15T15:09:00"
+   },
+   {
+    "file": "conv-48/Session 029 - 2023-09-17 13.24.md",
+    "title": "Session 029 - 2023-09-17 13.24",
+    "created_at": "2023-09-17T13:24:00"
+   },
+   {
+    "file": "conv-48/Session 030 - 2023-09-20 10.17.md",
+    "title": "Session 030 - 2023-09-20 10.17",
+    "created_at": "2023-09-20T10:17:00"
+   }
+  ],
+  "conv-49": [
+   {
+    "file": "conv-49/Session 001 - 2023-05-18 13.47.md",
+    "title": "Session 001 - 2023-05-18 13.47",
+    "created_at": "2023-05-18T13:47:00"
+   },
+   {
+    "file": "conv-49/Session 002 - 2023-05-24 19.11.md",
+    "title": "Session 002 - 2023-05-24 19.11",
+    "created_at": "2023-05-24T19:11:00"
+   },
+   {
+    "file": "conv-49/Session 003 - 2023-06-06 15.55.md",
+    "title": "Session 003 - 2023-06-06 15.55",
+    "created_at": "2023-06-06T15:55:00"
+   },
+   {
+    "file": "conv-49/Session 004 - 2023-07-27 10.52.md",
+    "title": "Session 004 - 2023-07-27 10.52",
+    "created_at": "2023-07-27T10:52:00"
+   },
+   {
+    "file": "conv-49/Session 005 - 2023-08-07 19.52.md",
+    "title": "Session 005 - 2023-08-07 19.52",
+    "created_at": "2023-08-07T19:52:00"
+   },
+   {
+    "file": "conv-49/Session 006 - 2023-08-13 16.09.md",
+    "title": "Session 006 - 2023-08-13 16.09",
+    "created_at": "2023-08-13T16:09:00"
+   },
+   {
+    "file": "conv-49/Session 007 - 2023-08-15 16.20.md",
+    "title": "Session 007 - 2023-08-15 16.20",
+    "created_at": "2023-08-15T16:20:00"
+   },
+   {
+    "file": "conv-49/Session 008 - 2023-08-19 18.17.md",
+    "title": "Session 008 - 2023-08-19 18.17",
+    "created_at": "2023-08-19T18:17:00"
+   },
+   {
+    "file": "conv-49/Session 009 - 2023-08-27 10.18.md",
+    "title": "Session 009 - 2023-08-27 10.18",
+    "created_at": "2023-08-27T10:18:00"
+   },
+   {
+    "file": "conv-49/Session 010 - 2023-09-11 09.28.md",
+    "title": "Session 010 - 2023-09-11 09.28",
+    "created_at": "2023-09-11T09:28:00"
+   },
+   {
+    "file": "conv-49/Session 011 - 2023-10-06 20.57.md",
+    "title": "Session 011 - 2023-10-06 20.57",
+    "created_at": "2023-10-06T20:57:00"
+   },
+   {
+    "file": "conv-49/Session 012 - 2023-10-08 15.09.md",
+    "title": "Session 012 - 2023-10-08 15.09",
+    "created_at": "2023-10-08T15:09:00"
+   },
+   {
+    "file": "conv-49/Session 013 - 2023-10-14 16.07.md",
+    "title": "Session 013 - 2023-10-14 16.07",
+    "created_at": "2023-10-14T16:07:00"
+   },
+   {
+    "file": "conv-49/Session 014 - 2023-10-17 13.50.md",
+    "title": "Session 014 - 2023-10-17 13.50",
+    "created_at": "2023-10-17T13:50:00"
+   },
+   {
+    "file": "conv-49/Session 015 - 2023-10-25 14.56.md",
+    "title": "Session 015 - 2023-10-25 14.56",
+    "created_at": "2023-10-25T14:56:00"
+   },
+   {
+    "file": "conv-49/Session 016 - 2023-11-09 21.13.md",
+    "title": "Session 016 - 2023-11-09 21.13",
+    "created_at": "2023-11-09T21:13:00"
+   },
+   {
+    "file": "conv-49/Session 017 - 2023-11-21 19.30.md",
+    "title": "Session 017 - 2023-11-21 19.30",
+    "created_at": "2023-11-21T19:30:00"
+   },
+   {
+    "file": "conv-49/Session 018 - 2023-12-05 20.16.md",
+    "title": "Session 018 - 2023-12-05 20.16",
+    "created_at": "2023-12-05T20:16:00"
+   },
+   {
+    "file": "conv-49/Session 019 - 2023-12-09 13.45.md",
+    "title": "Session 019 - 2023-12-09 13.45",
+    "created_at": "2023-12-09T13:45:00"
+   },
+   {
+    "file": "conv-49/Session 020 - 2023-12-17 18.48.md",
+    "title": "Session 020 - 2023-12-17 18.48",
+    "created_at": "2023-12-17T18:48:00"
+   },
+   {
+    "file": "conv-49/Session 021 - 2023-12-26 16.25.md",
+    "title": "Session 021 - 2023-12-26 16.25",
+    "created_at": "2023-12-26T16:25:00"
+   },
+   {
+    "file": "conv-49/Session 022 - 2023-12-31 11.00.md",
+    "title": "Session 022 - 2023-12-31 11.00",
+    "created_at": "2023-12-31T11:00:00"
+   },
+   {
+    "file": "conv-49/Session 023 - 2024-01-06 13.32.md",
+    "title": "Session 023 - 2024-01-06 13.32",
+    "created_at": "2024-01-06T13:32:00"
+   },
+   {
+    "file": "conv-49/Session 024 - 2024-01-10 00.17.md",
+    "title": "Session 024 - 2024-01-10 00.17",
+    "created_at": "2024-01-10T00:17:00"
+   },
+   {
+    "file": "conv-49/Session 025 - 2024-01-11 21.37.md",
+    "title": "Session 025 - 2024-01-11 21.37",
+    "created_at": "2024-01-11T21:37:00"
+   }
+  ],
+  "conv-50": [
+   {
+    "file": "conv-50/Session 001 - 2023-03-23 11.53.md",
+    "title": "Session 001 - 2023-03-23 11.53",
+    "created_at": "2023-03-23T11:53:00"
+   },
+   {
+    "file": "conv-50/Session 002 - 2023-03-26 16.45.md",
+    "title": "Session 002 - 2023-03-26 16.45",
+    "created_at": "2023-03-26T16:45:00"
+   },
+   {
+    "file": "conv-50/Session 003 - 2023-04-20 16.15.md",
+    "title": "Session 003 - 2023-04-20 16.15",
+    "created_at": "2023-04-20T16:15:00"
+   },
+   {
+    "file": "conv-50/Session 004 - 2023-05-01 18.24.md",
+    "title": "Session 004 - 2023-05-01 18.24",
+    "created_at": "2023-05-01T18:24:00"
+   },
+   {
+    "file": "conv-50/Session 005 - 2023-05-03 13.16.md",
+    "title": "Session 005 - 2023-05-03 13.16",
+    "created_at": "2023-05-03T13:16:00"
+   },
+   {
+    "file": "conv-50/Session 006 - 2023-05-16 11.50.md",
+    "title": "Session 006 - 2023-05-16 11.50",
+    "created_at": "2023-05-16T11:50:00"
+   },
+   {
+    "file": "conv-50/Session 007 - 2023-05-31 18.06.md",
+    "title": "Session 007 - 2023-05-31 18.06",
+    "created_at": "2023-05-31T18:06:00"
+   },
+   {
+    "file": "conv-50/Session 008 - 2023-06-09 14.31.md",
+    "title": "Session 008 - 2023-06-09 14.31",
+    "created_at": "2023-06-09T14:31:00"
+   },
+   {
+    "file": "conv-50/Session 009 - 2023-06-21 15.15.md",
+    "title": "Session 009 - 2023-06-21 15.15",
+    "created_at": "2023-06-21T15:15:00"
+   },
+   {
+    "file": "conv-50/Session 010 - 2023-07-07 19.56.md",
+    "title": "Session 010 - 2023-07-07 19.56",
+    "created_at": "2023-07-07T19:56:00"
+   },
+   {
+    "file": "conv-50/Session 011 - 2023-07-21 18.38.md",
+    "title": "Session 011 - 2023-07-21 18.38",
+    "created_at": "2023-07-21T18:38:00"
+   },
+   {
+    "file": "conv-50/Session 012 - 2023-08-03 13.12.md",
+    "title": "Session 012 - 2023-08-03 13.12",
+    "created_at": "2023-08-03T13:12:00"
+   },
+   {
+    "file": "conv-50/Session 013 - 2023-08-11 17.22.md",
+    "title": "Session 013 - 2023-08-11 17.22",
+    "created_at": "2023-08-11T17:22:00"
+   },
+   {
+    "file": "conv-50/Session 014 - 2023-08-14 00.35.md",
+    "title": "Session 014 - 2023-08-14 00.35",
+    "created_at": "2023-08-14T00:35:00"
+   },
+   {
+    "file": "conv-50/Session 015 - 2023-08-22 11.06.md",
+    "title": "Session 015 - 2023-08-22 11.06",
+    "created_at": "2023-08-22T11:06:00"
+   },
+   {
+    "file": "conv-50/Session 016 - 2023-08-31 14.55.md",
+    "title": "Session 016 - 2023-08-31 14.55",
+    "created_at": "2023-08-31T14:55:00"
+   },
+   {
+    "file": "conv-50/Session 017 - 2023-09-02 09.19.md",
+    "title": "Session 017 - 2023-09-02 09.19",
+    "created_at": "2023-09-02T09:19:00"
+   },
+   {
+    "file": "conv-50/Session 018 - 2023-09-13 10.56.md",
+    "title": "Session 018 - 2023-09-13 10.56",
+    "created_at": "2023-09-13T10:56:00"
+   },
+   {
+    "file": "conv-50/Session 019 - 2023-09-15 00.13.md",
+    "title": "Session 019 - 2023-09-15 00.13",
+    "created_at": "2023-09-15T00:13:00"
+   },
+   {
+    "file": "conv-50/Session 020 - 2023-09-22 20.57.md",
+    "title": "Session 020 - 2023-09-22 20.57",
+    "created_at": "2023-09-22T20:57:00"
+   },
+   {
+    "file": "conv-50/Session 021 - 2023-10-04 14.44.md",
+    "title": "Session 021 - 2023-10-04 14.44",
+    "created_at": "2023-10-04T14:44:00"
+   },
+   {
+    "file": "conv-50/Session 022 - 2023-10-08 15.13.md",
+    "title": "Session 022 - 2023-10-08 15.13",
+    "created_at": "2023-10-08T15:13:00"
+   },
+   {
+    "file": "conv-50/Session 023 - 2023-10-15 09.39.md",
+    "title": "Session 023 - 2023-10-15 09.39",
+    "created_at": "2023-10-15T09:39:00"
+   },
+   {
+    "file": "conv-50/Session 024 - 2023-10-19 10.11.md",
+    "title": "Session 024 - 2023-10-19 10.11",
+    "created_at": "2023-10-19T10:11:00"
+   },
+   {
+    "file": "conv-50/Session 025 - 2023-10-23 14.17.md",
+    "title": "Session 025 - 2023-10-23 14.17",
+    "created_at": "2023-10-23T14:17:00"
+   },
+   {
+    "file": "conv-50/Session 026 - 2023-10-25 20.25.md",
+    "title": "Session 026 - 2023-10-25 20.25",
+    "created_at": "2023-10-25T20:25:00"
+   },
+   {
+    "file": "conv-50/Session 027 - 2023-10-29 10.49.md",
+    "title": "Session 027 - 2023-10-29 10.49",
+    "created_at": "2023-10-29T10:49:00"
+   },
+   {
+    "file": "conv-50/Session 028 - 2023-11-02 17.46.md",
+    "title": "Session 028 - 2023-11-02 17.46",
+    "created_at": "2023-11-02T17:46:00"
+   },
+   {
+    "file": "conv-50/Session 029 - 2023-11-13 21.15.md",
+    "title": "Session 029 - 2023-11-13 21.15",
+    "created_at": "2023-11-13T21:15:00"
+   },
+   {
+    "file": "conv-50/Session 030 - 2023-11-17 10.54.md",
+    "title": "Session 030 - 2023-11-17 10.54",
+    "created_at": "2023-11-17T10:54:00"
+   }
+  ]
+ },
+ "test_cases": [
+  {
+   "id": "conv-48-q019",
+   "kb": "conv-48",
+   "question": "How many times has Jolene been to France?",
+   "answer": "two times",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-49-q002",
+   "kb": "conv-49",
+   "question": "Where has Evan been on roadtrips with his family?",
+   "answer": "Rockies, Jasper",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-26-q052",
+   "kb": "conv-26",
+   "question": "What are Melanie's pets' names?",
+   "answer": "Oliver, Luna, Bailey",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-43-q043",
+   "kb": "conv-43",
+   "question": "What does John like about Lebron James?",
+   "answer": "His heart, determination, skills, and leadership.",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-50-q024",
+   "kb": "conv-50",
+   "question": "Can Dave work with engines?",
+   "answer": "yes",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-49-q081",
+   "kb": "conv-49",
+   "question": "What is a stress reliever for Evan?",
+   "answer": "Drawing, traveling, places with a beautiful view, yoga, sunsets or something comfortable for Evan",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-48-q083",
+   "kb": "conv-48",
+   "question": "What kind of professional activities does Jolene participate in to gain more experience in her field?",
+   "answer": "present work at virtual conference, attend workshops  and intern at firms",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-44-q028",
+   "kb": "conv-44",
+   "question": "What is something that Audrey often dresses up her dogs with?",
+   "answer": "Hats",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-49-q069",
+   "kb": "conv-49",
+   "question": "Which two significant life events occur in Evan's life in December 2023 with his partner?",
+   "answer": "his partner gets pregnant and they get married",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-47-q034",
+   "kb": "conv-47",
+   "question": "Which countries did James visit in July 2022?",
+   "answer": "Canada, Greenland",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-43-q000",
+   "kb": "conv-43",
+   "question": "what are John's goals with regards to his basketball career?",
+   "answer": "improve shooting percentage, win a championship",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-50-q020",
+   "kb": "conv-50",
+   "question": "Who inspired Dave's passion for car engineering?",
+   "answer": "His Dad",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-41-q057",
+   "kb": "conv-41",
+   "question": "What causes has John done events for?",
+   "answer": "Toy drive, Community food drive, veterans, domestic violence",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-44-q009",
+   "kb": "conv-44",
+   "question": "What kind of classes or groups has Audrey joined to take better care of her dogs?",
+   "answer": "positive reinforcement training workshop to bond with pets, dog training course, agility training course, grooming course, dog-owners group",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-41-q011",
+   "kb": "conv-41",
+   "question": "What people has Maria met and helped while volunteering?",
+   "answer": "David, Jean, Cindy, Laura",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-43-q036",
+   "kb": "conv-43",
+   "question": "Who is Tim and John's favorite basketball player?",
+   "answer": "LeBron James",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-50-q049",
+   "kb": "conv-50",
+   "question": "When Dave was a child, what did he and his father do in the garage?",
+   "answer": "tinkering with car engines, restoration and refurbishing cars",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-42-q005",
+   "kb": "conv-42",
+   "question": "What are Joanna's hobbies?",
+   "answer": "Writing, watchingmovies, exploringnature, hanging withfriends.",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-44-q032",
+   "kb": "conv-44",
+   "question": "What kind of tattoo does Audrey have on her arm?",
+   "answer": "Tattoos of her four dogs.",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-41-q015",
+   "kb": "conv-41",
+   "question": "What writing classes has Maria taken?",
+   "answer": "Poetry, creative writing",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-30-q023",
+   "kb": "conv-30",
+   "question": "How did Gina promote her clothes store?",
+   "answer": "worked with an artist to make unique fashion pieces, made limited-edition sweatshirts, got some new offers and promotions for online store, developed a video presentation showing how to style her pieces",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-44-q054",
+   "kb": "conv-44",
+   "question": "What activity do Audrey's dogs like to do in the dog park?",
+   "answer": "Play fetch with ball and frisbee, run around and meet other dogs",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-49-q056",
+   "kb": "conv-49",
+   "question": "What is Sam's persistent problem with his phone?",
+   "answer": "His new phone malfunctioning, particularly with the navigation app.",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-41-q018",
+   "kb": "conv-41",
+   "question": "Who did John go to yoga with?",
+   "answer": "Rob",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-47-q026",
+   "kb": "conv-47",
+   "question": "Which countries has James visited?",
+   "answer": "Italy, Mexico, Turkey, Canada, Greenland",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-49-q015",
+   "kb": "conv-49",
+   "question": "What kind of unhealthy snacks does Sam enjoy eating?",
+   "answer": "soda, candy",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-44-q039",
+   "kb": "conv-44",
+   "question": "What did Audrey get wtih having so many dogs?",
+   "answer": "Companionship",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-42-q076",
+   "kb": "conv-42",
+   "question": "How has Nate tried to disburse his vegan ice-cream recipes?",
+   "answer": "teaching others, cooking show",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-49-q026",
+   "kb": "conv-49",
+   "question": "What motivates Evan to take care of his health?",
+   "answer": "family, fitness tracker, thirst for adventure on interesting hikes",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-50-q033",
+   "kb": "conv-50",
+   "question": "What was Dave doing in San Francisco?",
+   "answer": "attending a car modification workshop",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-43-q048",
+   "kb": "conv-43",
+   "question": "When did John get an ankle injury in 2023?",
+   "answer": "around November 16, 2023",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-26-q078",
+   "kb": "conv-26",
+   "question": "What items has Melanie bought?",
+   "answer": "Figurines, shoes",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-50-q064",
+   "kb": "conv-50",
+   "question": "What activities has Dave participated in with his friends?",
+   "answer": "weekly visits to local parks, countryside roadtrip, celebration of the opening of his car maintenance shop, card-playing nights",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-26-q019",
+   "kb": "conv-26",
+   "question": "What do Melanie's kids like?",
+   "answer": "dinosaurs, nature",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-41-q009",
+   "kb": "conv-41",
+   "question": "Who gave Maria's family money when she was younger and her family was going through tough times?",
+   "answer": "Her aunt",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-48-q079",
+   "kb": "conv-48",
+   "question": "Has Deborah tried surfing?",
+   "answer": "yes",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-26-q003",
+   "kb": "conv-26",
+   "question": "What did Caroline research?",
+   "answer": "Adoption agencies",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-50-q005",
+   "kb": "conv-50",
+   "question": "What are Dave's dreams?",
+   "answer": "open a car maintenance shop, work on classic cars, build a custom car from scratch",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-44-q056",
+   "kb": "conv-44",
+   "question": "Has Andrew moved into a new apartment for his dogs?",
+   "answer": "No",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-43-q026",
+   "kb": "conv-43",
+   "question": "Which TV series does Tim mention watching?",
+   "answer": "That, Wheel of Time",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-44-q049",
+   "kb": "conv-44",
+   "question": "What does Audrey view her pets as?",
+   "answer": "Family",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-30-q003",
+   "kb": "conv-30",
+   "question": "What do Jon and Gina both have in common?",
+   "answer": "They lost their jobs and decided to start their own businesses.",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-42-q063",
+   "kb": "conv-42",
+   "question": "What video games does Nate play?",
+   "answer": "Valorant, Counter Strike:Global Offensive,Xenoblade Chronicles, StreetFighter, Cyberpunk 2077",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-43-q002",
+   "kb": "conv-43",
+   "question": "What items does John collect?",
+   "answer": "sneakers, fantasy movie DVDs, jerseys",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-43-q021",
+   "kb": "conv-43",
+   "question": "Which US cities does John mention visiting to Tim?",
+   "answer": "Seattle, Chicago, New York",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-41-q060",
+   "kb": "conv-41",
+   "question": "What are Maria's dogs' names?",
+   "answer": "Coco, Shadow",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-50-q060",
+   "kb": "conv-50",
+   "question": "What gifts has Calvin received from his artist friends?",
+   "answer": "gold chain, custom-made guitar with an octopus on it",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-49-q032",
+   "kb": "conv-49",
+   "question": "What recurring frustration does Evan experience?",
+   "answer": "Evan consistently misplaces his keys every week.",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-41-q007",
+   "kb": "conv-41",
+   "question": "What items des John mention having as a child?",
+   "answer": "A doll, a film camera",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-30-q029",
+   "kb": "conv-30",
+   "question": "Which cities has Jon visited?",
+   "answer": "Paris, Rome",
+   "category": 1,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-44-q010",
+   "kb": "conv-44",
+   "question": "When did Audrey's positive reinforcement training course for dogs take place?",
+   "answer": "June, 2023",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-49-q017",
+   "kb": "conv-49",
+   "question": "When did Sam's friends mock him for being overweight?",
+   "answer": "Friday before 27 July 2023",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-48-q066",
+   "kb": "conv-48",
+   "question": "When did Jolene and her partner return home from Rio de Janeiro?",
+   "answer": "29 August, 2023",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-30-q030",
+   "kb": "conv-30",
+   "question": "When Jon is planning to open his dance studio?",
+   "answer": "20 June, 2023",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-43-q068",
+   "kb": "conv-43",
+   "question": "What day did Tim get into his study abroad program?",
+   "answer": "Januarty 5, 2024",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-49-q070",
+   "kb": "conv-49",
+   "question": "How long did Evan and his partner date before getting married?",
+   "answer": "four months",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-43-q056",
+   "kb": "conv-43",
+   "question": "When did Tim start playing the violin?",
+   "answer": "August 2023",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-41-q000",
+   "kb": "conv-41",
+   "question": "Who did Maria have dinner with on May 3, 2023?",
+   "answer": "her mother",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-49-q067",
+   "kb": "conv-49",
+   "question": "When did Evan and Sam planned a trip to the beach together?",
+   "answer": "December, 2023",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-44-q034",
+   "kb": "conv-44",
+   "question": "How many months passed between Andrew adopting Toby and Buddy?",
+   "answer": "three months",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-49-q060",
+   "kb": "conv-49",
+   "question": "Which new activity does Sam take up in October 2023?",
+   "answer": "kayaking",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-42-q024",
+   "kb": "conv-42",
+   "question": "When is Nate hosting a gaming party?",
+   "answer": "The weekend after 3June, 2022.",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-50-q048",
+   "kb": "conv-50",
+   "question": "What was Dave doing in the first weekend of October 2023?",
+   "answer": "attending a car show",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-50-q027",
+   "kb": "conv-50",
+   "question": "Which city was Calvin visiting in August 2023?",
+   "answer": "Miami",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-43-q054",
+   "kb": "conv-43",
+   "question": "When did John take a trip to the Rocky Mountains?",
+   "answer": "2022",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-48-q029",
+   "kb": "conv-48",
+   "question": "When did Jolene have a mini-retreat to reflect on her career?",
+   "answer": "Wednesday before 9 February, 2023",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-30-q014",
+   "kb": "conv-30",
+   "question": "When did Jon start expanding his studio's social media presence?",
+   "answer": "April, 2023",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-50-q038",
+   "kb": "conv-50",
+   "question": "When did Dave have a great jam session with his band?",
+   "answer": "September 14, 2023",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-47-q043",
+   "kb": "conv-47",
+   "question": "When did John plan his next meeting with his siblings?",
+   "answer": "In September, 2022",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-44-q008",
+   "kb": "conv-44",
+   "question": "Did Andrew have a pet dog during March 2023?",
+   "answer": "No",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-50-q012",
+   "kb": "conv-50",
+   "question": "When was Calvin's concert in Tokyo?",
+   "answer": "last week of May 2023",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-42-q054",
+   "kb": "conv-42",
+   "question": "When was Joanna's second movie script shown on the big screens?",
+   "answer": "The Sunday before 25October, 2022.",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-43-q055",
+   "kb": "conv-43",
+   "question": "When did John start playing professionally?",
+   "answer": "May, 2023",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-42-q008",
+   "kb": "conv-42",
+   "question": "When did Nate get his first two turtles?",
+   "answer": "2019",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-42-q013",
+   "kb": "conv-42",
+   "question": "When did Joanna have an audition for a writing gig?",
+   "answer": "23 March, 2022.",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-42-q009",
+   "kb": "conv-42",
+   "question": "What major achievement did Joanna accomplish in January 2022?",
+   "answer": "finished her screenplay and printed it",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-26-q031",
+   "kb": "conv-26",
+   "question": "When did Melanie go camping in June?",
+   "answer": "The week before 27 June 2023",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-50-q057",
+   "kb": "conv-50",
+   "question": "Which hobby did Dave pick up in October 2023?",
+   "answer": "photography",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-43-q016",
+   "kb": "conv-43",
+   "question": "After how many weeks did Tim reconnect with the fellow Harry Potter fan from California?",
+   "answer": "three weeks",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-48-q053",
+   "kb": "conv-48",
+   "question": "When did Jolene adopt her snake Susie?",
+   "answer": "in 2021",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-26-q079",
+   "kb": "conv-26",
+   "question": "When did Caroline pass the adoption interview?",
+   "answer": "The Friday before 22 October 2023",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-30-q013",
+   "kb": "conv-30",
+   "question": "When did Gina open her online clothing store?",
+   "answer": "16 March, 2023",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-41-q005",
+   "kb": "conv-41",
+   "question": "When did Maria go to the beach?",
+   "answer": "December 2022",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-41-q038",
+   "kb": "conv-41",
+   "question": "When did Maria get in a car accident?",
+   "answer": "July 2, 2023",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-26-q036",
+   "kb": "conv-26",
+   "question": "When did Caroline join a mentorship program?",
+   "answer": "The weekend before 17 July 2023",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-30-q008",
+   "kb": "conv-30",
+   "question": "When was Jon in Paris?",
+   "answer": "28 January 2023",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-47-q048",
+   "kb": "conv-47",
+   "question": "When did James, Samantha and John go to the baseball game together?",
+   "answer": "September 11, 2022",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-49-q040",
+   "kb": "conv-49",
+   "question": "When did Evan start taking painting classes?",
+   "answer": "Few days before 19 August, 2023.",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-43-q039",
+   "kb": "conv-43",
+   "question": "What year did Tim go to the Smoky Mountains?",
+   "answer": "2022",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-49-q039",
+   "kb": "conv-49",
+   "question": "How many months lapsed between Sam's first and second doctor's appointment?",
+   "answer": "three months",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-42-q044",
+   "kb": "conv-42",
+   "question": "When did Nate win a lot of money in a video game tournament?",
+   "answer": "September 2022",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-42-q032",
+   "kb": "conv-42",
+   "question": "Where did Joanna travel to in July 2022?",
+   "answer": "Woodhaven",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-50-q031",
+   "kb": "conv-50",
+   "question": "Where was Dave in the last two weeks of August 2023?",
+   "answer": "San Francisco",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-48-q000",
+   "kb": "conv-48",
+   "question": "What kind of project was Jolene working on in the beginning of January 2023?",
+   "answer": "electricity engineering project",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-50-q016",
+   "kb": "conv-50",
+   "question": "When did Dave take a trip to mountainous regions?",
+   "answer": "July 2023",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-43-q037",
+   "kb": "conv-43",
+   "question": "Which week did Tim visit the UK for the Harry Potter Conference?",
+   "answer": "The week before October 13th, 2023.",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-48-q032",
+   "kb": "conv-48",
+   "question": "When was Deborah in Bali?",
+   "answer": "in 2022",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-48-q071",
+   "kb": "conv-48",
+   "question": "When did Deborah go to a community meetup?",
+   "answer": "last week of August 2023",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-47-q010",
+   "kb": "conv-47",
+   "question": "When did James adopt Ned?",
+   "answer": "first week of April 2022",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-30-q010",
+   "kb": "conv-30",
+   "question": "When did Gina team up with a local artist for some cool designs?",
+   "answer": "February, 2023",
+   "category": 2,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-43-q051",
+   "kb": "conv-43",
+   "question": "What kind of yoga for building core strength might John benefit from?",
+   "answer": "Hatha Yoga",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-49-q019",
+   "kb": "conv-49",
+   "question": "Considering their conversations and personal growth, what advice might Evan and Sam give to someone facing a major life transition or challenge?",
+   "answer": "Evan and Sam would likely advise embracing small, consistent changes​​, finding stress-relieving activities like hiking​​, painting, and road trips​​, and the importance of friendship and support in navigating challenges​​.",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-41-q014",
+   "kb": "conv-41",
+   "question": "Would John be considered a patriotic person?",
+   "answer": "Yes",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-47-q033",
+   "kb": "conv-47",
+   "question": "Did John and James study together?",
+   "answer": "Yes",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-48-q075",
+   "kb": "conv-48",
+   "question": "What card game is Deborah talking about?",
+   "answer": "Exploding Kittens",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-49-q027",
+   "kb": "conv-49",
+   "question": "What electronic device could Evan gift Sam to help him keep up with his fitness goals?",
+   "answer": "fitness tracker",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-43-q053",
+   "kb": "conv-43",
+   "question": "What other exercises can help John with his basketball performance?",
+   "answer": "Sprinting, long-distance running, and boxing.",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-42-q014",
+   "kb": "conv-42",
+   "question": "What nickname does Nate use for Joanna?",
+   "answer": "Jo",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-42-q087",
+   "kb": "conv-42",
+   "question": "What state did Nate visit?",
+   "answer": "Florida",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-26-q022",
+   "kb": "conv-26",
+   "question": "Would Caroline likely have Dr. Seuss books on her bookshelf?",
+   "answer": "Yes, since she collects classic children's books",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-43-q008",
+   "kb": "conv-43",
+   "question": "Which outdoor gear company likely signed up John for an endorsement deal?",
+   "answer": "Under Armour",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-50-q037",
+   "kb": "conv-50",
+   "question": "Does Calvin love music tours?",
+   "answer": "yes",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-42-q073",
+   "kb": "conv-42",
+   "question": "What state did Joanna visit in summer 2021?",
+   "answer": "Indiana",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-44-q020",
+   "kb": "conv-44",
+   "question": "Which meat does Audrey prefer eating more than others?",
+   "answer": "chicken",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-42-q000",
+   "kb": "conv-42",
+   "question": "Is it likely that Nate has friends besides Joanna?",
+   "answer": "Yesteammates on hisvideo game team.",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-50-q004",
+   "kb": "conv-50",
+   "question": "Which country do Calvin and Dave want to meet in?",
+   "answer": "United States",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-47-q006",
+   "kb": "conv-47",
+   "question": "Does James live in Connecticut?",
+   "answer": "Likely yes",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-26-q050",
+   "kb": "conv-26",
+   "question": "What would Caroline's political leaning likely be?",
+   "answer": "Liberal",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-26-q081",
+   "kb": "conv-26",
+   "question": "Would Caroline want to move back to her home country soon?",
+   "answer": "No; she's in the process of adopting children.",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-41-q045",
+   "kb": "conv-41",
+   "question": "Would John be open to moving to another country?",
+   "answer": "No, he has goals specifically in the U.S. like joining the military and running for office.",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-49-q043",
+   "kb": "conv-49",
+   "question": "How often does Sam get health checkups?",
+   "answer": "every three months",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-26-q042",
+   "kb": "conv-26",
+   "question": "Would Melanie be more interested in going to a national park or a theme park?",
+   "answer": "National park; she likes the outdoors",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-48-q048",
+   "kb": "conv-48",
+   "question": "Which US state did Jolene visit during her internship?",
+   "answer": "Alaska",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-48-q018",
+   "kb": "conv-48",
+   "question": "In what country did Jolene buy snake Seraphim?",
+   "answer": "In France",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-26-q064",
+   "kb": "conv-26",
+   "question": "Would Melanie likely enjoy the song \"The Four Seasons\" by Vivaldi?",
+   "answer": "Yes; it's classical music",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-26-q027",
+   "kb": "conv-26",
+   "question": "Would Caroline pursue writing as a career option?",
+   "answer": "LIkely no; though she likes reading, she wants to be a counselor",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-41-q017",
+   "kb": "conv-41",
+   "question": "What might John's degree be in?",
+   "answer": "Political science, Public administration, Public affairs",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-49-q071",
+   "kb": "conv-49",
+   "question": "Which major holiday season conincides with Evan's wedding?",
+   "answer": "Christmas",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-48-q023",
+   "kb": "conv-48",
+   "question": "Why did Jolene sometimes put off doing yoga?",
+   "answer": "She's more interested in playing video games",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-44-q044",
+   "kb": "conv-44",
+   "question": "Which national park could Audrey and Andrew be referring to in their conversations?",
+   "answer": "Voyageurs National Park",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-26-q077",
+   "kb": "conv-26",
+   "question": "Would Melanie go on another roadtrip soon?",
+   "answer": "Likely no; since this one went badly",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-49-q038",
+   "kb": "conv-49",
+   "question": "What role does nature and the outdoors play in Evan and Sam's mental well-being?",
+   "answer": "Nature and outdoor activities seem to be significant stress relievers and sources of joy for both Evan and Sam. These activities likely contribute positively to their mental well-being.",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-49-q046",
+   "kb": "conv-49",
+   "question": "How do Evan and Sam use creative outlets to cope with life's challenges?",
+   "answer": "Evan and Sam use creative activities, like painting and writing, as therapeutic tools to express themselves and cope with stress.",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-49-q057",
+   "kb": "conv-49",
+   "question": "Which US state was Sam travelling in during October 2023?",
+   "answer": "California",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-43-q028",
+   "kb": "conv-43",
+   "question": "Which popular music composer's tunes does Tim enjoy playing on the piano?",
+   "answer": "John Williams",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-26-q014",
+   "kb": "conv-26",
+   "question": "Would Caroline still want to pursue counseling as a career if she hadn't received support growing up?",
+   "answer": "Likely no",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-49-q010",
+   "kb": "conv-49",
+   "question": "Which type of vacation would Evan prefer with his family, walking tours in metropolitan cities or camping trip in the outdoors?",
+   "answer": "camping trip in the outdoors",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-47-q044",
+   "kb": "conv-47",
+   "question": "Why didn't John want to go to Starbucks?",
+   "answer": "Possibly because he likes to drink beer on his days off.",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-43-q070",
+   "kb": "conv-43",
+   "question": "Which Star Wars-related locations would Tim enjoy during his visit to Ireland?",
+   "answer": "Skellig Michael, Malin Head, Loop Head, Ceann Sibéal, and Brow Head because they are Star Wars filming locations.",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-50-q039",
+   "kb": "conv-50",
+   "question": "Would Dave prefer working on a Dodge Charger or a Subaru Forester?",
+   "answer": "Dodge Charger",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-42-q085",
+   "kb": "conv-42",
+   "question": "What kind of job is Joanna beginning to preform the duties of because of her movie scripts?",
+   "answer": "filmmaker.",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-41-q008",
+   "kb": "conv-41",
+   "question": "What might John's financial status be?",
+   "answer": "Middle-class or wealthy",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-44-q019",
+   "kb": "conv-44",
+   "question": "What is an indoor activity that Andrew would enjoy doing while make his dog happy?",
+   "answer": "cook dog treats",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-44-q052",
+   "kb": "conv-44",
+   "question": "What is something that Andrew could do to make birdwatching hobby to fit in his city schedule?",
+   "answer": "Install a bird feeder outside where he can see the birds without going outdoors.",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-48-q028",
+   "kb": "conv-48",
+   "question": "In what country was Jolene during summer 2022?",
+   "answer": "Colombia",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-43-q066",
+   "kb": "conv-43",
+   "question": "What is a Star Wars book that Tim might enjoy?",
+   "answer": "Star Wars: Jedi Apprentice by Judy Blundell and David Farland. It is a highly rated and immersive series about his favorite movies.",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-47-q025",
+   "kb": "conv-47",
+   "question": "Are John and James fans of the same football team?",
+   "answer": "No, James is a Liverpool fan and John is a Manchester City fan.",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-49-q051",
+   "kb": "conv-49",
+   "question": "What challenges does Sam face in his quest for a healthier lifestyle, and how does he address them?",
+   "answer": "Sam faces challenges like maintaining motivation and making dietary changes. He addresses them by enrolling in cooking classes and seeking support from friends like Evan.",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-42-q068",
+   "kb": "conv-42",
+   "question": "How many hikes has Joanna been on?",
+   "answer": "Four",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-43-q032",
+   "kb": "conv-43",
+   "question": "Which US states might Tim be in during September 2023 based on his plans of visiting Universal Studios?",
+   "answer": "California or Florida",
+   "category": 3,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-30-q070",
+   "kb": "conv-30",
+   "question": "What is Jon working on opening?",
+   "answer": "a dance studio",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-42-q154",
+   "kb": "conv-42",
+   "question": "What type of show did Nate host where he taught vegan ice cream recipes?",
+   "answer": "a cooking show",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-30-q004",
+   "kb": "conv-30",
+   "question": "Why did Jon decide to start his dance studio?",
+   "answer": "He lost his job and decided to start his own business to share his passion.",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-42-q114",
+   "kb": "conv-42",
+   "question": "What kind of books does Nate enjoy?",
+   "answer": "Adventures and magic",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-30-q040",
+   "kb": "conv-30",
+   "question": "What is Jon's favorite style of dance?",
+   "answer": "Contemporary",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-48-q172",
+   "kb": "conv-48",
+   "question": "What was one of Jolene's favorite games to play with her mom on the nintendo wii game system?",
+   "answer": "Monster Hunter: World",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-42-q196",
+   "kb": "conv-42",
+   "question": "What did Nate take to the beach in Tampa?",
+   "answer": "turtles",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-43-q118",
+   "kb": "conv-43",
+   "question": "What did John's team win at the end of the season?",
+   "answer": "a trophy",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-44-q089",
+   "kb": "conv-44",
+   "question": "What is essential to keep the dogs looking good according to Audrey?",
+   "answer": "Daily brushing, regular baths, nail trims, and lots of love",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-41-q136",
+   "kb": "conv-41",
+   "question": "What does John believe is important for children regarding veterans?",
+   "answer": "Teaching them to respect and appreciate those who served",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-26-q144",
+   "kb": "conv-26",
+   "question": "How did Melanie's son handle the accident?",
+   "answer": "He was scared but reassured by his family",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-47-q102",
+   "kb": "conv-47",
+   "question": "What did James enjoy doing on cold winter days?",
+   "answer": "Reading while snuggled under the covers",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-44-q121",
+   "kb": "conv-44",
+   "question": "What is Andrew planning to do with Scout, Toby, and Buddy?",
+   "answer": "Take them to a nearby park",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-26-q122",
+   "kb": "conv-26",
+   "question": "Why did Melanie choose to use colors and patterns in her pottery project?",
+   "answer": "She wanted to catch the eye and make people smile.",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-48-q120",
+   "kb": "conv-48",
+   "question": "What did Jolene and Deb discuss as a helpful strategy for studying and time management?",
+   "answer": "breaking tasks into smaller pieces and setting goals, using planners or schedulers",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-49-q118",
+   "kb": "conv-49",
+   "question": "What electronics issue has been frustrating Sam lately?",
+   "answer": "malfunctioning navigation app on the new phone",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-43-q160",
+   "kb": "conv-43",
+   "question": "What activity did Tim do after reading the stories about the Himalayan trek?",
+   "answer": "visited a travel agency",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-42-q092",
+   "kb": "conv-42",
+   "question": "What kind of lighting does Nate's gaming room have?",
+   "answer": "red and purple lighting",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-43-q127",
+   "kb": "conv-43",
+   "question": "What hobby is a therapy for John when away from the court?",
+   "answer": "Cooking",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-49-q151",
+   "kb": "conv-49",
+   "question": "What movie did Sam watch that motivated him to keep up with his routine?",
+   "answer": "The Godfather",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-47-q068",
+   "kb": "conv-47",
+   "question": "What type of mobile application does James plan to build with John?",
+   "answer": "An app for dog walking and pet care",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-48-q093",
+   "kb": "conv-48",
+   "question": "What projects is Jolene planning for next year?",
+   "answer": "developing renewable energy finding ways to supply clean water to those with limited access",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-41-q125",
+   "kb": "conv-41",
+   "question": "What does John appreciate about the veteran's hospital visit?",
+   "answer": "the resilience of the veterans and their inspiring stories",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-49-q116",
+   "kb": "conv-49",
+   "question": "What painting did Evan share with Sam in October?",
+   "answer": "a cactus in the desert",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-49-q090",
+   "kb": "conv-49",
+   "question": "What new suggestion did Evan give to Sam regarding his soda and candy consumption?",
+   "answer": "try flavored seltzer water and dark chocolate with high cocoa content",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-42-q096",
+   "kb": "conv-42",
+   "question": "What type of movies does Nate enjoy watching the most?",
+   "answer": "action and sci-fi",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-50-q102",
+   "kb": "conv-50",
+   "question": "Where did Calvin start shooting a video for his new album?",
+   "answer": "Miami",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-26-q141",
+   "kb": "conv-26",
+   "question": "What does Caroline's drawing symbolize for her?",
+   "answer": "Freedom and being true to herself.",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-50-q124",
+   "kb": "conv-50",
+   "question": "What activity does Dave find fulfilling, similar to Calvin's passion for music festivals?",
+   "answer": "fixing things",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-49-q094",
+   "kb": "conv-49",
+   "question": "What kind of water does Evan suggest Sam try as an alternative to soda?",
+   "answer": "Flavored seltzer water",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-41-q114",
+   "kb": "conv-41",
+   "question": "How does John describe the support he received during his journey to becoming assistant manager?",
+   "answer": "having support at home and his own grit",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-41-q117",
+   "kb": "conv-41",
+   "question": "What event did John participate in to show support for veterans' rights?",
+   "answer": "marching event",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-43-q110",
+   "kb": "conv-43",
+   "question": "What book recommendation did Tim give to John for the trip?",
+   "answer": "A fantasy novel by Patrick Rothfuss",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-47-q129",
+   "kb": "conv-47",
+   "question": "What kind of music does John like?",
+   "answer": "electronic and rock music",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-42-q144",
+   "kb": "conv-42",
+   "question": "What kind of impact does Joanna hope to have with her writing?",
+   "answer": "share her stories and hopefully have an impact",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-41-q071",
+   "kb": "conv-41",
+   "question": "What kind of online group did John join?",
+   "answer": "service-focused online group",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-48-q121",
+   "kb": "conv-48",
+   "question": "What did Jolene ask Deb to help with on 13 March, 2023?",
+   "answer": "time management",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-44-q095",
+   "kb": "conv-44",
+   "question": "What kind of flowers does Audrey take care of?",
+   "answer": "Peruvian Lilies",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-49-q083",
+   "kb": "conv-49",
+   "question": "What type of car did Evan get after his old Prius broke down?",
+   "answer": "new Prius",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-41-q131",
+   "kb": "conv-41",
+   "question": "What community service did Maria mention that she was involved in on 31 July, 2023?",
+   "answer": "volunteered at a homeless shelter",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-26-q095",
+   "kb": "conv-26",
+   "question": "What did Melanie and her family do while camping?",
+   "answer": "explored nature, roasted marshmallows, and went on a hike",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-47-q069",
+   "kb": "conv-47",
+   "question": "How does James plan to make his dog-sitting app unique?",
+   "answer": "By allowing users to customize their pup's preferences/needs",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-49-q099",
+   "kb": "conv-49",
+   "question": "What did Evan suggest Sam to check out for insights into his dream?",
+   "answer": "dream interpretation book",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-44-q062",
+   "kb": "conv-44",
+   "question": "What did Andrew express missing about exploring nature trails with his family's dog?",
+   "answer": "The peaceful moments",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-48-q092",
+   "kb": "conv-48",
+   "question": "What games does Jolene recommend for Deborah?",
+   "answer": "Zelda BOTW for Switch , Animal Crossing: New Horizons, Overcooked 2",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-47-q107",
+   "kb": "conv-47",
+   "question": "What made John leave his IT job?",
+   "answer": "to focus on things that align with his values and passions",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-43-q078",
+   "kb": "conv-43",
+   "question": "What did John celebrate at a restaurant with teammates?",
+   "answer": "a tough win",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-48-q174",
+   "kb": "conv-48",
+   "question": "Why did Jolene have to reschedule their meeting with Deborah on September 8, 2023?",
+   "answer": "Jolene already had plans",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-43-q125",
+   "kb": "conv-43",
+   "question": "What J.K. Rowling quote does Tim resonate with?",
+   "answer": "\"Turn on the light - happiness hides in the darkest of times.\"",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  },
+  {
+   "id": "conv-43-q157",
+   "kb": "conv-43",
+   "question": "Where was the photoshoot done for John's gear deal?",
+   "answer": "In a gorgeous forest",
+   "category": 4,
+   "question_date": null,
+   "hop_count": null
+  }
+ ]
+}

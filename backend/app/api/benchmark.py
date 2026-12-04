@@ -65,6 +65,18 @@ async def benchmark_config(kb: KBContext = Depends(get_kb)):
     }
 
 
+class TodayInput(BaseModel):
+    today: str | None = None  # "YYYY-MM-DD"; None = the real date
+
+
+@router.post("/api/v1/benchmark/today")
+async def set_benchmark_today(body: TodayInput):
+    """The date the next question is asked on: query analysis resolves "last week" against it. LongMemEval asks
+    each question on its own date; the runner sets it before each one and asks one question at a time."""
+    settings.BENCHMARK_TODAY = body.today
+    return {"today": settings.BENCHMARK_TODAY}
+
+
 @router.get("/api/v1/benchmark/idle")
 async def benchmark_idle(kb: KBContext = Depends(get_kb)):
     """True once ingestion and any requested graph rebuild have drained: safe to evaluate or snapshot."""
