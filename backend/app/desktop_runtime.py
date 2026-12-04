@@ -486,6 +486,12 @@ def start_search_engines(data_dir: Path, master_key: str) -> None:
         env={
             "QDRANT__STORAGE__STORAGE_PATH": str(storage),
             "QDRANT__SERVICE__HTTP_PORT": str(PORTS["qdrant"]),
+            # Each KB has 5 collections. Qdrant's 32 MB WAL segment is real disk per written collection (160-320 MB
+            # for a tiny KB); 4 MB settles at ~8-17 MB, and an upsert larger than a segment just grows it. Its
+            # default of one segment per CPU core pre-sizes sparse files that tar, Modal volumes and synced folders
+            # copy as zeros (1.5-2 GB per KB in the 2026-12 benchmark). Both apply to collections created after this.
+            "QDRANT__STORAGE__WAL__WAL_CAPACITY_MB": "4",
+            "QDRANT__STORAGE__OPTIMIZERS__DEFAULT_SEGMENT_NUMBER": "2",
         },
         log=_log_path(data_dir, "qdrant"),
     )
