@@ -54,8 +54,10 @@ async def _answer_chat_query(
     history_turns: list,
     progress_callback,
 ) -> dict:
-    """Run finance-aware chat or standard retrieval chat."""
-    if kb.finance_enabled and firefly_service.looks_like_finance_query(query):
+    """Run finance-aware chat or standard retrieval chat. A money question goes to Firefly only while Firefly is
+    running: without it, the notes still hold the answer (a refusal here hid them)."""
+    if (kb.finance_enabled and firefly_service.looks_like_finance_query(query)
+            and (await firefly_service.status())["ready"]):
         progress_callback("Checking finance data and notes")
         note_ctx = await kb.get_chat_workflow().retrieve_for_query(
             query,

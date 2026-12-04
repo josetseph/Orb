@@ -2,7 +2,6 @@
 
 # pylint: disable=too-many-lines,import-outside-toplevel
 import asyncio
-import calendar
 import json
 import logging
 import time
@@ -16,12 +15,30 @@ from app.core.log import get_logger
 from app.services.graph import GraphService, graph_service
 from app.services.qdrant_service import QdrantService, qdrant_service
 from app.services.meilisearch_service import MeilisearchService, meilisearch_service
-from qdrant_client.models import FieldCondition, Filter, MatchAny, MatchValue
+from qdrant_client.models import DatetimeRange, FieldCondition, Filter
 
 # Suppress noisy tokenizer warnings
 logging.getLogger("transformers.tokenization_utils_base").setLevel(logging.ERROR)
 
 logger = get_logger("RetrievalService")
+
+
+def note_date_filter(day: str | None, month: str | None) -> Filter:
+    """Contexts written by notes from one day ("YYYY-MM-DD") or one month ("YYYY-MM").
+
+    ``note_created_at`` holds the note's full timestamp ("2023-05-20T02:21:00+00:00"), so an exact match on a
+    bare date never hit: a range over the stored datetime does.
+    """
+    from datetime import date, timedelta
+
+    if day:
+        start = date.fromisoformat(day)
+        end = start + timedelta(days=1)
+    else:
+        start = date(int(month[:4]), int(month[5:7]), 1)
+        end = date(start.year + start.month // 12, start.month % 12 + 1, 1)
+    return Filter(must=[FieldCondition(key="note_created_at", range=DatetimeRange(
+        gte=f"{start.isoformat()}T00:00:00Z", lt=f"{end.isoformat()}T00:00:00Z"))])
 
 
 def fold_vector_hits(
@@ -697,15 +714,9 @@ class RetrievalService:
         _period_key_filter: str | None = None
         _day_only: bool = False
         if date_filter:
-            # Specific day — exact match on isolated_contexts; exclude month-level
+            # Specific day — isolated_contexts from that day only; exclude month-level
             # summaries (communities, temporal_digests) from node_cores.
-            _contexts_filter = Filter(
-                must=[
-                    FieldCondition(
-                        key="note_created_at", match=MatchValue(value=date_filter)
-                    )
-                ]
-            )
+            _contexts_filter = note_date_filter(date_filter, None)
             _day_only = True
             logger.info(
                 f"  [Qdrant] Applying day filter: note_created_at={date_filter}"
@@ -714,22 +725,9 @@ class RetrievalService:
             # Month range — match all dates in the month; include communities and
             # temporal_digests with the matching period_key.
             try:
-                year, month_num = int(period_filter[:4]), int(period_filter[5:7])
-                _, last_day = calendar.monthrange(year, month_num)
-                month_dates = [
-                    f"{year}-{month_num:02d}-{d:02d}" for d in range(1, last_day + 1)
-                ]
-                _contexts_filter = Filter(
-                    must=[
-                        FieldCondition(
-                            key="note_created_at", match=MatchAny(any=month_dates)
-                        )
-                    ]
-                )
+                _contexts_filter = note_date_filter(None, period_filter)
                 _period_key_filter = period_filter
-                logger.info(
-                    f"  [Qdrant] Applying month filter: period={period_filter} ({len(month_dates)} dates)"
-                )
+                logger.info(f"  [Qdrant] Applying month filter: period={period_filter}")
             except (ValueError, IndexError) as exc:
                 logger.warning(
                     f"  [Qdrant] Invalid period_filter '{period_filter}': {exc}"

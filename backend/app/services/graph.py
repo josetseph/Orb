@@ -99,6 +99,9 @@ _SCHEMA_STMTS = [
 ]
 
 
+KUZU_MAX_DB_SIZE = 1 << 38  # 256 GB
+
+
 class GraphService:
     """Kuzu-backed graph database service managing nodes, relationships, and community membership."""
 
@@ -109,7 +112,9 @@ class GraphService:
             _db_path = REPO_ROOT / _db_path
         _db_path.parent.mkdir(parents=True, exist_ok=True)
 
-        self.db = kuzu.Database(str(_db_path))
+        # Kuzu reserves max_db_size of address space per open database (default 8 TB): the 15th knowledge base
+        # in one process failed to open ("Mmap ... failed"). 256 GB is far beyond any notes graph.
+        self.db = kuzu.Database(str(_db_path), max_db_size=KUZU_MAX_DB_SIZE)
         self.conn = kuzu.Connection(self.db)
         self._lock = threading.RLock()
         self._init_schema()
