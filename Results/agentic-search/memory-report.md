@@ -93,10 +93,10 @@ Orb's own Opus calls run inside its server and are not priced by this harness. O
 | Day/month filter compared a bare date with full stored timestamps | Any question Orb read as about a specific day or month retrieved nothing | Fixed (`note_date_filter`, Qdrant datetime range) with `test_note_date_filter.py` |
 | Each knowledge base's Kuzu database reserved 8 TB of address space | The ~15th knowledge base in one process failed to open (500 on ingest) | Fixed (`max_db_size` 256 GB) with `test_graph_many_kbs.py` |
 | Every knowledge base has finance on by default, and with Firefly not running a money question was refused | Memory questions about spending are refused | Fixed after the run: money questions go to Firefly only while it is running (`test_chat_finance_route.py`) |
-| Qdrant pre-sizes 8 segments per collection, 5 collections per KB | About 1–2 GB of real disk per knowledge base, mostly empty | Not fixed |
+| Qdrant defaults: one segment per CPU core, 32 MB WAL segment, 5 collections per KB | Pre-sized segment files are sparse (little real disk on a laptop) but tar and the Modal volume copied them as zeros, 1.5–2 GB per knowledge base; the WAL is 160–320 MB of real disk per knowledge base | Fixed after the run for new collections: 2 segments, 4 MB WAL (measured: WAL settles at 8–17 MB) |
 | Opus safety classifier inside Orb's reasoning loop | Occasional refusal surfaces as a 500 or as the answer | Not Orb's bug; counted as wrong |
 
-All three fixes are ported to the main Orb repo (uncommitted there).
+All four fixes are in to the main Orb repo (uncommitted there).
 
 ## Caveats
 
