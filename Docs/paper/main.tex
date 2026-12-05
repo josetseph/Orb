@@ -1,0 +1,307 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage[numbers]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+% Draft markers: every \todo must be gone before arXiv.
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\title{Files and Grep Are Enough:\\A Strong Agent Does Not Need a Graph Memory Layer (Yet)}
+\author{\todo{author name}\\Independent researcher\\\todo{contact email}}
+\date{\todo{date}}
+
+\begin{document}
+\maketitle
+
+% ---------------------------------------------------------------------------------------------------------------
+\begin{abstract}
+Memory layers for LLM agents, which turn an agent's history into a knowledge graph plus vector search, are usually
+evaluated against weak baselines. We built one such system, Orb, and compare it with the simplest alternative: the
+raw records as plain files, searched by the agent with grep. The same answering model (Claude Opus 5.5) is used in
+every arm, across four settings: multi-hop question answering over notes (MuSiQue, HotpotQA), long summary
+questions over a course-notes vault graded blind by a human, and two agent-memory benchmarks (LoCoMo and
+LongMemEval\textsubscript{S}). The graph memory answering alone is significantly worse than grep on MuSiQue
+($-0.11$ F1) and LoCoMo ($-4.0$ points), worse on the summary questions (14 vs 22 of 24 points) and LongMemEval
+(36 vs 39 of 40), and statistically indistinguishable on HotpotQA, where it scores slightly higher. Given the
+memory as an extra tool, the agent calls it on 24 of 352 questions, and its score is within noise of grep alone in
+every setting. Pasting the whole history into the prompt costs 5.6--27$\times$ more than grep for no significant
+gain. We report the defects the benchmarks exposed in the memory itself, an evaluation protocol that never repairs
+malformed model output, and the conditions under which a memory layer might still pay off: histories larger than
+the context window, weaker answering models, and cost.
+\end{abstract}
+
+% ---------------------------------------------------------------------------------------------------------------
+\section{Introduction}\label{sec:intro}
+
+Agent memory layers promise that an LLM agent will remember what it has seen: they extract entities, relations and
+facts from an agent's history, store them in a graph and a vector index, and retrieve from that store at question
+time \citep{packer2023memgpt,chhikara2025mem0,rasmussen2025zep,edge2024graphrag}. Their evaluations usually compare
+one memory system with another, or with a fixed retrieval pipeline. The baseline a practitioner would reach for
+first is rarely tested: leave the records as files and let a capable agent search them, the way coding agents
+search a repository.
+
+We ask whether, with a frontier answering model, a graph memory beats files plus grep. We built a graph memory,
+Orb, over most of a year as a product, before this study, and did not tune it for these benchmarks. We compare four
+arms with the same answering model: no memory (or the full history in the prompt), grep over plain files, grep
+with Orb available as a tool, and Orb answering alone.
+
+The answer, in every setting we tested, is no. Our contributions are:
+\begin{enumerate}
+  \item A controlled comparison of a graph memory with files plus agentic search across four settings and 352
+        questions, with one answering model throughout (\S\ref{sec:setup}, \S\ref{sec:results}).
+  \item A negative result with paired confidence intervals: grep is never significantly worse than the memory,
+        and is significantly better in two of five comparisons (\S\ref{sec:results}).
+  \item Usage evidence: offered the memory as a tool, the agent rarely chooses it (\S\ref{sec:usage}).
+  \item The defects the benchmarks exposed in a real memory system, and an evaluation protocol that never
+        repairs model output (\S\ref{sec:analysis}, Appendix~\ref{app:protocol}).
+  \item Released indexes, per-question answers, judge verdicts and code (Appendix~\ref{app:release}).
+\end{enumerate}
+
+% ---------------------------------------------------------------------------------------------------------------
+\section{Related work}\label{sec:related}
+
+\todo{Agent memory systems: MemGPT/Letta \citep{packer2023memgpt}, Mem0 \citep{chhikara2025mem0}, Zep
+\citep{rasmussen2025zep}; what each is compared with in its own evaluation.}
+
+\todo{Graph-based retrieval: GraphRAG \citep{edge2024graphrag} and knowledge-graph RAG.}
+
+\todo{Benchmarks: LoCoMo \citep{maharana2024locomo}, LongMemEval \citep{wu2025longmemeval}, MuSiQue
+\citep{trivedi2022musique}, HotpotQA \citep{yang2018hotpotqa}.}
+
+\todo{Agentic search as retrieval (coding agents searching repositories); long context versus retrieval.}
+
+\todo{Trained memory: MeMo \citep{memo2026}, not run here; why it is discussed rather than tested.}
+
+% ---------------------------------------------------------------------------------------------------------------
+\section{The system under test: Orb}\label{sec:orb}
+
+\todo{One paragraph per stage. Ingestion: an LLM extracts entities, relations and per-note contexts from each note;
+contexts are embedded (EmbeddingGemma); entities are stored in a Kuzu graph, vectors in Qdrant, text in
+Meilisearch. Retrieval: vector and keyword search over contexts, a reranker (Qwen3-Reranker-4B), graph expansion
+from matched entities, date filters from query analysis. Answering: a loop of up to five retrieval steps, then an
+answer from the retrieved contexts. Exposed to agents as a command-line tool with \texttt{search} and
+\texttt{ask}. Orb was built as a desktop product before this study; no component was tuned on these benchmarks.}
+
+% ---------------------------------------------------------------------------------------------------------------
+\section{Experimental setup}\label{sec:setup}
+
+\paragraph{Arms.} Every arm answers with Claude Opus 5.5.
+\begin{itemize}
+  \item \textbf{No tools / full history.} In the note settings (S1, S2) the model answers without any access to
+        the records. In the memory benchmarks (S3, S4) every session of the memory is pasted into the prompt
+        instead.
+  \item \textbf{Grep.} Claude Code with only its Grep, Glob and Read tools, over the records as one Markdown file
+        per note or session.
+  \item \textbf{Grep + Orb.} The same, plus Orb's command-line tool on the same records.
+  \item \textbf{Orb alone.} Orb's own answering endpoint, with Opus 5.5 as its answering model.
+\end{itemize}
+Every arm receives the same question text. In LongMemEval, each question carries the date it is asked on, and
+Orb's query analysis is given the same date.
+
+\paragraph{Settings.}
+\begin{itemize}
+  \item \textbf{S1, multi-hop QA over notes.} 50 MuSiQue questions over about 525 notes \citep{trivedi2022musique}
+        and 50 HotpotQA questions, each with its 2 supporting and 8 distractor articles as notes
+        \citep{yang2018hotpotqa}. Scored by answer F1 and exact match (SQuAD-style normalisation, first line of
+        the answer). Orb's MuSiQue index was built by Opus 5.5, its HotpotQA index by Haiku 5.5.
+  \item \textbf{S2, summary questions.} 12 questions that need many notes, over a 149-note course vault
+        (Intelligent Computing Systems), each answer graded blind 0--2 by the author (24 points per arm). Orb
+        indexes built by Gemma~4 12B and, separately, by Opus 5.5.
+  \item \textbf{S3, LoCoMo.} All 10 conversations (272 sessions, one note per session, dated), 200 questions,
+        50 from each of categories 1--4 with seed 0 \citep{maharana2024locomo}. Category 5 is excluded, as in
+        the Mem0 and Zep evaluations.
+  \item \textbf{S4, LongMemEval\textsubscript{S}.} 40 questions, 10 from each of four types (knowledge update,
+        multi-session, single-session-user, temporal reasoning), each with its own history of about 48 sessions
+        \citep{wu2025longmemeval}. The full-history arm was run on 20 of the 40.
+\end{itemize}
+In S3 and S4, Orb's memories were built by Haiku 5.5, one knowledge base per memory, one dated note per session.
+Note titles carry only a session number and date, since the datasets' session identifiers name the evidence
+sessions.
+
+\paragraph{Judging.} S1 is scored automatically. S2 is graded blind by the author; a regrade agreed on 21 of 24
+answers. S3 and S4 are judged by Opus 5.5 with each benchmark's own judge prompt (LongMemEval's per-type prompts;
+the LoCoMo prompt used by Mem0 and Zep), the verdict returned through a JSON schema. Published LoCoMo and
+LongMemEval numbers use GPT-4o-family judges and weaker answering models, so our scores compare arms with each
+other, not with published systems.
+
+\paragraph{Protocol.} A malformed model reply is a counted failure and is never repaired; no model input is
+silently truncated; notes that failed to ingest are excluded from every arm equally; every long run resumes from
+its last finished question. Confidence intervals are 95\% bootstrap intervals (10{,}000 resamples); differences
+between arms are paired by question. Details in Appendix~\ref{app:protocol}.
+
+% ---------------------------------------------------------------------------------------------------------------
+\section{Results}\label{sec:results}
+
+\begin{table}[t]
+\centering
+\caption{Headline results. S1: answer F1 (exact match). S2: points of 24. S3, S4: questions judged correct. The
+first column is no tools in S1--S2 and the full history in the prompt in S3--S4. $^\dagger$Run on 20 of the 40
+questions. $^\ddagger$One question failed inside Orb (a refusal by the answering model's safety filter) and is
+counted as wrong.}
+\label{tab:main}
+\begin{tabular}{lcccc}
+\toprule
+Setting & No tools / full & Grep & Grep + Orb & Orb alone \\
+\midrule
+S1 MuSiQue F1 (EM)   & 0.609 (0.54) & 0.724 (0.64) & 0.757 (0.68) & 0.617 (0.54) \\
+S1 HotpotQA F1 (EM)  & 0.760 (0.64) & 0.885 (0.76) & 0.852 (0.76) & 0.911 (0.78) \\
+S2 Summary, /24      & 0            & 22           & 20           & 14 \\
+S3 LoCoMo, /200      & 187          & 184          & 186          & 176 \\
+S4 LongMemEval, /40  & 20/20$^\dagger$ & 39        & 39           & 36$^\ddagger$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Each arm minus grep, paired by question, with 95\% bootstrap intervals. S1 in F1, S3--S4 in accuracy.
+Intervals that exclude zero are in bold.}
+\label{tab:paired}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+Setting & No tools / full $-$ grep & Grep + Orb $-$ grep & Orb alone $-$ grep \\
+\midrule
+S1 MuSiQue   & $\mathbf{-0.115}$ [$-0.207$, $-0.033$] & $+0.033$ [$-0.014$, $+0.099$] & $\mathbf{-0.106}$ [$-0.209$, $-0.009$] \\
+S1 HotpotQA  & $\mathbf{-0.125}$ [$-0.219$, $-0.048$] & $-0.033$ [$-0.097$, $+0.011$] & $+0.025$ [$-0.028$, $+0.093$] \\
+S3 LoCoMo    & $+0.015$ [$-0.015$, $+0.045$] & $+0.010$ [$-0.015$, $+0.035$] & $\mathbf{-0.040}$ [$-0.080$, $-0.005$] \\
+S4 LongMemEval & $0.000$ (20 paired) & $0.000$ & $-0.077$ [$-0.179$, $0.000$] (39 paired) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Table~\ref{tab:main} gives the headline numbers and Table~\ref{tab:paired} the paired differences from grep.
+
+\paragraph{Grep is at or near the ceiling.} Grep scores 92\% on LoCoMo and 39 of 40 on LongMemEval, in a median
+of four agent steps. The question types a graph memory is expected to win, knowledge update and multi-session
+reasoning, are 19 of 20 for grep.
+
+\paragraph{The memory alone is never better than grep beyond noise.} It is significantly worse on MuSiQue and
+LoCoMo, worse on S2 (14 vs 22 points, 12 questions) and on LongMemEval (36 vs 39; the interval touches zero), and
+indistinguishable on HotpotQA, its one higher score. An index built by Opus 5.5 instead of Gemma~4 12B moves Orb's
+S2 score from 14--15 to 16 of 24: the extractor is not the bottleneck.
+
+\paragraph{The full history buys nothing significant.} On LoCoMo it scores 187 against grep's 184, inside the
+interval, at 5.6$\times$ grep's cost per question; on LongMemEval\textsubscript{S} it costs 27$\times$ more
+(Table~\ref{tab:cost}).
+
+\subsection{How often the agent uses the memory}\label{sec:usage}
+
+\begin{table}[t]
+\centering
+\caption{Questions on which the grep + Orb agent called Orb at least once.}
+\label{tab:usage}
+\begin{tabular}{lcc}
+\toprule
+Setting & Called Orb & Score vs grep \\
+\midrule
+S1 MuSiQue + HotpotQA & 5 / 100 & within noise \\
+S2 Summary            & 9 / 12  & 20 vs 22 \\
+S3 LoCoMo             & 9 / 200 & within noise \\
+S4 LongMemEval        & 1 / 40  & equal \\
+\midrule
+Total                 & 24 / 352 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Offered Orb next to grep, the agent called it on 24 of 352 questions (Table~\ref{tab:usage}). It reached for Orb
+mainly on the summary questions, the one setting where breadth across many notes is the task, and even there the
+score did not improve. In S1, Orb changed no answer.
+
+\subsection{Cost}\label{sec:cost}
+
+\begin{table}[t]
+\centering
+\caption{Answering cost per question in the memory benchmarks, at subscription list prices as reported by Claude
+Code. Orb's own model calls run inside its server and are not included.}
+\label{tab:cost}
+\begin{tabular}{lcc}
+\toprule
+Setting & Full history & Grep \\
+\midrule
+S3 LoCoMo & \$0.28 & \$0.05 \\
+S4 LongMemEval\textsubscript{S} & \$1.37 & \$0.05 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\todo{Add Orb's per-question latency (about 1 min on LongMemEval, 4 min on LoCoMo on a cloud L4; about 31 min for a
+broad call on a laptop in S1) and index build cost per memory, if recoverable from the logs.}
+
+% ---------------------------------------------------------------------------------------------------------------
+\section{Why the memory loses}\label{sec:analysis}
+
+\todo{Retrieval misses: in S1 MuSiQue 91\% of gold passages reached the index and retrieval recall was 0.82;
+about half of Orb's 24 LoCoMo misses say the record does not contain the answer.}
+
+\todo{Defects the benchmarks exposed, all fixed after the runs: a day/month filter that compared a bare date with
+full timestamps and never matched; a graph database that reserved 8\,TB of address space per knowledge base, so
+the 15th failed to open; a finance router that refused memory questions about money (two of Orb's four
+LongMemEval misses); a vector store write-ahead log costing 160--320\,MB of disk per knowledge base.}
+
+\todo{Latency decides tool use: a broad Orb call took about 31 minutes on a laptop in S1; an agent that can grep in
+seconds has little reason to wait.}
+
+\todo{Extractor quality: Opus vs Gemma index in S2, 16 vs 14--15 points.}
+
+% ---------------------------------------------------------------------------------------------------------------
+\section{When could a memory layer still win?}\label{sec:when}
+
+\todo{Stated as hypotheses, not findings. (1) Histories larger than the context window and too large to grep
+cheaply (LongMemEval\textsubscript{M}, not run). (2) Weaker or local answering models, which cannot run a long
+search loop. (3) Cost at scale, where indexing once is amortised over many queries. (4) Privacy and offline use.}
+
+% ---------------------------------------------------------------------------------------------------------------
+\section{Limitations}\label{sec:limits}
+
+Each arm was run once; the run-to-run spread is estimated from one pair of runs (about $\pm0.03$ F1). The samples
+are small: 40 of LongMemEval's 500 questions and 4 of its 6 types, 12 summary questions, and the full-history arm
+on 20 LongMemEval questions. One model family answers in every arm and judges S3 and S4, and one person grades S2.
+The S1 indexes were built by different models (Opus for MuSiQue, Haiku for HotpotQA). Orb is one memory system;
+the result is about this design with a frontier answerer, not about every memory layer.
+
+% ---------------------------------------------------------------------------------------------------------------
+\section{Conclusion}\label{sec:conclusion}
+
+\todo{Two or three sentences: at the scales tested, a frontier agent with grep over plain files matches or beats a
+graph memory, rarely chooses the memory when offered it, and makes the full-history baseline unnecessary. A memory
+layer must show a win on histories beyond the context window, with weaker answerers, or on cost.}
+
+% ---------------------------------------------------------------------------------------------------------------
+\section*{Use of AI}
+
+This study was designed and directed by the author. Claude (Anthropic) was used throughout: as the answering model
+in every arm, as the extraction model for most indexes, as the judge for LoCoMo and LongMemEval, and as a coding
+and writing assistant that ran the experiments, wrote analysis code and drafted parts of this paper under the
+author's direction. The author reviewed all results and text and is responsible for them. Claude is not an author.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+
+\section{Evaluation protocol}\label{app:protocol}
+\todo{No repair of model output (malformed replies counted, with counts per arm); no silent truncation; equal
+exclusion of failed ingests (LoCoMo 1 of 272 sessions, LongMemEval 10 of 1{,}899); resumable runs; the judge
+prompts verbatim; bootstrap details.}
+
+\section{Prompts}\label{app:prompts}
+\todo{Arm prompts, the agent brief, Orb tool description, judge prompts.}
+
+\section{Per-category results}\label{app:categories}
+\todo{LoCoMo by category (multi-hop, temporal, open-domain, single-hop): full 49/45/45/48, grep 50/44/42/48, grep +
+Orb 50/44/44/48, Orb 49/44/37/46. LongMemEval by type.}
+
+\section{Data and code}\label{app:release}
+\todo{Hugging Face dataset with the index snapshots (CC BY-NC 4.0, following LoCoMo's licence); per-question rows,
+transcripts and verdicts on the \texttt{orb-testing-2} branch of the Orb repository; Orb's code licence.}
+
+\end{document}

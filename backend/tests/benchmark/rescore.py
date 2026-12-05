@@ -1,83 +1,91 @@
-"""Re-score every saved QA answer with today's scorer (evaluate.score_answer), so runs from Feb 2026 on compare.
+#!/usr/bin/env python3
+"""Re-score set A (MuSiQue, HotpotQA) from the saved answers with today's ``evaluate.score_answer``. No model calls.
 
-    python tests/benchmark/rescore.py <Results dir>... --out rescored.csv      # from backend/
+    python tests/benchmark/rescore.py [Results/agentic-search]
 
-Reads each result file's per-question (expected, answer) pairs in any of the harness's past formats. A question
-with an error or no answer scores 0 and stays in n. Writes one row per file: n, EM, F1 with a 95% bootstrap
-interval, and the F1 the file itself recorded (so a scorer change shows up as a difference).
+For each dataset and arm: mean EM and F1 with a bootstrap 95% CI, and the paired bootstrap CI of each arm's F1
+minus grep's on the same questions. Rows whose saved score differs from today's are counted and listed.
+Writes <results>/rescore.json.
 """
 
 from __future__ import annotations
 
-import csv
 import json
 import random
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from evaluate import score_answer  # noqa: E402  pylint: disable=wrong-import-position
+from evaluate import score_answer  # noqa: E402
 
-PAIRS = (("expected_answer", "actual_answer"), ("expected", "final_answer"), ("expected", "answer"))
-
-
-def rows_of(path: Path) -> list[dict]:
-    if path.suffix == ".jsonl":
-        return [json.loads(line) for line in path.open() if line.strip()]
-    data = json.loads(path.read_text())
-    rows = data.get("results") if isinstance(data, dict) else None
-    return rows if isinstance(rows, list) else []
+ARMS = ("closed", "grep", "grep+orb", "orb")
+B, SEED = 10_000, 0
 
 
-def qa_pairs(rows: list[dict]) -> list[tuple[str, str, float | None]] | None:
-    if not rows or not isinstance(rows[0], dict):
-        return None
-    keys = next((k for k in PAIRS if k[0] in rows[0] and k[1] in rows[0]), None)
-    if keys is None:
-        return None
-    stored = next((k for k in ("answer_f1", "f1") if k in rows[0]), None)
-    return [(str(r.get(keys[0]) or ""), str(r.get(keys[1]) or "") if not r.get("error") else "",
-             r.get(stored) if stored else None) for r in rows]
+def ci(values: list[float]) -> tuple[float, float]:
+    rng = random.Random(SEED)
+    n = len(values)
+    means = sorted(sum(values[rng.randrange(n)] for _ in range(n)) / n for _ in range(B))
+    return means[int(0.025 * B)], means[int(0.975 * B)]
 
 
-def bootstrap(values: list[float], draws: int = 2000) -> tuple[float, float]:
-    rng = random.Random(0)
-    means = sorted(sum(rng.choices(values, k=len(values))) / len(values) for _ in range(draws))
-    return means[int(0.025 * draws)], means[int(0.975 * draws)]
-
-
-def rescore(path: Path) -> dict | None:
-    try:
-        pairs = qa_pairs(rows_of(path))
-    except (OSError, ValueError, AttributeError):
-        return None
-    if not pairs:
-        return None
-    scores = [score_answer(e, a) if a else {"exact_match": False, "answer_f1": 0.0} for e, a, _ in pairs]
-    f1 = [s["answer_f1"] for s in scores]
-    low, high = bootstrap(f1)
-    stored = [s for _, _, s in pairs if isinstance(s, (int, float))]
-    return {"n": len(pairs), "answered": sum(1 for _, a, _ in pairs if a.strip()),
-            "em": round(sum(s["exact_match"] for s in scores) / len(scores), 3),
-            "f1": round(sum(f1) / len(f1), 3), "f1_low": round(low, 3), "f1_high": round(high, 3),
-            "stored_f1": round(sum(stored) / len(stored), 3) if len(stored) == len(pairs) else ""}
-
-
-def main() -> None:
-    args = sys.argv[1:]
-    out = Path(args[args.index("--out") + 1]) if "--out" in args else Path("rescored.csv")
-    roots = [Path(a) for a in args if a != "--out" and Path(a) != out]
-    rows = []
-    for root in roots:
-        for path in sorted(p for p in root.rglob("*") if p.suffix in (".json", ".jsonl") and "transcripts" not in p.parts):
-            if (result := rescore(path)) is not None:
-                rows.append({"file": str(path), **result})
-    with out.open("w", newline="") as fh:
-        writer = csv.DictWriter(fh, fieldnames=["file", "n", "answered", "em", "f1", "f1_low", "f1_high", "stored_f1"])
-        writer.writeheader()
-        writer.writerows(rows)
-    print(f"{len(rows)} result files -> {out}")
+def main(root: Path) -> dict:
+    out = {}
+    for ds in ("musique", "hotpotqa"):
+        f1s, report = {}, {}
+        for arm in ARMS:
+            rows = [json.loads(line) for line in (root / ds / f"{arm}.jsonl").read_text().splitlines() if line.strip()]
+            changed = []
+            em, f1 = {}, {}
+            for r in rows:
+                s = score_answer(r["expected"], r["answer"] or "")
+                em[r["id"]], f1[r["id"]] = float(s["exact_match"]), s["answer_f1"]
+                if bool(s["exact_match"]) != bool(r.get("exact_match")) or abs(s["answer_f1"] - (r.get("answer_f1") or 0)) > 1e-9:
+                    changed.append(r["id"])
+            f1s[arm] = f1
+            report[arm] = {"n": len(rows), "em": sum(em.values()) / len(em), "f1": sum(f1.values()) / len(f1),
+                           "f1_ci95": ci(list(f1.values())), "rows_rescored_differently": changed}
+        for arm in ARMS:
+            if arm != "grep":
+                ids = sorted(set(f1s[arm]) & set(f1s["grep"]))
+                diffs = [f1s[arm][i] - f1s["grep"][i] for i in ids]
+                report[arm]["f1_minus_grep"] = sum(diffs) / len(diffs)
+                report[arm]["f1_minus_grep_ci95"] = ci(diffs)
+        out[ds] = report
+    # LoCoMo and LongMemEval: judge verdicts (judge.py), LongMemEval's two parts pooled. Accuracy, bootstrap CI,
+    # and the paired CI of each arm minus grep over the questions both arms answered.
+    for ds, parts in (("locomo", ["locomo"]), ("longmemeval", ["longmemeval", "longmemeval_b"])):
+        acc, report = {}, {}
+        for arm in ("full", "grep", "grep+orb", "orb"):
+            v = {}
+            for part in parts:
+                p = root / part / f"{arm}.judged.jsonl"
+                if p.is_file():
+                    v.update({(r := json.loads(line))["id"]: float(r["correct"]) for line in p.read_text().splitlines() if line.strip()})
+            if v:
+                acc[arm] = v
+                report[arm] = {"n": len(v), "correct": int(sum(v.values())), "acc": sum(v.values()) / len(v),
+                               "acc_ci95": ci(list(v.values()))}
+        for arm in acc:
+            if arm != "grep":
+                ids = sorted(set(acc[arm]) & set(acc["grep"]))
+                diffs = [acc[arm][i] - acc["grep"][i] for i in ids]
+                report[arm].update(paired_n=len(ids), acc_minus_grep=sum(diffs) / len(diffs), acc_minus_grep_ci95=ci(diffs))
+        out[ds] = report
+    (root / "rescore.json").write_text(json.dumps(out, indent=1))
+    return out
 
 
 if __name__ == "__main__":
-    main()
+    res = main(Path(sys.argv[1] if len(sys.argv) > 1 else "Results/agentic-search"))
+    for ds, rep in res.items():
+        for arm, r in rep.items():
+            if "acc" in r:
+                d = (f"  vs grep {r['acc_minus_grep']:+.3f} [{r['acc_minus_grep_ci95'][0]:+.3f}, "
+                     f"{r['acc_minus_grep_ci95'][1]:+.3f}] (paired n={r['paired_n']})") if "acc_minus_grep" in r else ""
+                print(f"{ds:11s} {arm:9s} {r['correct']}/{r['n']} = {r['acc']:.3f} "
+                      f"[{r['acc_ci95'][0]:.3f}, {r['acc_ci95'][1]:.3f}]{d}")
+                continue
+            d = f"  vs grep {r['f1_minus_grep']:+.3f} [{r['f1_minus_grep_ci95'][0]:+.3f}, {r['f1_minus_grep_ci95'][1]:+.3f}]" if "f1_minus_grep" in r else ""
+            print(f"{ds:9s} {arm:9s} n={r['n']} EM {r['em']:.2f} F1 {r['f1']:.3f} "
+                  f"[{r['f1_ci95'][0]:.3f}, {r['f1_ci95'][1]:.3f}]{d}  changed {len(r['rows_rescored_differently'])}")
