@@ -1,0 +1,78 @@
+{
+ "seed": 20261203,
+ "note": "which arm each letter is, per question; never published",
+ "key": {
+  "b01": {
+   "A": "orb",
+   "B": "grep+orb",
+   "C": "closed",
+   "D": "grep"
+  },
+  "b02": {
+   "A": "closed",
+   "B": "orb",
+   "C": "grep",
+   "D": "grep+orb"
+  },
+  "b03": {
+   "A": "orb",
+   "B": "grep",
+   "C": "grep+orb",
+   "D": "closed"
+  },
+  "b04": {
+   "A": "grep+orb",
+   "B": "orb",
+   "C": "closed",
+   "D": "grep"
+  },
+  "b05": {
+   "A": "grep",
+   "B": "closed",
+   "C": "grep+orb",
+   "D": "orb"
+  },
+  "b06": {
+   "A": "grep+orb",
+   "B": "closed",
+   "C": "grep",
+   "D": "orb"
+  },
+  "b07": {
+   "A": "closed",
+   "B": "grep",
+   "C": "orb",
+   "D": "grep+orb"
+  },
+  "b08": {
+   "A": "closed",
+   "B": "orb",
+   "C": "grep+orb",
+   "D": "grep"
+  },
+  "b09": {
+   "A": "orb",
+   "B": "grep+orb",
+   "C": "grep",
+   "D": "closed"
+  },
+  "b10": {
+   "A": "grep+orb",
+   "B": "orb",
+   "C": "grep",
+   "D": "closed"
+  },
+  "b11": {
+   "A": "grep+orb",
+   "B": "grep",
+   "C": "closed",
+   "D": "orb"
+  },
+  "b12": {
+   "A": "closed",
+   "B": "grep",
+   "C": "orb",
+   "D": "grep+orb"
+  }
+ }
+}

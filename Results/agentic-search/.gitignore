@@ -1,0 +1,9 @@
+# Set B (S2) course notes are not released: nothing that reproduces them is committed.
+ics/transcripts/
+setb-opus/ics/transcripts/
+setb/orb/server.log
+setb/orb/ics.json.partial.jsonl
+setb/grep+orb-server/server.log
+setb-opus/setb/orb/server.log
+setb-opus/setb/orb/ics.json.partial.jsonl
+setb-opus/setb/grep+orb-server/server.log

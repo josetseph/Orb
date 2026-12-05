@@ -1,0 +1,78 @@
+{
+ "seed": 20261204,
+ "note": "index:arm for each letter, per question; never published",
+ "key": {
+  "b01": {
+   "A": "opus:grep+orb",
+   "B": "gemma:orb",
+   "C": "gemma:grep+orb",
+   "D": "opus:orb"
+  },
+  "b02": {
+   "A": "gemma:orb",
+   "B": "opus:grep+orb",
+   "C": "opus:orb",
+   "D": "gemma:grep+orb"
+  },
+  "b03": {
+   "A": "gemma:orb",
+   "B": "opus:orb",
+   "C": "opus:grep+orb",
+   "D": "gemma:grep+orb"
+  },
+  "b04": {
+   "A": "opus:orb",
+   "B": "gemma:orb",
+   "C": "gemma:grep+orb",
+   "D": "opus:grep+orb"
+  },
+  "b05": {
+   "A": "opus:grep+orb",
+   "B": "opus:orb",
+   "C": "gemma:orb",
+   "D": "gemma:grep+orb"
+  },
+  "b06": {
+   "A": "opus:orb",
+   "B": "gemma:orb",
+   "C": "gemma:grep+orb",
+   "D": "opus:grep+orb"
+  },
+  "b07": {
+   "A": "opus:orb",
+   "B": "opus:grep+orb",
+   "C": "gemma:orb",
+   "D": "gemma:grep+orb"
+  },
+  "b08": {
+   "A": "opus:grep+orb",
+   "B": "opus:orb",
+   "C": "gemma:grep+orb",
+   "D": "gemma:orb"
+  },
+  "b09": {
+   "A": "opus:orb",
+   "B": "gemma:orb",
+   "C": "gemma:grep+orb",
+   "D": "opus:grep+orb"
+  },
+  "b10": {
+   "A": "gemma:orb",
+   "B": "opus:orb",
+   "C": "opus:grep+orb",
+   "D": "gemma:grep+orb"
+  },
+  "b11": {
+   "A": "opus:grep+orb",
+   "B": "gemma:orb",
+   "C": "opus:orb",
+   "D": "gemma:grep+orb"
+  },
+  "b12": {
+   "A": "opus:grep+orb",
+   "B": "gemma:grep+orb",
+   "C": "opus:orb",
+   "D": "gemma:orb"
+  }
+ }
+}
