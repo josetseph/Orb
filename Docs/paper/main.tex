@@ -7,6 +7,7 @@
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{amsmath}
+\usepackage{etoolbox}
 \usepackage{xcolor}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
@@ -376,8 +377,9 @@ Orb's retrieval returned 85\% of the gold notes (82\% across all 50, counting th
 Grep reads the files themselves, so it cannot miss a passage that extraction dropped, and MuSiQue's distractor
 passages are built to look relevant, which hurts top-$k$ retrieval more than reading. On HotpotQA, where Orb's
 retrieval recall was 1.00, Orb was the best arm. On LoCoMo, Orb's gap is concentrated in open-domain questions (37
-of 50, against 42--45 for the other arms; Figure~\ref{fig:locomo}). Ten of its 24 misses state that the record does
-not contain the answer (and one was refused by the finance router below), even though the evidence was there.
+of 50, against 42--45 for the other arms; Figure~\ref{fig:locomo}). Nine of its 24 misses say that the record does
+not contain the answer (two of them then guess anyway), even though the evidence was there, and one was refused by
+the finance router below.
 
 \begin{figure}[htbp]
 \centering
