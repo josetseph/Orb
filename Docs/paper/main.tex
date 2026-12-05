@@ -11,6 +11,9 @@
 \pgfplotsset{compat=1.18}
 \usepgfplotslibrary{groupplots}
 \definecolor{series1}{HTML}{2A78D6}
+\definecolor{series2}{HTML}{EB6834}
+\definecolor{series3}{HTML}{1BAF7A}
+\definecolor{series4}{HTML}{EDA100}
 \usepackage[numbers]{natbib}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 
@@ -345,11 +348,39 @@ The full-history arm is the only one whose cost grows with the size of the memor
 % ---------------------------------------------------------------------------------------------------------------
 \section{Why the memory loses}\label{sec:analysis}
 
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar=1.5pt, bar width=9pt, width=0.95\textwidth, height=5.2cm, ymin=0, ymax=100,
+  symbolic x coords={Multi-hop,Temporal,Open-domain,Single-hop}, xtick=data, enlarge x limits=0.15,
+  ylabel={\% correct}, ylabel style={font=\footnotesize}, ytick={0,25,50,75,100},
+  ymajorgrids, grid style={black!10}, axis line style={black!40}, tick style={black!40},
+  xticklabel style={font=\footnotesize}, yticklabel style={font=\footnotesize},
+  xtick pos=lower, ytick pos=left, major x tick style={draw=none},
+  legend style={at={(0.5,1.06)}, anchor=south, legend columns=4, draw=none, font=\footnotesize,
+    /tikz/every even column/.append style={column sep=8pt}},
+  legend image code/.code={\draw[#1, draw=none] (0cm,-0.1cm) rectangle (0.3cm,0.12cm);}]
+\addplot[fill=series1, draw=none] coordinates {(Multi-hop,98) (Temporal,90) (Open-domain,90) (Single-hop,96)};
+\addlegendentry{Full history}
+\addplot[fill=series2, draw=none] coordinates {(Multi-hop,100) (Temporal,88) (Open-domain,84) (Single-hop,96)};
+\addlegendentry{Grep}
+\addplot[fill=series3, draw=none] coordinates {(Multi-hop,100) (Temporal,88) (Open-domain,88) (Single-hop,96)};
+\addlegendentry{Grep + Orb}
+\addplot[fill=series4, draw=none] coordinates {(Multi-hop,98) (Temporal,88) (Open-domain,74) (Single-hop,92)};
+\addlegendentry{Orb alone}
+\end{axis}
+\end{tikzpicture}
+\caption{LoCoMo (S3) by question category, 50 questions each. The arms differ by at most two questions everywhere
+except open-domain, where Orb alone answers 37 of 50 against 42--45. Counts are in Table~\ref{tab:categories}.}
+\label{fig:locomo}
+\end{figure}
+
 \paragraph{The index misses what grep reads.} On MuSiQue, only 91\% of the gold passages survived ingestion into
 Orb's index, and Orb's retrieval returned 82\% of the gold notes. Grep reads the files themselves, so it cannot
 miss a passage that extraction dropped, and MuSiQue's distractor passages are built to look relevant, which hurts
 top-$k$ retrieval more than reading. On HotpotQA, where Orb's retrieval recall was 1.00, Orb was the best arm. On
-LoCoMo, Orb's gap is concentrated in open-domain questions (37 of 50, against 42--45 for the other arms), and about
+LoCoMo, Orb's gap is concentrated in open-domain questions (37 of 50, against 42--45 for the other arms;
+Figure~\ref{fig:locomo}), and about
 half of its 24 misses say the record does not contain the answer: the evidence was there, retrieval did not reach
 it.
 
@@ -492,6 +523,7 @@ the released code (\texttt{judge.py}); the judge returns its reasoning and label
 \centering
 \caption{Correct answers by category (50 questions each in S3, 10 each in S4). $^\dagger$Run on S4 memories 41--60
 only, which hold the single-session-user and temporal questions.}
+\label{tab:categories}
 \begin{tabular}{lcccc}
 \toprule
  & Full & Grep & Grep + Orb & Orb alone \\
