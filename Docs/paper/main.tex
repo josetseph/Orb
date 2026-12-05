@@ -1,3 +1,4 @@
+\ifdefined\XeTeXversion\else\pdfoutput=1\fi
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage[T1]{fontenc}
@@ -15,7 +16,15 @@
 \definecolor{series3}{HTML}{1BAF7A}
 \definecolor{series4}{HTML}{EDA100}
 \usepackage[numbers]{natbib}
-\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue!50!black,
+  citecolor=blue!50!black,
+  urlcolor=blue!50!black,
+  pdftitle={Files and Grep Are Enough: A Strong Agent Does Not Need a Graph Memory Layer (Yet)},
+  pdfauthor={Joseph Delali Kodzo Etse}
+]{hyperref}
+\AtBeginEnvironment{table}{\setlength{\abovecaptionskip}{0pt}\setlength{\belowcaptionskip}{6pt}}
 
 
 \title{Files and Grep Are Enough:\\A Strong Agent Does Not Need a Graph Memory Layer (Yet)}
@@ -28,15 +37,15 @@
 % ---------------------------------------------------------------------------------------------------------------
 \begin{abstract}
 Memory layers for LLM agents, which turn an agent's history into a knowledge graph plus vector search, are rarely
-compared with the simplest thing an agent could do instead. I built one such system, Orb, and compare it with that alternative: the raw
-records as plain files, searched by the agent with grep. The same answering model (Claude Opus 5.5) is used in
+compared with the simplest alternative. I built one such system, Orb, and compare it with leaving the raw
+records as plain files and letting the agent search them with grep. The same answering model (Claude Opus 5.5) is used in
 every arm, across four settings: multi-hop question answering over notes (MuSiQue, HotpotQA), long summary
 questions over a course-notes vault graded blind by a human, and two agent-memory benchmarks (LoCoMo and
 LongMemEval\textsubscript{S}). The graph memory answering alone is significantly worse than grep on MuSiQue
-($-0.11$ F1) and LoCoMo ($-4.0$ points), worse on the summary questions (14 vs 22 of 24 points) and LongMemEval
+($-0.11$ F1) and LoCoMo ($-4.0$ percentage points), worse on the summary questions (14 vs 22 of 24 points) and LongMemEval\textsubscript{S}
 (36 vs 39 of 40), and statistically indistinguishable on HotpotQA, where it scores slightly higher. Given the
-memory as an extra tool, the agent calls it on 24 of 352 questions, and its score is within noise of grep alone in
-every setting. Pasting the whole history into the prompt costs 5.6--27$\times$ more than grep for no significant
+memory as an extra tool, the agent calls it on 24 of 352 questions, never changes a grade or verdict by doing so, and
+scores within noise of grep alone in every setting. Pasting the whole history into the prompt costs 5.5--26$\times$ more than grep for no significant
 gain. I report the defects the benchmarks exposed in the memory itself, an evaluation protocol that never repairs
 malformed model output, and the conditions under which a memory layer might still pay off: histories larger than
 the context window, weaker answering models, and cost.
@@ -78,8 +87,9 @@ are:
   \item A controlled comparison of a graph memory with files plus agentic search across four settings and 352
         questions, with one answering model throughout (\S\ref{sec:setup}, \S\ref{sec:results}).
   \item A negative result with paired confidence intervals: grep is never significantly worse than the memory,
-        and is significantly better in two of five comparisons (\S\ref{sec:results}).
-  \item Usage evidence: offered the memory as a tool, the agent rarely chooses it (\S\ref{sec:usage}).
+        is significantly better on MuSiQue and LoCoMo, and leads on the summary questions and LongMemEval\textsubscript{S} (\S\ref{sec:results}).
+  \item Usage evidence: offered the memory as a tool, the agent rarely chooses it (24 of 352 questions) and
+        changes no outcome when it does (\S\ref{sec:usage}).
   \item The defects the benchmarks exposed in a real memory system, and an evaluation protocol that never
         repairs model output (\S\ref{sec:analysis}, Appendix~\ref{app:protocol}).
   \item Released indexes, per-question answers, judge verdicts and code (Appendix~\ref{app:release}).
@@ -111,7 +121,7 @@ model pairs, including Claude Opus 4.6, though how tool results reach the model 
 \citep{bao2026naiverag}; an agent over flat files has the best cross-scenario ranking among eight memory systems
 \citep{chen2026crossscenario}; ranking beats structure for conversational memory \citep{derehag2026smartsearch}; an
 append-only log searched with regular expressions stays on the accuracy--cost frontier \citep{yang2026grepmem}; and
-swapping only the embedding model moves LongMemEval accuracy by six points, enough to reverse system rankings
+swapping only the embedding model moves LongMemEval accuracy by six percentage points, enough to reverse system rankings
 \citep{wang2026memdelta}. This paper adds a complete graph memory product as the system under test, one frontier answerer
 across four kinds of task including blind human grading, and a measurement of whether an agent chooses the memory
 when it has both.
@@ -139,9 +149,9 @@ indexed before any model call. An extraction model then reads the note and retur
 schema, a title, a set of entities (each with a name, a free-text type and an \emph{isolated context}: a paragraph
 about that entity written only from this note), and relations between entities drawn from a closed list of 42
 predicates, each with a short natural-language phrase. Short notes take one extraction call; long notes are
-extracted in separate passes for entities, relations and contexts. A reply that fails validation is retried up to
+extracted in separate passes for entities, relations and contexts. A reply that fails validation is attempted up to
 three times and then counts as a failed note; it is never repaired. Contexts, relation phrases and passages are
-embedded (EmbeddingGemma); an entity's vector is the mean of its contexts' vectors. The graph stores notes and
+embedded (EmbeddingGemma~2); an entity's vector is the mean of its contexts' vectors. The graph stores notes and
 entities as nodes, with note-to-entity references and typed entity-to-entity relations.
 
 \paragraph{Answering.} A question first goes through query analysis: one model call returns the entities, keywords
@@ -158,8 +168,8 @@ steps. There is no separate final answer call.
 retrieval step and prints the full text of the notes it points to, and \texttt{orb ask}, which runs the whole loop
 and prints Orb's answer with the notes it cited.
 
-\paragraph{Settings.} All runs used the same retrieval settings: EmbeddingGemma embeddings, the Qwen3-Reranker-4B
-reranker, a vector pre-rerank threshold of 0.69, and at most five loop steps. Orb was not built for these
+\paragraph{Settings.} All runs used the same retrieval settings: EmbeddingGemma~2 embeddings (Q8\_0), the Qwen3-Reranker-4B
+reranker (Q4\_K\_M), a vector pre-rerank threshold of 0.69, and at most five loop steps. Orb was not built for these
 benchmarks, but the embedder and the threshold were chosen earlier on HotpotQA and MuSiQue questions, which if
 anything favours Orb in S1. Entity merging, community summaries and temporal digests were off.
 
@@ -184,9 +194,9 @@ Orb's query analysis is given the same date.
 \paragraph{Settings.}
 \begin{itemize}
   \item \textbf{S1, multi-hop QA over notes.} 50 MuSiQue questions over 526 notes \citep{trivedi2022musique} and 50
-        HotpotQA questions over 492 notes, each question contributing its 2 supporting and 8 distractor articles
-        \citep{yang2018hotpotqa}. Scored by answer F1 and exact match (SQuAD-style normalisation, first line of
-        the answer). Orb's MuSiQue index was built by Opus 5.5, its HotpotQA index by Haiku 5.5.
+        HotpotQA questions (dev slice 20--70) over 492 deduplicated notes from each question's 2 supporting and 8
+        distractor articles \citep{yang2018hotpotqa}. Scored by answer F1 and exact match (SQuAD-style normalisation,
+        first line of the answer). Orb's MuSiQue index was built by Opus 5.5, its HotpotQA index by Haiku 5.5.
   \item \textbf{S2, summary questions.} 12 questions that need many notes, over a 149-note course vault
         (Intelligent Computing Systems), each answer graded blind 0--2 by me (24 points per arm). Orb
         indexes built by Gemma~4 12B and, separately, by Opus 5.5.
@@ -195,7 +205,8 @@ Orb's query analysis is given the same date.
         the Mem0 and Zep evaluations.
   \item \textbf{S4, LongMemEval\textsubscript{S}.} 40 questions, 10 from each of four types (knowledge update,
         multi-session, single-session-user, temporal reasoning), each with its own history of about 48 sessions
-        \citep{wu2025longmemeval}. The full-history arm was run on 20 of the 40.
+        \citep{wu2025longmemeval}. The full-history arm was run on 20 of the 40 (the single-session-user and temporal
+        reasoning subsets).
 \end{itemize}
 In S3 and S4, Orb's memories were built by Haiku 5.5, one knowledge base per memory, one dated note per session.
 Note titles carry only a session number and date, since the datasets' session identifiers name the evidence
@@ -208,25 +219,29 @@ LongMemEval numbers use GPT-4o-family judges and weaker answering models, so the
 other, not with published systems.
 
 \paragraph{Protocol.} A malformed model reply is a counted failure and is never repaired; no model input is
-silently truncated; notes that failed to ingest are excluded from every arm equally; every long run resumes from
-its last finished question. Confidence intervals are 95\% bootstrap intervals (10{,}000 resamples); differences
-between arms are paired by question. Details in Appendix~\ref{app:protocol}.
+silently truncated; in S2--S4, notes that failed to ingest are excluded from every arm equally (in S1, HotpotQA had
+no failed notes, while 9 of 526 MuSiQue notes failed extraction and remained in the plain-file vault); every long
+run resumes from its last finished question. Confidence intervals are 95\% bootstrap intervals (10{,}000 resamples);
+differences between arms are paired by question. Details in Appendix~\ref{app:protocol}.
 
 % ---------------------------------------------------------------------------------------------------------------
 \section{Results}\label{sec:results}
 
-\begin{table}[t]
+Table~\ref{tab:main} gives the headline numbers, and Table~\ref{tab:paired} and Figure~\ref{fig:paired} the
+paired differences from grep.
+
+\begin{table}[htbp]
 \centering
-\caption{Headline results. S1: answer F1 (exact match). S2: points of 24. S3, S4: questions judged correct. The
-first column is no tools in S1--S2 and the full history in the prompt in S3--S4. $^\dagger$Run on 20 of the 40
-questions. $^\ddagger$One question failed inside Orb (a refusal by the answering model's safety filter) and is
-counted as wrong.}
+\caption{Headline results. S1: answer F1 (exact match). S2: points of 24 (round-1 blind grading; Gemma~4 12B index).
+S3, S4: questions judged correct. The first column is no tools in S1--S2 and the full history in the prompt in
+S3--S4. $^\dagger$Run on 20 of the 40 questions. $^\ddagger$Includes safety-filter refusals inside Orb counted as
+wrong: two on S1 MuSiQue (0.643 F1 over the 48 answered) and one on S4 LongMemEval\textsubscript{S}.}
 \label{tab:main}
 \begin{tabular}{lcccc}
 \toprule
 Setting & No tools / full & Grep & Grep + Orb & Orb alone \\
 \midrule
-S1 MuSiQue F1 (EM)   & 0.609 (0.54) & 0.724 (0.64) & 0.757 (0.68) & 0.617 (0.54) \\
+S1 MuSiQue F1 (EM)   & 0.609 (0.54) & 0.724 (0.64) & 0.757 (0.68) & 0.617 (0.54)$^\ddagger$ \\
 S1 HotpotQA F1 (EM)  & 0.760 (0.64) & 0.885 (0.76) & 0.852 (0.76) & 0.911 (0.78) \\
 S2 Summary, /24      & 0            & 22           & 22           & 14 \\
 S3 LoCoMo, /200      & 187          & 184          & 186          & 176 \\
@@ -235,13 +250,15 @@ S4 LongMemEval, /40  & 20/20$^\dagger$ & 39        & 39           & 36$^\ddagger
 \end{tabular}
 \end{table}
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
 \caption{Each arm minus grep, paired by question, with 95\% bootstrap intervals. S1 in F1, S3--S4 in accuracy.
 Intervals that exclude zero are in bold. S2 (12 questions graded 0--2) is too small for an interval and is
-reported in Table~\ref{tab:main}.}
+reported in Table~\ref{tab:main}. Counting Orb's refused S4 question as wrong for consistency with
+Table~\ref{tab:main} yields $-0.075$ [$-0.175$, $0.000$] over all 40 questions, as grep also missed that question.}
 \label{tab:paired}
-\resizebox{\textwidth}{!}{%
+\small
+\setlength{\tabcolsep}{3pt}
 \begin{tabular}{lccc}
 \toprule
 Setting & No tools / full $-$ grep & Grep + Orb $-$ grep & Orb alone $-$ grep \\
@@ -251,7 +268,7 @@ S1 HotpotQA  & $\mathbf{-0.125}$ [$-0.219$, $-0.048$] & $-0.033$ [$-0.097$, $+0.
 S3 LoCoMo    & $+0.015$ [$-0.015$, $+0.045$] & $+0.010$ [$-0.015$, $+0.035$] & $\mathbf{-0.040}$ [$-0.080$, $-0.005$] \\
 S4 LongMemEval & $0.000$ (20 paired) & $0.000$ & $-0.077$ [$-0.179$, $0.000$] (39 paired) \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \end{table}
 
 \begin{figure}[t]
@@ -282,24 +299,21 @@ dashed line, the arm is worse than grep. No point of the memory arms lies clearl
 \label{fig:paired}
 \end{figure}
 
-Table~\ref{tab:main} gives the headline numbers, and Table~\ref{tab:paired} and Figure~\ref{fig:paired} the
-paired differences from grep.
-
-\paragraph{Grep is at or near the ceiling.} Grep scores 92\% on LoCoMo and 39 of 40 on LongMemEval, with a
+\paragraph{Grep is at or near the ceiling.} Grep scores 92\% on LoCoMo and 39 of 40 on LongMemEval\textsubscript{S}, with a
 median of four agent steps per question. The question types a graph memory is expected to win, knowledge update and multi-session
 reasoning, are 19 of 20 for grep.
 
 \paragraph{The memory alone is never better than grep beyond noise.} It is significantly worse on MuSiQue and
-LoCoMo, worse on S2 (14 vs 22 points, 12 questions) and on LongMemEval (36 vs 39; the interval touches zero), and
+LoCoMo, worse on S2 (14 vs 22 points, 12 questions) and on LongMemEval\textsubscript{S} (36 vs 39; the interval touches zero), and
 indistinguishable on HotpotQA, its one higher score.
 
 \paragraph{The full history buys nothing significant.} On LoCoMo it scores 187 against grep's 184, inside the
-interval, at 5.6$\times$ grep's cost per question; on LongMemEval\textsubscript{S} it costs 27$\times$ more
-(Table~\ref{tab:cost}).
+interval, at 5.5$\times$ grep's mean cost per question; on LongMemEval\textsubscript{S} it costs 26$\times$ more on
+the 20 shared questions (24$\times$ against grep's 40-question mean; Table~\ref{tab:cost}).
 
 \subsection{How often the agent uses the memory}\label{sec:usage}
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
 \caption{Questions on which the grep + Orb agent called Orb at least once.}
 \label{tab:usage}
@@ -307,10 +321,10 @@ interval, at 5.6$\times$ grep's cost per question; on LongMemEval\textsubscript{
 \toprule
 Setting & Called Orb & Score vs grep \\
 \midrule
-S1 MuSiQue + HotpotQA & 5 / 100 & within noise \\
-S2 Summary            & 9 / 12  & 22 vs 22, same grade on every question \\
-S3 LoCoMo             & 9 / 200 & within noise \\
-S4 LongMemEval        & 1 / 40  & equal \\
+S1 MuSiQue + HotpotQA & 5 / 100 & within noise (0 answers changed) \\
+S2 Summary            & 9 / 12  & 22 vs 22 (same grade on every question) \\
+S3 LoCoMo             & 9 / 200 & within noise (0 verdicts changed) \\
+S4 LongMemEval\textsubscript{S} & 1 / 40  & equal (0 verdicts changed) \\
 \midrule
 Total                 & 24 / 352 & \\
 \bottomrule
@@ -318,37 +332,54 @@ Total                 & 24 / 352 & \\
 \end{table}
 
 Offered Orb next to grep, the agent called it on 24 of 352 questions (Table~\ref{tab:usage}). It reached for Orb
-mainly on the summary questions, the one setting where breadth across many notes is the task, and even there it
-changed no grade: grep alone had already found what Orb found. In S1, Orb changed no answer.
+mainly on the summary questions, the one setting where breadth across many notes is the task. Across all 24
+questions where Orb was called, it never changed an answer, grade or judge verdict relative to grep alone: grep had
+already matched the outcome on every one (all 5 MuSiQue answers identical, all 9 S2 grades identical, all 9 LoCoMo
+verdicts identical at 7 right and 2 wrong, and the 1 LongMemEval verdict identical). The small S1 and S3 score
+differences between grep and grep + Orb come entirely from run-to-run variance on questions where Orb was never
+called.
 
-\subsection{Cost}\label{sec:cost}
+\subsection{Cost and latency}\label{sec:cost}
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
-\caption{Answering cost per question in US dollars, at API list prices as reported by Claude Code, and median
-time per question. Orb's own model calls run inside its server and are not priced. Orb ran on a cloud GPU: a T4 in
-S1, an L40S in S2, an L4 in S3--S4.}
+\caption{Mean answering cost per question in US dollars (at API list prices reported by Claude Code) and median wall
+time per question for Orb alone. Orb's own server-side model calls are not priced. Orb ran on a cloud GPU: a T4 in
+S1, an L40S in S2, and an L4 in S3--S4. $^\dagger$Run on 20 of the 40 questions; grep averaged \$0.052 on those same
+20 questions.}
 \label{tab:cost}
 \begin{tabular}{lcccc}
 \toprule
-Setting & No tools / full & Grep & Grep + Orb & Orb alone (time) \\
+Setting & No tools / full & Grep & Grep + Orb & Orb alone (median time) \\
 \midrule
-S1 MuSiQue  & \$0.029 & \$0.097 & \$0.097 & 64\,s \\
+S1 MuSiQue  & \$0.029 & \$0.097 & \$0.097 & 65\,s \\
 S1 HotpotQA & \$0.028 & \$0.044 & \$0.047 & 26\,s \\
-S3 LoCoMo   & \$0.28  & \$0.05  & ---     & about 4\,min \\
-S4 LongMemEval\textsubscript{S} & \$1.37 & \$0.05 & --- & about 1\,min \\
+S2 Summary  & \$0.029 & \$1.17  & \$0.93  & 106\,s \\
+S3 LoCoMo   & \$0.280 & \$0.051 & \$0.050 & 252\,s (4.2\,min) \\
+S4 LongMemEval\textsubscript{S} & \$1.37$^\dagger$ & \$0.057 & \$0.057 & 56\,s \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Grep answers an S1 question in a median of 10--13\,s and an S2 summary question in about two minutes. Orb alone
-takes 26\,s to 4\,min on a cloud GPU; on a laptop, a broad Orb call made by the agent in S1 took about 31 minutes.
-The full-history arm is the only one whose cost grows with the size of the memory on every question.
+Grep answers an S1 question in a median of 10--13\,s, an S3 or S4 question in 7\,s, and an S2 summary question in
+about two minutes (123\,s). Orb alone takes 26\,s to 4.2\,min on a cloud GPU; on a laptop, a broad Orb call made by
+the agent in S1 took a median of 31\,min. The full-history arm is the only one whose cost grows with the size of the
+memory on every question, though grep's cost also rises sharply when a task demands reading many files (\$1.17 per
+question in S2 vs \$0.05--\$0.06 in S3--S4).
 
 % ---------------------------------------------------------------------------------------------------------------
 \section{Why the memory loses}\label{sec:analysis}
 
-\begin{figure}[t]
+\paragraph{The index misses what grep reads.} On MuSiQue, 9 of 526 notes failed extraction into Orb's index, leaving
+94\% of the gold passage groups indexed; across the 48 questions that completed without a safety-filter refusal,
+Orb's retrieval returned 85\% of the gold notes (82\% across all 50, counting the two refused questions as zero).
+Grep reads the files themselves, so it cannot miss a passage that extraction dropped, and MuSiQue's distractor
+passages are built to look relevant, which hurts top-$k$ retrieval more than reading. On HotpotQA, where Orb's
+retrieval recall was 1.00, Orb was the best arm. On LoCoMo, Orb's gap is concentrated in open-domain questions (37
+of 50, against 42--45 for the other arms; Figure~\ref{fig:locomo}). Ten of its 24 misses state that the record does
+not contain the answer (and one was refused by the finance router below), even though the evidence was there.
+
+\begin{figure}[htbp]
 \centering
 \begin{tikzpicture}
 \begin{axis}[ybar=1.5pt, bar width=9pt, width=0.95\textwidth, height=5.2cm, ymin=0, ymax=100,
@@ -375,15 +406,6 @@ except open-domain, where Orb alone answers 37 of 50 against 42--45. Counts are 
 \label{fig:locomo}
 \end{figure}
 
-\paragraph{The index misses what grep reads.} On MuSiQue, only 91\% of the gold passages survived ingestion into
-Orb's index, and Orb's retrieval returned 82\% of the gold notes. Grep reads the files themselves, so it cannot
-miss a passage that extraction dropped, and MuSiQue's distractor passages are built to look relevant, which hurts
-top-$k$ retrieval more than reading. On HotpotQA, where Orb's retrieval recall was 1.00, Orb was the best arm. On
-LoCoMo, Orb's gap is concentrated in open-domain questions (37 of 50, against 42--45 for the other arms;
-Figure~\ref{fig:locomo}), and about
-half of its 24 misses say the record does not contain the answer: the evidence was there, retrieval did not reach
-it.
-
 \paragraph{Answers are partial.} On the summary questions, none of Orb's answers scored 0, but 10 of 12
 scored 1 of 2; against grep, Orb was better on one question, worse on ten and tied on one. Its answers were about a third of the agents' length (median
 3.6k characters against 10.6k): the answer is built from a fixed top-10 of retrieved contexts, while the agent keeps
@@ -403,13 +425,15 @@ its own tests had not:
   \item An entity's text for reranking was all of its contexts joined, without bound, and overflowed the reranker's
         8{,}192-token window on long notes, failing every answer. Fixed before S2 ran.
   \item A finance router sent memory questions about money to a ledger that was not configured, and refused them.
-        Found in S4, where it cost Orb two of its four misses; fixed afterwards.
+        This cost Orb two of its four misses in S4 and one of its 24 misses in S3 (an open-domain question); fixed
+        afterwards.
   \item The vector store's default write-ahead log cost 160--320\,MB of disk per knowledge base. Fixed afterwards;
         no effect on scores.
 \end{itemize}
-A further S4 miss was a refusal by the answering model's safety filter on a reasoning step inside Orb. Even if
-Orb had answered both finance questions correctly, it would score at most 38 of 40 on LongMemEval, still below
-grep's 39; the scores are reported as run.
+In addition, the answering model's safety filter refused a reasoning step inside Orb on two S1 MuSiQue questions
+(lowering F1 from 0.643 over the 48 answered to 0.617) and on one S4 question. Even
+crediting Orb with every finance-router miss leaves it below grep in both S3 (177 vs 184) and S4 (at most 38 vs
+39); all scores are reported as run.
 
 \paragraph{Latency and question type decide whether the agent uses the memory.} In S1, with Orb on a laptop, a
 broad Orb call took about 31 minutes and the agent called it on 5 of 100 questions. In S3 and S4, with Orb on a GPU
@@ -428,9 +452,10 @@ These results bound where a memory layer could still pay off. They are hypothese
   \item \textbf{Weaker answering models.} Grep works because a frontier model plans a search, reads, and searches
         again. A small local model that cannot run that loop may need the memory to do the retrieval for it.
   \item \textbf{Cost at scale.} An index is built once and queried many times. Grep's cost per question is small
-        here (about \$0.05), but it is paid on every question and grows with what must be read.
-  \item \textbf{Structure the agent cannot recover by reading.} Aggregation across hundreds of records, or entity
-        histories spread over many sessions, are where a graph could help; the summary questions here are the closest
+        on pinpoint memory queries (\$0.05--\$0.06 in S3--S4), but it is paid on every question and grows with what
+        must be read (rising to \$1.17 per question in S2).
+  \item \textbf{Structure the agent cannot recover by reading.} Aggregation across hundreds of records and entity
+        histories spread over many sessions are where a graph could help; the summary questions here are the closest
         test, and grep still matched it.
 \end{enumerate}
 
@@ -439,9 +464,12 @@ These results bound where a memory layer could still pay off. They are hypothese
 
 Each arm was run once; the run-to-run spread is estimated from one pair of runs (about $\pm0.03$ F1). The samples
 are small: 40 of LongMemEval's 500 questions and 4 of its 6 types, 12 summary questions, and the full-history arm
-on 20 LongMemEval questions. One model family answers in every arm and judges S3 and S4; the S2 questions were written by the same model
-family, and one person grades S2, imperfectly blind (agents cite file names, Orb names lectures). The S1 indexes were built by different models (Opus for MuSiQue, Haiku for HotpotQA). Orb is one memory system;
-the result is about this design with a frontier answerer, not about every memory layer.
+on 20 LongMemEval\textsubscript{S} questions. One model family answers in every arm and judges S3 and S4; the S2
+questions were written by the same model family, and one person grades S2, imperfectly blind (agents cite file
+names, Orb names lectures). The S1 indexes were built by different models (Opus 5.5 for MuSiQue, Haiku 5.5 for
+HotpotQA), and unlike S2--S4, S1 MuSiQue did not remove the 9 failed-to-ingest notes from the plain-file vault read
+by grep. Orb is one memory system, and other memory systems were not re-run under this answerer and judge; the
+result is about this design with a frontier answerer, not about every memory layer.
 
 % ---------------------------------------------------------------------------------------------------------------
 \section{Conclusion}\label{sec:conclusion}
@@ -473,8 +501,11 @@ Orb's extraction during indexing, to its answering, and to the judge. No judge v
 \paragraph{No silent truncation.} No model input is cut to fit a window. Where an input could exceed a window, it is
 bounded by design (for example, reranking one context at a time) or the call fails loudly and is counted.
 
-\paragraph{Equal exclusion.} Notes that failed to ingest are left out of every arm, so all arms read the same
-records: S2 149 of 165 notes (5 empty, 11 with missing embedded files), S3 1 of 272 sessions, S4 10 of 1{,}899.
+\paragraph{Equal exclusion.} In S2--S4, notes and sessions that failed to ingest are left out of every arm so all
+arms read the same records: S2 16 of 165 notes (5 empty, 11 with missing embedded files, leaving 149), S3 1 of 272
+sessions, and S4 10 of 1{,}899 sessions (4 of 937 in memories 1--20 and 6 of 962 in memories 41--60). In S1,
+HotpotQA had zero failed notes (492 of 492 ingested), while 9 of 526 MuSiQue notes failed extraction and remained in
+the plain-file vault read by grep.
 
 \paragraph{Resumable runs.} Every long run records each finished question and resumes from the last one, so an
 interruption never reruns or drops a question. Runs were interrupted by subscription limits and a cloud time limit;
@@ -485,8 +516,10 @@ between arms are resampled as per-question differences on the questions both arm
 
 \section{Prompts}\label{app:prompts}
 The agent arms run Claude Code non-interactively (\texttt{claude -p}) with no user settings, no MCP servers and no
-slash commands, a turn limit (30 in S2), only the tools listed for the arm, and the reply constrained to a JSON
-object with one \texttt{answer} string. In grep + Orb, the shell tool is allowed only for the Orb command.
+slash commands, a turn limit of 30, only the tools listed for the arm, and the reply constrained to a JSON object
+with one \texttt{answer} string. In grep + Orb, \texttt{--allowedTools} permits the shell tool only for Orb's
+command-line wrapper (\texttt{orb\_tool.py}, shortened to \texttt{orb} below; Claude Code also permits read-only
+shell utilities inside the working folder without a rule).
 \emph{Style} is one of three lines: S1 ``Answer with the shortest span that answers it, as a short-answer benchmark
 expects (a name, date, number, or yes/no).''; S2 ``Answer in full, from what the notes say.''; S3--S4 ``Answer
 briefly and directly.''
@@ -504,25 +537,28 @@ The last three lines appear only in grep + Orb. The no-tools arm receives the qu
 \paragraph{S3--S4.} The question line is ``The question is asked on \emph{date}. Question: \emph{question}'' (the
 date only in S4), followed by the style line. The record preamble is ``The record holds past conversations between
 two people, one session at a time, each dated.'' (S3) or ``The record holds your past chats with the user, one
-session at a time, each dated. "I" and "my" in the question mean the user.'' (S4).
+session at a time, each dated. ``I'' and ``my'' in the question mean the user.'' (S4).
 \begin{itemize}
   \item Grep and grep + Orb: ``Answer the question from the files in this folder. \emph{preamble}'', the question
         line, and in grep + Orb the same two Orb commands, described as ``a memory built over these same files''.
   \item Full history: ``Answer the question from the record below. \emph{preamble}'', then every session in order,
         each headed by its title, inside \texttt{<record>} tags, then the question line.
-  \item Orb alone receives the question line without the style line, and its query analysis is given the date the
-        question is asked on.
+  \item Orb alone receives the question text directly (prefixed with ``The question is asked on \emph{date}.'' in
+        S4, without the ``Question:'' label or style line), and its query analysis is given the date the question is
+        asked on.
 \end{itemize}
 
 \paragraph{Judges.} S3 uses the CORRECT/WRONG prompt of the Mem0 and Zep LoCoMo evaluations; S4 uses LongMemEval's
 per-type prompts from its \texttt{evaluate\_qa.py}, including the abstention prompt. Both are reproduced verbatim in
-the released code (\texttt{judge.py}); the judge returns its reasoning and label through a JSON schema.
+the released code (\texttt{judge.py}); the judge returns its verdict through a JSON schema (a one-sentence reasoning
+field and a \texttt{CORRECT}/\texttt{WRONG} label in S3; a \texttt{yes}/\texttt{no} verdict in S4).
 
 \section{Per-category results}\label{app:categories}
-\begin{table}[h]
+\begin{table}[htbp]
 \centering
 \caption{Correct answers by category (50 questions each in S3, 10 each in S4). $^\dagger$Run on S4 memories 41--60
-only, which hold the single-session-user and temporal questions.}
+only, which hold the single-session-user and temporal questions. $^\ddagger$Includes one safety-filter refusal
+inside Orb (counted as wrong).}
 \label{tab:categories}
 \begin{tabular}{lcccc}
 \toprule
@@ -534,7 +570,7 @@ S3 open-domain  & 45 & 42 & 44 & 37 \\
 S3 single-hop   & 48 & 48 & 48 & 46 \\
 \midrule
 S4 knowledge update     & ---  & 10 & 10 & 10 \\
-S4 multi-session        & ---  & 9  & 9  & 8 \\
+S4 multi-session        & ---  & 9  & 9  & 8$^\ddagger$ \\
 S4 single-session-user  & 10$^\dagger$ & 10 & 10 & 9 \\
 S4 temporal reasoning   & 10$^\dagger$ & 10 & 10 & 9 \\
 \bottomrule
@@ -550,7 +586,9 @@ S4 temporal reasoning   & 10$^\dagger$ & 10 & 10 & 9 \\
   \item \textbf{Index snapshots.} The Orb memories built for S3 and S4 are at
         \url{https://huggingface.co/datasets/josetseph/orb-agent-memory} under CC BY-NC 4.0, following LoCoMo's
         licence. Indexes and a replay cache of every model call from an earlier study of Orb's pipeline
-        (September--October 2026) are in the dataset \texttt{josetseph/orb-graphrag-study} (DOI 10.5281/zenodo.24065851).
+        (September--October 2026) are at
+        \url{https://huggingface.co/datasets/josetseph/orb-graphrag-study} (DOI:
+        \href{https://doi.org/10.5281/zenodo.24065851}{10.5281/zenodo.24065851}).
   \item \textbf{Dataset-derived files} keep their source licences: LoCoMo CC BY-NC 4.0, LongMemEval MIT, MuSiQue CC BY
         4.0, HotpotQA CC BY-SA 4.0.
   \item \textbf{S2 grading.} The 12 questions, every arm's answers, my blind grades (both rounds) and the
