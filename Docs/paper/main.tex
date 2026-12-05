@@ -7,6 +7,10 @@
 \usepackage{graphicx}
 \usepackage{amsmath}
 \usepackage{xcolor}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\definecolor{series1}{HTML}{2A78D6}
 \usepackage[numbers]{natbib}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 
@@ -21,7 +25,7 @@
 % ---------------------------------------------------------------------------------------------------------------
 \begin{abstract}
 Memory layers for LLM agents, which turn an agent's history into a knowledge graph plus vector search, are rarely
-compared with the simplest thing an agent could do instead. We built one such system, Orb, and compare it with that alternative: the raw
+compared with the simplest thing an agent could do instead. I built one such system, Orb, and compare it with that alternative: the raw
 records as plain files, searched by the agent with grep. The same answering model (Claude Opus 5.5) is used in
 every arm, across four settings: multi-hop question answering over notes (MuSiQue, HotpotQA), long summary
 questions over a course-notes vault graded blind by a human, and two agent-memory benchmarks (LoCoMo and
@@ -30,7 +34,7 @@ LongMemEval\textsubscript{S}). The graph memory answering alone is significantly
 (36 vs 39 of 40), and statistically indistinguishable on HotpotQA, where it scores slightly higher. Given the
 memory as an extra tool, the agent calls it on 24 of 352 questions, and its score is within noise of grep alone in
 every setting. Pasting the whole history into the prompt costs 5.6--27$\times$ more than grep for no significant
-gain. We report the defects the benchmarks exposed in the memory itself, an evaluation protocol that never repairs
+gain. I report the defects the benchmarks exposed in the memory itself, an evaluation protocol that never repairs
 malformed model output, and the conditions under which a memory layer might still pay off: histories larger than
 the context window, weaker answering models, and cost.
 \end{abstract}
@@ -46,17 +50,26 @@ GPT-4o-class or smaller answering models. A simpler baseline has started to appe
 as files and let a capable agent search them, the way coding agents search a repository
 \citep{letta2025filesystem,sen2026grep}.
 
-We ask whether, with a frontier answering model, a full graph memory system beats files plus grep, and whether an
-agent given both chooses the memory. We built a graph memory, Orb, over most of a year as a desktop product, before
+\paragraph{How this study came about.} Orb was built on the premise that a local memory layer, running small
+open models, could stand in for cloud models. Earlier tests supported it. In May 2026, on 100 HotpotQA questions over
+one fixed graph (990 notes, extracted by Gemma~3 4B), only the answering model was varied: a local Gemma~4 E4B
+reached 0.737 F1 [0.662, 0.808], within noise of Gemini~3.1 Flash-Lite at 0.705 [0.626, 0.781] and far ahead of
+Gemma~3 4B at 0.383, though about twelve times slower (median 146\,s against 12\,s per question). A later four-week
+study of the pipeline on rented GPUs found that, with the answering model fixed, the extraction model mattered most
+\citep{etse2026localgraphrag}. Those tests compared memory configurations with each other. None compared the memory
+with an agent that skips it, which is what this paper does.
+
+I ask whether, with a frontier answering model, a full graph memory system beats files plus grep, and whether an
+agent given both chooses the memory. I built a graph memory, Orb, over most of a year as a desktop product, before
 this study, and did not modify it for these benchmarks beyond fixing the defects they exposed
-(\S\ref{sec:analysis}). We compare four arms with the same answering model (Claude Opus 5.5): no memory (or the full
+(\S\ref{sec:analysis}). I compare four arms with the same answering model (Claude Opus 5.5): no memory (or the full
 history in the prompt), grep over plain files, grep with Orb available as a tool, and Orb answering alone. Prior grep
 results compare grep with vector retrieval or with other systems' reported numbers; here the system under test is a
 complete memory layer, with LLM extraction into a graph, hybrid search, reranking, graph expansion and its own
 reasoning loop, and the comparison spans multi-hop question answering, human-graded summary questions and two
 agent-memory benchmarks.
 
-In every setting we tested, the memory does not beat grep, and the agent rarely chooses it. Our contributions
+In every setting I tested, the memory does not beat grep, and the agent rarely chooses it. The contributions
 are:
 \begin{enumerate}
   \item A controlled comparison of a graph memory with files plus agentic search across four settings and 352
@@ -96,7 +109,7 @@ model pairs, including Claude Opus 4.6, though how tool results reach the model 
 \citep{chen2026crossscenario}; ranking beats structure for conversational memory \citep{derehag2026smartsearch}; an
 append-only log searched with regular expressions stays on the accuracy--cost frontier \citep{yang2026grepmem}; and
 swapping only the embedding model moves LongMemEval accuracy by six points, enough to reverse system rankings
-\citep{wang2026memdelta}. We add a complete graph memory product as the system under test, one frontier answerer
+\citep{wang2026memdelta}. This paper adds a complete graph memory product as the system under test, one frontier answerer
 across four kinds of task including blind human grading, and a measurement of whether an agent chooses the memory
 when it has both.
 
@@ -110,7 +123,7 @@ evidence \citep{wu2025longmemeval}.
 \paragraph{Trained memory.} MeMo fine-tunes a separate memory model on question--answer pairs generated from the
 corpus and lets a frozen model query it, reporting results on BrowseComp-Plus, NarrativeQA and MuSiQue
 \citep{quek2026memo}. Its MuSiQue metric is judged accuracy, not F1, and its baselines do not include agentic
-search; we did not run it.
+search; I did not run it.
 
 % ---------------------------------------------------------------------------------------------------------------
 \section{The system under test: Orb}\label{sec:orb}
@@ -172,7 +185,7 @@ Orb's query analysis is given the same date.
         \citep{yang2018hotpotqa}. Scored by answer F1 and exact match (SQuAD-style normalisation, first line of
         the answer). Orb's MuSiQue index was built by Opus 5.5, its HotpotQA index by Haiku 5.5.
   \item \textbf{S2, summary questions.} 12 questions that need many notes, over a 149-note course vault
-        (Intelligent Computing Systems), each answer graded blind 0--2 by the author (24 points per arm). Orb
+        (Intelligent Computing Systems), each answer graded blind 0--2 by me (24 points per arm). Orb
         indexes built by Gemma~4 12B and, separately, by Opus 5.5.
   \item \textbf{S3, LoCoMo.} All 10 conversations (272 sessions, one note per session, dated), 200 questions,
         50 from each of categories 1--4 with seed 0 \citep{maharana2024locomo}. Category 5 is excluded, as in
@@ -185,10 +198,10 @@ In S3 and S4, Orb's memories were built by Haiku 5.5, one knowledge base per mem
 Note titles carry only a session number and date, since the datasets' session identifiers name the evidence
 sessions.
 
-\paragraph{Judging.} S1 is scored automatically. S2 is graded blind by the author; a regrade agreed on 21 of 24
+\paragraph{Judging.} S1 is scored automatically. S2 is graded blind by me; a regrade agreed on 21 of 24
 answers. S3 and S4 are judged by Opus 5.5 with each benchmark's own judge prompt (LongMemEval's per-type prompts;
 the LoCoMo prompt used by Mem0 and Zep), the verdict returned through a JSON schema. Published LoCoMo and
-LongMemEval numbers use GPT-4o-family judges and weaker answering models, so our scores compare arms with each
+LongMemEval numbers use GPT-4o-family judges and weaker answering models, so these scores compare arms with each
 other, not with published systems.
 
 \paragraph{Protocol.} A malformed model reply is a counted failure and is never repaired; no model input is
@@ -238,7 +251,36 @@ S4 LongMemEval & $0.000$ (20 paired) & $0.000$ & $-0.077$ [$-0.179$, $0.000$] (3
 \end{tabular}}
 \end{table}
 
-Table~\ref{tab:main} gives the headline numbers and Table~\ref{tab:paired} the paired differences from grep.
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=3 by 1, horizontal sep=0.35cm, yticklabels at=edge left},
+  width=0.345\textwidth, height=4.6cm, xmin=-0.24, xmax=0.13, ymin=0.4, ymax=4.6,
+  ytick={1,2,3,4}, yticklabels={S4 LongMemEval, S3 LoCoMo, S1 HotpotQA, S1 MuSiQue},
+  xtick={-0.2,-0.1,0,0.1}, xticklabel style={font=\footnotesize, /pgf/number format/fixed},
+  yticklabel style={font=\footnotesize}, title style={font=\small}, axis line style={black!40}, tick style={black!40},
+  xmajorgrids, grid style={black!10}, clip=false]
+\nextgroupplot[title={No tools / full $-$ grep}]
+\draw[black!55, dashed] (axis cs:0,0.4) -- (axis cs:0,4.6);
+\addplot[only marks, mark=*, mark size=2.6pt, series1, error bars/.cd, x dir=both, x explicit, error bar style={series1, line width=0.8pt}, error mark options={rotate=90, mark size=1.5pt, series1}] coordinates {(-0.115,4) += (0.081,0) -= (0.092,0) (-0.125,3) += (0.078,0) -= (0.094,0)};
+\addplot[only marks, mark=*, mark size=2.6pt, fill=white, draw=series1, error bars/.cd, x dir=both, x explicit, error bar style={series1, line width=0.8pt}, error mark options={rotate=90, mark size=1.5pt, series1}] coordinates {(0.015,2) += (0.030,0) -= (0.030,0) (0.000,1) += (0.000,0) -= (0.000,0)};
+\nextgroupplot[title={Grep + Orb $-$ grep}]
+\draw[black!55, dashed] (axis cs:0,0.4) -- (axis cs:0,4.6);
+\addplot[only marks, mark=*, mark size=2.6pt, fill=white, draw=series1, error bars/.cd, x dir=both, x explicit, error bar style={series1, line width=0.8pt}, error mark options={rotate=90, mark size=1.5pt, series1}] coordinates {(0.033,4) += (0.066,0) -= (0.047,0) (-0.033,3) += (0.044,0) -= (0.064,0) (0.010,2) += (0.025,0) -= (0.025,0) (0.000,1) += (0.000,0) -= (0.000,0)};
+\nextgroupplot[title={Orb alone $-$ grep}]
+\draw[black!55, dashed] (axis cs:0,0.4) -- (axis cs:0,4.6);
+\addplot[only marks, mark=*, mark size=2.6pt, series1, error bars/.cd, x dir=both, x explicit, error bar style={series1, line width=0.8pt}, error mark options={rotate=90, mark size=1.5pt, series1}] coordinates {(-0.106,4) += (0.098,0) -= (0.102,0) (-0.040,2) += (0.035,0) -= (0.040,0)};
+\addplot[only marks, mark=*, mark size=2.6pt, fill=white, draw=series1, error bars/.cd, x dir=both, x explicit, error bar style={series1, line width=0.8pt}, error mark options={rotate=90, mark size=1.5pt, series1}] coordinates {(0.025,3) += (0.068,0) -= (0.054,0) (-0.077,1) += (0.077,0) -= (0.103,0)};
+\end{groupplot}
+\end{tikzpicture}
+\caption{Each arm minus grep, paired by question, with 95\% bootstrap intervals (S1 in F1, S3--S4 in accuracy;
+the same numbers as Table~\ref{tab:paired}). Filled: the interval excludes zero. Hollow: within noise. Left of the
+dashed line, the arm is worse than grep. No point of the memory arms lies clearly right of zero.}
+\label{fig:paired}
+\end{figure}
+
+Table~\ref{tab:main} gives the headline numbers, and Table~\ref{tab:paired} and Figure~\ref{fig:paired} the
+paired differences from grep.
 
 \paragraph{Grep is at or near the ceiling.} Grep scores 92\% on LoCoMo and 39 of 40 on LongMemEval, with a
 median of four agent steps per question. The question types a graph memory is expected to win, knowledge update and multi-session
@@ -336,7 +378,7 @@ its own tests had not:
 \end{itemize}
 A further S4 miss was a refusal by the answering model's safety filter on a reasoning step inside Orb. Even if
 Orb had answered both finance questions correctly, it would score at most 38 of 40 on LongMemEval, still below
-grep's 39; we report the scores as run.
+grep's 39; the scores are reported as run.
 
 \paragraph{Latency and question type decide whether the agent uses the memory.} In S1, with Orb on a laptop, a
 broad Orb call took about 31 minutes and the agent called it on 5 of 100 questions. In S3 and S4, with Orb on a GPU
@@ -347,7 +389,7 @@ changed no grade.
 % ---------------------------------------------------------------------------------------------------------------
 \section{When could a memory layer still win?}\label{sec:when}
 
-Our results bound where a memory layer could still pay off. We state these as hypotheses; none was tested here.
+These results bound where a memory layer could still pay off. They are hypotheses; none was tested here.
 \begin{enumerate}
   \item \textbf{Histories larger than the context window.} Every memory here fits in Opus 5.5's context
         (LongMemEval\textsubscript{S} is about 115k tokens per question), and grep over a few hundred files is fast.
@@ -357,7 +399,7 @@ Our results bound where a memory layer could still pay off. We state these as hy
   \item \textbf{Cost at scale.} An index is built once and queried many times. Grep's cost per question is small
         here (about \$0.05), but it is paid on every question and grows with what must be read.
   \item \textbf{Structure the agent cannot recover by reading.} Aggregation across hundreds of records, or entity
-        histories spread over many sessions, are where a graph could help; our summary questions are the closest
+        histories spread over many sessions, are where a graph could help; the summary questions here are the closest
         test, and grep still matched it.
 \end{enumerate}
 
@@ -373,7 +415,7 @@ the result is about this design with a frontier answerer, not about every memory
 % ---------------------------------------------------------------------------------------------------------------
 \section{Conclusion}\label{sec:conclusion}
 
-At the scales we tested, a frontier agent searching plain files with grep matches or beats a graph memory layer
+At the scales tested, a frontier agent searching plain files with grep matches or beats a graph memory layer
 on multi-hop question answering, summary questions and two agent-memory benchmarks; it rarely chooses the memory
 when offered it, and it makes pasting the full history unnecessary. A memory layer has to earn its complexity
 somewhere else: on histories beyond the context window, with weaker answering models, or on cost. Those are the
@@ -382,10 +424,10 @@ comparisons the field should report, with files plus grep as the baseline.
 % ---------------------------------------------------------------------------------------------------------------
 \section*{Use of AI}
 
-This study was designed and directed by the author. Claude (Anthropic) was used throughout: as the answering model
-in every arm, as the extraction model for most indexes, as the judge for LoCoMo and LongMemEval, and as a coding
-and writing assistant that ran the experiments, wrote analysis code and drafted parts of this paper under the
-author's direction. The author reviewed all results and text and is responsible for them. Claude is not an author.
+I designed and directed this study. Claude (Anthropic) was used throughout: as the answering model in every arm,
+as the extraction model for most indexes, as the judge for LoCoMo and LongMemEval, and as a coding and writing
+assistant that ran the experiments, wrote analysis code and drafted parts of this paper under my direction. I
+reviewed all results and text and am responsible for them. Claude is not an author.
 
 \bibliographystyle{plainnat}
 \bibliography{references}
@@ -479,7 +521,7 @@ S4 temporal reasoning   & 10$^\dagger$ & 10 & 10 & 9 \\
         (September--October 2026) are in the dataset \texttt{josetseph/orb-graphrag-study} (DOI 10.5281/zenodo.24065851).
   \item \textbf{Dataset-derived files} keep their source licences: LoCoMo CC BY-NC 4.0, LongMemEval MIT, MuSiQue CC BY
         4.0, HotpotQA CC BY-SA 4.0.
-  \item \textbf{S2 grading.} The 12 questions, every arm's answers, the author's blind grades (both rounds) and the
+  \item \textbf{S2 grading.} The 12 questions, every arm's answers, my blind grades (both rounds) and the
         keys that map the shuffled answers to arms are released with the code. The S2 course notes themselves are
         not released, and neither are transcripts or logs that reproduce them.
 \end{itemize}
