@@ -61,7 +61,7 @@ Ingestion (LLM extraction to entities, relations, contexts; Kuzu graph, Qdrant v
   |---|---|---|---|---|
   | MuSiQue F1 † | 0.609 (no tools) | 0.724 | 0.757 | 0.617 |
   | HotpotQA F1 † | 0.760 (no tools) | 0.885 | 0.852 | 0.911 |
-  | Summary points /24 | 0 (no tools) | 22 | 20 | 14 (Gemma index), 16 (Opus index) |
+  | Summary points /24 | 0 (no tools) | 22 | 22 | 14 (Gemma index), 16 (Opus index) |
   | LoCoMo /200 | 187 (full) | 184 | 186 | 176 |
   | LongMemEval /40 | 20/20 (full, half the set) | 39 | 39 | 36 |
 
