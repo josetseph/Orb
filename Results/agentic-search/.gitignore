@@ -7,3 +7,5 @@ setb/grep+orb-server/server.log
 setb-opus/setb/orb/server.log
 setb-opus/setb/orb/ics.json.partial.jsonl
 setb-opus/setb/grep+orb-server/server.log
+setb/orb/ics.full.json
+setb-opus/setb/orb/ics.full.json
