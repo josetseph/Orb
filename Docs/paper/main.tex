@@ -15,7 +15,7 @@
 
 \title{Files and Grep Are Enough:\\A Strong Agent Does Not Need a Graph Memory Layer (Yet)}
 \author{Joseph Delali Kodzo Etse\\Independent researcher\\\texttt{etsejoey@outlook.com}}
-\date{\todo{date}}
+\date{December 2026}
 
 \begin{document}
 \maketitle
@@ -42,15 +42,21 @@ the context window, weaker answering models, and cost.
 
 Agent memory layers promise that an LLM agent will remember what it has seen: they extract entities, relations and
 facts from an agent's history, store them in a graph and a vector index, and retrieve from that store at question
-time \citep{packer2023memgpt,chhikara2025mem0,rasmussen2025zep,edge2024graphrag}. Their evaluations usually compare
-one memory system with another, or with a fixed retrieval pipeline. The baseline a practitioner would reach for
-first is rarely tested: leave the records as files and let a capable agent search them, the way coding agents
-search a repository.
+time \citep{packer2023memgpt,chhikara2025mem0,rasmussen2025zep,xu2025amem,edge2024graphrag}. Their evaluations
+mostly compare one memory system with another, or with fixed-$k$ retrieval and a full-context prompt, using
+GPT-4o-class or smaller answering models. A simpler baseline has started to appear only recently: leave the records
+as files and let a capable agent search them, the way coding agents search a repository
+\citep{letta2025filesystem,sen2026grep}.
 
-We ask whether, with a frontier answering model, a graph memory beats files plus grep. We built a graph memory,
-Orb, over most of a year as a product, before this study, and did not tune it for these benchmarks. We compare four
-arms with the same answering model: no memory (or the full history in the prompt), grep over plain files, grep
-with Orb available as a tool, and Orb answering alone.
+We ask whether, with a frontier answering model, a full graph memory system beats files plus grep, and whether an
+agent given both chooses the memory. We built a graph memory, Orb, over most of a year as a desktop product, before
+this study, and did not modify it for these benchmarks beyond fixing the defects they exposed
+(\S\ref{sec:analysis}). We compare four arms with the same answering model (Claude Opus 5.5): no memory (or the full
+history in the prompt), grep over plain files, grep with Orb available as a tool, and Orb answering alone. Unlike
+prior grep results, which compare grep with vector retrieval over the same records, the system under test here is a
+complete memory layer, with LLM extraction into a graph, hybrid search, reranking, graph expansion and its own
+reasoning loop, and the comparison spans multi-hop question answering, human-graded summary questions and two
+agent-memory benchmarks.
 
 The answer, in every setting we tested, is no. Our contributions are:
 \begin{enumerate}
@@ -67,27 +73,80 @@ The answer, in every setting we tested, is no. Our contributions are:
 % ---------------------------------------------------------------------------------------------------------------
 \section{Related work}\label{sec:related}
 
-\todo{Agent memory systems: MemGPT/Letta \citep{packer2023memgpt}, Mem0 \citep{chhikara2025mem0}, Zep
-\citep{rasmussen2025zep}; what each is compared with in its own evaluation.}
+\paragraph{Agent memory systems and how they are evaluated.} MemGPT manages a hierarchy of in-context and external
+memory \citep{packer2023memgpt}; Mem0 extracts and updates salient facts, optionally as a graph
+\citep{chhikara2025mem0}; Zep keeps a temporal knowledge graph \citep{rasmussen2025zep}; A-MEM links notes in a
+self-organising network \citep{xu2025amem}. Their evaluations on LoCoMo \citep{maharana2024locomo} and LongMemEval
+\citep{wu2025longmemeval} use GPT-4o-class or smaller answerers and compare against other memory systems, fixed-$k$
+retrieval and, in some cases, the full context. In Mem0's own LoCoMo table, the full-context baseline scores highest
+(72.9 against 68.4 for its graph variant) \citep{chhikara2025mem0}; Zep reports gains over full context on
+LongMemEval\textsubscript{S} with GPT-4o-mini and GPT-4o \citep{rasmussen2025zep}. None of these evaluations
+includes an agent that searches the raw records itself.
 
-\todo{Graph-based retrieval: GraphRAG \citep{edge2024graphrag} and knowledge-graph RAG.}
+\paragraph{Graph-based retrieval.} GraphRAG builds an entity graph with community summaries for query-focused
+summarisation \citep{edge2024graphrag}, and HippoRAG~2 uses a graph with personalised PageRank, reporting MuSiQue
+and HotpotQA gains over dense retrieval with a 70B reader \citep{gutierrez2025hipporag2}. Neither compares with an
+agent that searches.
 
-\todo{Benchmarks: LoCoMo \citep{maharana2024locomo}, LongMemEval \citep{wu2025longmemeval}, MuSiQue
-\citep{trivedi2022musique}, HotpotQA \citep{yang2018hotpotqa}.}
+\paragraph{Simple baselines catching up.} A growing set of 2025--2026 results finds that simpler retrieval matches
+structured memory. Letta's agent with file tools scored 74.0\% on LoCoMo against Mem0's reported 68.5\%, with
+GPT-4o-mini \citep{letta2025filesystem}. On a LongMemEval sample, grep beats vector retrieval across most harness and
+model pairs, including Claude Opus 4.6, though how tool results reach the model changes the outcome
+\citep{sen2026grep}. Naive dense retrieval with reranking ranks first in six of seven memory settings
+\citep{bao2026naiverag}; an agent over flat files has the best cross-scenario ranking among eight memory systems
+\citep{chen2026crossscenario}; ranking beats structure for conversational memory \citep{derehag2026smartsearch}; an
+append-only log searched with regular expressions stays on the accuracy--cost frontier \citep{yang2026grepmem}; and
+swapping only the embedding model moves LongMemEval accuracy by six points, enough to reverse system rankings
+\citep{wang2026memdelta}. We add a complete graph memory product as the system under test, one frontier answerer
+across four kinds of task including blind human grading, and a measurement of whether an agent chooses the memory
+when it has both.
 
-\todo{Agentic search as retrieval (coding agents searching repositories); long context versus retrieval.}
+\paragraph{Iterative search and long context.} Interleaving retrieval with reasoning helps multi-hop QA
+\citep{trivedi2023ircot}, and on a fixed corpus the searching agent matters more than the retriever
+\citep{chen2026browsecompplus}. Long context and retrieval trade accuracy against cost
+\citep{xu2024retrievalmeets,li2024ragorlc}, and models use the middle of long contexts poorly
+\citep{liu2024lost}; LongMemEval itself reports large drops when GPT-4o reads full histories instead of the
+evidence \citep{wu2025longmemeval}.
 
-\todo{Trained memory: MeMo \citep{memo2026}, not run here; why it is discussed rather than tested.}
+\paragraph{Trained memory.} MeMo fine-tunes a separate memory model on question--answer pairs generated from the
+corpus and lets a frozen model query it, reporting results on BrowseComp-Plus, NarrativeQA and MuSiQue
+\citep{quek2026memo}. Its MuSiQue metric is judged accuracy, not F1, and its baselines do not include agentic
+search; we did not run it.
 
 % ---------------------------------------------------------------------------------------------------------------
 \section{The system under test: Orb}\label{sec:orb}
 
-\todo{One paragraph per stage. Ingestion: an LLM extracts entities, relations and per-note contexts from each note;
-contexts are embedded (EmbeddingGemma); entities are stored in a Kuzu graph, vectors in Qdrant, text in
-Meilisearch. Retrieval: vector and keyword search over contexts, a reranker (Qwen3-Reranker-4B), graph expansion
-from matched entities, date filters from query analysis. Answering: a loop of up to five retrieval steps, then an
-answer from the retrieved contexts. Exposed to agents as a command-line tool with \texttt{search} and
-\texttt{ask}. Orb was built as a desktop product before this study; no component was tuned on these benchmarks.}
+Orb is a local-first knowledge base built as a desktop application. Each knowledge base is a folder of Markdown
+notes with its own graph (Kuzu), vector collections (Qdrant) and keyword indexes (Meilisearch).
+
+\paragraph{Ingestion.} Each note is first split into passages of about 1{,}500 characters, which are embedded and
+indexed before any model call. An extraction model then reads the note and returns, as JSON validated against a
+schema, a title, a set of entities (each with a name, a free-text type and an \emph{isolated context}: a paragraph
+about that entity written only from this note), and relations between entities drawn from a closed list of 42
+predicates, each with a short natural-language phrase. Short notes take one extraction call; long notes are
+extracted in separate passes for entities, relations and contexts. A reply that fails validation is retried up to
+three times and then counts as a failed note; it is never repaired. Contexts, relation phrases and passages are
+embedded (EmbeddingGemma); an entity's vector is the mean of its contexts' vectors. The graph stores notes and
+entities as nodes, with note-to-entity references and typed entity-to-entity relations.
+
+\paragraph{Answering.} A question first goes through query analysis: one model call returns the entities, keywords
+and expected answer type, and resolves any date or month the question refers to. Retrieval then runs three searches
+in parallel: entity-name matching in the graph, keyword search, and vector search over entities, relations, contexts
+and raw passages, restricted to the referenced day or month when there is one. A cross-encoder reranker
+(Qwen3-Reranker-4B) scores each entity by its best context and keeps the top ten; one hop of graph expansion adds
+neighbouring entities through their relation phrases, reranked the same way. Answering is a loop: each step runs one
+retrieval and one call to the answering model, which sees the question, the findings and queries of earlier steps,
+and the retrieved text, and returns either an answer or the next query. The loop stops at an answer or after five
+steps. There is no separate final answer call.
+
+\paragraph{As an agent tool.} In the grep + Orb arm the agent can run \texttt{orb search}, which performs one
+retrieval step and prints the full text of the notes it points to, and \texttt{orb ask}, which runs the whole loop
+and prints Orb's answer with the notes it cited.
+
+\paragraph{Settings.} All runs used the same retrieval settings: EmbeddingGemma embeddings, the Qwen3-Reranker-4B
+reranker, a vector pre-rerank threshold of 0.69, and at most five loop steps. Orb was not built for these
+benchmarks, but the embedder and the threshold were chosen earlier on HotpotQA and MuSiQue questions, which if
+anything favours Orb in S1. Entity merging, community summaries and temporal digests were off.
 
 % ---------------------------------------------------------------------------------------------------------------
 \section{Experimental setup}\label{sec:setup}
@@ -100,7 +159,9 @@ answer from the retrieved contexts. Exposed to agents as a command-line tool wit
   \item \textbf{Grep.} Claude Code with only its Grep, Glob and Read tools, over the records as one Markdown file
         per note or session.
   \item \textbf{Grep + Orb.} The same, plus Orb's command-line tool on the same records.
-  \item \textbf{Orb alone.} Orb's own answering endpoint, with Opus 5.5 as its answering model.
+  \item \textbf{Orb alone.} Orb's own answering endpoint, with Opus 5.5 as its answering model. In S1 Orb used
+        its short-answer mode, matching the short gold answers; in S2--S4 its normal mode, which writes a full
+        answer.
 \end{itemize}
 Every arm receives the same question text. In LongMemEval, each question carries the date it is asked on, and
 Orb's query analysis is given the same date.
@@ -350,7 +411,39 @@ every answer counted is from a complete run.
 between arms are resampled as per-question differences on the questions both arms answered.
 
 \section{Prompts}\label{app:prompts}
-\todo{Arm prompts, the agent brief, Orb tool description, judge prompts.}
+The agent arms run Claude Code non-interactively (\texttt{claude -p}) with no user settings, no MCP servers and no
+slash commands, a turn limit (30 in S2), only the tools listed for the arm, and the reply constrained to a JSON
+object with one \texttt{answer} string. In grep + Orb, the shell tool is allowed only for the Orb command.
+\emph{Style} is one of three lines: S1 ``Answer with the shortest span that answers it, as a short-answer benchmark
+expects (a name, date, number, or yes/no).''; S2 ``Answer in full, from what the notes say.''; S3--S4 ``Answer
+briefly and directly.''
+
+\paragraph{S1--S2, grep and grep + Orb.}
+\begin{quote}\small
+Answer this question from the notes in this folder: \emph{question}\\[2pt]
+\emph{style}\\[2pt]
+You can also query Orb, a knowledge graph built over these same notes:\\
+- \texttt{orb search "QUERY"} prints the notes Orb finds for the query, in full.\\
+- \texttt{orb ask "QUESTION"} prints Orb's own answer and the notes it cited.
+\end{quote}
+The last three lines appear only in grep + Orb. The no-tools arm receives the question and the style line alone.
+
+\paragraph{S3--S4.} The question line is ``The question is asked on \emph{date}. Question: \emph{question}'' (the
+date only in S4), followed by the style line. The record preamble is ``The record holds past conversations between
+two people, one session at a time, each dated.'' (S3) or ``The record holds your past chats with the user, one
+session at a time, each dated. "I" and "my" in the question mean the user.'' (S4).
+\begin{itemize}
+  \item Grep and grep + Orb: ``Answer the question from the files in this folder. \emph{preamble}'', the question
+        line, and in grep + Orb the same two Orb commands, described as ``a memory built over these same files''.
+  \item Full history: ``Answer the question from the record below. \emph{preamble}'', then every session in order,
+        each headed by its title, inside \texttt{<record>} tags, then the question line.
+  \item Orb alone receives the question line without the style line, and its query analysis is given the date the
+        question is asked on.
+\end{itemize}
+
+\paragraph{Judges.} S3 uses the CORRECT/WRONG prompt of the Mem0 and Zep LoCoMo evaluations; S4 uses LongMemEval's
+per-type prompts from its \texttt{evaluate\_qa.py}, including the abstention prompt. Both are reproduced verbatim in
+the released code (\texttt{judge.py}); the judge returns its reasoning and label through a JSON schema.
 
 \section{Per-category results}\label{app:categories}
 \begin{table}[h]
@@ -375,7 +468,18 @@ S4 temporal reasoning   & 10$^\dagger$ & 10 & 10 & 9 \\
 \end{table}
 
 \section{Data and code}\label{app:release}
-\todo{Hugging Face dataset with the index snapshots (CC BY-NC 4.0, following LoCoMo's licence); per-question rows,
-transcripts and verdicts on the \texttt{orb-testing-2} branch of the Orb repository; Orb's code licence.}
+\begin{itemize}
+  \item \textbf{Code.} Orb is released under the MIT License at \url{https://github.com/josetseph/Orb}. The
+        benchmark harness, per-question rows, agent transcripts, judge verdicts, reports and the analysis scripts
+        (\texttt{paired\_ci.py}, \texttt{rescore.py}) are on the \texttt{orb-testing-2} branch.
+  \item \textbf{Index snapshots.} The Orb memories built for S3 and S4 are at
+        \url{https://huggingface.co/datasets/josetseph/orb-agent-memory} under CC BY-NC 4.0, following LoCoMo's
+        licence. Indexes and a replay cache of every model call from an earlier study of Orb's pipeline
+        (September--October 2026) are in the dataset \texttt{josetseph/orb-graphrag-study} (DOI 10.5281/zenodo.24065851).
+  \item \textbf{Dataset-derived files} keep their source licences: LoCoMo CC BY-NC 4.0, LongMemEval MIT, MuSiQue CC BY
+        4.0, HotpotQA CC BY-SA 4.0.
+  \item \textbf{Not released:} the author's blind grades for S2 are summarised in the paper, and the S2 course notes
+        are \todo{decide whether the course vault and grades are released}.
+\end{itemize}
 
 \end{document}

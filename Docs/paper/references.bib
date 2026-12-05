@@ -1,32 +1,49 @@
-% Entries marked "VERIFY" were written from memory: check authors, title and venue against the source before
-% submission. Unmarked entries are standard and well known, but still check each before arXiv.
+% Checked 2026-12-05 against arXiv abstract pages, the ACL Anthology, the ICML virtual site and the Letta blog.
+% Remaining "VERIFY" notes mark details not yet confirmed.
 
 @inproceedings{yang2018hotpotqa,
   title     = {{HotpotQA}: A Dataset for Diverse, Explainable Multi-hop Question Answering},
-  author    = {Yang, Zhilin and Qi, Peng and Zhang, Saizheng and Bengio, Yoshua and Cohen, William W. and Salakhutdinov, Ruslan and Manning, Christopher D.},
-  booktitle = {Proceedings of EMNLP},
-  year      = {2018}
+  author    = {Yang, Zhilin and Qi, Peng and Zhang, Saizheng and Bengio, Yoshua and Cohen, William and Salakhutdinov, Ruslan and Manning, Christopher D.},
+  booktitle = {Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing},
+  pages     = {2369--2380},
+  year      = {2018},
+  doi       = {10.18653/v1/D18-1259}
 }
 
 @article{trivedi2022musique,
   title   = {{MuSiQue}: Multihop Questions via Single-hop Question Composition},
   author  = {Trivedi, Harsh and Balasubramanian, Niranjan and Khot, Tushar and Sabharwal, Ashish},
   journal = {Transactions of the Association for Computational Linguistics},
-  year    = {2022}
+  volume  = {10},
+  pages   = {539--554},
+  year    = {2022},
+  doi     = {10.1162/tacl_a_00475}
+}
+
+@inproceedings{trivedi2023ircot,
+  title     = {Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions},
+  author    = {Trivedi, Harsh and Balasubramanian, Niranjan and Khot, Tushar and Sabharwal, Ashish},
+  booktitle = {Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages     = {10014--10037},
+  year      = {2023},
+  doi       = {10.18653/v1/2023.acl-long.557}
 }
 
 @inproceedings{maharana2024locomo,
   title     = {Evaluating Very Long-Term Conversational Memory of {LLM} Agents},
   author    = {Maharana, Adyasha and Lee, Dong-Ho and Tulyakov, Sergey and Bansal, Mohit and Barbieri, Francesco and Fang, Yuwei},
-  booktitle = {Proceedings of ACL},
-  year      = {2024}
+  booktitle = {Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages     = {13851--13870},
+  year      = {2024},
+  doi       = {10.18653/v1/2024.acl-long.747}
 }
 
 @inproceedings{wu2025longmemeval,
   title     = {{LongMemEval}: Benchmarking Chat Assistants on Long-Term Interactive Memory},
   author    = {Wu, Di and Wang, Hongwei and Yu, Wenhao and Zhang, Yuwei and Chang, Kai-Wei and Yu, Dong},
-  booktitle = {Proceedings of ICLR},
-  year      = {2025}
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2025},
+  note      = {arXiv:2410.10813}
 }
 
 @article{packer2023memgpt,
@@ -38,7 +55,7 @@
 
 @article{edge2024graphrag,
   title   = {From Local to Global: A Graph {RAG} Approach to Query-Focused Summarization},
-  author  = {Edge, Darren and Trinh, Ha and Cheng, Newman and Bradley, Joshua and Chao, Alex and Mody, Apurva and Truitt, Steven and Larson, Jonathan},
+  author  = {Edge, Darren and Trinh, Ha and Cheng, Newman and Bradley, Joshua and Chao, Alex and Mody, Apurva and Truitt, Steven and Metropolitansky, Dasha and Ness, Robert Osazuwa and Larson, Jonathan},
   journal = {arXiv preprint arXiv:2404.16130},
   year    = {2024}
 }
@@ -47,22 +64,121 @@
   title   = {{Mem0}: Building Production-Ready {AI} Agents with Scalable Long-Term Memory},
   author  = {Chhikara, Prateek and Khant, Dev and Aryan, Saket and Singh, Taranjeet and Yadav, Deshraj},
   journal = {arXiv preprint arXiv:2504.19413},
-  year    = {2025},
-  note    = {VERIFY}
+  year    = {2025}
 }
 
 @article{rasmussen2025zep,
   title   = {Zep: A Temporal Knowledge Graph Architecture for Agent Memory},
   author  = {Rasmussen, Preston and Paliychuk, Pavlo and Beauvais, Travis and Ryan, Jack and Chalef, Daniel},
   journal = {arXiv preprint arXiv:2501.13956},
-  year    = {2025},
-  note    = {VERIFY}
+  year    = {2025}
 }
 
-@article{memo2026,
-  title   = {Memory as a Model},
-  author  = {VERIFY},
-  journal = {arXiv preprint arXiv:2605.15156},
-  year    = {2026},
-  note    = {VERIFY: authors, exact title; ICML 2026}
+@inproceedings{xu2025amem,
+  title     = {{A-MEM}: Agentic Memory for {LLM} Agents},
+  author    = {Xu, Wujiang and Liang, Zujie and Mei, Kai and Gao, Hang and Tan, Juntao and Zhang, Yongfeng},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2025},
+  note      = {arXiv:2502.12110}
+}
+
+@inproceedings{gutierrez2025hipporag2,
+  title     = {From {RAG} to Memory: Non-Parametric Continual Learning for Large Language Models},
+  author    = {Guti{\'e}rrez, Bernal Jim{\'e}nez and Shu, Yiheng and Qi, Weijian and Zhou, Sizhe and Su, Yu},
+  booktitle = {International Conference on Machine Learning (ICML)},
+  year      = {2025},
+  note      = {arXiv:2502.14802}
+}
+
+@inproceedings{quek2026memo,
+  title     = {{MeMo}: Memory as a Model},
+  author    = {Quek, Ryan Wei Heng and Lee, Sanghyuk and Leong, Alfred Wei Lun and Verma, Arun and Prakash, Alok and Chen, Nancy F. and Low, Bryan Kian Hsiang and Rus, Daniela and Solar-Lezama, Armando},
+  booktitle = {ICML 2026 Workshop on Continual Adaptation at Scale: Towards Sustainable AI},
+  year      = {2026},
+  note      = {arXiv:2605.15156}
+}
+
+@misc{letta2025filesystem,
+  title        = {Benchmarking {AI} Agent Memory: Is a Filesystem All You Need?},
+  author       = {{Letta}},
+  year         = {2025},
+  month        = aug,
+  howpublished = {\url{https://www.letta.com/blog/benchmarking-ai-agent-memory}}
+}
+
+@article{sen2026grep,
+  title   = {Is Grep All You Need? How Agent Harnesses Reshape Agentic Search},
+  author  = {Sen, Sahil and Kasturi, Akhil and Lumer, Elias and Gulati, Anmol and Subbiah, Vamse Kumar},
+  journal = {arXiv preprint arXiv:2605.15184},
+  year    = {2026}
+}
+
+@article{yang2026grepmem,
+  title   = {Forget Freely, Grep Later: Lossless, Index-Free Memory for Long-Horizon {LLM} Agents},
+  author  = {Yang, Ziyan and Shi, Taiwei and Zhao, Jieyu},
+  journal = {arXiv preprint arXiv:2611.25123},
+  year    = {2026}
+}
+
+@article{bao2026naiverag,
+  title   = {Is Complex Agentic Memory Always Needed? Naive {RAG} Is Stronger Than We Thought},
+  author  = {Bao, Zhengye and Zhang, Shengtao and Zhang, Haokai and Lou, Shiqi and Wen, Muning and Luo, Minnan},
+  journal = {arXiv preprint arXiv:2610.30755},
+  year    = {2026}
+}
+
+@article{wang2026memdelta,
+  title   = {{MemDelta}: Controlled Baselines and Hidden Confounds in Agent Memory Evaluation},
+  author  = {Wang, Kuan},
+  journal = {arXiv preprint arXiv:2606.29914},
+  year    = {2026}
+}
+
+@article{chen2026crossscenario,
+  title   = {Exploring Cross-Scenario Generality of Agentic Memory Systems: Diagnostics and a Strong Baseline},
+  author  = {Chen, Zhikai and Gu, Jialiang and Yin, Junyu and Long, Xianxuan and Zeng, Shenglai and Liu, Xiaoze and Guo, Kai and Zhou, Keren and Tang, Jiliang},
+  journal = {arXiv preprint arXiv:2606.04315},
+  year    = {2026}
+}
+
+@article{derehag2026smartsearch,
+  title   = {{SmartSearch}: How Ranking Beats Structure for Conversational Memory Retrieval},
+  author  = {Derehag, Jesper and Calva, Carlos and Ghiurau, Timmy},
+  journal = {arXiv preprint arXiv:2603.15599},
+  year    = {2026}
+}
+
+@inproceedings{xu2024retrievalmeets,
+  title     = {Retrieval meets Long Context Large Language Models},
+  author    = {Xu, Peng and Ping, Wei and Wu, Xianchao and McAfee, Lawrence and Zhu, Chen and Liu, Zihan and Subramanian, Sandeep and Bakhturina, Evelina and Shoeybi, Mohammad and Catanzaro, Bryan},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2024},
+  note      = {arXiv:2310.03025}
+}
+
+@article{liu2024lost,
+  title   = {Lost in the Middle: How Language Models Use Long Contexts},
+  author  = {Liu, Nelson F. and Lin, Kevin and Hewitt, John and Paranjape, Ashwin and Bevilacqua, Michele and Petroni, Fabio and Liang, Percy},
+  journal = {Transactions of the Association for Computational Linguistics},
+  volume  = {12},
+  pages   = {157--173},
+  year    = {2024},
+  doi     = {10.1162/tacl_a_00638}
+}
+
+@inproceedings{li2024ragorlc,
+  title     = {Retrieval Augmented Generation or Long-Context {LLMs}? A Comprehensive Study and Hybrid Approach},
+  author    = {Li, Zhuowan and Li, Cheng and Zhang, Mingyang and Mei, Qiaozhu and Bendersky, Michael},
+  booktitle = {Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing: Industry Track},
+  year      = {2024},
+  note      = {arXiv:2407.16833; VERIFY pages}
+}
+
+@inproceedings{chen2026browsecompplus,
+  title     = {{BrowseComp-Plus}: A Fair and Disentangled Evaluation Benchmark for Deep Search Agents},
+  author    = {Chen, Zijian and Ma, Xueguang and Zhuang, Shengyao and Nie, Ping and Zou, Kai and Sharifymoghaddam, Sahel and Liu, Andrew and Green, Joshua and Patel, Kshama and Meng, Ruoxi and Su, Mingyi and Li, Yanxi and Hong, Haoran and Shi, Xinyu and Liu, Xuye and Oyarhoseini, Hosna and Thakur, Nandan and Zhang, Crystina and Gao, Luyu and Chen, Wenhu and Lin, Jimmy},
+  booktitle = {Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages     = {22349--22370},
+  year      = {2026},
+  doi       = {10.18653/v1/2026.acl-long.1023}
 }
