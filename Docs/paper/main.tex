@@ -38,7 +38,7 @@
 % ---------------------------------------------------------------------------------------------------------------
 \begin{abstract}
 Memory layers for LLM agents, which turn an agent's history into a knowledge graph plus vector search, are rarely
-compared with the simplest alternative. I built one such system, Orb, and compare it with leaving the raw
+compared with the simplest alternative. We built one such system, Orb, and compare it with leaving the raw
 records as plain files and letting the agent search them with grep. The same answering model (Claude Opus 5.5) is used in
 every arm, across four settings: multi-hop question answering over notes (MuSiQue, HotpotQA), long summary
 questions over a course-notes vault graded blind by a human, and two agent-memory benchmarks (LoCoMo and
@@ -47,7 +47,10 @@ LongMemEval\textsubscript{S}). The graph memory answering alone is significantly
 (36 vs 39 of 40), and statistically indistinguishable on HotpotQA, where it scores slightly higher. Given the
 memory as an extra tool, the agent calls it on 24 of 352 questions, never changes a grade or verdict by doing so, and
 scores within noise of grep alone in every setting. Pasting the whole history into the prompt costs 5.5--26$\times$ more than grep for no significant
-gain. I report the defects the benchmarks exposed in the memory itself, an evaluation protocol that never repairs
+gain. Grep is also faster on pinpoint questions (a median of 7--13\,s against 26\,s to 4.2\,min for the memory),
+though slower on summary questions that require reading many notes (123\,s against 106\,s), and it
+needs no index, where the memory's index takes 173--778 times the disk of the notes and about 2.8\,GB of memory to
+serve. We report the defects the benchmarks exposed in the memory itself, an evaluation protocol that never repairs
 malformed model output, and the conditions under which a memory layer might still pay off: histories larger than
 the context window, weaker answering models, and cost.
 \end{abstract}
@@ -72,17 +75,17 @@ study of the pipeline on rented GPUs found that, with the answering model fixed,
 \citep{etse2026localgraphrag}. Those tests compared memory configurations with each other. None compared the memory
 with an agent that skips it, which is what this paper does.
 
-I ask whether, with a frontier answering model, a full graph memory system beats files plus grep, and whether an
-agent given both chooses the memory. I built a graph memory, Orb, over most of a year as a desktop product, before
+We ask whether, with a frontier answering model, a full graph memory system beats files plus grep, and whether an
+agent given both chooses the memory. We built a graph memory, Orb, over most of a year as a desktop product, before
 this study, and did not modify it for these benchmarks beyond fixing the defects they exposed
-(\S\ref{sec:analysis}). I compare four arms with the same answering model (Claude Opus 5.5): no memory (or the full
+(\S\ref{sec:analysis}). We compare four arms with the same answering model (Claude Opus 5.5): no memory (or the full
 history in the prompt), grep over plain files, grep with Orb available as a tool, and Orb answering alone. Prior grep
 results compare grep with vector retrieval or with other systems' reported numbers; here the system under test is a
 complete memory layer, with LLM extraction into a graph, hybrid search, reranking, graph expansion and its own
 reasoning loop, and the comparison spans multi-hop question answering, human-graded summary questions and two
 agent-memory benchmarks.
 
-In every setting I tested, the memory does not beat grep, and the agent rarely chooses it. The contributions
+In every setting we tested, the memory does not beat grep, and the agent rarely chooses it. Our contributions
 are:
 \begin{enumerate}
   \item A controlled comparison of a graph memory with files plus agentic search across four settings and 352
@@ -137,7 +140,7 @@ evidence \citep{wu2025longmemeval}.
 \paragraph{Trained memory.} MeMo fine-tunes a separate memory model on question--answer pairs generated from the
 corpus and lets a frozen model query it, reporting results on BrowseComp-Plus, NarrativeQA and MuSiQue
 \citep{quek2026memo}. Its MuSiQue metric is judged accuracy, not F1, and its baselines do not include agentic
-search; I did not run it.
+search; we did not run it.
 
 % ---------------------------------------------------------------------------------------------------------------
 \section{The system under test: Orb}\label{sec:orb}
@@ -199,7 +202,7 @@ Orb's query analysis is given the same date.
         distractor articles \citep{yang2018hotpotqa}. Scored by answer F1 and exact match (SQuAD-style normalisation,
         first line of the answer). Orb's MuSiQue index was built by Opus 5.5, its HotpotQA index by Haiku 5.5.
   \item \textbf{S2, summary questions.} 12 questions that need many notes, over a 149-note course vault
-        (Intelligent Computing Systems), each answer graded blind 0--2 by me (24 points per arm). Orb
+        (Intelligent Computing Systems), each answer graded blind 0--2 by the author (24 points per arm). Orb
         indexes built by Gemma~4 12B and, separately, by Opus 5.5.
   \item \textbf{S3, LoCoMo.} All 10 conversations (272 sessions, one note per session, dated), 200 questions,
         50 from each of categories 1--4 with seed 0 \citep{maharana2024locomo}. Category 5 is excluded, as in
@@ -213,7 +216,7 @@ In S3 and S4, Orb's memories were built by Haiku 5.5, one knowledge base per mem
 Note titles carry only a session number and date, since the datasets' session identifiers name the evidence
 sessions.
 
-\paragraph{Judging.} S1 is scored automatically. S2 is graded blind by me; a regrade agreed on 21 of 24
+\paragraph{Judging.} S1 is scored automatically. S2 is graded blind by the author; a regrade agreed on 21 of 24
 answers. S3 and S4 are judged by Opus 5.5 with each benchmark's own judge prompt (LongMemEval's per-type prompts;
 the LoCoMo prompt used by Mem0 and Zep), the verdict returned through a JSON schema. Published LoCoMo and
 LongMemEval numbers use GPT-4o-family judges and weaker answering models, so these scores compare arms with each
@@ -340,7 +343,7 @@ verdicts identical at 7 right and 2 wrong, and the 1 LongMemEval verdict identic
 differences between grep and grep + Orb come entirely from run-to-run variance on questions where Orb was never
 called.
 
-\subsection{Cost and latency}\label{sec:cost}
+\subsection{Cost, latency and footprint}\label{sec:cost}
 
 \begin{table}[htbp]
 \centering
@@ -367,6 +370,42 @@ about two minutes (123\,s). Orb alone takes 26\,s to 4.2\,min on a cloud GPU; on
 the agent in S1 took a median of 31\,min. The full-history arm is the only one whose cost grows with the size of the
 memory on every question, though grep's cost also rises sharply when a task demands reading many files (\$1.17 per
 question in S2 vs \$0.05--\$0.06 in S3--S4).
+
+\begin{table}[htbp]
+\centering
+\caption{Footprint of the memory, measured on an Apple Silicon laptop. Disk is allocated size; the indexes were
+built with the vector store's default settings, before the write-ahead-log fix in \S\ref{sec:analysis}. Sizes are in decimal units (1\,GB = $10^9$ bytes). Memory is
+resident memory during Orb's retrieval step on 6 HotpotQA questions, excluding the answering model, which runs
+remotely in every arm. Grep needs no index; its search process (ripgrep) peaked at 7\,MB over the same notes.}
+\label{tab:footprint}
+\small
+\begin{tabular}{lccc}
+\toprule
+\multicolumn{4}{l}{\emph{Disk}} \\
+Index & Notes & Index (vectors / keyword / graph) & Index $\div$ notes \\
+\midrule
+S1 HotpotQA (492 notes) & 2.0\,MB & 1.57\,GB (1.44 / 0.10 / 0.02) & 778$\times$ \\
+S1 MuSiQue (526 notes)  & 4.7\,MB & 2.14\,GB (1.55 / 0.50 / 0.09) & 455$\times$ \\
+S2 course vault (149 notes) & 8.9\,MB & 1.55\,GB (1.20 / 0.32 / 0.02) & 173$\times$ \\
+Model files (reranker, embedder) & & 2.50\,GB, 0.31\,GB & \\
+\midrule
+\multicolumn{4}{l}{\emph{Memory (resident)}} \\
+Component & Median & Peak & \\
+\midrule
+Orb server, before the reranker loads & 0.2\,GB & & \\
+Orb server with the reranker loaded & 2.6\,GB & 2.7\,GB & \\
+Embedding server & 0.16\,GB & 0.48\,GB & \\
+Vector and keyword stores & 0.02\,GB & 0.8\,GB (start-up) & \\
+Orb in total & 2.8\,GB & 3.1\,GB & \\
+Grep (ripgrep) & & 7\,MB & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Beyond time and money, the memory has a footprint that grep does not (Table~\ref{tab:footprint}). Its index takes
+173 to 778 times the disk of the notes it was built from, mostly vector-store files, and serving it takes about
+2.8\,GB of resident memory, almost all of it the cross-encoder reranker. Grep searches the notes as they are, in a
+few megabytes. On the same laptop, Orb's retrieval step alone took about four and a half minutes per question.
 
 % ---------------------------------------------------------------------------------------------------------------
 \section{Why the memory loses}\label{sec:analysis}
@@ -485,10 +524,10 @@ comparisons the field should report, with files plus grep as the baseline.
 % ---------------------------------------------------------------------------------------------------------------
 \section*{Use of AI}
 
-I designed and directed this study. Claude (Anthropic) was used throughout: as the answering model in every arm,
-as the extraction model for most indexes, as the judge for LoCoMo and LongMemEval, and as a coding and writing
-assistant that ran the experiments, wrote analysis code and drafted parts of this paper under my direction. I
-reviewed all results and text and am responsible for them. Claude is not an author.
+The author designed and directed this study. Claude (Anthropic) was used throughout: as the answering model in
+every arm, as the extraction model for most indexes, as the judge for LoCoMo and LongMemEval, and as a coding and
+writing assistant that ran the experiments, wrote analysis code and drafted parts of this paper under the author's
+direction. The author reviewed all results and text and is responsible for them. Claude is not an author.
 
 \bibliographystyle{plainnat}
 \bibliography{references}
@@ -593,7 +632,7 @@ S4 temporal reasoning   & 10$^\dagger$ & 10 & 10 & 9 \\
         \href{https://doi.org/10.5281/zenodo.24065851}{10.5281/zenodo.24065851}).
   \item \textbf{Dataset-derived files} keep their source licences: LoCoMo CC BY-NC 4.0, LongMemEval MIT, MuSiQue CC BY
         4.0, HotpotQA CC BY-SA 4.0.
-  \item \textbf{S2 grading.} The 12 questions, every arm's answers, my blind grades (both rounds) and the
+  \item \textbf{S2 grading.} The 12 questions, every arm's answers, the author's blind grades (both rounds) and the
         keys that map the shuffled answers to arms are released with the code. The S2 course notes themselves are
         not released, and neither are transcripts or logs that reproduce them.
 \end{itemize}

@@ -1,0 +1,1119 @@
+[run] DATA_DIR=/Users/josetseph/Projects/Technical/personal/Orb-testing-2/data
+Qdrant not reachable yet (retrying on use): [Errno 61] Connection refused
+/Users/josetseph/Projects/Technical/personal/Orb-testing/backend/.venv/lib/python3.13/site-packages/qdrant_client/qdrant_remote.py:288: UserWarning: Failed to obtain server version. Unable to check client-server compatibility. Set check_compatibility=False to skip version check.
+  show_warning(
+Meilisearch not reachable yet (retrying on use): MeilisearchCommunicationError, HTTPConnectionPool(host='127.0.0.1', port=7700): Max retries exceeded with url: /health (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=7700): Failed to establish a new connection: [Errno 61] Connection refused"))
+[desktop] Downloading Qdrant v1.18.2…
+[desktop] Downloading Qdrant… 0%
+[desktop] Downloading Qdrant… 10%
+[desktop] Downloading Qdrant… 20%
+[desktop] Downloading Qdrant… 30%
+[desktop] Downloading Qdrant… 40%
+[desktop] Downloading Qdrant… 50%
+[desktop] Downloading Qdrant… 60%
+[desktop] Downloading Qdrant… 70%
+[desktop] Downloading Qdrant… 80%
+[desktop] Downloading Qdrant… 90%
+[desktop] Downloading Qdrant… 100%
+[desktop] Verifying Qdrant checksum…
+[desktop] Extracting Qdrant…
+[desktop] Qdrant ready
+[desktop] Downloading Meilisearch v1.49.0…
+[desktop] Downloading Meilisearch… 0%
+[desktop] Downloading Meilisearch… 10%
+[desktop] Downloading Meilisearch… 20%
+[desktop] Downloading Meilisearch… 30%
+[desktop] Downloading Meilisearch… 40%
+[desktop] Downloading Meilisearch… 50%
+[desktop] Downloading Meilisearch… 60%
+[desktop] Downloading Meilisearch… 70%
+[desktop] Downloading Meilisearch… 80%
+[desktop] Downloading Meilisearch… 90%
+[desktop] Downloading Meilisearch… 100%
+[desktop] Verifying Meilisearch checksum…
+[desktop] Meilisearch ready
+[desktop] Starting Qdrant…
+[desktop] Starting Meilisearch…
+[run] Starting API on http://127.0.0.1:8000
+INFO: Logging initialized at level INFO | Logs dir: /Users/josetseph/Projects/Technical/personal/Orb-testing-2/data/logs
+INFO: Started server process [23222]
+INFO: Waiting for application startup.
+INFO: Application startup: Orb API online
+INFO: Database schema ensured (create_all)
+INFO: Application startup complete.
+INFO: Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO: [Qdrant] Created collection 'node_cores_names' (dim=768)
+INFO: [Embedding] Provider: local (llama-server) | Model: local-embed
+INFO: [Models] Embedding infrastructure synced — dims=768 embed_id=(unchanged) kbs=['default']
+INFO: Vault watcher thread started
+INFO: [VaultWatcher] watching /Users/josetseph/Projects/Technical/personal/Orb-testing-2/data/vaults/default
+INFO: Store migration v1 for KB 'default': 0 descriptions scrubbed, 0 note names filled
+INFO: 127.0.0.1:58506 - "GET /health HTTP/1.1" 200
+INFO: Primary LLM Provider: ANTHROPIC
+INFO: Ingestion LLM: shared with main (ANTHROPIC)
+INFO: 127.0.0.1:58513 - "GET /api/v1/benchmark/config HTTP/1.1" 200
+INFO: Primary LLM Provider: LOCAL
+INFO: Initializing in-process llama-cpp-python (backend=metal, model=local-chat)
+INFO: Ingestion LLM: llama-server on this device
+INFO: 127.0.0.1:58516 - "GET /api/v1/models HTTP/1.1" 200
+INFO: [Embedding] Provider: local (llama-server) | Model: embeddinggemma-2-q8
+INFO: [Models] Embedding infrastructure synced — dims=768 embed_id=embeddinggemma-2-q8 kbs=['default']
+INFO: [Embedding] Provider: local (llama-server) | Model: embeddinggemma-2-q8
+INFO: [Models] Embedding infrastructure synced — dims=768 embed_id=embeddinggemma-2-q8 kbs=['default']
+INFO: 127.0.0.1:58560 - "POST /api/v1/setup/download-models HTTP/1.1" 200
+INFO: [KBRegistry] LLM override for 'default' → provider=anthropic model=claude-opus-5-5 ingestion=(inherit)
+INFO: Primary LLM Provider: ANTHROPIC
+INFO: Ingestion LLM: shared with main (ANTHROPIC)
+INFO: 127.0.0.1:58577 - "PATCH /api/v1/kb/default/llm HTTP/1.1" 200
+INFO: 127.0.0.1:58579 - "GET /api/v1/benchmark/config HTTP/1.1" 200
+INFO: 127.0.0.1:58580 - "GET /api/v1/models HTTP/1.1" 200
+INFO: Vault migration v4 (/Users/josetseph/Projects/Technical/personal/Orb-testing-2/data/vaults/default): 0 files moved, 0 files rewritten
+INFO: 127.0.0.1:58617 - "GET /api/v1/notes HTTP/1.1" 200
+INFO: RetrievalService initialized
+INFO: 
+────────────────────────────────────────────────────────────
+  [HybridSearch] query='Which other Mexican Formula One race car driver has held the podium besides the Force India driver born in 1990?' top_k=50
+────────────────────────────────────────────────────────────
+INFO:   [HybridSearch] Calling LLM query analysis...
+INFO:   [LLM Analysis] Intent: search, Entities: ['Force India', 'Formula One'], Expected Types: ['person', 'organization'], Attribute: name
+INFO: Downloading llama-b11617-bin-macos-arm64.tar.gz
+INFO: Starting llama-server: embeddinggemma-2-Q8_0.gguf, 1 slots
+INFO:   [⏱️ Timing] Total query embedding: 16.06s
+INFO:   [Vector] Running vector search
+INFO:   [Qdrant] Raw hits from search_all_collections: 44 (threshold=0.69)
+INFO:   [Qdrant] 20 unique nodes after dedup (from 44 raw hits)
+INFO:   [Meili] 100 raw Meili hits
+INFO:   [Meili] 44 raw Meili hits
+INFO:   [Meili] 100 raw Meili hits
+INFO:   [⏱️ Timing] Parallel entity/BM25/vector search: 0.48s
+INFO:   [Entity] Found 13 nodes by name: ['force india vjm04', 'formula one car', 'Force India VJM04 Formula One Car', 'formula one', '2014 formula one season', 'force india', 'Formula One drivers from Mexico', 'sahara force india f1 team', 'formula one car test', 'formula one world championship', '2009 formula one season', '2011 formula one season', 'mexican formula one drivers']
+INFO:   [Keyword] Added 239 Meili BM25 matches
+INFO:   [Vector] Using Qdrant multi-collection search with 20 hits
+INFO:   [Vector] Found 5 semantically similar nodes: ['podium', 'adrian sutil', 'red bull', 'brawn', 'fernando alonso']
+INFO:   [Retrieval] Found 170 grounding notes (for source links)
+INFO:   [⏱️ Timing] Retrieval phase: 0.49s (241 entity + 5 vector nodes)
+INFO:   [Retrieval] Prepared 297 candidates (241 entity + 5 vector + 53 passage)
+INFO: Unloaded multimodal family: all
+INFO: Loading reranker GGUF (exclusive): /Users/josetseph/Projects/Technical/personal/Orb-testing-2/models/gguf/Qwen3-Reranker-4B.Q4_K_M.gguf
+INFO: [ModelLoad] rerank loaded in 4.4s
+INFO: Store migration v2 for KB 'default': 5999 entity vectors rebuilt
+INFO: 127.0.0.1:64772 - "GET /health HTTP/1.1" 200
+INFO: 127.0.0.1:64785 - "POST /clinics/demo-opd/web-tickets HTTP/1.1" 404
+INFO: 127.0.0.1:64787 - "POST /clinics/demo-opd/queue/call-next HTTP/1.1" 404
+INFO: 127.0.0.1:64785 - "POST /clinics/demo-opd/web-tickets HTTP/1.1" 404
+INFO: 127.0.0.1:64787 - "POST /clinics/demo-opd/tickets HTTP/1.1" 404
+INFO: 127.0.0.1:64785 - "GET /clinics/demo-opd/queue?status=waiting%2Cnotified%2Carrived%2Ccalled%2Cseen%2Cno_show%2Ccancelled HTTP/1.1" 404
+INFO: 127.0.0.1:64787 - "POST /clinics/demo-opd/tickets HTTP/1.1" 404
+INFO: 127.0.0.1:64785 - "GET /clinics/demo-opd/events?after=0&pending=0 HTTP/1.1" 404
+INFO: 127.0.0.1:64787 - "GET /clinics/demo-opd/queue HTTP/1.1" 404
+INFO: 127.0.0.1:64791 - "POST /clinics/demo-opd/web-tickets HTTP/1.1" 404
+INFO: 127.0.0.1:64793 - "POST /clinics/demo-opd/queue/call-next HTTP/1.1" 404
+INFO: 127.0.0.1:64791 - "POST /clinics/demo-opd/web-tickets HTTP/1.1" 404
+INFO: 127.0.0.1:64793 - "POST /clinics/demo-opd/tickets HTTP/1.1" 404
+INFO: 127.0.0.1:64791 - "GET /clinics/demo-opd/queue?status=waiting%2Cnotified%2Carrived%2Ccalled%2Cseen%2Cno_show%2Ccancelled HTTP/1.1" 404
+INFO: 127.0.0.1:64793 - "POST /clinics/demo-opd/tickets HTTP/1.1" 404
+INFO: 127.0.0.1:64791 - "GET /clinics/demo-opd/events?after=0&pending=0 HTTP/1.1" 404
+INFO: 127.0.0.1:64793 - "GET /clinics/demo-opd/queue HTTP/1.1" 404
+INFO:   [Reranker] qwen3-rerank-4b-q4 scored 599 texts for 297 candidates (top score: 0.9997)
+INFO:   [Reranker] Ranked 297 candidates → keeping top 10
+INFO:   [Retrieval] Top 10 results by source: entity=6, vector=2, neighbor=0, community=0
+INFO:     1. [entity_match] sergio pérez (rerank=0.9997)
+INFO:     2. [entity_match] mexican formula one drivers (rerank=0.9987)
+INFO:     3. [vector_match] podium (rerank=0.9986)
+INFO:     4. [passage] # Formula One drivers from Mexico
+There have been six Formul (passage 1) (rerank=0.9985)
+INFO:     5. [passage] # Sergio Pérez
+Sergio Pérez Mendoza (    ; born 26 January 1 (passage 1) (rerank=0.9931)
+INFO:     6. [entity_match] mexico (rerank=0.9784)
+INFO:     7. [entity_match] force india (rerank=0.9748)
+INFO:     8. [entity_match] pedro rodríguez (rerank=0.9649)
+INFO:     9. [entity_match] grand prix (rerank=0.9462)
+INFO:     10. [vector_match] fernando alonso (rerank=0.8680)
+INFO:   [⏱️ Timing] Total: 246.51s (Embed: 16.06s | Retrieval: 0.49s | Rerank: 229.87s)
+INFO:   [IterLoop] hybrid_search returned 10 ranked candidates
+INFO:   [GraphExpand] Evaluating 34 1-hop relationship(s):
+INFO:     [0] 2014 Bahrain Grand Prix --[REFERENCES]--> sergio pérez
+INFO:     [1] finished third in the race
+INFO:     [2] was born on 26 January 1990
+INFO:     [3] Formula One drivers from Mexico --[REFERENCES]--> sergio pérez
+INFO:     [4] Sergio Pérez, Mexican Racing Driver --[REFERENCES]--> sergio pérez
+INFO:     [5] is a racing driver
+INFO:     [6] currently races with
+INFO:     [7] Formula One drivers from Mexico --[REFERENCES]--> mexican formula one drivers
+INFO:     [8] have taken part in Formula One races since the championship began
+INFO:     [9] 2009 Singapore Grand Prix --[REFERENCES]--> podium
+INFO:     [10] had its podium finishers listed, with neither a Brawn nor a Red Bull driver on the podium
+INFO:     [11] Formula One drivers from Mexico --[REFERENCES]--> podium
+INFO:     [12] # Formula One drivers from Mexico
+There have been six Formul (passage 1) --[REFERENCES]--> 1950
+INFO:     [13] # Formula One drivers from Mexico
+There have been six Formul (passage 1) --[REFERENCES]--> formula one
+INFO:     [14] # Formula One drivers from Mexico
+There have been six Formul (passage 1) --[REFERENCES]--> sahara force india f1 team
+INFO:     [15] # Sergio Pérez
+Sergio Pérez Mendoza (    ; born 26 January 1 (passage 1) --[REFERENCES]--> 26 january 1990
+INFO:     [16] # Sergio Pérez
+Sergio Pérez Mendoza (    ; born 26 January 1 (passage 1) --[REFERENCES]--> racing driver
+INFO:     [17] Eduardo Troconis, Mexican Race Car Driver --[REFERENCES]--> mexico
+INFO:     [18] Formula One drivers from Mexico --[REFERENCES]--> mexico
+INFO:     [19] Sergio Pérez, Mexican Racing Driver --[REFERENCES]--> mexico
+INFO:     [20] is a Mexican race car driver
+INFO:     [21] entered the sport in 2008
+INFO:     [22] 2014 Bahrain Grand Prix --[REFERENCES]--> force india
+INFO:     [23] had a driver compete in the race
+INFO:     [24] Force India VJM04 Formula One Car --[REFERENCES]--> force india
+INFO:     [25] Sergio Pérez, Mexican Racing Driver --[REFERENCES]--> force india
+INFO:     [26] is a long-time driver for Force India
+INFO:     [27] was developed by Force India
+INFO:     [28] entered the Formula One sport in 2008
+INFO:     [29] Formula One drivers from Mexico --[REFERENCES]--> pedro rodríguez
+INFO:     [30] Formula One drivers from Mexico --[REFERENCES]--> grand prix
+INFO:     [31] is a race within the championship
+INFO:     [32] 2009 Singapore Grand Prix --[REFERENCES]--> fernando alonso
+INFO:     [33] took third position in the race
+INFO:   [GraphExpand] Ranked 34 neighbours → kept top 10 (scores: ['0.9430', '0.8859', '0.8826', '0.8821', '0.8522', '0.8138', '0.5371', '0.5212', '0.4589', '0.4478'])
+INFO:   [GraphExpand] Added 4 neighbour node(s) via relationship expansion
+INFO:   [IterLoop] Graph expansion: 4 neighbors
+INFO:   [Reranker] qwen3-rerank-4b-q4 scored 8 texts for 4 candidates (top score: 0.9646)
+INFO:   [Reranker] Ranked 4 candidates (no cutoff)
+INFO: 127.0.0.1:58681 - "POST /api/v1/benchmark/retrieve HTTP/1.1" 200
+INFO: 
+────────────────────────────────────────────────────────────
+  [HybridSearch] query='This singer of A Rather Blustery Day also voiced what hedgehog?' top_k=50
+────────────────────────────────────────────────────────────
+INFO:   [HybridSearch] Calling LLM query analysis...
+INFO:   [LLM Analysis] Intent: search, Entities: ['A Rather Blustery Day'], Expected Types: ['song', 'person', 'character'], Attribute: character voiced
+INFO:   [⏱️ Timing] Total query embedding: 0.26s
+INFO:   [Vector] Running vector search
+INFO:   [Qdrant] Raw hits from search_all_collections: 25 (threshold=0.69)
+INFO:   [Qdrant] 13 unique nodes after dedup (from 25 raw hits)
+INFO:   [Meili] 100 raw Meili hits
+INFO:   [Meili] 100 raw Meili hits
+INFO:   [⏱️ Timing] Parallel entity/BM25/vector search: 0.17s
+INFO:   [Entity] Found 2 nodes by name: ['A Rather Blustery Day: Song from the Winnie the Pooh and the Blustery Day Featurette', 'a rather blustery day']
+INFO:   [Keyword] Added 198 Meili BM25 matches
+INFO:   [Vector] Using Qdrant multi-collection search with 13 hits
+INFO:   [Vector] Found 4 semantically similar nodes: ['winnie the pooh and the blustery day', 'robert sherman', 'richard sherman', 'kerr smith']
+INFO:   [Retrieval] Found 130 grounding notes (for source links)
+INFO:   [⏱️ Timing] Retrieval phase: 0.17s (199 entity + 4 vector nodes)
+INFO:   [Retrieval] Prepared 254 candidates (199 entity + 4 vector + 52 passage)
+INFO:   [Reranker] qwen3-rerank-4b-q4 scored 450 texts for 254 candidates (top score: 0.9993)
+INFO:   [Reranker] Ranked 254 candidates → keeping top 10
+INFO:   [Retrieval] Top 10 results by source: entity=7, vector=1, neighbor=0, community=0
+INFO:     1. [entity_match] jim cummings (rerank=0.9993)
+INFO:     2. [entity_match] a rather blustery day (rerank=0.9906)
+INFO:     3. [passage] # A Rather Blustery Day
+"A Rather Blustery Day" is a whimsic (passage 1) (rerank=0.9898)
+INFO:     4. [entity_match] winnie the pooh (rerank=0.9446)
+INFO:     5. [passage] # Jim Cummings
+James Jonah Cummings (born November 3, 1952)  (passage 1) (rerank=0.9253)
+INFO:     6. [entity_match] sterling holloway (rerank=0.8346)
+INFO:     7. [entity_match] miles "tails" prower (rerank=0.7349)
+INFO:     8. [vector_match] winnie the pooh and the blustery day (rerank=0.5492)
+INFO:     9. [entity_match] sonic the hedgehog (rerank=0.4957)
+INFO:     10. [entity_match] dr. robotnik (rerank=0.3274)
+INFO:   [⏱️ Timing] Total: 217.04s (Embed: 0.26s | Retrieval: 0.17s | Rerank: 216.56s)
+INFO:   [IterLoop] hybrid_search returned 10 ranked candidates
+INFO:   [GraphExpand] Evaluating 105 1-hop relationship(s):
+INFO:     [0] A Rather Blustery Day: Song from the Winnie the Pooh and the Blustery Day Featurette --[REFERENCES]--> jim cummings
+INFO:     [1] Jim Cummings --[REFERENCES]--> jim cummings
+INFO:     [2] performs in Aladdin
+INFO:     [3] is American
+INFO:     [4] performs in Antz
+INFO:     [5] provides voice-over work for Baldur's Gate
+INFO:     [6] performs in Balto
+INFO:     [7] voices the title character of Darkwing Duck
+INFO:     [8] performs in Disney animations
+INFO:     [9] performs in DreamWorks animations
+INFO:     [10] provides voice-over work for Fallout
+INFO:     [11] provides voice-over work for Icewind Dale
+INFO:     [12] provides voice-over work for Mass Effect 2
+INFO:     [13] voices Pete
+INFO:     [14] performs in Shrek
+INFO:     [15] is a singer
+INFO:     [16] provides voice-over work for Splatterhouse
+INFO:     [17] voices the Tasmanian Devil
+INFO:     [18] performs in The Lion King
+INFO:     [19] performs in The Princess and the Frog
+INFO:     [20] performs in The Road to El Dorado
+INFO:     [21] voices Tigger
+INFO:     [22] works as a voice actor
+INFO:     [23] A Rather Blustery Day: Song from the Winnie the Pooh and the Blustery Day Featurette --[REFERENCES]--> a rather blustery day
+INFO:     [24] co-wrote the song
+INFO:     [25] co-wrote the song
+INFO:     [26] # A Rather Blustery Day
+"A Rather Blustery Day" is a whimsic (passage 1) --[REFERENCES]--> richard sherman
+INFO:     [27] # A Rather Blustery Day
+"A Rather Blustery Day" is a whimsic (passage 1) --[REFERENCES]--> robert sherman
+INFO:     [28] # A Rather Blustery Day
+"A Rather Blustery Day" is a whimsic (passage 1) --[REFERENCES]--> walt disney
+INFO:     [29] A Rather Blustery Day: Song from the Winnie the Pooh and the Blustery Day Featurette --[REFERENCES]--> winnie the pooh
+INFO:     [30] Hip Hip Pooh-Ray! Song from Winnie the Pooh and the Blustery Day --[REFERENCES]--> winnie the pooh
+INFO:     [31] Jim Cummings --[REFERENCES]--> winnie the pooh
+INFO:     [32] Little Black Rain Cloud --[REFERENCES]--> winnie the pooh
+INFO:     [33] is hailed as a hero
+INFO:     [34] hails Pooh as a hero
+INFO:     [35] approaches the coveted honey
+INFO:     [36] hopes the bees will not notice him
+INFO:     [37] pretends to be a Little Black Rain Cloud
+INFO:     [38] pretends to be a Little Black Rain Cloud
+INFO:     [39] comments on the on-screen actions
+INFO:     [40] holds the hope
+INFO:     [41] saves Piglet's life
+INFO:     [42] # Jim Cummings
+James Jonah Cummings (born November 3, 1952)  (passage 1) --[REFERENCES]--> aladdin
+INFO:     [43] # Jim Cummings
+James Jonah Cummings (born November 3, 1952)  (passage 1) --[REFERENCES]--> american
+INFO:     [44] # Jim Cummings
+James Jonah Cummings (born November 3, 1952)  (passage 1) --[REFERENCES]--> antz
+INFO:     [45] # Jim Cummings
+James Jonah Cummings (born November 3, 1952)  (passage 1) --[REFERENCES]--> baldur's gate
+INFO:     [46] # Jim Cummings
+James Jonah Cummings (born November 3, 1952)  (passage 1) --[REFERENCES]--> balto
+INFO:     [47] # Jim Cummings
+James Jonah Cummings (born November 3, 1952)  (passage 1) --[REFERENCES]--> darkwing duck
+INFO:     [48] # Jim Cummings
+James Jonah Cummings (born November 3, 1952)  (passage 1) --[REFERENCES]--> disney
+INFO:     [49] # Jim Cummings
+James Jonah Cummings (born November 3, 1952)  (passage 1) --[REFERENCES]--> dreamworks
+INFO:     [50] # Jim Cummings
+James Jonah Cummings (born November 3, 1952)  (passage 1) --[REFERENCES]--> fallout
+INFO:     [51] # Jim Cummings
+James Jonah Cummings (born November 3, 1952)  (passage 1) --[REFERENCES]--> icewind dale
+INFO:     [52] # Jim Cummings
+James Jonah Cummings (born November 3, 1952)  (passage 1) --[REFERENCES]--> mass effect 2
+INFO:     [53] # Jim Cummings
+James Jonah Cummings (born November 3, 1952)  (passage 1) --[REFERENCES]--> pete
+INFO:     [54] # Jim Cummings
+James Jonah Cummings (born November 3, 1952)  (passage 1) --[REFERENCES]--> shrek
+INFO:     [55] # Jim Cummings
+James Jonah Cummings (born November 3, 1952)  (passage 1) --[REFERENCES]--> singing
+INFO:     [56] # Jim Cummings
+James Jonah Cummings (born November 3, 1952)  (passage 1) --[REFERENCES]--> splatterhouse
+INFO:     [57] # Jim Cummings
+James Jonah Cummings (born November 3, 1952)  (passage 1) --[REFERENCES]--> tasmanian devil
+INFO:     [58] # Jim Cummings
+James Jonah Cummings (born November 3, 1952)  (passage 1) --[REFERENCES]--> the lion king
+INFO:     [59] # Jim Cummings
+James Jonah Cummings (born November 3, 1952)  (passage 1) --[REFERENCES]--> the princess and the frog
+INFO:     [60] # Jim Cummings
+James Jonah Cummings (born November 3, 1952)  (passage 1) --[REFERENCES]--> the road to el dorado
+INFO:     [61] # Jim Cummings
+James Jonah Cummings (born November 3, 1952)  (passage 1) --[REFERENCES]--> tigger
+INFO:     [62] # Jim Cummings
+James Jonah Cummings (born November 3, 1952)  (passage 1) --[REFERENCES]--> voice acting
+INFO:     [63] The Rain Rain Rain Came Down Down Down: Song from Winnie the Pooh and the Blustery Day --[REFERENCES]--> sterling holloway
+INFO:     [64] provided the voice of Pooh
+INFO:     [65] sings occasional lines of the song
+INFO:     [66] Kate Higgins: American Voice Actress, Singer and Jazz Pianist --[REFERENCES]--> miles "tails" prower
+INFO:     [67] voiced Miles "Tails" Prower
+INFO:     [68] was released in 1968
+INFO:     [69] was released in 1968
+INFO:     [70] won the award at the ceremony
+INFO:     [71] A Rather Blustery Day: Song from the Winnie the Pooh and the Blustery Day Featurette --[REFERENCES]--> winnie the pooh and the blustery day
+INFO:     [72] Heffalumps and Woozles --[REFERENCES]--> winnie the pooh and the blustery day
+INFO:     [73] Hip Hip Pooh-Ray! Song from Winnie the Pooh and the Blustery Day --[REFERENCES]--> winnie the pooh and the blustery day
+INFO:     [74] Little Black Rain Cloud --[REFERENCES]--> winnie the pooh and the blustery day
+INFO:     [75] The House That Jack Built (1967 film) --[REFERENCES]--> winnie the pooh and the blustery day
+INFO:     [76] The Rain Rain Rain Came Down Down Down: Song from Winnie the Pooh and the Blustery Day --[REFERENCES]--> winnie the pooh and the blustery day
+INFO:     [77] The Wonderful Thing About Tiggers --[REFERENCES]--> winnie the pooh and the blustery day
+INFO:     [78] Winnie the Pooh and the Blustery Day (1968 Animated Featurette) --[REFERENCES]--> winnie the pooh and the blustery day
+INFO:     [79] is adapted from the chapters
+INFO:     [80] released the featurette on December 20, 1968
+INFO:     [81] occurred during the featurette's production
+INFO:     [82] was released on December 20, 1968
+INFO:     [83] produced the first Tigger production
+INFO:     [84] is a song from the featurette
+INFO:     [85] is a song from the featurette
+INFO:     [86] is played in the featurette
+INFO:     [87] co-wrote the music
+INFO:     [88] co-wrote the music
+INFO:     [89] was released as a double feature with it
+INFO:     [90] is based on chapters from The House at Pooh Corner
+INFO:     [91] lost to this film in the award category
+INFO:     [92] was later added as a segment to the film
+INFO:     [93] is a narrative song from the featurette
+INFO:     [94] is the instance in which Tigger first sang the song
+INFO:     [95] first appeared in
+INFO:     [96] is a Walt Disney musical film featurette
+INFO:     [97] produced the featurette
+INFO:     [98] is the second of the studio's Winnie the Pooh shorts
+INFO:     [99] is based on chapters from Winnie-the-Pooh
+INFO:     [100] is one of the three featurettes
+INFO:     [101] belongs to the franchise
+INFO:     [102] Jim Cummings --[REFERENCES]--> sonic the hedgehog
+INFO:     [103] Kate Higgins: American Voice Actress, Singer and Jazz Pianist --[REFERENCES]--> sonic the hedgehog
+INFO:     [104] Jim Cummings --[REFERENCES]--> dr. robotnik
+INFO:   [GraphExpand] Ranked 105 neighbours → kept top 10 (scores: ['0.9426', '0.9392', '0.8201', '0.7240', '0.6777', '0.6102', '0.5034', '0.4790', '0.4380', '0.4047'])
+INFO:   [GraphExpand] Added 5 neighbour node(s) via relationship expansion
+INFO:   [IterLoop] Graph expansion: 5 neighbors
+INFO:   [Reranker] qwen3-rerank-4b-q4 scored 11 texts for 5 candidates (top score: 0.9702)
+INFO:   [Reranker] Ranked 5 candidates (no cutoff)
+INFO: 127.0.0.1:58681 - "POST /api/v1/benchmark/retrieve HTTP/1.1" 200
+INFO: 
+────────────────────────────────────────────────────────────
+  [HybridSearch] query='Aside from the Apple Remote, what other device can control the program Apple Remote was originally designed to interact with?' top_k=50
+────────────────────────────────────────────────────────────
+INFO:   [HybridSearch] Calling LLM query analysis...
+INFO:   [LLM Analysis] Intent: search, Entities: ['Apple Remote'], Expected Types: ['software', 'device'], Attribute: control device
+INFO:   [⏱️ Timing] Total query embedding: 0.47s
+INFO:   [Vector] Running vector search
+INFO:   [Qdrant] Raw hits from search_all_collections: 147 (threshold=0.69)
+INFO:   [Qdrant] 55 unique nodes after dedup (from 147 raw hits)
+INFO:   [Meili] 4 raw Meili hits
+INFO:   [Meili] 47 raw Meili hits
+INFO:   [⏱️ Timing] Parallel entity/BM25/vector search: 0.28s
+INFO:   [Entity] Found 5 nodes by name: ['Apple Remote', 'apple remote', 'original apple remote', 'apple remote desktop', 'Apple Remote Desktop']
+INFO:   [Keyword] Added 51 Meili BM25 matches
+INFO:   [Vector] Using Qdrant multi-collection search with 55 hits
+INFO:   [Vector] Found 46 semantically similar nodes: ['remote control', 'vcr remote', 'infrared capability', 'electronic device', 'siri remote', 'user', 'powercd drive', 'macintosh tv', '4th generation apple tv', 'apple tv fourth generation', 'television remote control', 'tv tuner expansion boards', 'nameless ir remotes', 'other device', 'apple inc.', 'ios', 'garage door opener', 'apple tv 4k', 'bundled remote', 'convenience feature', 'mobile remote control', 'convenient reach', 'control code', 'controls', 'home appliance', 'siri', 'universal remote', 'apple network assistant', 'android', 'windows mobile', 'mid-and high-end universal remote', 'remote screen control', 'consumer electronics device', 'low-end universal remote', 'remote control and monitoring', 'netsupport manager', 'control device', 'narrowcast', 'netsupport', 'operator', 'users', 'apple watch', 'lionchief/lionchief plus', 'lionel', '2012', 'television']
+INFO:   [Retrieval] Found 34 grounding notes (for source links)
+INFO:   [⏱️ Timing] Retrieval phase: 0.28s (55 entity + 46 vector nodes)
+INFO:   [Retrieval] Prepared 108 candidates (55 entity + 46 vector + 8 passage)
+INFO:   [Reranker] qwen3-rerank-4b-q4 scored 169 texts for 108 candidates (top score: 0.9995)
+INFO:   [Reranker] Ranked 108 candidates → keeping top 10
+INFO:   [Retrieval] Top 10 results by source: entity=5, vector=2, neighbor=0, community=0
+INFO:     1. [entity_match] apple remote (rerank=0.9995)
+INFO:     2. [passage] # Apple Remote
+The Apple Remote is a remote control device r (passage 1) (rerank=0.9994)
+INFO:     3. [entity_match] front row (rerank=0.9992)
+INFO:     4. [entity_match] isight imac g5 (rerank=0.9984)
+INFO:     5. [entity_match] apple tv (rerank=0.9982)
+INFO:     6. [vector_match] siri remote (rerank=0.9957)
+INFO:     7. [vector_match] macintosh tv (rerank=0.9948)
+INFO:     8. [passage] # Front Row (software)
+Front Row is a discontinued media cen (passage 1) (rerank=0.9870)
+INFO:     9. [entity_match] original apple remote (rerank=0.9827)
+INFO:     10. [passage] # Siri Remote
+The Siri Remote is a remote control device rel (passage 1) (rerank=0.9812)
+INFO:   [⏱️ Timing] Total: 74.14s (Embed: 0.47s | Retrieval: 0.28s | Rerank: 73.34s)
+INFO:   [IterLoop] hybrid_search returned 10 ranked candidates
+INFO:   [GraphExpand] Evaluating 76 1-hop relationship(s):
+INFO:     [0] Apple Remote --[REFERENCES]--> apple remote
+INFO:     [1] Front Row (software) --[REFERENCES]--> apple remote
+INFO:     [2] released the Apple Remote
+INFO:     [3] is an infrared remote control device
+INFO:     [4] is compatible with some later desktop and portable models
+INFO:     [5] were produced before the Apple Remote
+INFO:     [6] released in or after October 2005
+INFO:     [7] # Apple Remote
+The Apple Remote is a remote control device r (passage 1) --[REFERENCES]--> apple inc.
+INFO:     [8] # Apple Remote
+The Apple Remote is a remote control device r (passage 1) --[REFERENCES]--> apple tv fourth generation
+INFO:     [9] # Apple Remote
+The Apple Remote is a remote control device r (passage 1) --[REFERENCES]--> infrared capability
+INFO:     [10] # Apple Remote
+The Apple Remote is a remote control device r (passage 1) --[REFERENCES]--> macintosh computers
+INFO:     [11] # Apple Remote
+The Apple Remote is a remote control device r (passage 1) --[REFERENCES]--> nameless ir remotes
+INFO:     [12] # Apple Remote
+The Apple Remote is a remote control device r (passage 1) --[REFERENCES]--> october 2005
+INFO:     [13] # Apple Remote
+The Apple Remote is a remote control device r (passage 1) --[REFERENCES]--> powercd drive
+INFO:     [14] # Apple Remote
+The Apple Remote is a remote control device r (passage 1) --[REFERENCES]--> tv tuner expansion boards
+INFO:     [15] uses a 10-foot user interface
+INFO:     [16] Apple Remote --[REFERENCES]--> front row
+INFO:     [17] Front Row (software) --[REFERENCES]--> front row
+INFO:     [18] was removed and discontinued
+INFO:     [19] is the first version of Front Row
+INFO:     [20] presents media from the Internet
+INFO:     [21] relies on iPhoto
+INFO:     [22] relies on iTunes
+INFO:     [23] controls Front Row
+INFO:     [24] is similar to Kodi
+INFO:     [25] is media center software for Macintosh computers
+INFO:     [26] are revisions of Front Row
+INFO:     [27] navigates and views music
+INFO:     [28] presents media from an optical disc
+INFO:     [29] navigates and views photos
+INFO:     [30] navigates and views podcasts
+INFO:     [31] navigates and views video
+INFO:     [32] is similar to Windows Media Center
+INFO:     [33] Apple Remote --[REFERENCES]--> isight imac g5
+INFO:     [34] Apple Remote --[REFERENCES]--> apple tv
+INFO:     [35] Front Row (software) --[REFERENCES]--> apple tv
+INFO:     [36] makes Apple TV
+INFO:     [37] is the fourth generation of Apple TV
+INFO:     [38] released in tandem with
+INFO:     [39] Apple Remote --[REFERENCES]--> siri remote
+INFO:     [40] Siri Remote --[REFERENCES]--> siri remote
+INFO:     [41] released the Siri Remote
+INFO:     [42] released at
+INFO:     [43] is compatible with
+INFO:     [44] uses the Siri Remote as its control device
+INFO:     [45] released on
+INFO:     [46] designed to work with Siri capable Apple TV
+INFO:     [47] Apple Remote --[REFERENCES]--> macintosh tv
+INFO:     [48] were made for the Macintosh TV
+INFO:     [49] # Front Row (software)
+Front Row is a discontinued media cen (passage 1) --[REFERENCES]--> 10-foot user interface
+INFO:     [50] # Front Row (software)
+Front Row is a discontinued media cen (passage 1) --[REFERENCES]--> apple
+INFO:     [51] # Front Row (software)
+Front Row is a discontinued media cen (passage 1) --[REFERENCES]--> discontinuation
+INFO:     [52] # Front Row (software)
+Front Row is a discontinued media cen (passage 1) --[REFERENCES]--> first version
+INFO:     [53] # Front Row (software)
+Front Row is a discontinued media cen (passage 1) --[REFERENCES]--> internet
+INFO:     [54] # Front Row (software)
+Front Row is a discontinued media cen (passage 1) --[REFERENCES]--> iphoto
+INFO:     [55] # Front Row (software)
+Front Row is a discontinued media cen (passage 1) --[REFERENCES]--> itunes
+INFO:     [56] # Front Row (software)
+Front Row is a discontinued media cen (passage 1) --[REFERENCES]--> keyboard function keys
+INFO:     [57] # Front Row (software)
+Front Row is a discontinued media cen (passage 1) --[REFERENCES]--> kodi
+INFO:     [58] # Front Row (software)
+Front Row is a discontinued media cen (passage 1) --[REFERENCES]--> mac os x 10.7
+INFO:     [59] # Front Row (software)
+Front Row is a discontinued media cen (passage 1) --[REFERENCES]--> macintosh computers
+INFO:     [60] # Front Row (software)
+Front Row is a discontinued media cen (passage 1) --[REFERENCES]--> major revisions
+INFO:     [61] # Front Row (software)
+Front Row is a discontinued media cen (passage 1) --[REFERENCES]--> music
+INFO:     [62] # Front Row (software)
+Front Row is a discontinued media cen (passage 1) --[REFERENCES]--> october 2005
+INFO:     [63] # Front Row (software)
+Front Row is a discontinued media cen (passage 1) --[REFERENCES]--> optical disc
+INFO:     [64] # Front Row (software)
+Front Row is a discontinued media cen (passage 1) --[REFERENCES]--> photos
+INFO:     [65] # Front Row (software)
+Front Row is a discontinued media cen (passage 1) --[REFERENCES]--> podcasts
+INFO:     [66] # Front Row (software)
+Front Row is a discontinued media cen (passage 1) --[REFERENCES]--> video
+INFO:     [67] # Front Row (software)
+Front Row is a discontinued media cen (passage 1) --[REFERENCES]--> windows media center
+INFO:     [68] Siri Remote --[REFERENCES]--> original apple remote
+INFO:     [69] # Siri Remote
+The Siri Remote is a remote control device rel (passage 1) --[REFERENCES]--> 4th generation apple tv
+INFO:     [70] # Siri Remote
+The Siri Remote is a remote control device rel (passage 1) --[REFERENCES]--> apple inc.
+INFO:     [71] # Siri Remote
+The Siri Remote is a remote control device rel (passage 1) --[REFERENCES]--> apple keynote address
+INFO:     [72] # Siri Remote
+The Siri Remote is a remote control device rel (passage 1) --[REFERENCES]--> apple tv 4k
+INFO:     [73] # Siri Remote
+The Siri Remote is a remote control device rel (passage 1) --[REFERENCES]--> october 26, 2015
+INFO:     [74] # Siri Remote
+The Siri Remote is a remote control device rel (passage 1) --[REFERENCES]--> siri
+INFO:     [75] # Siri Remote
+The Siri Remote is a remote control device rel (passage 1) --[REFERENCES]--> tim cook
+INFO:   [GraphExpand] Ranked 76 neighbours → kept top 10 (scores: ['0.9971', '0.9969', '0.9956', '0.9954', '0.9953', '0.9946', '0.9940', '0.9918', '0.9916', '0.9916'])
+INFO:   [GraphExpand] Added 2 neighbour node(s) via relationship expansion
+INFO:   [IterLoop] Graph expansion: 2 neighbors
+INFO:   [Reranker] qwen3-rerank-4b-q4 scored 11 texts for 2 candidates (top score: 0.9959)
+INFO:   [Reranker] Ranked 2 candidates (no cutoff)
+INFO: 127.0.0.1:58681 - "POST /api/v1/benchmark/retrieve HTTP/1.1" 200
+INFO: [Anthropic] usage model=claude-opus-5-5 in=2275 out=127 cache_read=0 stop=end_turn via=claude-code
+INFO: 
+────────────────────────────────────────────────────────────
+  [HybridSearch] query='Which performance act has a higher instrument to person ratio, Badly Drawn Boy or Wolf Alice? ' top_k=50
+────────────────────────────────────────────────────────────
+INFO:   [HybridSearch] Calling LLM query analysis...
+INFO:   [LLM Analysis] Intent: compare, Entities: ['Badly Drawn Boy', 'Wolf Alice'], Expected Types: ['musical group', 'person'], Attribute: instrument to person ratio
+INFO:   [⏱️ Timing] Total query embedding: 0.13s
+INFO:   [Vector] Running vector search
+INFO:   [Qdrant] Raw hits from search_all_collections: 48 (threshold=0.69)
+INFO:   [Qdrant] 26 unique nodes after dedup (from 48 raw hits)
+INFO:   [Meili] 34 raw Meili hits
+INFO:   [Meili] 100 raw Meili hits
+INFO:   [Meili] 100 raw Meili hits
+INFO:   [Meili] 100 raw Meili hits
+INFO:   [⏱️ Timing] Parallel entity/BM25/vector search: 0.18s
+INFO:   [Entity] Found 9 nodes by name: ['badly drawn boy', 'wolf alice', 'The Hour of Bewilderbeast: Debut Album by Damon Gough (Badly Drawn Boy)', 'Something to Talk About (Badly Drawn Boy song)', 'Silent Sigh by Badly Drawn Boy', 'Badly Drawn Boy Discography', 'badly drawn boy discography', 'Badly Drawn Boy', 'Wolf Alice: Band Overview and Members']
+INFO:   [Keyword] Added 305 Meili BM25 matches
+INFO:   [Vector] Using Qdrant multi-collection search with 26 hits
+INFO:   [Vector] Found 7 semantically similar nodes: ['about a boy', 'about a boy film', 'about a boy (soundtrack)', 'jim cummings', 'nick hornby', 'once around the block', 'xl recordings']
+INFO:   [Retrieval] Found 151 grounding notes (for source links)
+INFO:   [⏱️ Timing] Retrieval phase: 0.19s (312 entity + 7 vector nodes)
+INFO:   [Retrieval] Prepared 366 candidates (312 entity + 7 vector + 52 passage)
+INFO:   [Reranker] qwen3-rerank-4b-q4 scored 607 texts for 366 candidates (top score: 0.9944)
+INFO:   [Reranker] Ranked 366 candidates → keeping top 10
+INFO:   [Retrieval] Top 10 results by source: entity=8, vector=0, neighbor=0, community=0
+INFO:     1. [passage] # Wolf Alice
+Wolf Alice are a four-piece alternative rock ba (passage 1) (rerank=0.9944)
+INFO:     2. [entity_match] wolf alice (rerank=0.9783)
+INFO:     3. [entity_match] badly drawn boy (rerank=0.9735)
+INFO:     4. [entity_match] Badly Drawn Boy (rerank=0.9724)
+INFO:     5. [passage] # Badly Drawn Boy
+Damon Michael Gough (born 2 October 1969,  (passage 1) (rerank=0.9121)
+INFO:     6. [entity_match] damon gough (rerank=0.6949)
+INFO:     7. [entity_match] multi-instrumentalist (rerank=0.6784)
+INFO:     8. [entity_match] guitar (rerank=0.6089)
+INFO:     9. [entity_match] vocals (rerank=0.4726)
+INFO:     10. [entity_match] alternative rock (rerank=0.3135)
+INFO:   [⏱️ Timing] Total: 256.53s (Embed: 0.13s | Retrieval: 0.19s | Rerank: 256.15s)
+INFO:   [IterLoop] hybrid_search returned 10 ranked candidates
+INFO:   [GraphExpand] Evaluating 77 1-hop relationship(s):
+INFO:     [0] # Wolf Alice
+Wolf Alice are a four-piece alternative rock ba (passage 1) --[REFERENCES]--> 2010
+INFO:     [1] # Wolf Alice
+Wolf Alice are a four-piece alternative rock ba (passage 1) --[REFERENCES]--> 2012
+INFO:     [2] # Wolf Alice
+Wolf Alice are a four-piece alternative rock ba (passage 1) --[REFERENCES]--> bass
+INFO:     [3] # Wolf Alice
+Wolf Alice are a four-piece alternative rock ba (passage 1) --[REFERENCES]--> drums
+INFO:     [4] # Wolf Alice
+Wolf Alice are a four-piece alternative rock ba (passage 1) --[REFERENCES]--> ellie rowsell
+INFO:     [5] # Wolf Alice
+Wolf Alice are a four-piece alternative rock ba (passage 1) --[REFERENCES]--> joel amey
+INFO:     [6] # Wolf Alice
+Wolf Alice are a four-piece alternative rock ba (passage 1) --[REFERENCES]--> joff oddie
+INFO:     [7] # Wolf Alice
+Wolf Alice are a four-piece alternative rock ba (passage 1) --[REFERENCES]--> north london
+INFO:     [8] # Wolf Alice
+Wolf Alice are a four-piece alternative rock ba (passage 1) --[REFERENCES]--> theo ellis
+INFO:     [9] was formed as a two-person band in 2010
+INFO:     [10] has had its current members since 2012
+INFO:     [11] Wolf Alice: Band Overview and Members --[REFERENCES]--> wolf alice
+INFO:     [12] is a member since 2012
+INFO:     [13] is a member since 2012
+INFO:     [14] is a member since 2012
+INFO:     [15] is from North London
+INFO:     [16] is a member since 2012
+INFO:     [17] rose in popularity in 1997
+INFO:     [18] was born on 2 October 1969
+INFO:     [19] About a Boy (film) --[REFERENCES]--> badly drawn boy
+INFO:     [20] About a Boy (soundtrack) --[REFERENCES]--> badly drawn boy
+INFO:     [21] Badly Drawn Boy Discography --[REFERENCES]--> badly drawn boy
+INFO:     [22] Silent Sigh by Badly Drawn Boy --[REFERENCES]--> badly drawn boy
+INFO:     [23] Something to Talk About (Badly Drawn Boy song) --[REFERENCES]--> badly drawn boy
+INFO:     [24] Tom Rothrock: Record Producer, Composer, and Collaborator --[REFERENCES]--> badly drawn boy
+INFO:     [25] Under an Hour: Menomena's Experimental Soundtrack Album --[REFERENCES]--> badly drawn boy
+INFO:     [26] created a soundtrack for About a Boy
+INFO:     [27] provided the music for the film
+INFO:     [28] is the artist of the second album About a Boy
+INFO:     [29] was asked to score the film being made for About a Boy
+INFO:     [30] started Twisted Nerve together
+INFO:     [31] has a discography that includes his studio albums, compilation, EPs, and singles
+INFO:     [32] was born in Dunstable
+INFO:     [33] is English, with England as nationality
+INFO:     [34] asked Badly Drawn Boy to score the film
+INFO:     [35] released the single Once Around the Block
+INFO:     [36] joined the UNKLE album Psyence Fiction
+INFO:     [37] is the artist behind the single Silent Sigh
+INFO:     [38] is an indie singer-songwriter
+INFO:     [39] is the artist who made the song
+INFO:     [40] released the debut album The Hour of Bewilderbeast
+INFO:     [41] has worked with
+INFO:     [42] started the label Twisted Nerve
+INFO:     [43] is compared to Badly Drawn Boy's soundtrack
+INFO:     [44] is British
+INFO:     [45] signed Badly Drawn Boy to release his debut album
+INFO:     [46] Badly Drawn Boy --[REFERENCES]--> 2 october 1969
+INFO:     [47] Badly Drawn Boy --[REFERENCES]--> bedfordshire
+INFO:     [48] Badly Drawn Boy --[REFERENCES]--> dunstable
+INFO:     [49] Badly Drawn Boy --[REFERENCES]--> england
+INFO:     [50] Badly Drawn Boy --[REFERENCES]--> singer-songwriter
+INFO:     [51] # Badly Drawn Boy
+Damon Michael Gough (born 2 October 1969,  (passage 1) --[REFERENCES]--> 2 october 1969
+INFO:     [52] # Badly Drawn Boy
+Damon Michael Gough (born 2 October 1969,  (passage 1) --[REFERENCES]--> bedfordshire
+INFO:     [53] # Badly Drawn Boy
+Damon Michael Gough (born 2 October 1969,  (passage 1) --[REFERENCES]--> dunstable
+INFO:     [54] # Badly Drawn Boy
+Damon Michael Gough (born 2 October 1969,  (passage 1) --[REFERENCES]--> england
+INFO:     [55] # Badly Drawn Boy
+Damon Michael Gough (born 2 October 1969,  (passage 1) --[REFERENCES]--> singer-songwriter
+INFO:     [56] The Hour of Bewilderbeast: Debut Album by Damon Gough (Badly Drawn Boy) --[REFERENCES]--> damon gough
+INFO:     [57] wrote and produced the album's tracks
+INFO:     [58] played several instruments on the album
+INFO:     [59] produced the album
+INFO:     [60] produced the album
+INFO:     [61] Viol: Family of Bowed, Fretted Stringed Instruments --[REFERENCES]--> guitar
+INFO:     [62] Wolf Alice: Band Overview and Members --[REFERENCES]--> guitar
+INFO:     [63] is an earlier chordophone
+INFO:     [64] plays guitar
+INFO:     [65] plays guitars
+INFO:     [66] looked like but was distinct from the guitar
+INFO:     [67] Kyo (musician) --[REFERENCES]--> vocals
+INFO:     [68] Wolf Alice: Band Overview and Members --[REFERENCES]--> vocals
+INFO:     [69] provides vocals
+INFO:     [70] provides vocals
+INFO:     [71] provides vocals
+INFO:     [72] has vocals
+INFO:     [73] span a tenor range
+INFO:     [74] Letters to Cleo --[REFERENCES]--> alternative rock
+INFO:     [75] Wolf Alice: Band Overview and Members --[REFERENCES]--> alternative rock
+INFO:     [76] is an alternative rock band
+INFO:   [GraphExpand] Ranked 77 neighbours → kept top 10 (scores: ['0.9784', '0.9778', '0.9708', '0.9545', '0.9541', '0.9527', '0.9446', '0.9375', '0.9312', '0.9169'])
+INFO:   [GraphExpand] Added 1 neighbour node(s) via relationship expansion
+INFO:   [IterLoop] Graph expansion: 1 neighbors
+INFO:   [Reranker] qwen3-rerank-4b-q4 scored 26 texts for 1 candidates (top score: 0.9848)
+INFO:   [Reranker] Ranked 1 candidates (no cutoff)
+INFO: 127.0.0.1:58681 - "POST /api/v1/benchmark/retrieve HTTP/1.1" 200
+INFO: 
+────────────────────────────────────────────────────────────
+  [HybridSearch] query='What was the father of Kasper Schmeichel voted to be by the IFFHS in 1992?' top_k=50
+────────────────────────────────────────────────────────────
+INFO:   [HybridSearch] Calling LLM query analysis...
+INFO:   [LLM Analysis] Intent: search, Entities: ['Kasper Schmeichel', 'IFFHS'], Expected Types: ['person', 'organization'], Attribute: award
+INFO:   [⏱️ Timing] Total query embedding: 0.00s
+INFO:   [Vector] Running vector search
+INFO:   [Qdrant] Raw hits from search_all_collections: 74 (threshold=0.69)
+INFO:   [Qdrant] 29 unique nodes after dedup (from 74 raw hits)
+INFO:   [Meili] 52 raw Meili hits
+INFO:   [Meili] 100 raw Meili hits
+INFO:   [Meili] 100 raw Meili hits
+INFO:   [⏱️ Timing] Parallel entity/BM25/vector search: 0.16s
+INFO:   [Entity] Found 8 nodes by name: ["IFFHS World's Best Club Coach Award", "iffhs world's best goalkeeper", 'iffhs editorial staff', "iffhs world's best club coach", 'kasper schmeichel', 'iffhs', "IFFHS World's Best Goalkeeper Award and Manuel Neuer (2013-2016)", 'Kasper Schmeichel']
+INFO:   [Keyword] Added 248 Meili BM25 matches
+INFO:   [Vector] Using Qdrant multi-collection search with 29 hits
+INFO:   [Vector] Found 15 semantically similar nodes: ['denmark', 'uefa euro 1992', 'kasper hvidt', '5 november 1986', 'thierry omeyer', 'denmark national team', 'mbe', 'goalkeeper of the year', '18 november 1963', '1995', "sommeren '92", 'the kindaichi case files', '1992 uefa european football championship', "denmark's 1992 triumph", 'professional footballer']
+INFO:   [Retrieval] Found 128 grounding notes (for source links)
+INFO:   [⏱️ Timing] Retrieval phase: 0.17s (252 entity + 15 vector nodes)
+INFO:   [Retrieval] Prepared 277 candidates (252 entity + 15 vector + 12 passage)
+INFO: llama-server idle for 300 s: stopping
+INFO:   [Reranker] qwen3-rerank-4b-q4 scored 587 texts for 277 candidates (top score: 0.9993)
+INFO:   [Reranker] Ranked 277 candidates → keeping top 10
+INFO:   [Retrieval] Top 10 results by source: entity=7, vector=0, neighbor=0, community=0
+INFO:     1. [entity_match] 1992 (rerank=0.9993)
+INFO:     2. [entity_match] iffhs (rerank=0.9993)
+INFO:     3. [entity_match] iffhs world's best goalkeeper (rerank=0.9993)
+INFO:     4. [entity_match] 1993 (rerank=0.9991)
+INFO:     5. [entity_match] peter schmeichel (rerank=0.9969)
+INFO:     6. [passage] # Peter Schmeichel
+Peter Bolesław Schmeichel MBE (] ; born 1 (passage 1) (rerank=0.9954)
+INFO:     7. [entity_match] kasper schmeichel (rerank=0.9743)
+INFO:     8. [passage] # Kasper Schmeichel
+Kasper Peter Schmeichel (] ; born 5 Nove (passage 1) (rerank=0.9597)
+INFO:     9. [passage] # IFFHS World's Best Goalkeeper
+The IFFHS World's Best Goalk (passage 1) (rerank=0.9543)
+INFO:     10. [entity_match] Kasper Schmeichel (rerank=0.9468)
+INFO:   [⏱️ Timing] Total: 226.96s (Embed: 0.00s | Retrieval: 0.17s | Rerank: 226.74s)
+INFO:   [IterLoop] hybrid_search returned 10 ranked candidates
+INFO:   [GraphExpand] Evaluating 91 1-hop relationship(s):
+INFO:     [0] took place in 1992
+INFO:     [1] Billy Ray Cyrus Discography --[REFERENCES]--> 1992
+INFO:     [2] Cotter High School (Winona, Minnesota) --[REFERENCES]--> 1992
+INFO:     [3] Legend: The Music of Jerry Goldsmith (Film Score) --[REFERENCES]--> 1992
+INFO:     [4] Peter Schmeichel --[REFERENCES]--> 1992
+INFO:     [5] Sommeren '92: Danish Film on Denmark's 1992 European Championship Triumph --[REFERENCES]--> 1992
+INFO:     [6] Stay (Shakespears Sister song) --[REFERENCES]--> 1992
+INFO:     [7] The Kindaichi Case Files --[REFERENCES]--> 1992
+INFO:     [8] was the best-selling single of 1992 in Australia
+INFO:     [9] moved to its current location in 1992
+INFO:     [10] took place in 1992
+INFO:     [11] helped the school move in 1992
+INFO:     [12] album was released on compact disc in 1992
+INFO:     [13] was the best-selling album of 1992 in the US
+INFO:     [14] was the fourth biggest selling single of 1992
+INFO:     [15] started serialization in 1992
+INFO:     [16] is where serialization started in 1992
+INFO:     [17] IFFHS World's Best Goalkeeper Award and Manuel Neuer (2013-2016) --[REFERENCES]--> iffhs
+INFO:     [18] Pelé: Retired Brazilian Footballer and His Recognitions --[REFERENCES]--> iffhs
+INFO:     [19] Peter Schmeichel --[REFERENCES]--> iffhs
+INFO:     [20] is part of IFFHS
+INFO:     [21] according to the IFFHS
+INFO:     [22] is rated by the IFFHS
+INFO:     [23] voted Pelé World Player of the Century
+INFO:     [24] has been given annually since 1987
+INFO:     [25] IFFHS World's Best Goalkeeper Award and Manuel Neuer (2013-2016) --[REFERENCES]--> iffhs world's best goalkeeper
+INFO:     [26] Peter Schmeichel --[REFERENCES]--> iffhs world's best goalkeeper
+INFO:     [27] is a football award
+INFO:     [28] honors the most outstanding goalkeeper of the year
+INFO:     [29] was won by Manuel Neuer for 2013-2016
+INFO:     [30] is decided by votes
+INFO:     [31] Peter Schmeichel --[REFERENCES]--> 1993
+INFO:     [32] Peter W. Smith: Investment Banker, Republican Financier, and 2016 Opposition Research Contact --[REFERENCES]--> 1993
+INFO:     [33] Tony Ave: Race Car Driver and Racing Career --[REFERENCES]--> 1993
+INFO:     [34] Vietnam War Memorial, Hanoi --[REFERENCES]--> 1993
+INFO:     [35] made three Indy Lights starts in 1993
+INFO:     [36] took place as a 1993 story
+INFO:     [37] was constructed in 1993
+INFO:     [38] was born on 18 November 1963
+INFO:     [39] captained Manchester United to win the 1999 UEFA Champions League
+INFO:     [40] Peter Schmeichel --[REFERENCES]--> peter schmeichel
+INFO:     [41] is Danish and won UEFA Euro 1992 with Denmark
+INFO:     [42] was a Danish international goalkeeper
+INFO:     [43] was a professional footballer
+INFO:     [44] played as a goalkeeper
+INFO:     [45] played for and captained Manchester United
+INFO:     [46] is styled with MBE after his name
+INFO:     [47] captained the club to the Treble
+INFO:     [48] won UEFA Euro 1992 with Denmark
+INFO:     [49] # Peter Schmeichel
+Peter Bolesław Schmeichel MBE (] ; born 1 (passage 1) --[REFERENCES]--> 18 november 1963
+INFO:     [50] # Peter Schmeichel
+Peter Bolesław Schmeichel MBE (] ; born 1 (passage 1) --[REFERENCES]--> 1999 uefa champions league
+INFO:     [51] # Peter Schmeichel
+Peter Bolesław Schmeichel MBE (] ; born 1 (passage 1) --[REFERENCES]--> denmark
+INFO:     [52] # Peter Schmeichel
+Peter Bolesław Schmeichel MBE (] ; born 1 (passage 1) --[REFERENCES]--> england
+INFO:     [53] # Peter Schmeichel
+Peter Bolesław Schmeichel MBE (] ; born 1 (passage 1) --[REFERENCES]--> football
+INFO:     [54] # Peter Schmeichel
+Peter Bolesław Schmeichel MBE (] ; born 1 (passage 1) --[REFERENCES]--> goalkeeper
+INFO:     [55] # Peter Schmeichel
+Peter Bolesław Schmeichel MBE (] ; born 1 (passage 1) --[REFERENCES]--> manchester united
+INFO:     [56] # Peter Schmeichel
+Peter Bolesław Schmeichel MBE (] ; born 1 (passage 1) --[REFERENCES]--> mbe
+INFO:     [57] # Peter Schmeichel
+Peter Bolesław Schmeichel MBE (] ; born 1 (passage 1) --[REFERENCES]--> treble
+INFO:     [58] # Peter Schmeichel
+Peter Bolesław Schmeichel MBE (] ; born 1 (passage 1) --[REFERENCES]--> uefa
+INFO:     [59] # Peter Schmeichel
+Peter Bolesław Schmeichel MBE (] ; born 1 (passage 1) --[REFERENCES]--> uefa euro 1992
+INFO:     [60] was born on
+INFO:     [61] is a Danish footballer
+INFO:     [62] plays for the national team
+INFO:     [63] plays as a goalkeeper
+INFO:     [64] plays as a goalkeeper for
+INFO:     [65] is a professional footballer
+INFO:     [66] # Kasper Schmeichel
+Kasper Peter Schmeichel (] ; born 5 Nove (passage 1) --[REFERENCES]--> 5 november 1986
+INFO:     [67] # Kasper Schmeichel
+Kasper Peter Schmeichel (] ; born 5 Nove (passage 1) --[REFERENCES]--> denmark
+INFO:     [68] # Kasper Schmeichel
+Kasper Peter Schmeichel (] ; born 5 Nove (passage 1) --[REFERENCES]--> denmark national team
+INFO:     [69] # Kasper Schmeichel
+Kasper Peter Schmeichel (] ; born 5 Nove (passage 1) --[REFERENCES]--> goalkeeper
+INFO:     [70] # Kasper Schmeichel
+Kasper Peter Schmeichel (] ; born 5 Nove (passage 1) --[REFERENCES]--> leicester city
+INFO:     [71] # Kasper Schmeichel
+Kasper Peter Schmeichel (] ; born 5 Nove (passage 1) --[REFERENCES]--> manchester united
+INFO:     [72] # Kasper Schmeichel
+Kasper Peter Schmeichel (] ; born 5 Nove (passage 1) --[REFERENCES]--> premier league
+INFO:     [73] # Kasper Schmeichel
+Kasper Peter Schmeichel (] ; born 5 Nove (passage 1) --[REFERENCES]--> professional footballer
+INFO:     [74] # IFFHS World's Best Goalkeeper
+The IFFHS World's Best Goalk (passage 1) --[REFERENCES]--> 1987
+INFO:     [75] # IFFHS World's Best Goalkeeper
+The IFFHS World's Best Goalk (passage 1) --[REFERENCES]--> 2013-2016
+INFO:     [76] # IFFHS World's Best Goalkeeper
+The IFFHS World's Best Goalk (passage 1) --[REFERENCES]--> different continents
+INFO:     [77] # IFFHS World's Best Goalkeeper
+The IFFHS World's Best Goalk (passage 1) --[REFERENCES]--> experts from different continents
+INFO:     [78] # IFFHS World's Best Goalkeeper
+The IFFHS World's Best Goalk (passage 1) --[REFERENCES]--> football
+INFO:     [79] # IFFHS World's Best Goalkeeper
+The IFFHS World's Best Goalk (passage 1) --[REFERENCES]--> goalkeeper
+INFO:     [80] # IFFHS World's Best Goalkeeper
+The IFFHS World's Best Goalk (passage 1) --[REFERENCES]--> iffhs editorial staff
+INFO:     [81] # IFFHS World's Best Goalkeeper
+The IFFHS World's Best Goalk (passage 1) --[REFERENCES]--> manuel neuer
+INFO:     [82] # IFFHS World's Best Goalkeeper
+The IFFHS World's Best Goalk (passage 1) --[REFERENCES]--> votes
+INFO:     [83] Kasper Schmeichel --[REFERENCES]--> 5 november 1986
+INFO:     [84] Kasper Schmeichel --[REFERENCES]--> denmark
+INFO:     [85] Kasper Schmeichel --[REFERENCES]--> denmark national team
+INFO:     [86] Kasper Schmeichel --[REFERENCES]--> goalkeeper
+INFO:     [87] Kasper Schmeichel --[REFERENCES]--> leicester city
+INFO:     [88] Kasper Schmeichel --[REFERENCES]--> manchester united
+INFO:     [89] Kasper Schmeichel --[REFERENCES]--> premier league
+INFO:     [90] Kasper Schmeichel --[REFERENCES]--> professional footballer
+INFO:   [GraphExpand] Ranked 91 neighbours → kept top 10 (scores: ['0.9930', '0.9908', '0.9875', '0.9764', '0.9757', '0.9514', '0.9449', '0.9407', '0.9250', '0.9244'])
+INFO:   [GraphExpand] Added 3 neighbour node(s) via relationship expansion
+INFO:   [IterLoop] Graph expansion: 3 neighbors
+INFO:   [Reranker] qwen3-rerank-4b-q4 scored 12 texts for 3 candidates (top score: 0.9956)
+INFO:   [Reranker] Ranked 3 candidates (no cutoff)
+INFO: 127.0.0.1:58681 - "POST /api/v1/benchmark/retrieve HTTP/1.1" 200
+INFO: 
+────────────────────────────────────────────────────────────
+  [HybridSearch] query='Who was the writer of These Boots Are Made for Walkin' and who died in 2007?' top_k=50
+────────────────────────────────────────────────────────────
+INFO:   [HybridSearch] Calling LLM query analysis...
+INFO:   [LLM Analysis] Intent: search, Entities: ["These Boots Are Made for Walkin'"], Expected Types: ['song', 'person'], Attribute: writer
+INFO: Starting llama-server: embeddinggemma-2-Q8_0.gguf, 1 slots
+INFO:   [⏱️ Timing] Total query embedding: 2.63s
+INFO:   [Vector] Running vector search
+INFO:   [Qdrant] Raw hits from search_all_collections: 107 (threshold=0.69)
+INFO:   [Qdrant] 81 unique nodes after dedup (from 107 raw hits)
+INFO:   [Meili] 37 raw Meili hits
+INFO:   [Meili] 100 raw Meili hits
+INFO:   [Meili] 100 raw Meili hits
+INFO:   [⏱️ Timing] Parallel entity/BM25/vector search: 0.25s
+INFO:   [Entity] Found 3 nodes by name: ["puss n' boots/these boots are made for walkin'", "these boots are made for walkin'", "These Boots Are Made for Walkin' Chart Success"]
+INFO:   [Keyword] Added 224 Meili BM25 matches
+INFO:   [Vector] Using Qdrant multi-collection search with 81 hits
+INFO:   [Vector] Found 38 semantically similar nodes: ['nancy sinatra', 'the twenty-fifth anniversary anthology', '1966', '2007', 'january 22, 1966', 'boots (ep)', '2006', '1979', 'boots (album)', '1987', '1978', "when pigs fly: songs you thought you'd never hear", '2000', 'liner notes', 'edwin a. doss', 'gus williams', 'jane de gay', 'suelette dreyfus', 'lewis carroll', 'georges félix madon', 'paul sauvage', 'alan jay lerner', 'jules verne', 'to know him is to love him', 'underground', 'heffalumps and woozles', 'the rain rain rain came down down down', 'the hard easy', "doherty's departure", 'florence nagle', 'liverpool store', 'rich keinzle', 'lenny kaye', 'beatings', 'stay', 'nick hornby', 'a. a. milne', 'shayne workman']
+INFO:   [Retrieval] Found 192 grounding notes (for source links)
+INFO:   [⏱️ Timing] Retrieval phase: 0.26s (227 entity + 38 vector nodes)
+INFO:   [Retrieval] Prepared 317 candidates (227 entity + 38 vector + 53 passage)
+INFO:   [Reranker] qwen3-rerank-4b-q4 scored 695 texts for 317 candidates (top score: 0.9982)
+INFO:   [Reranker] Ranked 317 candidates → keeping top 10
+INFO:   [Retrieval] Top 10 results by source: entity=3, vector=4, neighbor=0, community=0
+INFO:     1. [entity_match] lee hazlewood (rerank=0.9982)
+INFO:     2. [entity_match] these boots are made for walkin' (rerank=0.9978)
+INFO:     3. [passage] # These Boots Are Made for Walkin'
+"These Boots Are Made for (passage 1) (rerank=0.9961)
+INFO:     4. [vector_match] nancy sinatra (rerank=0.8805)
+INFO:     5. [entity_match] august 4, 2007 (rerank=0.8461)
+INFO:     6. [vector_match] boots (album) (rerank=0.4243)
+INFO:     7. [vector_match] 1966 (rerank=0.2373)
+INFO:     8. [passage] # The Twenty-fifth Anniversary Anthology
+The Twenty-fifth An (passage 1) (rerank=0.1430)
+INFO:     9. [vector_match] the twenty-fifth anniversary anthology (rerank=0.1423)
+INFO:     10. [passage] # Boots (EP)
+Boots is an EP by KMFDM, featuring a cover of t (passage 1) (rerank=0.0928)
+INFO:   [⏱️ Timing] Total: 314.93s (Embed: 2.63s | Retrieval: 0.26s | Rerank: 311.99s)
+INFO:   [IterLoop] hybrid_search returned 10 ranked candidates
+INFO:   [GraphExpand] Evaluating 74 1-hop relationship(s):
+INFO:     [0] worked with Nancy Sinatra in the 1960s
+INFO:     [1] Boots (album) by Nancy Sinatra --[REFERENCES]--> lee hazlewood
+INFO:     [2] Lee Hazlewood --[REFERENCES]--> lee hazlewood
+INFO:     [3] These Boots Are Made for Walkin' Chart Success --[REFERENCES]--> lee hazlewood
+INFO:     [4] worked as a country singer
+INFO:     [5] worked with guitarist Duane Eddy
+INFO:     [6] was born on July 9, 1929
+INFO:     [7] worked with Duane Eddy during the late 1950s
+INFO:     [8] worked as a pop singer
+INFO:     [9] Boots (EP) by KMFDM --[REFERENCES]--> these boots are made for walkin'
+INFO:     [10] Boots (album) by Nancy Sinatra --[REFERENCES]--> these boots are made for walkin'
+INFO:     [11] Nancy Sinatra --[REFERENCES]--> these boots are made for walkin'
+INFO:     [12] The Twenty-fifth Anniversary Anthology by The Fixx --[REFERENCES]--> these boots are made for walkin'
+INFO:     [13] These Boots Are Made for Walkin' Chart Success --[REFERENCES]--> these boots are made for walkin'
+INFO:     [14] reached No. 1 on the chart
+INFO:     [15] features a cover of the song
+INFO:     [16] charted on this date
+INFO:     [17] reached the No. 1 position
+INFO:     [18] reached No. 1 on the chart
+INFO:     [19] reached No. 1 in the UK
+INFO:     [20] reached No. 1 in the United States
+INFO:     [21] cover version was originally recorded for the album
+INFO:     [22] # These Boots Are Made for Walkin'
+"These Boots Are Made for (passage 1) --[REFERENCES]--> billboard hot 100
+INFO:     [23] # These Boots Are Made for Walkin'
+"These Boots Are Made for (passage 1) --[REFERENCES]--> january 22, 1966
+INFO:     [24] # These Boots Are Made for Walkin'
+"These Boots Are Made for (passage 1) --[REFERENCES]--> no. 1
+INFO:     [25] # These Boots Are Made for Walkin'
+"These Boots Are Made for (passage 1) --[REFERENCES]--> uk singles chart
+INFO:     [26] # These Boots Are Made for Walkin'
+"These Boots Are Made for (passage 1) --[REFERENCES]--> united kingdom
+INFO:     [27] # These Boots Are Made for Walkin'
+"These Boots Are Made for (passage 1) --[REFERENCES]--> united states
+INFO:     [28] worked with Lee Hazlewood in the 1960s
+INFO:     [29] Boots (EP) by KMFDM --[REFERENCES]--> nancy sinatra
+INFO:     [30] Boots (album) by Nancy Sinatra --[REFERENCES]--> nancy sinatra
+INFO:     [31] Lee Hazlewood --[REFERENCES]--> nancy sinatra
+INFO:     [32] Nancy Sinatra --[REFERENCES]--> nancy sinatra
+INFO:     [33] The Twenty-fifth Anniversary Anthology by The Fixx --[REFERENCES]--> nancy sinatra
+INFO:     [34] These Boots Are Made for Walkin' Chart Success --[REFERENCES]--> nancy sinatra
+INFO:     [35] is an American actress
+INFO:     [36] is American
+INFO:     [37] is the elder daughter of Frank Sinatra
+INFO:     [38] was born on June 8, 1940
+INFO:     [39] is the elder daughter of Nancy (Barbato) Sinatra
+INFO:     [40] is an American singer
+INFO:     [41] Lee Hazlewood --[REFERENCES]--> august 4, 2007
+INFO:     [42] Boots (album) by Nancy Sinatra --[REFERENCES]--> boots (album)
+INFO:     [43] was the arranger and conductor of the album
+INFO:     [44] are songs on the album
+INFO:     [45] Boots (album) by Nancy Sinatra --[REFERENCES]--> 1966
+INFO:     [46] Carolina Dodge Dealers 400: History of the Darlington NASCAR Race --[REFERENCES]--> 1966
+INFO:     [47] Innerspace (1987 American Science Fiction Comedy Film) --[REFERENCES]--> 1966
+INFO:     [48] Nancy Sinatra --[REFERENCES]--> 1966
+INFO:     [49] Russkiy Toy Dog Breed --[REFERENCES]--> 1966
+INFO:     [50] Subway 400 NASCAR Race History --[REFERENCES]--> 1966
+INFO:     [51] was written in 1966
+INFO:     [52] was expanded to 400 miles in 1966
+INFO:     [53] was released in 1966
+INFO:     [54] was held in 1966
+INFO:     [55] has been held at North Carolina Speedway since 1966
+INFO:     [56] # The Twenty-fifth Anniversary Anthology
+The Twenty-fifth An (passage 1) --[REFERENCES]--> 2006
+INFO:     [57] # The Twenty-fifth Anniversary Anthology
+The Twenty-fifth An (passage 1) --[REFERENCES]--> 25th anniversary
+INFO:     [58] # The Twenty-fifth Anniversary Anthology
+The Twenty-fifth An (passage 1) --[REFERENCES]--> booklet
+INFO:     [59] # The Twenty-fifth Anniversary Anthology
+The Twenty-fifth An (passage 1) --[REFERENCES]--> compiled tracks
+INFO:     [60] # The Twenty-fifth Anniversary Anthology
+The Twenty-fifth An (passage 1) --[REFERENCES]--> essay
+INFO:     [61] # The Twenty-fifth Anniversary Anthology
+The Twenty-fifth An (passage 1) --[REFERENCES]--> josh norek
+INFO:     [62] # The Twenty-fifth Anniversary Anthology
+The Twenty-fifth An (passage 1) --[REFERENCES]--> the fixx
+INFO:     [63] # The Twenty-fifth Anniversary Anthology
+The Twenty-fifth An (passage 1) --[REFERENCES]--> the fixx's previous albums
+INFO:     [64] # The Twenty-fifth Anniversary Anthology
+The Twenty-fifth An (passage 1) --[REFERENCES]--> when pigs fly: songs you thought you'd never hear
+INFO:     [65] was released in 2006
+INFO:     [66] was released to celebrate the 25th anniversary
+INFO:     [67] The Twenty-fifth Anniversary Anthology by The Fixx --[REFERENCES]--> the twenty-fifth anniversary anthology
+INFO:     [68] is included with the anthology
+INFO:     [69] are included on the anthology
+INFO:     [70] released the anthology in 2006
+INFO:     [71] # Boots (EP)
+Boots is an EP by KMFDM, featuring a cover of t (passage 1) --[REFERENCES]--> boots (ep)
+INFO:     [72] # Boots (EP)
+Boots is an EP by KMFDM, featuring a cover of t (passage 1) --[REFERENCES]--> kmfdm
+INFO:     [73] # Boots (EP)
+Boots is an EP by KMFDM, featuring a cover of t (passage 1) --[REFERENCES]--> three-year hiatus
+INFO: llama-server idle for 300 s: stopping
+INFO:   [GraphExpand] Ranked 74 neighbours → kept top 10 (scores: ['0.9354', '0.9014', '0.6448', '0.5561', '0.5471', '0.4748', '0.3828', '0.3407', '0.3391', '0.3087'])
+INFO:   [GraphExpand] Added 3 neighbour node(s) via relationship expansion
+INFO:   [IterLoop] Graph expansion: 3 neighbors
+INFO:   [Reranker] qwen3-rerank-4b-q4 scored 24 texts for 3 candidates (top score: 0.8959)
+INFO:   [Reranker] Ranked 3 candidates (no cutoff)
+INFO: 127.0.0.1:58681 - "POST /api/v1/benchmark/retrieve HTTP/1.1" 200
+INFO: 
+────────────────────────────────────────────────────────────
+  [HybridSearch] query='The 2011–12 VCU Rams men's basketball team, led by third year head coach Shaka Smart, represented Virginia Commonwealth University which was founded in what year?' top_k=50
+────────────────────────────────────────────────────────────
+INFO:   [HybridSearch] Calling LLM query analysis...
+INFO:   [LLM Analysis] Intent: search, Entities: ["2011–12 VCU Rams men's basketball team", 'Shaka Smart', 'Virginia Commonwealth University'], Expected Types: ['organization', 'person'], Attribute: founding year
+INFO:   [⏱️ Timing] Total query embedding: 0.00s
+INFO:   [Vector] Running vector search
+INFO:   [Qdrant] Raw hits from search_all_collections: 84 (threshold=0.69)
+INFO:   [Qdrant] 33 unique nodes after dedup (from 84 raw hits)
+INFO:   [Meili] 100 raw Meili hits
+INFO:   [⏱️ Timing] Parallel entity/BM25/vector search: 0.18s
+INFO:   [Entity] Found 6 nodes by name: ['shaka smart', 'virginia commonwealth university', "45th season of men's basketball at virginia commonwealth university", 'Virginia Commonwealth University', "shaka smart's resignation", "2011–12 VCU Rams men's basketball team"]
+INFO:   [Keyword] Added 100 Meili BM25 matches
+INFO:   [Vector] Using Qdrant multi-collection search with 33 hits
+INFO:   [Vector] Found 22 semantically similar nodes: ['2009–10 college basketball season', "2012–13 vcu rams men's basketball team", '1838', "2013–14 vcu rams men's basketball team", "2009–10 vcu rams men's basketball team", "2014–15 vcu rams men's basketball team", 'vcu schools and college', 'richmond', 'hampden–sydney college', "2012 caa men's basketball championship", "1995–96 vcu rams men's basketball team", 'medical college of virginia', 'caa', "2015–16 vcu rams men's basketball team", 'medical department of hampden–sydney college', 'previous 17 years', 'virginia general assembly', "2004–05 vcu rams men's basketball team", 'akron', '1968', "2015–16 ncaa division i men's basketball season", 'students']
+INFO:   [Retrieval] Found 62 grounding notes (for source links)
+INFO:   [⏱️ Timing] Retrieval phase: 0.18s (104 entity + 22 vector nodes)
+INFO:   [Retrieval] Prepared 178 candidates (104 entity + 22 vector + 53 passage)
+INFO:   [Reranker] qwen3-rerank-4b-q4 scored 319 texts for 178 candidates (top score: 0.9988)
+INFO:   [Reranker] Ranked 178 candidates → keeping top 10
+INFO:   [Retrieval] Top 10 results by source: entity=4, vector=4, neighbor=0, community=0
+INFO:     1. [passage] # Virginia Commonwealth University
+Virginia Commonwealth Uni (passage 1) (rerank=0.9988)
+INFO:     2. [entity_match] Virginia Commonwealth University (rerank=0.9983)
+INFO:     3. [entity_match] virginia commonwealth university (rerank=0.9972)
+INFO:     4. [vector_match] 1838 (rerank=0.9957)
+INFO:     5. [passage] # 2011–12 VCU Rams men's basketball team
+The 2011–12 VCU Ram (passage 1) (rerank=0.9882)
+INFO:     6. [vector_match] medical college of virginia (rerank=0.9734)
+INFO:     7. [entity_match] 2011–12 ncaa division i men's basketball season (rerank=0.9205)
+INFO:     8. [entity_match] vcu rams men's basketball team (rerank=0.9168)
+INFO:     9. [vector_match] 1968 (rerank=0.7897)
+INFO:     10. [vector_match] medical department of hampden–sydney college (rerank=0.5399)
+INFO:   [⏱️ Timing] Total: 151.63s (Embed: 0.00s | Retrieval: 0.18s | Rerank: 151.38s)
+INFO:   [IterLoop] hybrid_search returned 10 ranked candidates
+INFO:   [GraphExpand] Evaluating 100 1-hop relationship(s):
+INFO:     [0] # Virginia Commonwealth University
+Virginia Commonwealth Uni (passage 1) --[REFERENCES]--> 1854
+INFO:     [1] # Virginia Commonwealth University
+Virginia Commonwealth Uni (passage 1) --[REFERENCES]--> 1917
+INFO:     [2] # Virginia Commonwealth University
+Virginia Commonwealth Uni (passage 1) --[REFERENCES]--> 2015
+INFO:     [3] # Virginia Commonwealth University
+Virginia Commonwealth Uni (passage 1) --[REFERENCES]--> degree and certificate programs
+INFO:     [4] # Virginia Commonwealth University
+Virginia Commonwealth Uni (passage 1) --[REFERENCES]--> hampden–sydney college
+INFO:     [5] # Virginia Commonwealth University
+Virginia Commonwealth Uni (passage 1) --[REFERENCES]--> health care education, research and patient care mission
+INFO:     [6] # Virginia Commonwealth University
+Virginia Commonwealth Uni (passage 1) --[REFERENCES]--> public research university
+INFO:     [7] # Virginia Commonwealth University
+Virginia Commonwealth Uni (passage 1) --[REFERENCES]--> richmond
+INFO:     [8] # Virginia Commonwealth University
+Virginia Commonwealth Uni (passage 1) --[REFERENCES]--> richmond professional institute
+INFO:     [9] # Virginia Commonwealth University
+Virginia Commonwealth Uni (passage 1) --[REFERENCES]--> students
+INFO:     [10] # Virginia Commonwealth University
+Virginia Commonwealth Uni (passage 1) --[REFERENCES]--> vcu health system
+INFO:     [11] # Virginia Commonwealth University
+Virginia Commonwealth Uni (passage 1) --[REFERENCES]--> vcu schools and college
+INFO:     [12] # Virginia Commonwealth University
+Virginia Commonwealth Uni (passage 1) --[REFERENCES]--> virginia
+INFO:     [13] # Virginia Commonwealth University
+Virginia Commonwealth Uni (passage 1) --[REFERENCES]--> virginia general assembly
+INFO:     [14] Virginia Commonwealth University --[REFERENCES]--> 1854
+INFO:     [15] Virginia Commonwealth University --[REFERENCES]--> 1917
+INFO:     [16] Virginia Commonwealth University --[REFERENCES]--> 2015
+INFO:     [17] Virginia Commonwealth University --[REFERENCES]--> degree and certificate programs
+INFO:     [18] Virginia Commonwealth University --[REFERENCES]--> hampden–sydney college
+INFO:     [19] Virginia Commonwealth University --[REFERENCES]--> health care education, research and patient care mission
+INFO:     [20] Virginia Commonwealth University --[REFERENCES]--> public research university
+INFO:     [21] Virginia Commonwealth University --[REFERENCES]--> richmond
+INFO:     [22] Virginia Commonwealth University --[REFERENCES]--> richmond professional institute
+INFO:     [23] Virginia Commonwealth University --[REFERENCES]--> students
+INFO:     [24] Virginia Commonwealth University --[REFERENCES]--> vcu health system
+INFO:     [25] Virginia Commonwealth University --[REFERENCES]--> vcu schools and college
+INFO:     [26] Virginia Commonwealth University --[REFERENCES]--> virginia
+INFO:     [27] Virginia Commonwealth University --[REFERENCES]--> virginia general assembly
+INFO:     [28] became the Medical College of Virginia in 1854
+INFO:     [29] 1995–96 VCU Rams men's basketball team --[REFERENCES]--> virginia commonwealth university
+INFO:     [30] represented Virginia Commonwealth University
+INFO:     [31] 2004–05 VCU Rams Men's Basketball Season --[REFERENCES]--> virginia commonwealth university
+INFO:     [32] represented Virginia Commonwealth University
+INFO:     [33] 2009–10 VCU Rams men's basketball team --[REFERENCES]--> virginia commonwealth university
+INFO:     [34] represents Virginia Commonwealth University
+INFO:     [35] 2010–11 VCU Rams Men's Basketball Season and 2011 NCAA Tournament Run --[REFERENCES]--> virginia commonwealth university
+INFO:     [36] represents Virginia Commonwealth University
+INFO:     [37] 2011–12 VCU Rams men's basketball team --[REFERENCES]--> virginia commonwealth university
+INFO:     [38] 2012–13 VCU Rams Men's Basketball Season --[REFERENCES]--> virginia commonwealth university
+INFO:     [39] represented Virginia Commonwealth University
+INFO:     [40] 2013–14 VCU Rams Men's Basketball Team Season --[REFERENCES]--> virginia commonwealth university
+INFO:     [41] represents the university
+INFO:     [42] 2014–15 VCU Rams Men's Basketball Season --[REFERENCES]--> virginia commonwealth university
+INFO:     [43] represented Virginia Commonwealth University
+INFO:     [44] 2015–16 VCU Rams Men's Basketball Team and Head Coaching Change --[REFERENCES]--> virginia commonwealth university
+INFO:     [45] represented Virginia Commonwealth University
+INFO:     [46] was the University's 37th season fielding a men's basketball program
+INFO:     [47] fielded its 45th men's basketball season
+INFO:     [48] fielded its men's basketball program for the 46th season
+INFO:     [49] fielded its men's basketball program for the 47th season
+INFO:     [50] offers 226 degree and certificate programs through its schools
+INFO:     [51] has a health care education, research and patient care mission
+INFO:     [52] is the men's basketball program fielded by the University
+INFO:     [53] is a public research university
+INFO:     [54] is located in Richmond
+INFO:     [55] was head coach at VCU in his first season there
+INFO:     [56] resignation from the university
+INFO:     [57] attend the university
+INFO:     [58] supports the university's health care mission
+INFO:     [59] are the 13 schools and one college of the university
+INFO:     [60] created Virginia Commonwealth University through the 1968 merger
+INFO:     [61] leads the men's basketball program at the university
+INFO:     [62] Marion, South Australia --[REFERENCES]--> 1838
+INFO:     [63] took place in 1838
+INFO:     [64] # 2011–12 VCU Rams men's basketball team
+The 2011–12 VCU Ram (passage 1) --[REFERENCES]--> 1984–85 season
+INFO:     [65] # 2011–12 VCU Rams men's basketball team
+The 2011–12 VCU Ram (passage 1) --[REFERENCES]--> 2012 caa men's basketball championship
+INFO:     [66] # 2011–12 VCU Rams men's basketball team
+The 2011–12 VCU Ram (passage 1) --[REFERENCES]--> caa
+INFO:     [67] # 2011–12 VCU Rams men's basketball team
+The 2011–12 VCU Ram (passage 1) --[REFERENCES]--> caa regular season standings
+INFO:     [68] # 2011–12 VCU Rams men's basketball team
+The 2011–12 VCU Ram (passage 1) --[REFERENCES]--> drexel
+INFO:     [69] # 2011–12 VCU Rams men's basketball team
+The 2011–12 VCU Ram (passage 1) --[REFERENCES]--> final four
+INFO:     [70] # 2011–12 VCU Rams men's basketball team
+The 2011–12 VCU Ram (passage 1) --[REFERENCES]--> ncaa division i
+INFO:     [71] # 2011–12 VCU Rams men's basketball team
+The 2011–12 VCU Ram (passage 1) --[REFERENCES]--> ncaa tournament
+INFO:     [72] # 2011–12 VCU Rams men's basketball team
+The 2011–12 VCU Ram (passage 1) --[REFERENCES]--> shaka smart
+INFO:     [73] was merged with the Richmond Professional Institute in 1968
+INFO:     [74] merged MCV with the Richmond Professional Institute in 1968
+INFO:     [75] was the first season since 1984–85 in which the Rams consecutively qualified for the NCAA Tournament
+INFO:     [76] 2011–12 VCU Rams men's basketball team --[REFERENCES]--> 2011–12 ncaa division i men's basketball season
+INFO:     [77] was the previous season's achievement, before the 2011–12 season
+INFO:     [78] is a season of NCAA Division I men's basketball
+INFO:     [79] consecutive NCAA Tournament qualification first occurred again after the 1984–85 season
+INFO:     [80] 2011–12 VCU Rams men's basketball team --[REFERENCES]--> vcu rams men's basketball team
+INFO:     [81] won the championship against Drexel
+INFO:     [82] played its regular season in the CAA
+INFO:     [83] finished as regular season runners-up in the standings
+INFO:     [84] defeated Drexel 59–56 in the championship
+INFO:     [85] made a run to the Final Four in the previous season
+INFO:     [86] earned its 11th ever berth and consecutively qualified for the tournament
+INFO:     [87] led the team as head coach
+INFO:     [88] Aliens (soundtrack): Score, Borrowed Music, and Release --[REFERENCES]--> 1968
+INFO:     [89] Euromarché: French Hypermarket Chain and Its 1991 Rebuyout by Carrefour --[REFERENCES]--> 1968
+INFO:     [90] Heffalumps and Woozles --[REFERENCES]--> 1968
+INFO:     [91] Hip Hip Pooh-Ray! Song from Winnie the Pooh and the Blustery Day --[REFERENCES]--> 1968
+INFO:     [92] The Wonderful Thing About Tiggers --[REFERENCES]--> 1968
+INFO:     [93] Winnie the Pooh and the Blustery Day (1968 Animated Featurette) --[REFERENCES]--> 1968
+INFO:     [94] opened in 1968
+INFO:     [95] has a birth year indicated by Disney as 1968
+INFO:     [96] indicates Tigger's birth year as 1968
+INFO:     [97] was made in 1968
+INFO:     [98] was released in 1968
+INFO:     [99] is the medical department of Hampden–Sydney College
+INFO: Shutting down
+INFO: Waiting for background tasks to complete. (CTRL+C to force quit)
+ERROR: Cancel 1 running task(s), timeout graceful shutdown exceeded
+INFO: Waiting for application shutdown.
+INFO: Application shutdown complete.
+INFO: Finished server process [23222]
+[desktop] Stopping Meilisearch…
+[desktop] Stopping Qdrant…
