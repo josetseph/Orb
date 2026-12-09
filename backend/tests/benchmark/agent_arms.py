@@ -169,6 +169,7 @@ def main() -> None:
     ap.add_argument("--orb-url", default="http://127.0.0.1:8701")
     ap.add_argument("--indexed-only", action="store_true", help="leave out notes the snapshot's index failed to ingest")
     ap.add_argument("--workers", type=int, default=1, help="questions in flight at once")
+    ap.add_argument("--run", default="", help="repeat-run tag, e.g. r2: rows go to <dataset>/<run>/<arm>.jsonl")
     args = ap.parse_args()
     manifest = json.loads((HERE / f"{args.dataset}_manifest.json").read_text(encoding="utf-8"))
     cases = manifest["test_cases"][args.offset: args.offset + args.questions]
@@ -183,7 +184,7 @@ def main() -> None:
             args.skip_by_kb.setdefault(kb, set()).add(Path(rel).name)
         args.skip = args.skip_by_kb.get("Default", set()) | args.skip_by_kb.get("default", set())
         print(f"--indexed-only: {len(rows)} notes Orb failed to index are left out", flush=True)
-    path = REPO / "Results" / "agentic-search" / args.dataset / f"{args.arm}.jsonl"
+    path = REPO / "Results" / "agentic-search" / args.dataset / args.run / f"{args.arm}.jsonl"
     path.parent.mkdir(parents=True, exist_ok=True)
     done = {json.loads(line)["id"] for line in path.read_text(encoding="utf-8").splitlines()} if path.is_file() else set()
     if args.arm == "grep+orb":  # the tool must work, or "the agent never used Orb" could hide a broken tool
