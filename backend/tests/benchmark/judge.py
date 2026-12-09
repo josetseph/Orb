@@ -110,10 +110,11 @@ def main() -> None:
     ap.add_argument("dataset", help="a manifest that names its judge (locomo, longmemeval)")
     ap.add_argument("arms", nargs="+")
     ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--run", default="", help="repeat-run tag (agent_arms.py --run): judge <dataset>/<run>/")
     args = ap.parse_args()
     manifest = json.loads((HERE / f"{args.dataset}_manifest.json").read_text(encoding="utf-8"))
     cases = {tc["id"]: tc for tc in manifest["test_cases"]}
-    results = REPO / "Results" / "agentic-search" / args.dataset
+    results = REPO / "Results" / "agentic-search" / args.dataset / args.run
     for arm in args.arms:
         rows = [json.loads(line) for line in (results / f"{arm}.jsonl").read_text(encoding="utf-8").splitlines()]
         out = results / f"{arm}.judged.jsonl"

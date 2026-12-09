@@ -154,6 +154,7 @@ def main() -> None:
     ap.add_argument("--agent-arm", default="grep+orb", choices=["grep+orb", "orb"],
                     help="agent evaluator: the agent with Orb as a tool, or Orb answering alone (agent_arms.py)")
     ap.add_argument("--workers", type=int, default=1, help="agent evaluator: questions in flight at once")
+    ap.add_argument("--run", default="", help="agent evaluator: repeat-run tag passed to agent_arms.py --run")
     args = ap.parse_args()
     if not args.synthesis_from and not args.dataset and not args.prefetch:
         ap.error("--dataset is required unless --synthesis-from or --prefetch is given")
@@ -306,7 +307,7 @@ def main() -> None:
             elif args.evaluator == "agent":  # arm 3 of Docs/plan-orb-vs-agentic-search.md: the agent queries this server
                 cmd = [sys.executable, "tests/benchmark/agent_arms.py", "--dataset", args.dataset, "--snapshot", args.restore,
                        "--arm", args.agent_arm, "--orb-url", BASE_URL, "--workers", str(args.workers),
-                       *(["--indexed-only"] if args.indexed_only else [])]
+                       *(["--indexed-only"] if args.indexed_only else []), *(["--run", args.run] if args.run else [])]
             elif args.evaluator == "retrieval":
                 cmd = [sys.executable, "tests/benchmark/retrieval_eval.py", "--dataset", args.dataset, "--base-url", BASE_URL,
                        "--output", str(out / "retrieval.json"), "--queries-from", *args.queries_from]
