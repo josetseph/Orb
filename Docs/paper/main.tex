@@ -42,11 +42,13 @@ compared with the simplest alternative. We built one such system, Orb, and compa
 records as plain files and letting the agent search them with grep. The same answering model (Claude Opus 5.5) is used in
 every arm, across four settings: multi-hop question answering over notes (MuSiQue, HotpotQA), long summary
 questions over a course-notes vault graded blind by a human, and two agent-memory benchmarks (LoCoMo and
-LongMemEval\textsubscript{S}). The graph memory answering alone is significantly worse than grep on MuSiQue
-($-0.11$ F1) and LoCoMo ($-4.0$ percentage points), worse on the summary questions (14 vs 22 of 24 points) and LongMemEval\textsubscript{S}
-(36 vs 39 of 40), and statistically indistinguishable on HotpotQA, where it scores slightly higher. Given the
-memory as an extra tool, the agent calls it on 24 of 352 questions, never changes a grade or verdict by doing so, and
-scores within noise of grep alone in every setting. Pasting the whole history into the prompt costs 5.5--26$\times$ more than grep for no significant
+LongMemEval\textsubscript{S}). Averaged over three runs of each arm, the graph memory answering alone is
+significantly worse than grep on MuSiQue ($-0.11$ F1, with the same notes on both sides), worse on the summary
+questions (14 vs 22 of 24 points, one run), and within noise of grep on HotpotQA, LoCoMo and
+LongMemEval\textsubscript{S}. In our first run it was also significantly worse on LoCoMo; after fixing the defects
+that run exposed, the gap shrank from 8 questions in 200 to about one. Given the memory as an extra tool, the agent
+calls it on 24 of 352 questions, never changes a grade or verdict by doing so, and scores within noise of grep alone
+in every setting. Pasting the whole history into the prompt costs 5.5--26$\times$ more than grep for no significant
 gain. Grep is also faster on pinpoint questions (a median of 7--13\,s against 26\,s to 4.2\,min for the memory),
 though slower on summary questions that require reading many notes (123\,s against 106\,s), and it
 needs no index, where the memory's index takes 173--778 times the disk of the notes and about 2.8\,GB of memory to
@@ -85,13 +87,16 @@ complete memory layer, with LLM extraction into a graph, hybrid search, rerankin
 reasoning loop, and the comparison spans multi-hop question answering, human-graded summary questions and two
 agent-memory benchmarks.
 
-In every setting we tested, the memory does not beat grep, and the agent rarely chooses it. Our contributions
+In no setting does the memory beat grep. It ties grep on the agent-memory benchmarks once its defects are fixed,
+loses on multi-hop and summary questions, and the agent rarely chooses it. Our contributions
 are:
 \begin{enumerate}
   \item A controlled comparison of a graph memory with files plus agentic search across four settings and 352
-        questions, with one answering model throughout (\S\ref{sec:setup}, \S\ref{sec:results}).
-  \item A negative result with paired confidence intervals: grep is never significantly worse than the memory,
-        is significantly better on MuSiQue and LoCoMo, and leads on the summary questions and LongMemEval\textsubscript{S} (\S\ref{sec:results}).
+        questions, with one answering model throughout and three runs of each arm outside the summary questions
+        (\S\ref{sec:setup}, \S\ref{sec:results}).
+  \item A negative result with paired confidence intervals over those runs: grep is never significantly worse than
+        the memory, is significantly better than the memory alone on MuSiQue, and leads on the summary questions
+        (\S\ref{sec:results}).
   \item Usage evidence: offered the memory as a tool, the agent rarely chooses it (24 of 352 questions) and
         changes no outcome when it does (\S\ref{sec:usage}).
   \item The defects the benchmarks exposed in a real memory system, and an evaluation protocol that never
@@ -216,6 +221,12 @@ In S3 and S4, Orb's memories were built by Haiku 5.5, one knowledge base per mem
 Note titles carry only a session number and date, since the datasets' session identifiers name the evidence
 sessions.
 
+\paragraph{Repeat runs.} Every arm in S1, S3 and S4 was run three times; S2 was run once. The no-tools,
+full-history and grep arms were repeated with the code of the first run. The two Orb arms were run three more times
+in December 2026 on the same indexes, with the current Orb code, which includes the fixes in \S\ref{sec:analysis};
+these three runs replace the first in the headline numbers, and the first run is kept in Appendix~\ref{app:first}.
+In MuSiQue the three grep runs read the equal vault described under Protocol.
+
 \paragraph{Judging.} S1 is scored automatically. S2 is graded blind by the author; a regrade agreed on 21 of 24
 answers. S3 and S4 are judged by Opus 5.5 with each benchmark's own judge prompt (LongMemEval's per-type prompts;
 the LoCoMo prompt used by Mem0 and Zep), the verdict returned through a JSON schema. Published LoCoMo and
@@ -223,10 +234,11 @@ LongMemEval numbers use GPT-4o-family judges and weaker answering models, so the
 other, not with published systems.
 
 \paragraph{Protocol.} A malformed model reply is a counted failure and is never repaired; no model input is
-silently truncated; in S2--S4, notes that failed to ingest are excluded from every arm equally (in S1, HotpotQA had
-no failed notes, while 9 of 526 MuSiQue notes failed extraction and remained in the plain-file vault); every long
-run resumes from its last finished question. Confidence intervals are 95\% bootstrap intervals (10{,}000 resamples);
-differences between arms are paired by question. Details in Appendix~\ref{app:protocol}.
+silently truncated; notes that failed to ingest are excluded from every arm equally (HotpotQA had none; the 9 of
+526 MuSiQue notes that failed extraction are removed from the plain-file vault in the repeat runs, though not in the
+first run); every long run resumes from its last finished question. Confidence intervals are 95\% bootstrap intervals
+(10{,}000 resamples); differences between arms are paired by question, with each question's score averaged over an
+arm's runs. Details in Appendix~\ref{app:protocol}.
 
 % ---------------------------------------------------------------------------------------------------------------
 \section{Results}\label{sec:results}
@@ -236,30 +248,34 @@ paired differences from grep.
 
 \begin{table}[htbp]
 \centering
-\caption{Headline results. S1: answer F1 (exact match). S2: points of 24 (round-1 blind grading; Gemma~4 12B index).
-S3, S4: questions judged correct. The first column is no tools in S1--S2 and the full history in the prompt in
-S3--S4. $^\dagger$Run on 20 of the 40 questions. $^\ddagger$Includes safety-filter refusals inside Orb counted as
-wrong: two on S1 MuSiQue (0.643 F1 over the 48 answered) and one on S4 LongMemEval\textsubscript{S}.}
+\caption{Headline results, the mean of three runs per arm (S2: one run). S1: answer F1 (exact match); the MuSiQue
+grep arms read the equal vault. S2: points of 24 (round-1 blind grading; Gemma~4 12B index). S3, S4: questions
+judged correct. The first column is no tools in S1--S2 and the full history in the prompt in S3--S4. Across runs the
+standard deviation is at most 0.022 F1 in S1 and two questions in S3--S4. $^\dagger$Run on 20 of the 40 questions;
+all 20 correct in every run. $^\ddagger$Includes one safety-filter refusal inside Orb, in one run, counted as wrong.
+The first run is in Table~\ref{tab:first}.}
 \label{tab:main}
 \begin{tabular}{lcccc}
 \toprule
 Setting & No tools / full & Grep & Grep + Orb & Orb alone \\
 \midrule
-S1 MuSiQue F1 (EM)   & 0.609 (0.54) & 0.724 (0.64) & 0.757 (0.68) & 0.617 (0.54)$^\ddagger$ \\
-S1 HotpotQA F1 (EM)  & 0.760 (0.64) & 0.885 (0.76) & 0.852 (0.76) & 0.911 (0.78) \\
+S1 MuSiQue F1 (EM)   & 0.612 (0.53) & 0.732 (0.65) & 0.734 (0.65) & 0.626 (0.54) \\
+S1 HotpotQA F1 (EM)  & 0.765 (0.63) & 0.876 (0.75) & 0.867 (0.75) & 0.887 (0.78) \\
 S2 Summary, /24      & 0            & 22           & 22           & 14 \\
-S3 LoCoMo, /200      & 187          & 184          & 186          & 176 \\
-S4 LongMemEval, /40  & 20/20$^\dagger$ & 39        & 39           & 36$^\ddagger$ \\
+S3 LoCoMo, /200      & 186.3        & 183.3        & 184.0        & 182.0 \\
+S4 LongMemEval, /40  & 20/20$^\dagger$ & 38.7      & 39.0         & 38.7$^\ddagger$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{table}[htbp]
 \centering
-\caption{Each arm minus grep, paired by question, with 95\% bootstrap intervals. S1 in F1, S3--S4 in accuracy.
-Intervals that exclude zero are in bold. S2 (12 questions graded 0--2) is too small for an interval and is
-reported in Table~\ref{tab:main}. Counting Orb's refused S4 question as wrong for consistency with
-Table~\ref{tab:main} yields $-0.075$ [$-0.175$, $0.000$] over all 40 questions, as grep also missed that question.}
+\caption{Each arm minus grep, paired by question, with each question's score averaged over the arm's three runs,
+and 95\% bootstrap intervals. S1 in F1, S3--S4 in accuracy. Intervals that exclude zero are in bold. S2 (12
+questions graded 0--2, one run) is too small for an interval and is reported in Table~\ref{tab:main}. The S4
+Orb-alone interval is a single point because, averaged over runs, Orb and grep scored the same on every question:
+both missed one question in every run (Orb's refusal is one of these), and each missed one other question in one
+run of three.}
 \label{tab:paired}
 \small
 \setlength{\tabcolsep}{3pt}
@@ -267,10 +283,10 @@ Table~\ref{tab:main} yields $-0.075$ [$-0.175$, $0.000$] over all 40 questions, 
 \toprule
 Setting & No tools / full $-$ grep & Grep + Orb $-$ grep & Orb alone $-$ grep \\
 \midrule
-S1 MuSiQue   & $\mathbf{-0.115}$ [$-0.207$, $-0.033$] & $+0.033$ [$-0.014$, $+0.099$] & $\mathbf{-0.106}$ [$-0.209$, $-0.009$] \\
-S1 HotpotQA  & $\mathbf{-0.125}$ [$-0.219$, $-0.048$] & $-0.033$ [$-0.097$, $+0.011$] & $+0.025$ [$-0.028$, $+0.093$] \\
-S3 LoCoMo    & $+0.015$ [$-0.015$, $+0.045$] & $+0.010$ [$-0.015$, $+0.035$] & $\mathbf{-0.040}$ [$-0.080$, $-0.005$] \\
-S4 LongMemEval & $0.000$ (20 paired) & $0.000$ & $-0.077$ [$-0.179$, $0.000$] (39 paired) \\
+S1 MuSiQue   & $\mathbf{-0.119}$ [$-0.216$, $-0.028$] & $+0.002$ [$-0.027$, $+0.030$] & $\mathbf{-0.106}$ [$-0.193$, $-0.031$] \\
+S1 HotpotQA  & $\mathbf{-0.111}$ [$-0.195$, $-0.040$] & $-0.008$ [$-0.063$, $+0.038$] & $+0.012$ [$-0.035$, $+0.054$] \\
+S3 LoCoMo    & $+0.015$ [$0.000$, $+0.033$] & $+0.003$ [$-0.015$, $+0.020$] & $-0.007$ [$-0.033$, $+0.018$] \\
+S4 LongMemEval & $+0.017$ [$0.000$, $+0.050$] (20 paired) & $+0.008$ [$0.000$, $+0.025$] & $0.000$ [$0.000$, $0.000$] \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -286,40 +302,44 @@ S4 LongMemEval & $0.000$ (20 paired) & $0.000$ & $-0.077$ [$-0.179$, $0.000$] (3
   xmajorgrids, grid style={black!10}, clip=false]
 \nextgroupplot[title={No tools / full $-$ grep}]
 \draw[black!55, dashed] (axis cs:0,0.4) -- (axis cs:0,4.6);
-\addplot[only marks, mark=*, mark size=2.6pt, series1, error bars/.cd, x dir=both, x explicit, error bar style={series1, line width=0.8pt}, error mark options={rotate=90, mark size=1.5pt, series1}] coordinates {(-0.115,4) += (0.081,0) -= (0.092,0) (-0.125,3) += (0.078,0) -= (0.094,0)};
-\addplot[only marks, mark=*, mark size=2.6pt, fill=white, draw=series1, error bars/.cd, x dir=both, x explicit, error bar style={series1, line width=0.8pt}, error mark options={rotate=90, mark size=1.5pt, series1}] coordinates {(0.015,2) += (0.030,0) -= (0.030,0) (0.000,1) += (0.000,0) -= (0.000,0)};
+\addplot[only marks, mark=*, mark size=2.6pt, series1, error bars/.cd, x dir=both, x explicit, error bar style={series1, line width=0.8pt}, error mark options={rotate=90, mark size=1.5pt, series1}] coordinates {(-0.119,4) += (0.091,0) -= (0.097,0) (-0.111,3) += (0.071,0) -= (0.084,0)};
+\addplot[only marks, mark=*, mark size=2.6pt, fill=white, draw=series1, error bars/.cd, x dir=both, x explicit, error bar style={series1, line width=0.8pt}, error mark options={rotate=90, mark size=1.5pt, series1}] coordinates {(0.015,2) += (0.018,0) -= (0.015,0) (0.017,1) += (0.033,0) -= (0.017,0)};
 \nextgroupplot[title={Grep + Orb $-$ grep}]
 \draw[black!55, dashed] (axis cs:0,0.4) -- (axis cs:0,4.6);
-\addplot[only marks, mark=*, mark size=2.6pt, fill=white, draw=series1, error bars/.cd, x dir=both, x explicit, error bar style={series1, line width=0.8pt}, error mark options={rotate=90, mark size=1.5pt, series1}] coordinates {(0.033,4) += (0.066,0) -= (0.047,0) (-0.033,3) += (0.044,0) -= (0.064,0) (0.010,2) += (0.025,0) -= (0.025,0) (0.000,1) += (0.000,0) -= (0.000,0)};
+\addplot[only marks, mark=*, mark size=2.6pt, fill=white, draw=series1, error bars/.cd, x dir=both, x explicit, error bar style={series1, line width=0.8pt}, error mark options={rotate=90, mark size=1.5pt, series1}] coordinates {(0.002,4) += (0.028,0) -= (0.029,0) (-0.008,3) += (0.046,0) -= (0.055,0) (0.003,2) += (0.017,0) -= (0.018,0) (0.008,1) += (0.017,0) -= (0.008,0)};
 \nextgroupplot[title={Orb alone $-$ grep}]
 \draw[black!55, dashed] (axis cs:0,0.4) -- (axis cs:0,4.6);
-\addplot[only marks, mark=*, mark size=2.6pt, series1, error bars/.cd, x dir=both, x explicit, error bar style={series1, line width=0.8pt}, error mark options={rotate=90, mark size=1.5pt, series1}] coordinates {(-0.106,4) += (0.098,0) -= (0.102,0) (-0.040,2) += (0.035,0) -= (0.040,0)};
-\addplot[only marks, mark=*, mark size=2.6pt, fill=white, draw=series1, error bars/.cd, x dir=both, x explicit, error bar style={series1, line width=0.8pt}, error mark options={rotate=90, mark size=1.5pt, series1}] coordinates {(0.025,3) += (0.068,0) -= (0.054,0) (-0.077,1) += (0.077,0) -= (0.103,0)};
+\addplot[only marks, mark=*, mark size=2.6pt, series1, error bars/.cd, x dir=both, x explicit, error bar style={series1, line width=0.8pt}, error mark options={rotate=90, mark size=1.5pt, series1}] coordinates {(-0.106,4) += (0.075,0) -= (0.087,0)};
+\addplot[only marks, mark=*, mark size=2.6pt, fill=white, draw=series1, error bars/.cd, x dir=both, x explicit, error bar style={series1, line width=0.8pt}, error mark options={rotate=90, mark size=1.5pt, series1}] coordinates {(0.012,3) += (0.042,0) -= (0.047,0) (-0.007,2) += (0.025,0) -= (0.026,0) (0.000,1) += (0.000,0) -= (0.000,0)};
 \end{groupplot}
 \end{tikzpicture}
-\caption{Each arm minus grep, paired by question, with 95\% bootstrap intervals (S1 in F1, S3--S4 in accuracy;
-the same numbers as Table~\ref{tab:paired}). Filled: the interval excludes zero. Hollow: within noise. Left of the
+\caption{Each arm minus grep over three runs, paired by question, with 95\% bootstrap intervals (S1 in F1, S3--S4
+in accuracy; the same numbers as Table~\ref{tab:paired}). Filled: the interval excludes zero. Hollow: within noise. Left of the
 dashed line, the arm is worse than grep. No point of the memory arms lies clearly right of zero.}
 \label{fig:paired}
 \end{figure}
 
-\paragraph{Grep is at or near the ceiling.} Grep scores 92\% on LoCoMo and 39 of 40 on LongMemEval\textsubscript{S}, with a
-median of four agent steps per question. The question types a graph memory is expected to win, knowledge update and multi-session
-reasoning, are 19 of 20 for grep.
+\paragraph{Grep is at or near the ceiling.} Grep scores 92\% on LoCoMo (182--184 of 200 per run) and 38--39 of 40
+on LongMemEval\textsubscript{S}, with a median of four agent steps per question in the first run. The question types
+a graph memory is expected to win, knowledge update and multi-session reasoning, were 19 of 20 for grep in the
+first run.
 
-\paragraph{The memory alone is never better than grep beyond noise.} It is significantly worse on MuSiQue and
-LoCoMo, worse on S2 (14 vs 22 points, 12 questions) and on LongMemEval\textsubscript{S} (36 vs 39; the interval touches zero), and
-indistinguishable on HotpotQA, its one higher score.
+\paragraph{The memory alone is never better than grep beyond noise.} Over three runs it is significantly worse on
+MuSiQue, even with the failed notes removed from grep's vault, worse on S2 (14 vs 22 points, 12 questions, one run),
+and within noise on HotpotQA (where it scores slightly higher), LoCoMo and LongMemEval\textsubscript{S}. In the first
+run it was also significantly worse on LoCoMo (176 vs 184, $-0.040$ [$-0.080$, $-0.005$]); with the current code it
+answers 181--183 per run against grep's 182--184 (Table~\ref{tab:first}).
 
-\paragraph{The full history buys nothing significant.} On LoCoMo it scores 187 against grep's 184, inside the
-interval, at 5.5$\times$ grep's mean cost per question; on LongMemEval\textsubscript{S} it costs 26$\times$ more on
-the 20 shared questions (24$\times$ against grep's 40-question mean; Table~\ref{tab:cost}).
+\paragraph{The full history buys nothing significant.} On LoCoMo it scores 186 against grep's 183 on average, an
+interval whose lower end touches zero, at 5.5$\times$ grep's mean cost per question; on LongMemEval\textsubscript{S}
+it answers all 20 of its questions in every run, where grep misses one in one run of three, and costs 26$\times$
+more on those 20 questions (24$\times$ against grep's 40-question mean; Table~\ref{tab:cost}).
 
 \subsection{How often the agent uses the memory}\label{sec:usage}
 
 \begin{table}[htbp]
 \centering
-\caption{Questions on which the grep + Orb agent called Orb at least once.}
+\caption{Questions on which the grep + Orb agent called Orb at least once, in the first run.}
 \label{tab:usage}
 \begin{tabular}{lcc}
 \toprule
@@ -340,15 +360,16 @@ mainly on the summary questions, the one setting where breadth across many notes
 questions where Orb was called, it never changed an answer, grade or judge verdict relative to grep alone: grep had
 already matched the outcome on every one (all 5 MuSiQue answers identical, all 9 S2 grades identical, all 9 LoCoMo
 verdicts identical at 7 right and 2 wrong, and the 1 LongMemEval verdict identical). The small S1 and S3 score
-differences between grep and grep + Orb come entirely from run-to-run variance on questions where Orb was never
-called.
+differences between grep and grep + Orb in that run come entirely from run-to-run variance on questions where Orb
+was never called, and over three runs grep + Orb is within 0.01 of grep in every setting (Table~\ref{tab:paired}).
+We counted Orb calls in the first run only.
 
 \subsection{Cost, latency and footprint}\label{sec:cost}
 
 \begin{table}[htbp]
 \centering
 \caption{Mean answering cost per question in US dollars (at API list prices reported by Claude Code) and median wall
-time per question for Orb alone. Orb's own server-side model calls are not priced. Orb ran on a cloud GPU: a T4 in
+time per question for Orb alone, in the first run. Orb's own server-side model calls are not priced. Orb ran on a cloud GPU: a T4 in
 S1, an L40S in S2, and an L4 in S3--S4. $^\dagger$Run on 20 of the 40 questions; grep averaged \$0.052 on those same
 20 questions.}
 \label{tab:cost}
@@ -408,17 +429,18 @@ Beyond time and money, the memory has a footprint that grep does not (Table~\ref
 few megabytes. On the same laptop, Orb's retrieval step alone took about four and a half minutes per question.
 
 % ---------------------------------------------------------------------------------------------------------------
-\section{Why the memory loses}\label{sec:analysis}
+\section{Where the memory falls short}\label{sec:analysis}
 
 \paragraph{The index misses what grep reads.} On MuSiQue, 9 of 526 notes failed extraction into Orb's index, leaving
 94\% of the gold passage groups indexed; across the 48 questions that completed without a safety-filter refusal,
 Orb's retrieval returned 85\% of the gold notes (82\% across all 50, counting the two refused questions as zero).
 Grep reads the files themselves, so it cannot miss a passage that extraction dropped, and MuSiQue's distractor
 passages are built to look relevant, which hurts top-$k$ retrieval more than reading. On HotpotQA, where Orb's
-retrieval recall was 1.00, Orb was the best arm. On LoCoMo, Orb's gap is concentrated in open-domain questions (37
-of 50, against 42--45 for the other arms; Figure~\ref{fig:locomo}). Nine of its 24 misses say that the record does
-not contain the answer (two of them then guess anyway), even though the evidence was there, and one was refused by
-the finance router below.
+retrieval recall was 1.00, Orb was the best arm. In the first run, Orb's LoCoMo gap was concentrated in open-domain
+questions (37 of 50, against 42--45 for the other arms; Figure~\ref{fig:locomo}). Nine of its 24 misses said that the
+record does not contain the answer (two of them then guessed anyway), even though the evidence was there, and one
+was refused by the finance router below. With the current code Orb answers 41--42 open-domain questions per run,
+against 42--44 for grep.
 
 \begin{figure}[htbp]
 \centering
@@ -442,7 +464,7 @@ the finance router below.
 \addlegendentry{Orb alone}
 \end{axis}
 \end{tikzpicture}
-\caption{LoCoMo (S3) by question category, 50 questions each. The arms differ by at most two questions everywhere
+\caption{LoCoMo (S3) by question category, 50 questions each, first run. The arms differ by at most two questions everywhere
 except open-domain, where Orb alone answers 37 of 50 against 42--45. Counts are in Table~\ref{tab:categories}.}
 \label{fig:locomo}
 \end{figure}
@@ -472,9 +494,11 @@ its own tests had not:
         no effect on scores.
 \end{itemize}
 In addition, the answering model's safety filter refused a reasoning step inside Orb on two S1 MuSiQue questions
-(lowering F1 from 0.643 over the 48 answered to 0.617) and on one S4 question. Even
-crediting Orb with every finance-router miss leaves it below grep in both S3 (177 vs 184) and S4 (at most 38 vs
-39); all scores are reported as run.
+(lowering F1 from 0.643 over the 48 answered to 0.617) and on one S4 question, in the first run; in the repeat
+runs it refused that S4 question once more, in one run of three. Even crediting Orb with every finance-router miss
+leaves its first run below grep in both S3 (177 vs 184) and S4 (at most 38 vs 39); all scores are reported as run.
+The repeat runs use the code with these fixes, and there Orb alone is within noise of grep on S3 and S4
+(Table~\ref{tab:paired}).
 
 \paragraph{Latency and question type decide whether the agent uses the memory.} In S1, with Orb on a laptop, a
 broad Orb call took about 31 minutes and the agent called it on 5 of 100 questions. In S3 and S4, with Orb on a GPU
@@ -503,21 +527,23 @@ These results bound where a memory layer could still pay off. They are hypothese
 % ---------------------------------------------------------------------------------------------------------------
 \section{Limitations}\label{sec:limits}
 
-Each arm was run once; the run-to-run spread is estimated from one pair of runs (about $\pm0.03$ F1). The samples
+S1, S3 and S4 were run three times per arm and S2 once. The Orb arms' three runs use newer Orb code than their first
+run, so they measure the fixed system rather than the spread of the first run; agent-usage counts, costs and times
+come from the first run. The samples
 are small: 40 of LongMemEval's 500 questions and 4 of its 6 types, 12 summary questions, and the full-history arm
 on 20 LongMemEval\textsubscript{S} questions. One model family answers in every arm and judges S3 and S4; the S2
 questions were written by the same model family, and one person grades S2, imperfectly blind (agents cite file
 names, Orb names lectures). The S1 indexes were built by different models (Opus 5.5 for MuSiQue, Haiku 5.5 for
-HotpotQA), and unlike S2--S4, S1 MuSiQue did not remove the 9 failed-to-ingest notes from the plain-file vault read
-by grep. Orb is one memory system, and other memory systems were not re-run under this answerer and judge; the
+HotpotQA). Orb is one memory system, and other memory systems were not re-run under this answerer and judge; the
 result is about this design with a frontier answerer, not about every memory layer.
 
 % ---------------------------------------------------------------------------------------------------------------
 \section{Conclusion}\label{sec:conclusion}
 
-At the scales tested, a frontier agent searching plain files with grep matches or beats a graph memory layer
-on multi-hop question answering, summary questions and two agent-memory benchmarks; it rarely chooses the memory
-when offered it, and it makes pasting the full history unnecessary. A memory layer has to earn its complexity
+At the scales tested, a frontier agent searching plain files with grep beats a graph memory layer on multi-hop
+questions and summary questions, and ties it on two agent-memory benchmarks once the memory's defects are fixed. It
+rarely chooses the memory when offered it, the memory needs an index hundreds of times the size of the notes, and
+grep makes pasting the full history unnecessary. A memory layer has to earn its complexity
 somewhere else: on histories beyond the context window, with weaker answering models, or on cost. Those are the
 comparisons the field should report, with files plus grep as the baseline.
 
@@ -594,10 +620,35 @@ per-type prompts from its \texttt{evaluate\_qa.py}, including the abstention pro
 the released code (\texttt{judge.py}); the judge returns its verdict through a JSON schema (a one-sentence reasoning
 field and a \texttt{CORRECT}/\texttt{WRONG} label in S3; a \texttt{yes}/\texttt{no} verdict in S4).
 
+\section{First run}\label{app:first}
+Table~\ref{tab:first} gives the first run of every arm, as originally reported. The Orb arms ran with the code
+before the fixes in \S\ref{sec:analysis}, and the MuSiQue grep arms read the full vault, including the 9 notes
+missing from Orb's index. The usage, cost and per-category tables come from this run.
+
+\begin{table}[htbp]
+\centering
+\caption{First run. Columns and units as in Table~\ref{tab:main}, with the Orb-alone paired difference from grep
+and its 95\% bootstrap interval. $^\dagger$Run on 20 of the 40 questions. $^\ddagger$Includes safety-filter refusals
+inside Orb counted as wrong: two on S1 MuSiQue (0.643 F1 over the 48 answered) and one on S4.}
+\label{tab:first}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccccc}
+\toprule
+Setting & No tools / full & Grep & Grep + Orb & Orb alone & Orb alone $-$ grep \\
+\midrule
+S1 MuSiQue F1 (EM)   & 0.609 (0.54) & 0.724 (0.64) & 0.757 (0.68) & 0.617 (0.54)$^\ddagger$ & $\mathbf{-0.106}$ [$-0.209$, $-0.009$] \\
+S1 HotpotQA F1 (EM)  & 0.760 (0.64) & 0.885 (0.76) & 0.852 (0.76) & 0.911 (0.78) & $+0.025$ [$-0.028$, $+0.093$] \\
+S3 LoCoMo, /200      & 187          & 184          & 186          & 176 & $\mathbf{-0.040}$ [$-0.080$, $-0.005$] \\
+S4 LongMemEval, /40  & 20/20$^\dagger$ & 39        & 39           & 36$^\ddagger$ & $-0.075$ [$-0.175$, $0.000$] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \section{Per-category results}\label{app:categories}
 \begin{table}[htbp]
 \centering
-\caption{Correct answers by category (50 questions each in S3, 10 each in S4). $^\dagger$Run on S4 memories 41--60
+\caption{Correct answers by category in the first run (50 questions each in S3, 10 each in S4). $^\dagger$Run on S4 memories 41--60
 only, which hold the single-session-user and temporal questions. $^\ddagger$Includes one safety-filter refusal
 inside Orb (counted as wrong).}
 \label{tab:categories}
@@ -622,7 +673,7 @@ S4 temporal reasoning   & 10$^\dagger$ & 10 & 10 & 9 \\
 \begin{itemize}
   \item \textbf{Code.} Orb is released under the MIT License at \url{https://github.com/josetseph/Orb}. The
         benchmark harness, per-question rows and answers for every arm, judge verdicts, agent transcripts for S1,
-        reports and the analysis scripts (\texttt{paired\_ci.py}, \texttt{rescore.py}) are on the
+        reports and the analysis scripts (\texttt{paired\_ci.py}, \texttt{repeat\_ci.py}, \texttt{rescore.py}) are on the
         \texttt{orb-testing-2} branch.
   \item \textbf{Index snapshots.} The Orb memories built for S3 and S4 are at
         \url{https://huggingface.co/datasets/josetseph/orb-agent-memory} under CC BY-NC 4.0, following LoCoMo's
