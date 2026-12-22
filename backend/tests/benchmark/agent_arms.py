@@ -36,7 +36,15 @@ from evaluate import score_answer  # noqa: E402
 MODEL = "claude-opus-5-5"
 SCHEMA = {"type": "object", "properties": {"answer": {"type": "string"}}, "required": ["answer"], "additionalProperties": False}
 TOOLS = {"closed": [], "full": [], "grep": ["Grep", "Glob", "Read"], "grep+orb": ["Grep", "Glob", "Read", "Bash"],
-         "orb": None}  # orb: Orb answers alone (its /api/v1/chat), no agent
+         "awk": ["Glob", "Read", "Bash"], "orb": None}
+# awk: grep's Grep tool swapped for a shell that runs only awk. Claude Code's own checks refuse `awk ... *.md` (an
+# unquoted wildcard) and awk pipes even with an allow rule, which leaves awk no way to search every file, so the arm
+# skips permission checks and denies the other text tools and shells by name (deny rules still hold); any command
+# that is still not awk is recorded in the row.
+NOT_AWK = ["grep", "egrep", "fgrep", "rg", "ag", "ack", "cat", "head", "tail", "less", "more", "sed", "find", "xargs",
+           "perl", "python", "python3", "ruby", "node", "strings", "git", "cut", "tr", "sort", "uniq", "wc", "ls",
+           "bash", "sh", "zsh", "dash", "env", "od", "xxd", "hexdump", "nl", "paste", "join", "look"]
+AWK_LINE = "Your shell tool runs only awk commands."  # orb: Orb answers alone (its /api/v1/chat), no agent
 SHORT = "Answer with the shortest span that answers it, as a short-answer benchmark expects (a name, date, number, or yes/no)."
 SUMMARY = "Answer in full, from what the notes say."  # set B: no gold span; the owner grades the answer 0-2
 BRIEF = "Answer briefly and directly."  # LoCoMo / LongMemEval: an LLM judge compares the answer with the gold one
@@ -47,6 +55,8 @@ def prompt_for(arm: str, question: str, tool: str, summary: bool = False) -> str
     if arm == "closed":
         return f"{question}\n\n{style}"
     lines = [f"Answer this question from the notes in this folder: {question}", "", style]
+    if arm == "awk":
+        lines += ["", AWK_LINE]
     if arm == "grep+orb":
         lines += ["", "You can also query Orb, a knowledge graph built over these same notes:",
                   f'- `python3 {tool} search "QUERY"` prints the notes Orb finds for the query, in full.',
@@ -65,6 +75,8 @@ def memory_prompt(arm: str, tc: dict, preamble: str, tool: str, vault: Path, ski
     if arm == "closed":
         return question
     lines = [f"Answer the question from the files in this folder. {preamble}", "", question]
+    if arm == "awk":
+        lines += ["", AWK_LINE]
     if arm == "grep+orb":
         lines += ["", "You can also query Orb, a memory built over these same files:",
                   f'- `python3 {tool} search "QUERY"` prints the files Orb finds for the query, in full.',
@@ -116,8 +128,11 @@ def run_one(args, tc: dict, vault: Path, transcripts: Path) -> dict:
            "--no-session-persistence", "--output-format", "stream-json", "--verbose", "--json-schema", json.dumps(SCHEMA),
            "--max-turns", str(args.max_turns), "--tools", ",".join(TOOLS[args.arm])]
     if TOOLS[args.arm]:
-        allowed = TOOLS[args.arm][:3] + ([f"Bash(python3 {HERE / 'orb_tool.py'}:*)"] if args.arm == "grep+orb" else [])
+        allowed = {"grep+orb": TOOLS["grep+orb"][:3] + [f"Bash(python3 {HERE / 'orb_tool.py'}:*)"],
+                   "awk": ["Glob", "Read", "Bash(awk:*)"]}.get(args.arm, TOOLS[args.arm])
         cmd += ["--allowedTools", ",".join(allowed)]
+        if args.arm == "awk":
+            cmd += ["--dangerously-skip-permissions", "--disallowedTools", ",".join(f"Bash({c}:*)" for c in NOT_AWK)]
     env = {k: v for k, v in os.environ.items() if k not in ("ANTHROPIC_API_KEY", "CLAUDE_API_KEY")}
     # Claude Code's Bash tool gives up after 2 minutes and backgrounds the command; one Orb `ask` takes about 5.
     env["BASH_DEFAULT_TIMEOUT_MS"] = env["BASH_MAX_TIMEOUT_MS"] = str(30 * 60 * 1000)
@@ -151,6 +166,8 @@ def run_one(args, tc: dict, vault: Path, transcripts: Path) -> dict:
         "output_tokens": usage.get("output_tokens"), "tool_calls": len(uses),
         "orb_search": sum("orb_tool.py" in c and " search " in c for c in commands),
         "orb_ask": sum("orb_tool.py" in c and " ask " in c for c in commands),
+        "awk_calls": sum(c.lstrip().startswith("awk") for c in commands),
+        "not_awk": [c for c in commands if not c.lstrip().startswith("awk")] if args.arm == "awk" else [],
         # Claude Code's own output file for a backgrounded command is not the agent leaving its folder; count it apart.
         "outside_paths": [p for p in paths if p.startswith("/") and not p.startswith((str(work), "/private" + str(work)))
                           and "/tasks/" not in p],

@@ -25,15 +25,16 @@ from evaluate import score_answer  # noqa: E402
 HERE = Path(__file__).resolve().parent
 B, SEED = 10_000, 0
 ORB_RUNS = ["c1", "c2", "c3"]
+AWK_RUNS = ["a1", "a2", "a3"]  # the awk arm (agent_arms.py --arm awk): grep's search tool swapped for awk
 PLAN = {  # dataset: (parts pooled, {arm: runs})
     "musique": (["musique"], {"closed": [".", "r2", "r3"], "grep": ["eq1", "eq2", "eq3"], "grep (unequal vault)": ["."],
-                              "grep+orb": ORB_RUNS, "orb": ORB_RUNS}),
+                              "grep+orb": ORB_RUNS, "orb": ORB_RUNS, "awk": AWK_RUNS}),
     "hotpotqa": (["hotpotqa"], {"closed": [".", "r2", "r3"], "grep": [".", "r2", "r3"], "grep+orb": ORB_RUNS,
-                                "orb": ORB_RUNS}),
+                                "orb": ORB_RUNS, "awk": AWK_RUNS}),
     "locomo": (["locomo"], {"full": [".", "r2", "r3"], "grep": [".", "r2", "r3"], "grep+orb": ORB_RUNS,
-                            "orb": ORB_RUNS}),
+                            "orb": ORB_RUNS, "awk": AWK_RUNS}),
     "longmemeval": (["longmemeval", "longmemeval_b"], {"full": [".", "r2", "r3"], "grep": [".", "r2", "r3"],
-                                                       "grep+orb": ORB_RUNS, "orb": ORB_RUNS}),
+                                                       "grep+orb": ORB_RUNS, "orb": ORB_RUNS, "awk": AWK_RUNS}),
 }
 
 
