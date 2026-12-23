@@ -1,0 +1,13 @@
+PEAK total 6876 MB over 1476 samples
+  run.py                  3225 MB
+  llama-server            1530 MB
+  meilisearch             1389 MB
+  qdrant                   760 MB
+  rg                       410 MB
+  python                    51 MB
+  ps                         7 MB
+  sh                         3 MB
+  [2.1.335]                  0 MB
+  [ps]                       0 MB
+  [sh]                       0 MB
+  [python]                   0 MB

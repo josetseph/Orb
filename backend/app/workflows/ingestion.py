@@ -15,6 +15,7 @@ from pydantic import BaseModel
 from app.core.config import settings
 from app.core.log import get_logger
 from app.schemas.extraction import Extraction, NoteInput
+from app.services import stage_clock
 from app.services.graph import GraphService, graph_service
 from app.services.embedding import embedding_service
 from app.services.ingestion_tracker import (
@@ -258,6 +259,7 @@ class IngestionWorkflow:
 
             t_start = time.perf_counter()
             load_before = model_load_clock.snapshot()
+            clock = stage_clock.start()  # this note's seconds per stage, in the [Timing] line
             try:
                 # Before extraction: a note whose extraction fails is still findable by its own text.
                 await asyncio.to_thread(self._store_passages, note_id, note_input.title, note_input.content)
@@ -267,7 +269,7 @@ class IngestionWorkflow:
                 final_state = await run_ingestion_agent(initial_state, write_turn=write_turn)
                 checkpoint.clear(self.kb_id, note_id)
                 t_end = time.perf_counter()
-                self._log_timing(note_id, t_end - t_start, load_before, final_state)
+                self._log_timing(note_id, t_end - t_start, load_before, final_state, clock)
 
                 if final_state["errors"]:
                     logger.error(
@@ -327,12 +329,14 @@ class IngestionWorkflow:
         Each passage starts with the note's title, so one deep in a long note still says what it
         is about. Raises on failure: missing passages must not go unnoticed.
         """
-        passages = _passages(content or "", RAW_PASSAGE_CHARS)
+        with stage_clock.timed("chunking"):
+            passages = _passages(content or "", RAW_PASSAGE_CHARS)
         title = (title or "").strip() or (passages[0][:60] if passages else "")
         passages = [f"{title}\n\n{p}" for p in passages]
         vectors = embedding_service.embed_documents(passages) if passages else []
-        self._qdrant.replace_note_passages(note_id, title, passages, vectors)
-        self._meili.replace_note_passages(note_id, title, passages)
+        with stage_clock.timed("passage_write"):
+            self._qdrant.replace_note_passages(note_id, title, passages, vectors)
+            self._meili.replace_note_passages(note_id, title, passages)
 
     def backfill_passages(self, notes: list[tuple[str, str | None, str]]) -> bool:
         """Passages for notes ingested before passages existing: ``(note_id, title, content)``.
@@ -354,7 +358,7 @@ class IngestionWorkflow:
         return ok
 
     @staticmethod
-    def _log_timing(note_id: str, total: float, load_before: dict, final_state: dict) -> None:
+    def _log_timing(note_id: str, total: float, load_before: dict, final_state: dict, clock: dict) -> None:
         """One line per note: wall time split into model loads vs. everything else,
         plus per-stage seconds — so a slow disk and a slow model stop looking alike."""
         delta = ModelLoadClock.diff(load_before, model_load_clock.snapshot())
@@ -377,6 +381,9 @@ class IngestionWorkflow:
             stage_text,
             f" chunks={int(chunks)}" if chunks else "",
         )
+        # Seconds inside each kind of call, wherever it happened in the note (stage_clock.py); calls can overlap.
+        logger.info("[Timing] stages note_id=%s total=%.2f %s", note_id, total,
+                    " ".join(f"{k}={v:.2f}" for k, v in sorted(clock.items())))
 
     async def _update_note_fields(self, note_id: str, log_message: str, **values) -> None:
         """Single UPDATE helper behind all note-metadata status writes."""

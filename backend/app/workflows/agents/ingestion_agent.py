@@ -9,7 +9,7 @@ from typing import Any, List, Optional, TypedDict
 
 from app.core.config import settings
 from app.core.log import get_logger
-from app.services import ingestion_checkpoint as checkpoint
+from app.services import ingestion_checkpoint as checkpoint, stage_clock
 from app.schemas.extraction import (
     RELATIONSHIP_TYPES,
     ContextPass,
@@ -1540,14 +1540,15 @@ async def storage_node(state: IngestionState):
 
     try:
         # 1. Write ontology to Kuzu / Qdrant / Meili
-        title = await asyncio.to_thread(
-            _wf._write_ontology,
-            note_id,
-            graph_text(state["content"]),
-            state["extraction"],
-            created_at,
-            custom_title,  # Pass custom title if provided
-        )
+        with stage_clock.timed("graph_write"):
+            title = await asyncio.to_thread(
+                _wf._write_ontology,
+                note_id,
+                graph_text(state["content"]),
+                state["extraction"],
+                created_at,
+                custom_title,  # Pass custom title if provided
+            )
 
         # 2. Sync title to SQLite metadata (body stays in vault .md)
         if title:

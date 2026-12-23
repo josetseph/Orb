@@ -48,11 +48,14 @@ questions (14 vs 22 of 24 points, one run), and within noise of grep on HotpotQA
 LongMemEval\textsubscript{S}. In our first run it was also significantly worse on LoCoMo; after fixing the defects
 that run exposed, the gap shrank from 8 questions in 200 to about one. Given the memory as an extra tool, the agent
 calls it on 24 of 352 questions, never changes a grade or verdict by doing so, and scores within noise of grep alone
-in every setting. Pasting the whole history into the prompt costs 5.5--26$\times$ more than grep for no significant
-gain. Grep is also faster on pinpoint questions (a median of 7--13\,s against 26\,s to 4.2\,min for the memory),
-though slower on summary questions that require reading many notes (123\,s against 106\,s), and it
-needs no index, where the memory's index takes 173--778 times the disk of the notes and about 2.8\,GB of memory to
-serve. We report the defects the benchmarks exposed in the memory itself, an evaluation protocol that never repairs
+in every setting. Replacing grep with a shell that runs only awk leaves every score within noise of grep, so what
+matters is that the model writes its own searches, whichever simple tool runs them. Pasting the whole history into
+the prompt costs 5.5--26$\times$ more than grep for no significant gain. Grep is also faster on pinpoint questions
+(a median of 7--13\,s against 26\,s to 4.2\,min for the memory), though slower on summary questions that require
+reading many notes (123\,s against 106\,s), and it needs no index, where the memory's index takes 173--778 times the
+disk of the notes and about 2.8\,GB of memory to serve. Timing the search step alone on the same GPU machine, one
+Orb retrieval takes a median of 23--70\,s and 6--7\,GB of memory, while replaying the agent's own searches with
+ripgrep takes 0.03--0.06\,s and at most 113\,MB. We report the defects the benchmarks exposed in the memory itself, an evaluation protocol that never repairs
 malformed model output, and the conditions under which a memory layer might still pay off: histories larger than
 the context window, weaker answering models, and cost.
 \end{abstract}
@@ -88,17 +91,21 @@ reasoning loop, and the comparison spans multi-hop question answering, human-gra
 agent-memory benchmarks.
 
 In no setting does the memory beat grep. It ties grep on the agent-memory benchmarks once its defects are fixed,
-loses on multi-hop and summary questions, and the agent rarely chooses it. Our contributions
-are:
+loses on multi-hop and summary questions, and the agent rarely chooses it. The search tool itself matters little: an
+agent limited to awk scores the same as one with grep. In both, the model writes every search pattern itself, and
+most patterns are a few names joined by \texttt{|}. Simple tools are enough when a strong model writes the commands.
+Our contributions are:
 \begin{enumerate}
   \item A controlled comparison of a graph memory with files plus agentic search across four settings and 352
         questions, with one answering model throughout and three runs of each arm outside the summary questions
-        (\S\ref{sec:setup}, \S\ref{sec:results}).
+        (\S\ref{sec:setup}, \S\ref{sec:results}), plus an arm that searches with awk instead of grep.
   \item A negative result with paired confidence intervals over those runs: grep is never significantly worse than
         the memory, is significantly better than the memory alone on MuSiQue, and leads on the summary questions
         (\S\ref{sec:results}).
   \item Usage evidence: offered the memory as a tool, the agent rarely chooses it (24 of 352 questions) and
         changes no outcome when it does (\S\ref{sec:usage}).
+  \item The time and memory of retrieval alone, the memory's search against the agent's own ripgrep searches on
+        the same machine, and the time of the memory's index build by stage (\S\ref{sec:timing}).
   \item The defects the benchmarks exposed in a real memory system, and an evaluation protocol that never
         repairs model output (\S\ref{sec:analysis}, Appendix~\ref{app:protocol}).
   \item Released indexes, per-question answers, judge verdicts and code (Appendix~\ref{app:release}).
@@ -191,7 +198,12 @@ anything favours Orb in S1. Entity merging, community summaries and temporal dig
         the records. In the memory benchmarks (S3, S4) every session of the memory is pasted into the prompt
         instead.
   \item \textbf{Grep.} Claude Code with only its Grep, Glob and Read tools, over the records as one Markdown file
-        per note or session.
+        per note or session. The model writes every pattern itself; the prompt only says to answer from the files
+        (Appendix~\ref{app:prompts}).
+  \item \textbf{AWK.} The same, with the Grep tool replaced by a shell that runs only \texttt{awk}. Other text
+        tools and shells (\texttt{grep}, \texttt{sed}, \texttt{cat}, \texttt{find}, \texttt{python}, \texttt{bash}
+        and others) are denied by name; Claude Code's own permission checks are skipped, because they refuse
+        \texttt{awk} over an unquoted \texttt{*.md} glob, but the deny rules still hold.
   \item \textbf{Grep + Orb.} The same, plus Orb's command-line tool on the same records.
   \item \textbf{Orb alone.} Orb's own answering endpoint, with Opus 5.5 as its answering model. In S1 Orb used
         its short-answer mode, matching the short gold answers; in S2--S4 its normal mode, which writes a full
@@ -225,7 +237,8 @@ sessions.
 full-history and grep arms were repeated with the code of the first run. The two Orb arms were run three more times
 in December 2026 on the same indexes, with the current Orb code, which includes the fixes in \S\ref{sec:analysis};
 these three runs replace the first in the headline numbers, and the first run is kept in Appendix~\ref{app:first}.
-In MuSiQue the three grep runs read the equal vault described under Protocol.
+In MuSiQue the three grep runs read the equal vault described under Protocol. The AWK arm was added in December
+2026 and run three times on the same questions and vaults as grep.
 
 \paragraph{Judging.} S1 is scored automatically. S2 is graded blind by the author; a regrade agreed on 21 of 24
 answers. S3 and S4 are judged by Opus 5.5 with each benchmark's own judge prompt (LongMemEval's per-type prompts;
@@ -250,20 +263,23 @@ paired differences from grep.
 \centering
 \caption{Headline results, the mean of three runs per arm (S2: one run). S1: answer F1 (exact match); the MuSiQue
 grep arms read the equal vault. S2: points of 24 (round-1 blind grading; Gemma~4 12B index). S3, S4: questions
-judged correct. The first column is no tools in S1--S2 and the full history in the prompt in S3--S4. Across runs the
+judged correct. The first column is no tools in S1--S2 and the full history in the prompt in S3--S4. AWK was not
+run on S2. Across runs the
 standard deviation is at most 0.022 F1 in S1 and two questions in S3--S4. $^\dagger$Run on 20 of the 40 questions;
 all 20 correct in every run. $^\ddagger$Includes one safety-filter refusal inside Orb, in one run, counted as wrong.
 The first run is in Table~\ref{tab:first}.}
 \label{tab:main}
-\begin{tabular}{lcccc}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccc}
 \toprule
-Setting & No tools / full & Grep & Grep + Orb & Orb alone \\
+Setting & No tools / full & Grep & AWK & Grep + Orb & Orb alone \\
 \midrule
-S1 MuSiQue F1 (EM)   & 0.612 (0.53) & 0.732 (0.65) & 0.734 (0.65) & 0.626 (0.54) \\
-S1 HotpotQA F1 (EM)  & 0.765 (0.63) & 0.876 (0.75) & 0.867 (0.75) & 0.887 (0.78) \\
-S2 Summary, /24      & 0            & 22           & 22           & 14 \\
-S3 LoCoMo, /200      & 186.3        & 183.3        & 184.0        & 182.0 \\
-S4 LongMemEval, /40  & 20/20$^\dagger$ & 38.7      & 39.0         & 38.7$^\ddagger$ \\
+S1 MuSiQue F1 (EM)   & 0.612 (0.53) & 0.732 (0.65) & 0.722 (0.65) & 0.734 (0.65) & 0.626 (0.54) \\
+S1 HotpotQA F1 (EM)  & 0.765 (0.63) & 0.876 (0.75) & 0.887 (0.76) & 0.867 (0.75) & 0.887 (0.78) \\
+S2 Summary, /24      & 0            & 22           & ---          & 22           & 14 \\
+S3 LoCoMo, /200      & 186.3        & 183.3        & 184.3        & 184.0        & 182.0 \\
+S4 LongMemEval, /40  & 20/20$^\dagger$ & 38.7      & 38.3         & 39.0         & 38.7$^\ddagger$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -275,27 +291,28 @@ and 95\% bootstrap intervals. S1 in F1, S3--S4 in accuracy. Intervals that exclu
 questions graded 0--2, one run) is too small for an interval and is reported in Table~\ref{tab:main}. The S4
 Orb-alone interval is a single point because, averaged over runs, Orb and grep scored the same on every question:
 both missed one question in every run (Orb's refusal is one of these), and each missed one other question in one
-run of three.}
+run of three. $^\dagger$Paired on the 20 questions the full-history arm answered.}
 \label{tab:paired}
-\small
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{lccc}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccc}
 \toprule
-Setting & No tools / full $-$ grep & Grep + Orb $-$ grep & Orb alone $-$ grep \\
+Minus grep & No tools / full & AWK & Grep + Orb & Orb alone \\
 \midrule
-S1 MuSiQue   & $\mathbf{-0.119}$ [$-0.216$, $-0.028$] & $+0.002$ [$-0.027$, $+0.030$] & $\mathbf{-0.106}$ [$-0.193$, $-0.031$] \\
-S1 HotpotQA  & $\mathbf{-0.111}$ [$-0.195$, $-0.040$] & $-0.008$ [$-0.063$, $+0.038$] & $+0.012$ [$-0.035$, $+0.054$] \\
-S3 LoCoMo    & $+0.015$ [$0.000$, $+0.033$] & $+0.003$ [$-0.015$, $+0.020$] & $-0.007$ [$-0.033$, $+0.018$] \\
-S4 LongMemEval & $+0.017$ [$0.000$, $+0.050$] (20 paired) & $+0.008$ [$0.000$, $+0.025$] & $0.000$ [$0.000$, $0.000$] \\
+S1 MuSiQue   & $\mathbf{-0.119}$ [$-0.216$, $-0.028$] & $-0.009$ [$-0.033$, $+0.011$] & $+0.002$ [$-0.027$, $+0.030$] & $\mathbf{-0.106}$ [$-0.193$, $-0.031$] \\
+S1 HotpotQA  & $\mathbf{-0.111}$ [$-0.195$, $-0.040$] & $+0.012$ [$-0.004$, $+0.033$] & $-0.008$ [$-0.063$, $+0.038$] & $+0.012$ [$-0.035$, $+0.054$] \\
+S3 LoCoMo    & $+0.015$ [$0.000$, $+0.033$] & $+0.005$ [$-0.012$, $+0.022$] & $+0.003$ [$-0.015$, $+0.020$] & $-0.007$ [$-0.033$, $+0.018$] \\
+S4 LongMemEval & $+0.017$ [$0.000$, $+0.050$]$^\dagger$ & $-0.008$ [$-0.025$, $0.000$] & $+0.008$ [$0.000$, $+0.025$] & $0.000$ [$0.000$, $0.000$] \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}
-\begin{groupplot}[group style={group size=3 by 1, horizontal sep=0.35cm, yticklabels at=edge left},
-  width=0.345\textwidth, height=4.6cm, xmin=-0.24, xmax=0.13, ymin=0.4, ymax=4.6,
+\begin{groupplot}[group style={group size=4 by 1, horizontal sep=0.3cm, yticklabels at=edge left},
+  width=0.285\textwidth, height=4.6cm, xmin=-0.24, xmax=0.13, ymin=0.4, ymax=4.6,
   ytick={1,2,3,4}, yticklabels={S4 LongMemEval, S3 LoCoMo, S1 HotpotQA, S1 MuSiQue},
   xtick={-0.2,-0.1,0,0.1}, xticklabel style={font=\footnotesize, /pgf/number format/fixed},
   yticklabel style={font=\footnotesize}, title style={font=\small}, axis line style={black!40}, tick style={black!40},
@@ -304,6 +321,9 @@ S4 LongMemEval & $+0.017$ [$0.000$, $+0.050$] (20 paired) & $+0.008$ [$0.000$, $
 \draw[black!55, dashed] (axis cs:0,0.4) -- (axis cs:0,4.6);
 \addplot[only marks, mark=*, mark size=2.6pt, series1, error bars/.cd, x dir=both, x explicit, error bar style={series1, line width=0.8pt}, error mark options={rotate=90, mark size=1.5pt, series1}] coordinates {(-0.119,4) += (0.091,0) -= (0.097,0) (-0.111,3) += (0.071,0) -= (0.084,0)};
 \addplot[only marks, mark=*, mark size=2.6pt, fill=white, draw=series1, error bars/.cd, x dir=both, x explicit, error bar style={series1, line width=0.8pt}, error mark options={rotate=90, mark size=1.5pt, series1}] coordinates {(0.015,2) += (0.018,0) -= (0.015,0) (0.017,1) += (0.033,0) -= (0.017,0)};
+\nextgroupplot[title={AWK $-$ grep}]
+\draw[black!55, dashed] (axis cs:0,0.4) -- (axis cs:0,4.6);
+\addplot[only marks, mark=*, mark size=2.6pt, fill=white, draw=series1, error bars/.cd, x dir=both, x explicit, error bar style={series1, line width=0.8pt}, error mark options={rotate=90, mark size=1.5pt, series1}] coordinates {(-0.009,4) += (0.020,0) -= (0.024,0) (0.012,3) += (0.021,0) -= (0.016,0) (0.005,2) += (0.017,0) -= (0.017,0) (-0.008,1) += (0.008,0) -= (0.017,0)};
 \nextgroupplot[title={Grep + Orb $-$ grep}]
 \draw[black!55, dashed] (axis cs:0,0.4) -- (axis cs:0,4.6);
 \addplot[only marks, mark=*, mark size=2.6pt, fill=white, draw=series1, error bars/.cd, x dir=both, x explicit, error bar style={series1, line width=0.8pt}, error mark options={rotate=90, mark size=1.5pt, series1}] coordinates {(0.002,4) += (0.028,0) -= (0.029,0) (-0.008,3) += (0.046,0) -= (0.055,0) (0.003,2) += (0.017,0) -= (0.018,0) (0.008,1) += (0.017,0) -= (0.008,0)};
@@ -315,7 +335,8 @@ S4 LongMemEval & $+0.017$ [$0.000$, $+0.050$] (20 paired) & $+0.008$ [$0.000$, $
 \end{tikzpicture}
 \caption{Each arm minus grep over three runs, paired by question, with 95\% bootstrap intervals (S1 in F1, S3--S4
 in accuracy; the same numbers as Table~\ref{tab:paired}). Filled: the interval excludes zero. Hollow: within noise. Left of the
-dashed line, the arm is worse than grep. No point of the memory arms lies clearly right of zero.}
+dashed line, the arm is worse than grep. No point of the memory arms lies clearly right of zero, and swapping grep
+for awk moves nothing beyond noise.}
 \label{fig:paired}
 \end{figure}
 
@@ -334,6 +355,20 @@ answers 181--183 per run against grep's 182--184 (Table~\ref{tab:first}).
 interval whose lower end touches zero, at 5.5$\times$ grep's mean cost per question; on LongMemEval\textsubscript{S}
 it answers all 20 of its questions in every run, where grep misses one in one run of three, and costs 26$\times$
 more on those 20 questions (24$\times$ against grep's 40-question mean; Table~\ref{tab:cost}).
+
+\paragraph{Awk does as well as grep.} With only awk to search, the agent is within noise of grep in all four
+settings, at most 0.012 F1 or one question in 200 away (Table~\ref{tab:paired}). It takes about one more tool call
+per question (a median of 4--5 against 3--5) and costs a little more (\$0.06--\$0.10 per question against
+\$0.045--\$0.097 over the same three runs). No awk
+answer was malformed and none hit the turn limit. In 87 commands across the runs the agent also called a denied
+program, nearly always by piping awk into \texttt{head} (four times \texttt{ls}); each was refused before it ran,
+and the agent went on with awk alone.
+
+\paragraph{The model writes simple searches.} In the grep arm every search pattern comes from the answering model.
+Over the three S1 runs it made 236 Grep calls on HotpotQA (a median of one per question) and 552 on MuSiQue (three
+per question). The median pattern is 19--24 characters, and 57\% of patterns are a few names or words joined by
+\texttt{|}, such as \texttt{Boots|2007} or \texttt{Bello|Sally}; others add a wildcard, such as
+\texttt{Vivaldi.*born|born.*Venice|bridge}.
 
 \subsection{How often the agent uses the memory}\label{sec:usage}
 
@@ -427,6 +462,87 @@ Beyond time and money, the memory has a footprint that grep does not (Table~\ref
 173 to 778 times the disk of the notes it was built from, mostly vector-store files, and serving it takes about
 2.8\,GB of resident memory, almost all of it the cross-encoder reranker. Grep searches the notes as they are, in a
 few megabytes. On the same laptop, Orb's retrieval step alone took about four and a half minutes per question.
+
+\subsection{Retrieval alone, and the index build by stage}\label{sec:timing}
+
+The times above include answering. To compare the search step alone, we timed it on one cloud machine (an L4 GPU,
+4 CPUs, 16\,GB), after each index was built and leaving out any conversion of files to text. For Orb we called its
+retrieval endpoint on the 50 S1 questions of each dataset: query analysis (one call to Opus 5.5), the three searches,
+reranking and graph expansion, with no answering. For grep we replayed every Grep call the agent made in its three
+S1 runs as ripgrep 14.1.0, with the same pattern and options, over the same notes; a question's time is the sum of
+its calls. Memory is the resident memory of all of Orb's processes (server, embedding server, vector and keyword
+stores), sampled once a second, and for ripgrep the peak of any one call (Table~\ref{tab:timing}).
+
+\begin{table}[htbp]
+\centering
+\caption{The search step alone on one L4 GPU machine, index already built. Orb: one retrieval per question, 50
+questions per dataset. Ripgrep: the agent's own Grep calls from its three S1 runs, replayed with the same pattern and
+options. Orb's memory median leaves out the first tenth of the run, while models load. $^\dagger$One MuSiQue call
+searched a file Claude Code had saved during the run, not a note, and could not be replayed.}
+\label{tab:timing}
+\small
+\begin{tabular}{lcc}
+\toprule
+ & S1 HotpotQA & S1 MuSiQue \\
+\midrule
+\emph{Orb retrieval} & & \\
+Median time per question (max) & 22.8\,s (78\,s) & 69.5\,s (267\,s) \\
+\quad reranking (median) & 19.8\,s & 66.2\,s \\
+\quad query analysis, one LLM call (median) & 2.7\,s & 2.5\,s \\
+\quad embedding the query (median) & 0.02\,s & 0.03\,s \\
+Resident memory, median / peak & 6.1 / 7.7\,GB & 6.8 / 8.0\,GB \\
+Gold note among candidates / in final context & 100\% / 99\% & 94\% / 84\% \\
+\midrule
+\emph{Ripgrep, replaying the agent's searches} & & \\
+Calls (question runs) & 236 (150) & 552 (150)$^\dagger$ \\
+Median time per question (max) & 0.033\,s (0.18\,s) & 0.059\,s (1.07\,s) \\
+Peak resident memory of one call & 37\,MB & 113\,MB \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Ripgrep runs the agent's searches for a question in hundredths of a second; Orb's retrieval takes 23--70\,s and
+6--8\,GB. Almost all of Orb's time is the reranker (Qwen3-Reranker-4B on the GPU). Most of its calls score about six
+candidates, but graph expansion sometimes hands it hundreds (up to 784 in one MuSiQue call), and those calls take
+minutes. Memory is higher than on the laptop (Table~\ref{tab:footprint}), most likely because on this machine the
+GPU libraries and the reranker are counted in Orb's own process. The comparison leaves out the agent's own model calls, which decide what
+to search: grep's answering times in Table~\ref{tab:cost} include them.
+
+To split the cost of building an index by stage, we rebuilt a HotpotQA index from scratch on the same machine, with
+the settings of the S1 index (Haiku 5.5 extraction, eight notes at a time) and no cached model calls. It covers the
+first 50 dev questions, 491 notes, a set of the same kind and size as S1's. All 491 notes were indexed, in 1{,}455\,s
+(24\,min), with resident memory at a median of 5.3\,GB and a peak of 6.9\,GB. Table~\ref{tab:indexstages} gives
+the seconds each stage took, added over notes.
+
+\begin{table}[htbp]
+\centering
+\caption{Building a 491-note HotpotQA index from scratch, eight notes at a time, on one L4 GPU machine: seconds per
+stage, added over all notes. Notes run in parallel, so the sums exceed the 1{,}455\,s wall time. Context indexing
+writes each entity's contexts to the vector store and includes embedding them, so it overlaps the embedding row.
+Entity merging is off in Orb's default settings and was not run.}
+\label{tab:indexstages}
+\small
+\begin{tabular}{lrr}
+\toprule
+Stage & Total (s) & Median per note (s) \\
+\midrule
+Extraction (Haiku 5.5 calls) & 10{,}150 & 18.6 \\
+Context indexing & 787 & 1.4 \\
+Embedding (passages and contexts) & 485 & 0.5 \\
+Graph writes & 248 & 0.5 \\
+Passage writes (vector and keyword stores) & 179 & 0.3 \\
+Splitting into passages & $<$1 & 0.0 \\
+\midrule
+Wall time & 1{,}455 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Extraction is the build: spread over the eight parallel slots it accounts for about 1{,}270 of the 1{,}455 seconds.
+Embedding is small once the model is warm; 211 of its 485 seconds went to the first eight notes, while the
+embedding model loaded. Splitting HotpotQA notes into passages costs nothing, because each note is one passage. The
+rest of each note's time is spent waiting for its turn to write, since notes are written to the graph in order.
+Grep has no build step.
 
 % ---------------------------------------------------------------------------------------------------------------
 \section{Where the memory falls short}\label{sec:analysis}
@@ -534,7 +650,8 @@ are small: 40 of LongMemEval's 500 questions and 4 of its 6 types, 12 summary qu
 on 20 LongMemEval\textsubscript{S} questions. One model family answers in every arm and judges S3 and S4; the S2
 questions were written by the same model family, and one person grades S2, imperfectly blind (agents cite file
 names, Orb names lectures). The S1 indexes were built by different models (Opus 5.5 for MuSiQue, Haiku 5.5 for
-HotpotQA). Orb is one memory system, and other memory systems were not re-run under this answerer and judge; the
+HotpotQA). The AWK arm was not run on S2. The timings in \S\ref{sec:timing} come from one machine and two datasets, and
+the index rebuilt for them covers the first 50 HotpotQA dev questions rather than S1's slice. Orb is one memory system, and other memory systems were not re-run under this answerer and judge; the
 result is about this design with a frontier answerer, not about every memory layer.
 
 % ---------------------------------------------------------------------------------------------------------------
@@ -543,7 +660,10 @@ result is about this design with a frontier answerer, not about every memory lay
 At the scales tested, a frontier agent searching plain files with grep beats a graph memory layer on multi-hop
 questions and summary questions, and ties it on two agent-memory benchmarks once the memory's defects are fixed. It
 rarely chooses the memory when offered it, the memory needs an index hundreds of times the size of the notes, and
-grep makes pasting the full history unnecessary. A memory layer has to earn its complexity
+grep makes pasting the full history unnecessary. Swapping grep for awk changes nothing: simple tools are enough when
+a strong model writes the commands. The search step itself is about 700 to 1,200 times faster with ripgrep than with the
+memory's retrieval, which spends most of its time reranking, and the memory's index costs an extraction call per
+note before any question is asked. A memory layer has to earn its complexity
 somewhere else: on histories beyond the context window, with weaker answering models, or on cost. Those are the
 comparisons the field should report, with files plus grep as the baseline.
 
@@ -599,7 +719,8 @@ You can also query Orb, a knowledge graph built over these same notes:\\
 - \texttt{orb search "QUERY"} prints the notes Orb finds for the query, in full.\\
 - \texttt{orb ask "QUESTION"} prints Orb's own answer and the notes it cited.
 \end{quote}
-The last three lines appear only in grep + Orb. The no-tools arm receives the question and the style line alone.
+The last three lines appear only in grep + Orb. The AWK arm gets the grep prompt with one more line, ``Your shell
+tool runs only awk commands.'' The no-tools arm receives the question and the style line alone.
 
 \paragraph{S3--S4.} The question line is ``The question is asked on \emph{date}. Question: \emph{question}'' (the
 date only in S4), followed by the style line. The record preamble is ``The record holds past conversations between
@@ -608,6 +729,7 @@ session at a time, each dated. ``I'' and ``my'' in the question mean the user.''
 \begin{itemize}
   \item Grep and grep + Orb: ``Answer the question from the files in this folder. \emph{preamble}'', the question
         line, and in grep + Orb the same two Orb commands, described as ``a memory built over these same files''.
+        The AWK arm adds the same awk line as in S1.
   \item Full history: ``Answer the question from the record below. \emph{preamble}'', then every session in order,
         each headed by its title, inside \texttt{<record>} tags, then the question line.
   \item Orb alone receives the question text directly (prefixed with ``The question is asked on \emph{date}.'' in
@@ -673,7 +795,8 @@ S4 temporal reasoning   & 10$^\dagger$ & 10 & 10 & 9 \\
 \begin{itemize}
   \item \textbf{Code.} Orb is released under the MIT License at \url{https://github.com/josetseph/Orb}. The
         benchmark harness, per-question rows and answers for every arm, judge verdicts, agent transcripts for S1,
-        reports and the analysis scripts (\texttt{paired\_ci.py}, \texttt{repeat\_ci.py}, \texttt{rescore.py}) are on the
+        reports, the analysis scripts (\texttt{paired\_ci.py}, \texttt{repeat\_ci.py}, \texttt{rescore.py}), and the
+        timing scripts and results (\texttt{rg\_replay.py}, \texttt{modal\_timing.py}) are on the
         \texttt{orb-testing-2} branch.
   \item \textbf{Index snapshots.} The Orb memories built for S3 and S4 are at
         \url{https://huggingface.co/datasets/josetseph/orb-agent-memory} under CC BY-NC 4.0, following LoCoMo's

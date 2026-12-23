@@ -10,7 +10,7 @@ from pydantic import BaseModel, Field
 
 from app.api.deps import get_kb
 from app.core.config import settings
-from app.services import trace
+from app.services import stage_clock, trace
 from app.services.ai_gate import require_ai
 from app.services.kb_registry import KBContext
 from app.services.llm import extraction_server_fingerprint
@@ -105,6 +105,7 @@ async def retrieve(body: RetrieveInput, kb: KBContext = Depends(get_kb)):
     require_ai(kb)
     kb.get_chat_workflow()  # builds the KB's lazily created services
     events = trace.start()
+    clock = stage_clock.start()  # seconds in query analysis (llm), embedding and reranking
     started = time.perf_counter()
     analysis = await asyncio.to_thread(kb.llm.analyze_query, body.query)
     selected, expanded = await kb.retrieval_service.search_with_expansion(
@@ -113,7 +114,8 @@ async def retrieve(body: RetrieveInput, kb: KBContext = Depends(get_kb)):
     context_notes = list(dict.fromkeys(
         n if isinstance(n, str) else n.get("id") for d in selected + expanded for n in d.get("linked_notes", [])
     ))
-    return {"trace": events, "context_notes": context_notes, "seconds": round(time.perf_counter() - started, 2)}
+    return {"trace": events, "context_notes": context_notes, "seconds": round(time.perf_counter() - started, 2),
+            "stages": {k: round(v, 3) for k, v in clock.items()}}
 
 
 class SynthesizeInput(BaseModel):

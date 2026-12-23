@@ -71,6 +71,8 @@ def main() -> None:
             reply.raise_for_status()
             row["trace"] = reply.json()["trace"]
             row["context_notes"] = reply.json()["context_notes"]
+            row["server_seconds"] = reply.json()["seconds"]
+            row["stages"] = reply.json().get("stages")
         except Exception as exc:  # pylint: disable=broad-exception-caught
             row["error"] = str(exc)
         groups = gold_groups(case)

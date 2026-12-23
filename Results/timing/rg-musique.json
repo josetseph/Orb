@@ -1,0 +1,7709 @@
+{
+ "summary": {
+  "ripgrep": "ripgrep 14.1.0",
+  "machine": "Linux-4.19.0-gvisor-x86_64-with-glibc2.39",
+  "calls": 552,
+  "failed": 1,
+  "questions": 150,
+  "call_seconds_median": 0.0246,
+  "question_seconds_median": 0.05855,
+  "question_seconds_max": 1.0739999999999998,
+  "peak_rss_mb": 112.9
+ },
+ "calls": [
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_0.jsonl",
+   "question": "musique_0",
+   "call": 0,
+   "input": {
+    "pattern": "Here Comes the Boom|Grown Ups",
+    "output_mode": "content"
+   },
+   "seconds": 0.031,
+   "max_rss_kb": 35996,
+   "exit": 0,
+   "lines": 14
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_0.jsonl",
+   "question": "musique_0",
+   "call": 1,
+   "input": {
+    "pattern": "Bello|Sally",
+    "output_mode": "content"
+   },
+   "seconds": 0.0247,
+   "max_rss_kb": 35996,
+   "exit": 0,
+   "lines": 28
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_1.jsonl",
+   "question": "musique_1",
+   "call": 0,
+   "input": {
+    "pattern": "neutron",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.0235,
+   "max_rss_kb": 36068,
+   "exit": 0,
+   "lines": 58
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_1.jsonl",
+   "question": "musique_1",
+   "call": 1,
+   "input": {
+    "pattern": "evidence",
+    "-i": true,
+    "output_mode": "content",
+    "glob": "Untitled 1[57].md"
+   },
+   "seconds": 0.0125,
+   "max_rss_kb": 36068,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_10.jsonl",
+   "question": "musique_10",
+   "call": 0,
+   "input": {
+    "pattern": "Khayat|first African American|first black",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.0265,
+   "max_rss_kb": 36132,
+   "exit": 0,
+   "lines": 21
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_10.jsonl",
+   "question": "musique_10",
+   "call": 1,
+   "input": {
+    "pattern": "Meredith",
+    "output_mode": "files_with_matches"
+   },
+   "seconds": 0.027,
+   "max_rss_kb": 36132,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_10.jsonl",
+   "question": "musique_10",
+   "call": 2,
+   "input": {
+    "pattern": ".{0,200}Meredith.{0,200}",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0421,
+   "max_rss_kb": 36132,
+   "exit": 0,
+   "lines": 42
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_11.jsonl",
+   "question": "musique_11",
+   "call": 0,
+   "input": {
+    "pattern": "Lectures on Jurisprudence|Adam Smith",
+    "output_mode": "content"
+   },
+   "seconds": 0.0229,
+   "max_rss_kb": 36132,
+   "exit": 0,
+   "lines": 9
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_12.jsonl",
+   "question": "musique_12",
+   "call": 0,
+   "input": {
+    "pattern": "Broderip|Frances Freeling",
+    "output_mode": "content"
+   },
+   "seconds": 0.0246,
+   "max_rss_kb": 36132,
+   "exit": 0,
+   "lines": 10
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_13.jsonl",
+   "question": "musique_13",
+   "call": 0,
+   "input": {
+    "pattern": "Jarvis|JARVIS|Bettany",
+    "output_mode": "content"
+   },
+   "seconds": 0.0228,
+   "max_rss_kb": 36132,
+   "exit": 0,
+   "lines": 17
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_13.jsonl",
+   "question": "musique_13",
+   "call": 1,
+   "input": {
+    "pattern": "married|wife|spouse",
+    "path": "Untitled 154.md",
+    "output_mode": "content",
+    "-o": true,
+    "-C": 0
+   },
+   "seconds": 0.0061,
+   "max_rss_kb": 36132,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_14.jsonl",
+   "question": "musique_14",
+   "call": 0,
+   "input": {
+    "pattern": "Caledon",
+    "output_mode": "content"
+   },
+   "seconds": 0.0232,
+   "max_rss_kb": 36132,
+   "exit": 0,
+   "lines": 6
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_15.jsonl",
+   "question": "musique_15",
+   "call": 0,
+   "input": {
+    "pattern": "Nulla in mundo",
+    "output_mode": "content"
+   },
+   "seconds": 0.026,
+   "max_rss_kb": 36132,
+   "exit": 0,
+   "lines": 6
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_15.jsonl",
+   "question": "musique_15",
+   "call": 1,
+   "input": {
+    "pattern": "Vivaldi.*born|born.*Venice|bridge",
+    "output_mode": "content",
+    "-i": true
+   },
+   "seconds": 0.0274,
+   "max_rss_kb": 36132,
+   "exit": 0,
+   "lines": 132
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_15.jsonl",
+   "question": "musique_15",
+   "call": 2,
+   "input": {
+    "pattern": "Vivaldi",
+    "output_mode": "files_with_matches"
+   },
+   "seconds": 0.0235,
+   "max_rss_kb": 36132,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_15.jsonl",
+   "question": "musique_15",
+   "call": 3,
+   "input": {
+    "pattern": "Vivaldi.{0,200}",
+    "output_mode": "content",
+    "glob": "Untitled {185,85,80}.md",
+    "-o": true
+   },
+   "seconds": 0.0171,
+   "max_rss_kb": 36132,
+   "exit": 0,
+   "lines": 21
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_16.jsonl",
+   "question": "musique_16",
+   "call": 0,
+   "input": {
+    "pattern": "1946|Rules|House",
+    "output_mode": "content"
+   },
+   "seconds": 0.0223,
+   "max_rss_kb": 36260,
+   "exit": 0,
+   "lines": 227
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_16.jsonl",
+   "question": "musique_16",
+   "call": 1,
+   "input": {
+    "pattern": "Rules Committee|midterm|80th Congress|1946 election",
+    "output_mode": "content",
+    "-i": true
+   },
+   "seconds": 0.0269,
+   "max_rss_kb": 36260,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_16.jsonl",
+   "question": "musique_16",
+   "call": 2,
+   "input": {
+    "pattern": "(Republican|GOP).{0,200}(control|majority).{0,100}(since|in) \\d{4}|rules of the House|determines the rules",
+    "output_mode": "content",
+    "-i": true,
+    "-o": true
+   },
+   "seconds": 0.0532,
+   "max_rss_kb": 36260,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_16.jsonl",
+   "question": "musique_16",
+   "call": 3,
+   "input": {
+    "pattern": "[Rr]ules of its|Rules of (its|their) Proceedings|Article I|legislative branch",
+    "output_mode": "content"
+   },
+   "seconds": 0.0255,
+   "max_rss_kb": 36260,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_17.jsonl",
+   "question": "musique_17",
+   "call": 0,
+   "input": {
+    "pattern": "Julius Caesar",
+    "output_mode": "content"
+   },
+   "seconds": 0.0234,
+   "max_rss_kb": 36260,
+   "exit": 0,
+   "lines": 26
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_18.jsonl",
+   "question": "musique_18",
+   "call": 0,
+   "input": {
+    "pattern": "Tarhan",
+    "output_mode": "content"
+   },
+   "seconds": 0.0239,
+   "max_rss_kb": 36260,
+   "exit": 0,
+   "lines": 5
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_18.jsonl",
+   "question": "musique_18",
+   "call": 1,
+   "input": {
+    "pattern": "Malko Tarnovo",
+    "output_mode": "content"
+   },
+   "seconds": 0.0242,
+   "max_rss_kb": 36260,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_19.jsonl",
+   "question": "musique_19",
+   "call": 0,
+   "input": {
+    "pattern": "Heartbeat",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.026,
+   "max_rss_kb": 36260,
+   "exit": 0,
+   "lines": 19
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_19.jsonl",
+   "question": "musique_19",
+   "call": 1,
+   "input": {
+    "pattern": "Nina Sky",
+    "output_mode": "content"
+   },
+   "seconds": 0.0235,
+   "max_rss_kb": 36260,
+   "exit": 0,
+   "lines": 17
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_2.jsonl",
+   "question": "musique_2",
+   "call": 0,
+   "input": {
+    "pattern": "McManaman",
+    "output_mode": "content"
+   },
+   "seconds": 0.0238,
+   "max_rss_kb": 36260,
+   "exit": 0,
+   "lines": 16
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_2.jsonl",
+   "question": "musique_2",
+   "call": 1,
+   "input": {
+    "pattern": "Whiston|Knowsley",
+    "output_mode": "content"
+   },
+   "seconds": 0.0249,
+   "max_rss_kb": 36260,
+   "exit": 0,
+   "lines": 14
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_20.jsonl",
+   "question": "musique_20",
+   "call": 0,
+   "input": {
+    "pattern": "Elizabeth and After"
+   },
+   "seconds": 0.0218,
+   "max_rss_kb": 36260,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_21.jsonl",
+   "question": "musique_21",
+   "call": 0,
+   "input": {
+    "pattern": "Labyrinth"
+   },
+   "seconds": 0.0271,
+   "max_rss_kb": 36260,
+   "exit": 0,
+   "lines": 6
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_21.jsonl",
+   "question": "musique_21",
+   "call": 1,
+   "input": {
+    "pattern": "Labyrinth",
+    "output_mode": "content",
+    "-C": 3
+   },
+   "seconds": 0.0225,
+   "max_rss_kb": 36260,
+   "exit": 0,
+   "lines": 62
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_22.jsonl",
+   "question": "musique_22",
+   "call": 0,
+   "input": {
+    "pattern": "(?i)food safety|over-the-counter|prescription",
+    "output_mode": "content",
+    "head_limit": 50
+   },
+   "seconds": 0.025,
+   "max_rss_kb": 36260,
+   "exit": 0,
+   "lines": 48
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_22.jsonl",
+   "question": "musique_22",
+   "call": 1,
+   "input": {
+    "pattern": "(?i)FDA.{0,200}(decide|determin|whether)",
+    "path": "Untitled 269.md",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0095,
+   "max_rss_kb": 36260,
+   "exit": 1,
+   "lines": 0
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_22.jsonl",
+   "question": "musique_22",
+   "call": 2,
+   "input": {
+    "pattern": "(?i).{0,150}(Food and Drug Administration|FDA).{0,150}",
+    "path": "Untitled 269.md",
+    "output_mode": "content",
+    "-o": true,
+    "head_limit": 6
+   },
+   "seconds": 0.0194,
+   "max_rss_kb": 36260,
+   "exit": 0,
+   "lines": 7
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_23.jsonl",
+   "question": "musique_23",
+   "call": 0,
+   "input": {
+    "pattern": "Ambelau|Truth and Friendship|president",
+    "output_mode": "content",
+    "-i": true
+   },
+   "seconds": 0.0267,
+   "max_rss_kb": 36320,
+   "exit": 0,
+   "lines": 253
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_23.jsonl",
+   "question": "musique_23",
+   "call": 1,
+   "input": {
+    "pattern": "Ambelau|Truth and Friendship|East Timor|Timor-Leste",
+    "output_mode": "files_with_matches"
+   },
+   "seconds": 0.0228,
+   "max_rss_kb": 36496,
+   "exit": 0,
+   "lines": 11
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_23.jsonl",
+   "question": "musique_23",
+   "call": 2,
+   "input": {
+    "pattern": "Ambelau|Truth and Friendship|[Pp]resident",
+    "output_mode": "content",
+    "glob": "Untitled {444,440,439,329,326,324,280,279,278,276,274}.md"
+   },
+   "seconds": 0.0142,
+   "max_rss_kb": 36496,
+   "exit": 0,
+   "lines": 29
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_23.jsonl",
+   "question": "musique_23",
+   "call": 3,
+   "input": {
+    "pattern": "Ambelau|Truth and Friendship|President",
+    "output_mode": "content",
+    "path": ".",
+    "glob": "Untitled 4[34]*.md"
+   },
+   "seconds": 0.0127,
+   "max_rss_kb": 36496,
+   "exit": 0,
+   "lines": 7
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_23.jsonl",
+   "question": "musique_23",
+   "call": 4,
+   "input": {
+    "pattern": "Ambelau|Truth and Friendship|East Timor|Timor-Leste",
+    "output_mode": "content"
+   },
+   "seconds": 0.023,
+   "max_rss_kb": 36496,
+   "exit": 0,
+   "lines": 121
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_23.jsonl",
+   "question": "musique_23",
+   "call": 5,
+   "input": {
+    "pattern": "[Pp]resident|declared independence|Amaral|Ramos-Horta",
+    "output_mode": "content",
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-gxto7ixo/Untitled 278.md",
+    "-o": true
+   },
+   "seconds": 0.006,
+   "max_rss_kb": 36496,
+   "exit": 0,
+   "lines": 23
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_24.jsonl",
+   "question": "musique_24",
+   "call": 0,
+   "input": {
+    "pattern": "Mother-in-Law",
+    "output_mode": "content",
+    "-i": true
+   },
+   "seconds": 0.0233,
+   "max_rss_kb": 36496,
+   "exit": 0,
+   "lines": 12
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_24.jsonl",
+   "question": "musique_24",
+   "call": 1,
+   "input": {
+    "pattern": "Battle of New Orleans|K-Doe was born|Pakenham",
+    "output_mode": "content"
+   },
+   "seconds": 0.0233,
+   "max_rss_kb": 36496,
+   "exit": 0,
+   "lines": 24
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_24.jsonl",
+   "question": "musique_24",
+   "call": 2,
+   "input": {
+    "pattern": "Ernie K-Doe.*born|born.*K-Doe|Ernest Kador",
+    "output_mode": "content"
+   },
+   "seconds": 0.0262,
+   "max_rss_kb": 36496,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_24.jsonl",
+   "question": "musique_24",
+   "call": 3,
+   "input": {
+    "pattern": "K-Doe",
+    "path": "Untitled 115.md",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0067,
+   "max_rss_kb": 36496,
+   "exit": 1,
+   "lines": 0
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_25.jsonl",
+   "question": "musique_25",
+   "call": 0,
+   "input": {
+    "pattern": "Hampton",
+    "output_mode": "content"
+   },
+   "seconds": 0.0236,
+   "max_rss_kb": 36496,
+   "exit": 0,
+   "lines": 22
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_26.jsonl",
+   "question": "musique_26",
+   "call": 0,
+   "input": {
+    "pattern": "Kim Un-yong",
+    "output_mode": "content"
+   },
+   "seconds": 0.0215,
+   "max_rss_kb": 36496,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_26.jsonl",
+   "question": "musique_26",
+   "call": 1,
+   "input": {
+    "pattern": "[Pp]resident of the (International Olympic|IOC|World Taekwondo)",
+    "output_mode": "content"
+   },
+   "seconds": 0.0231,
+   "max_rss_kb": 36496,
+   "exit": 0,
+   "lines": 12
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_27.jsonl",
+   "question": "musique_27",
+   "call": 0,
+   "input": {
+    "pattern": "Grievous Bodily Harm|Things They Carried|conscription",
+    "output_mode": "content"
+   },
+   "seconds": 0.021,
+   "max_rss_kb": 36496,
+   "exit": 0,
+   "lines": 35
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_27.jsonl",
+   "question": "musique_27",
+   "call": 1,
+   "input": {
+    "pattern": "Vietnam|1964|1965",
+    "path": "Untitled 321.md",
+    "output_mode": "content"
+   },
+   "seconds": 0.0058,
+   "max_rss_kb": 36496,
+   "exit": 0,
+   "lines": 6
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_28.jsonl",
+   "question": "musique_28",
+   "call": 0,
+   "input": {
+    "pattern": "Satyo Husodo|Truth and Friendship",
+    "output_mode": "content"
+   },
+   "seconds": 0.0207,
+   "max_rss_kb": 36496,
+   "exit": 0,
+   "lines": 9
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_28.jsonl",
+   "question": "musique_28",
+   "call": 1,
+   "input": {
+    "pattern": "President of (East Timor|Timor)|Timor.{0,40}president|president.{0,60}Timor",
+    "output_mode": "content",
+    "-i": true,
+    "-o": true
+   },
+   "seconds": 0.0382,
+   "max_rss_kb": 36496,
+   "exit": 0,
+   "lines": 9
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_28.jsonl",
+   "question": "musique_28",
+   "call": 2,
+   "input": {
+    "pattern": "Timor is the president.{0,300}",
+    "output_mode": "content",
+    "-o": true,
+    "path": "Untitled 278.md"
+   },
+   "seconds": 0.0099,
+   "max_rss_kb": 36496,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_28.jsonl",
+   "question": "musique_28",
+   "call": 3,
+   "input": {
+    "pattern": "Ramos-Horta|Xanana|Taur Matan Ruak|Lu-Olo|Guterres",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0226,
+   "max_rss_kb": 36496,
+   "exit": 0,
+   "lines": 27
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_29.jsonl",
+   "question": "musique_29",
+   "call": 0,
+   "input": {
+    "pattern": "(?i)queen|spouse|husband|married",
+    "output_mode": "content"
+   },
+   "seconds": 0.0269,
+   "max_rss_kb": 36496,
+   "exit": 0,
+   "lines": 277
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_29.jsonl",
+   "question": "musique_29",
+   "call": 1,
+   "input": {
+    "pattern": "(?i)(queen (of england|elizabeth|camilla)|Prince Philip|Duke of Edinburgh|King Charles)",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0261,
+   "max_rss_kb": 36496,
+   "exit": 0,
+   "lines": 22
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_29.jsonl",
+   "question": "musique_29",
+   "call": 2,
+   "input": {
+    "pattern": "(?i)camilla|queen consort",
+    "output_mode": "content"
+   },
+   "seconds": 0.0233,
+   "max_rss_kb": 36496,
+   "exit": 1,
+   "lines": 0
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_3.jsonl",
+   "question": "musique_3",
+   "call": 0,
+   "input": {
+    "pattern": "Bojado"
+   },
+   "seconds": 0.0253,
+   "max_rss_kb": 36496,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_3.jsonl",
+   "question": "musique_3",
+   "call": 1,
+   "input": {
+    "pattern": "Cabot|Bojado was born|navigator",
+    "output_mode": "content"
+   },
+   "seconds": 0.0242,
+   "max_rss_kb": 36496,
+   "exit": 0,
+   "lines": 85
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_30.jsonl",
+   "question": "musique_30",
+   "call": 0,
+   "input": {
+    "pattern": "Giner|Taifa",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.0264,
+   "max_rss_kb": 36496,
+   "exit": 0,
+   "lines": 52
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_31.jsonl",
+   "question": "musique_31",
+   "call": 0,
+   "input": {
+    "pattern": "Hubbert|April 2010",
+    "output_mode": "content"
+   },
+   "seconds": 0.0245,
+   "max_rss_kb": 36496,
+   "exit": 0,
+   "lines": 32
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_31.jsonl",
+   "question": "musique_31",
+   "call": 1,
+   "input": {
+    "pattern": "2010",
+    "path": "Untitled 356.md",
+    "output_mode": "content"
+   },
+   "seconds": 0.0061,
+   "max_rss_kb": 36496,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_31.jsonl",
+   "question": "musique_31",
+   "call": 2,
+   "input": {
+    "pattern": "April 2010[^.]*\\.",
+    "path": "Untitled 356.md",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0066,
+   "max_rss_kb": 36496,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_32.jsonl",
+   "question": "musique_32",
+   "call": 0,
+   "input": {
+    "pattern": "Keturah|after.*Sarah|Sarah.*death",
+    "output_mode": "content"
+   },
+   "seconds": 0.025,
+   "max_rss_kb": 36496,
+   "exit": 0,
+   "lines": 10
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_33.jsonl",
+   "question": "musique_33",
+   "call": 0,
+   "input": {
+    "pattern": "John Phan|S-Fone",
+    "output_mode": "content"
+   },
+   "seconds": 0.0238,
+   "max_rss_kb": 36496,
+   "exit": 0,
+   "lines": 6
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_33.jsonl",
+   "question": "musique_33",
+   "call": 1,
+   "input": {
+    "pattern": "Da Nang|\u0110\u00e0 N\u1eb5ng",
+    "output_mode": "content"
+   },
+   "seconds": 0.0247,
+   "max_rss_kb": 36496,
+   "exit": 0,
+   "lines": 15
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_34.jsonl",
+   "question": "musique_34",
+   "call": 0,
+   "input": {
+    "pattern": "adult contemporary",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.0215,
+   "max_rss_kb": 36496,
+   "exit": 0,
+   "lines": 45
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_34.jsonl",
+   "question": "musique_34",
+   "call": 1,
+   "input": {
+    "pattern": "Closer|started out|began (his|their) career",
+    "output_mode": "content",
+    "path": "Untitled 382.md"
+   },
+   "seconds": 0.0064,
+   "max_rss_kb": 36496,
+   "exit": 1,
+   "lines": 0
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_34.jsonl",
+   "question": "musique_34",
+   "call": 2,
+   "input": {
+    "pattern": "Closer",
+    "output_mode": "content"
+   },
+   "seconds": 0.0219,
+   "max_rss_kb": 36496,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_34.jsonl",
+   "question": "musique_34",
+   "call": 3,
+   "input": {
+    "pattern": "Groban",
+    "output_mode": "content",
+    "path": "Untitled 382.md"
+   },
+   "seconds": 0.0058,
+   "max_rss_kb": 36496,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_34.jsonl",
+   "question": "musique_34",
+   "call": 4,
+   "input": {
+    "pattern": "Groban|career|launch",
+    "-i": true,
+    "output_mode": "content",
+    "-o": true,
+    "-C": 0,
+    "path": "Untitled 382.md"
+   },
+   "seconds": 0.0063,
+   "max_rss_kb": 36496,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_35.jsonl",
+   "question": "musique_35",
+   "call": 0,
+   "input": {
+    "pattern": "Live Life Loud"
+   },
+   "seconds": 0.0219,
+   "max_rss_kb": 36496,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_36.jsonl",
+   "question": "musique_36",
+   "call": 0,
+   "input": {
+    "pattern": "Sigrid Eskilsdotter",
+    "output_mode": "content"
+   },
+   "seconds": 0.021,
+   "max_rss_kb": 36496,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_37.jsonl",
+   "question": "musique_37",
+   "call": 0,
+   "input": {
+    "pattern": "Metalworks",
+    "output_mode": "content"
+   },
+   "seconds": 0.0204,
+   "max_rss_kb": 36496,
+   "exit": 0,
+   "lines": 8
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_37.jsonl",
+   "question": "musique_37",
+   "call": 1,
+   "input": {
+    "pattern": "Gil Moore|Triumph",
+    "output_mode": "content"
+   },
+   "seconds": 0.0205,
+   "max_rss_kb": 36496,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_38.jsonl",
+   "question": "musique_38",
+   "call": 0,
+   "input": {
+    "pattern": "Dahsyat|Truth and Friendship",
+    "output_mode": "content"
+   },
+   "seconds": 0.0209,
+   "max_rss_kb": 36496,
+   "exit": 0,
+   "lines": 17
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_38.jsonl",
+   "question": "musique_38",
+   "call": 1,
+   "input": {
+    "pattern": "President of (East Timor|Timor-Leste|Timor Leste)|president of (East Timor|Timor)",
+    "output_mode": "content",
+    "-o": true,
+    "-C": 0
+   },
+   "seconds": 0.0215,
+   "max_rss_kb": 36496,
+   "exit": 1,
+   "lines": 0
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_38.jsonl",
+   "question": "musique_38",
+   "call": 2,
+   "input": {
+    "pattern": ".{0,150}(East Timor|Timor-Leste).{0,150}[Pp]resident.{0,100}|.{0,150}[Pp]resident.{0,100}(East Timor|Timor-Leste).{0,150}",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.1036,
+   "max_rss_kb": 49688,
+   "exit": 0,
+   "lines": 15
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_38.jsonl",
+   "question": "musique_38",
+   "call": 3,
+   "input": {
+    "pattern": ".{0,200}(Ramos-Horta|2022).{0,200}",
+    "path": "Untitled 278.md",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0132,
+   "max_rss_kb": 36496,
+   "exit": 0,
+   "lines": 5
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 0,
+   "input": {
+    "pattern": "Flora"
+   },
+   "seconds": 0.024,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 5
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 1,
+   "input": {
+    "pattern": "Flora",
+    "output_mode": "content"
+   },
+   "seconds": 0.0241,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 10
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 2,
+   "input": {
+    "pattern": "plague.*(times|occurr)|(times|occurr).*plague",
+    "output_mode": "content",
+    "-i": true
+   },
+   "seconds": 0.0267,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 20
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 3,
+   "input": {
+    "pattern": "plague[^.]*Venice|Venice[^.]*plague",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0241,
+   "max_rss_kb": 36644,
+   "exit": 1,
+   "lines": 0
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 4,
+   "input": {
+    "pattern": "[^.]{0,200}(plague|Titian died)[^.]{0,200}",
+    "output_mode": "content",
+    "-o": true,
+    "-i": true,
+    "glob": "!Untitled 77.md"
+   },
+   "seconds": 0.0735,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 151
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 5,
+   "input": {
+    "pattern": ".{0,150}[Pp]lague.{0,150}",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0457,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 226
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 6,
+   "input": {
+    "pattern": ".{0,200}(Venice|Titian).{0,200}",
+    "output_mode": "content",
+    "-o": true,
+    "path": "/Users/josetseph/.claude/projects/-private-var-folders-7s-9br4ff1j1zj77dx4zg-hjk0m0000gn-T-orb-arm-loonzm6p/50106254-e60b-4956-9938-aad838bb8b4b/tool-results/toolu_0168dFLYYhGHXtkK8SDGaVd7.txt"
+   },
+   "seconds": 0.0123,
+   "max_rss_kb": 36644,
+   "exit": 2,
+   "lines": 0,
+   "error": "rg: /Users/josetseph/.claude/projects/-private-var-folders-7s-9br4ff1j1zj77dx4zg-hjk0m0000gn-T-orb-arm-loonzm6p/50106254-e60b-4956-9938-aad838bb8b4b/tool-results/toolu_0168dFLYYhGHXtkK8SDGaVd7.txt: No such file or directory (os error 2)\n"
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 7,
+   "input": {
+    "pattern": ".{0,300}recurred ten times",
+    "output_mode": "content",
+    "-o": true,
+    "glob": "Untitled 447.md"
+   },
+   "seconds": 0.0155,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 8,
+   "input": {
+    "pattern": ".{0,150}Titian.{0,30}(died|death).{0,150}",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0368,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 9,
+   "input": {
+    "pattern": ".{0,300}ten times before 1400",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0312,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 10,
+   "input": {
+    "pattern": ".{0,200}(died in Venice|death in Venice|Titian.{0,80}died).{0,100}",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0434,
+   "max_rss_kb": 36644,
+   "exit": 1,
+   "lines": 0
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 11,
+   "input": {
+    "pattern": ".{0,200}(Venice|Venetian).{0,200}",
+    "output_mode": "content",
+    "-o": true,
+    "head_limit": 60
+   },
+   "seconds": 0.0564,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 31
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 12,
+   "input": {
+    "pattern": ".{0,200}(1528|1576|1630|times between|returned to).{0,200}",
+    "output_mode": "content",
+    "-o": true,
+    "head_limit": 30
+   },
+   "seconds": 0.0494,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 90
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 13,
+   "input": {
+    "pattern": "died|death|plague",
+    "output_mode": "content",
+    "glob": "Untitled {446,451,500}.md"
+   },
+   "seconds": 0.0133,
+   "max_rss_kb": 36644,
+   "exit": 1,
+   "lines": 0
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_4.jsonl",
+   "question": "musique_4",
+   "call": 0,
+   "input": {
+    "pattern": "Hannibal|spouse|married|wife",
+    "output_mode": "content"
+   },
+   "seconds": 0.0246,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 279
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_4.jsonl",
+   "question": "musique_4",
+   "call": 1,
+   "input": {
+    "pattern": "Hannibal|George Peppard|Liam Neeson",
+    "output_mode": "content"
+   },
+   "seconds": 0.0237,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 35
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_4.jsonl",
+   "question": "musique_4",
+   "call": 2,
+   "input": {
+    "pattern": "Peppard",
+    "output_mode": "content"
+   },
+   "seconds": 0.0232,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_40.jsonl",
+   "question": "musique_40",
+   "call": 0,
+   "input": {
+    "pattern": "Valley New School"
+   },
+   "seconds": 0.0222,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_40.jsonl",
+   "question": "musique_40",
+   "call": 1,
+   "input": {
+    "pattern": "Outagamie|Calumet County|Winnebago County|county seat|Appleton",
+    "output_mode": "content"
+   },
+   "seconds": 0.0237,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 26
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_40.jsonl",
+   "question": "musique_40",
+   "call": 2,
+   "input": {
+    "pattern": "Green Bay|seat of",
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-4568017m/Untitled 459.md",
+    "output_mode": "content"
+   },
+   "seconds": 0.0059,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_40.jsonl",
+   "question": "musique_40",
+   "call": 3,
+   "input": {
+    "pattern": "Brown County.*seat|seat.*Brown County",
+    "output_mode": "content"
+   },
+   "seconds": 0.0237,
+   "max_rss_kb": 36644,
+   "exit": 1,
+   "lines": 0
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_41.jsonl",
+   "question": "musique_41",
+   "call": 0,
+   "input": {
+    "pattern": "Dell",
+    "output_mode": "content"
+   },
+   "seconds": 0.0236,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 92
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_41.jsonl",
+   "question": "musique_41",
+   "call": 1,
+   "input": {
+    "pattern": "(sixth|highest city|highest-elevation|highest incorporated)",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0258,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 29
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_41.jsonl",
+   "question": "musique_41",
+   "call": 2,
+   "input": {
+    "pattern": "sixth.{0,200}",
+    "path": "Untitled 473.md",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0081,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_41.jsonl",
+   "question": "musique_41",
+   "call": 3,
+   "input": {
+    "pattern": "highest (city|town|incorporated|elevation).{0,200}",
+    "output_mode": "content",
+    "-o": true,
+    "-i": true
+   },
+   "seconds": 0.0353,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_42.jsonl",
+   "question": "musique_42",
+   "call": 0,
+   "input": {
+    "pattern": "daughter|girlfriend|Marlene",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.0232,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 149
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_42.jsonl",
+   "question": "musique_42",
+   "call": 1,
+   "input": {
+    "pattern": "Marlene|Michael J. Fox|Tracy Pollan",
+    "output_mode": "content"
+   },
+   "seconds": 0.0234,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 19
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_42.jsonl",
+   "question": "musique_42",
+   "call": 2,
+   "input": {
+    "pattern": "Jennifer Parker.*(portrayed|played)|Elisabeth Shue|Claudia Wells",
+    "output_mode": "content",
+    "path": "Untitled 477.md"
+   },
+   "seconds": 0.0083,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_43.jsonl",
+   "question": "musique_43",
+   "call": 0,
+   "input": {
+    "pattern": "skin of (your|their|his|my) teeth|Mary",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.0268,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 250
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_43.jsonl",
+   "question": "musique_43",
+   "call": 1,
+   "input": {
+    "pattern": "skin of|Book of Job|Job \\d",
+    "output_mode": "content"
+   },
+   "seconds": 0.0257,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_43.jsonl",
+   "question": "musique_43",
+   "call": 2,
+   "input": {
+    "pattern": ".{0,300}(skin of|Book of Job|Job \\d).{0,300}",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0451,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_43.jsonl",
+   "question": "musique_43",
+   "call": 3,
+   "input": {
+    "pattern": ".{0,300}\\bJob\\b.{0,300}",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0332,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_43.jsonl",
+   "question": "musique_43",
+   "call": 4,
+   "input": {
+    "pattern": ".{0,200}\\b(Bible|Gospel|Luke|Matthew|Genesis|Isaiah|New Testament|Old Testament)\\b.{0,200}",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0679,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 86
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_43.jsonl",
+   "question": "musique_43",
+   "call": 5,
+   "input": {
+    "pattern": ".{0,300}\\bMary\\b.{0,300}(Bible|Gospel|Luke|Matthew|Quran|Qur'an|Sura|chapter|verse).{0,200}|.{0,200}(Bible|Gospel|Luke|Quran|Sura|chapter|verse).{0,300}\\bMary\\b.{0,200}",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.8753,
+   "max_rss_kb": 115612,
+   "exit": 0,
+   "lines": 5
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_44.jsonl",
+   "question": "musique_44",
+   "call": 0,
+   "input": {
+    "pattern": "Hayes"
+   },
+   "seconds": 0.0238,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 6
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_44.jsonl",
+   "question": "musique_44",
+   "call": 1,
+   "input": {
+    "pattern": "Hayes",
+    "output_mode": "content"
+   },
+   "seconds": 0.0219,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 11
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_44.jsonl",
+   "question": "musique_44",
+   "call": 2,
+   "input": {
+    "pattern": "Outagamie|Appleton",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0241,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 26
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_44.jsonl",
+   "question": "musique_44",
+   "call": 3,
+   "input": {
+    "pattern": "county seat|seat of",
+    "output_mode": "content",
+    "-i": true
+   },
+   "seconds": 0.0255,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 22
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_45.jsonl",
+   "question": "musique_45",
+   "call": 0,
+   "input": {
+    "pattern": "Venus with a Mirror",
+    "output_mode": "content"
+   },
+   "seconds": 0.0263,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_45.jsonl",
+   "question": "musique_45",
+   "call": 1,
+   "input": {
+    "pattern": "(?i)venus|titian|plague",
+    "output_mode": "content"
+   },
+   "seconds": 0.0268,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 121
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_45.jsonl",
+   "question": "musique_45",
+   "call": 2,
+   "input": {
+    "pattern": "(?i).{0,200}(venus with a mirror|titian died|plague).{0,300}",
+    "output_mode": "content",
+    "glob": "Untitled {131,197,204,473,490,499,90}.md",
+    "-o": true
+   },
+   "seconds": 0.0581,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 6
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_45.jsonl",
+   "question": "musique_45",
+   "call": 3,
+   "input": {
+    "pattern": "(?i).{0,250}(venus|titian|plague).{0,300}",
+    "output_mode": "content",
+    "path": ".",
+    "glob": "!Untitled {77,447,448}.md",
+    "-o": true
+   },
+   "seconds": 0.0952,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 32
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_45.jsonl",
+   "question": "musique_45",
+   "call": 4,
+   "input": {
+    "pattern": "(?i)venice.{0,200}",
+    "output_mode": "content",
+    "-o": true,
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-tjno58i2/Untitled 447.md"
+   },
+   "seconds": 0.0091,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_45.jsonl",
+   "question": "musique_45",
+   "call": 5,
+   "input": {
+    "pattern": "(?i).{0,200}(\\d+ times|times between).{0,100}",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0635,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 15
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_45.jsonl",
+   "question": "musique_45",
+   "call": 6,
+   "input": {
+    "pattern": "(?i).{0,250}(venice|venetian).{0,250}",
+    "output_mode": "content",
+    "-o": true,
+    "glob": "!Untitled {446,500,451}.md"
+   },
+   "seconds": 0.083,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 28
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_45.jsonl",
+   "question": "musique_45",
+   "call": 7,
+   "input": {
+    "pattern": "(?i).{0,250}(venice|venetian|recurred|returned to).{0,250}",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0801,
+   "max_rss_kb": 37996,
+   "exit": 0,
+   "lines": 120
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_45.jsonl",
+   "question": "musique_45",
+   "call": 8,
+   "input": {
+    "pattern": "(?i)[^.]{0,200}(venice|venetian)[^.]{0,200}",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0709,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 39
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_46.jsonl",
+   "question": "musique_46",
+   "call": 0,
+   "input": {
+    "pattern": "Orlam",
+    "output_mode": "content"
+   },
+   "seconds": 0.0258,
+   "max_rss_kb": 36644,
+   "exit": 1,
+   "lines": 0
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_46.jsonl",
+   "question": "musique_46",
+   "call": 1,
+   "input": {
+    "pattern": "Oorlam|Orange River|Namibia",
+    "output_mode": "content",
+    "-i": true
+   },
+   "seconds": 0.0267,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 170
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_46.jsonl",
+   "question": "musique_46",
+   "call": 2,
+   "input": {
+    "pattern": ".{0,150}(crossed|Orlam|Oorlam).{0,150}",
+    "output_mode": "content",
+    "-o": true,
+    "path": "Untitled 490.md"
+   },
+   "seconds": 0.0107,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_47.jsonl",
+   "question": "musique_47",
+   "call": 0,
+   "input": {
+    "pattern": "Common Sense",
+    "output_mode": "content",
+    "-C": 3
+   },
+   "seconds": 0.0272,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 32
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_47.jsonl",
+   "question": "musique_47",
+   "call": 1,
+   "input": {
+    "pattern": "Paine|Rights of Man|common sense",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.026,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 75
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_47.jsonl",
+   "question": "musique_47",
+   "call": 2,
+   "input": {
+    "pattern": ".{0,300}(Sense|pamphlet|independence).{0,300}",
+    "-i": true,
+    "output_mode": "content",
+    "-o": true,
+    "path": "Untitled 510.md"
+   },
+   "seconds": 0.0152,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_47.jsonl",
+   "question": "musique_47",
+   "call": 3,
+   "input": {
+    "pattern": "American Revolution|Thomas Paine|1776",
+    "output_mode": "files_with_matches"
+   },
+   "seconds": 0.0249,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 8
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_47.jsonl",
+   "question": "musique_47",
+   "call": 4,
+   "input": {
+    "pattern": ".{0,200}(Thomas Paine|Paine).{0,300}",
+    "output_mode": "content",
+    "-o": true,
+    "glob": "Untitled {486,452,328,251,180,38}.md"
+   },
+   "seconds": 0.0266,
+   "max_rss_kb": 36644,
+   "exit": 1,
+   "lines": 0
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_48.jsonl",
+   "question": "musique_48",
+   "call": 0,
+   "input": {
+    "pattern": "Larkin",
+    "output_mode": "content"
+   },
+   "seconds": 0.0251,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 33
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_48.jsonl",
+   "question": "musique_48",
+   "call": 1,
+   "input": {
+    "pattern": "Poplarville",
+    "output_mode": "content"
+   },
+   "seconds": 0.0268,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 10
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_49.jsonl",
+   "question": "musique_49",
+   "call": 0,
+   "input": {
+    "pattern": "Crime School"
+   },
+   "seconds": 0.0247,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_49.jsonl",
+   "question": "musique_49",
+   "call": 1,
+   "input": {
+    "pattern": "(?i)crime school|bogart|Oscar|Academy Award",
+    "output_mode": "content"
+   },
+   "seconds": 0.0268,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 111
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_49.jsonl",
+   "question": "musique_49",
+   "call": 2,
+   "input": {
+    "pattern": "(?i)dead end kids|african queen|crime|Gale Page|Billy Halop",
+    "output_mode": "content"
+   },
+   "seconds": 0.0273,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 68
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_49.jsonl",
+   "question": "musique_49",
+   "call": 3,
+   "input": {
+    "pattern": "(?i)(comedy film.*school|school.*comedy film|1938.*film|won.*(Best Actor|Best Supporting Actor))",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0335,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 19
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_49.jsonl",
+   "question": "musique_49",
+   "call": 4,
+   "input": {
+    "pattern": "(?i)school|comedy",
+    "path": "Untitled 201.md",
+    "output_mode": "content"
+   },
+   "seconds": 0.0065,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 5
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_49.jsonl",
+   "question": "musique_49",
+   "call": 5,
+   "input": {
+    "pattern": "(?i).{0,200}(Best Supporting Actor|Best Actor).{0,200}",
+    "path": "Untitled 158.md",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0121,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 6
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_5.jsonl",
+   "question": "musique_5",
+   "call": 0,
+   "input": {
+    "pattern": "Peter Till|1894|FA Cup",
+    "output_mode": "content"
+   },
+   "seconds": 0.0226,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 62
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_6.jsonl",
+   "question": "musique_6",
+   "call": 0,
+   "input": {
+    "pattern": "Green Ice",
+    "output_mode": "content"
+   },
+   "seconds": 0.027,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_6.jsonl",
+   "question": "musique_6",
+   "call": 1,
+   "input": {
+    "pattern": "Ryan O'Neal",
+    "output_mode": "content"
+   },
+   "seconds": 0.0248,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 8
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_6.jsonl",
+   "question": "musique_6",
+   "call": 2,
+   "input": {
+    "pattern": "(daughter|son|father)",
+    "path": "Untitled 60.md",
+    "output_mode": "content"
+   },
+   "seconds": 0.0063,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 8
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_6.jsonl",
+   "question": "musique_6",
+   "call": 3,
+   "input": {
+    "pattern": "Tatum.{0,80}(daughter|Ryan)|(daughter|Ryan).{0,80}Tatum",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.037,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 0,
+   "input": {
+    "pattern": "Silvia"
+   },
+   "seconds": 0.0236,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 1,
+   "input": {
+    "pattern": "plague",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.0248,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 98
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 2,
+   "input": {
+    "pattern": "Vivaldi.{0,100}born|born.{0,100}Venice|plague.{0,200}Venice|Venice.{0,300}plague",
+    "-i": true,
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0577,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 3,
+   "input": {
+    "pattern": "Vivaldi",
+    "output_mode": "files_with_matches"
+   },
+   "seconds": 0.0237,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 4,
+   "input": {
+    "pattern": "^# .*Venice|Venice \\(",
+    "output_mode": "content"
+   },
+   "seconds": 0.0259,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 5,
+   "input": {
+    "pattern": "Vivaldi",
+    "output_mode": "content",
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-8e9yyrpt",
+    "glob": "Untitled {80,185,190}.md",
+    "-o": false
+   },
+   "seconds": 0.0139,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 13
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 6,
+   "input": {
+    "pattern": "Venice|Venetian|Venezia",
+    "output_mode": "files_with_matches"
+   },
+   "seconds": 0.0263,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 15
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 7,
+   "input": {
+    "pattern": ".{0,300}(Venice|Venetian).{0,300}",
+    "output_mode": "content",
+    "glob": "Untitled {500,451,446,301,187,35,447}.md",
+    "-o": true
+   },
+   "seconds": 0.0474,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 16
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 8,
+   "input": {
+    "pattern": ".{0,300}(Venice|Venetian).{0,300}",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0832,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 30
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 9,
+   "input": {
+    "pattern": ".{0,400}Venice.{0,400}",
+    "output_mode": "content",
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-8e9yyrpt/Untitled 447.md",
+    "-o": true
+   },
+   "seconds": 0.0164,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 10,
+   "input": {
+    "pattern": ".{0,400}Venice.{0,400}",
+    "output_mode": "content",
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-8e9yyrpt/Untitled 448.md",
+    "-o": true
+   },
+   "seconds": 0.0172,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 11,
+   "input": {
+    "pattern": ".{0,200}(times|recur).{0,200}",
+    "output_mode": "content",
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-8e9yyrpt/Untitled 447.md",
+    "-o": true
+   },
+   "seconds": 0.0126,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 9
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 12,
+   "input": {
+    "pattern": ".{0,200}(1528|22 times|twenty-two).{0,200}",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0423,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 5
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_8.jsonl",
+   "question": "musique_8",
+   "call": 0,
+   "input": {
+    "pattern": "Alcala|military",
+    "output_mode": "content"
+   },
+   "seconds": 0.0261,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 139
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_9.jsonl",
+   "question": "musique_9",
+   "call": 0,
+   "input": {
+    "pattern": "INSAT-4CR|forerunner|experimental satellite",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.0273,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 16
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_9.jsonl",
+   "question": "musique_9",
+   "call": 1,
+   "input": {
+    "pattern": "APPLE|ISRO.{0,200}experimental",
+    "output_mode": "content"
+   },
+   "seconds": 0.0321,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_9.jsonl",
+   "question": "musique_9",
+   "call": 2,
+   "input": {
+    "pattern": "Ariane Passenger|first experimental communication|forerunner|precursor",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.03,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 12
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_9.jsonl",
+   "question": "musique_9",
+   "call": 3,
+   "input": {
+    "pattern": "ISRO",
+    "output_mode": "files_with_matches"
+   },
+   "seconds": 0.0245,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq1/transcripts/grep/musique_9.jsonl",
+   "question": "musique_9",
+   "call": 4,
+   "input": {
+    "pattern": ".{0,300}ISRO.{0,300}",
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-6g205ui7/Untitled 104.md",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0154,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_0.jsonl",
+   "question": "musique_0",
+   "call": 0,
+   "input": {
+    "pattern": "Here Comes the Boom|Grown Ups",
+    "output_mode": "content"
+   },
+   "seconds": 0.0259,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 14
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_0.jsonl",
+   "question": "musique_0",
+   "call": 1,
+   "input": {
+    "pattern": "Bello|Sally",
+    "output_mode": "content"
+   },
+   "seconds": 0.0257,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 28
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_1.jsonl",
+   "question": "musique_1",
+   "call": 0,
+   "input": {
+    "pattern": "neutron",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.0249,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 58
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_1.jsonl",
+   "question": "musique_1",
+   "call": 1,
+   "input": {
+    "pattern": "evidence|Manhattan",
+    "output_mode": "content",
+    "glob": "Untitled 1[57].md"
+   },
+   "seconds": 0.0165,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 8
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_1.jsonl",
+   "question": "musique_1",
+   "call": 2,
+   "input": {
+    "pattern": "evidence",
+    "output_mode": "content",
+    "-o": true,
+    "path": "Untitled 17.md"
+   },
+   "seconds": 0.0059,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_10.jsonl",
+   "question": "musique_10",
+   "call": 0,
+   "input": {
+    "pattern": "Khayat|first African American|first black",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.025,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 21
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_10.jsonl",
+   "question": "musique_10",
+   "call": 1,
+   "input": {
+    "pattern": "Meredith|first (African|black)[^.]{0,80}(Ole Miss|University of Mississippi)",
+    "-i": true,
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0333,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 65
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_11.jsonl",
+   "question": "musique_11",
+   "call": 0,
+   "input": {
+    "pattern": "Lectures on Jurisprudence|Adam Smith"
+   },
+   "seconds": 0.0248,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_11.jsonl",
+   "question": "musique_11",
+   "call": 1,
+   "input": {
+    "pattern": "Smith|Jurisprudence|Prize",
+    "output_mode": "content"
+   },
+   "seconds": 0.0262,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 163
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_11.jsonl",
+   "question": "musique_11",
+   "call": 2,
+   "input": {
+    "pattern": "Adam Smith (Prize|Award|Medal)",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0269,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_12.jsonl",
+   "question": "musique_12",
+   "call": 0,
+   "input": {
+    "pattern": "Broderip",
+    "output_mode": "content"
+   },
+   "seconds": 0.0249,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 10
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_13.jsonl",
+   "question": "musique_13",
+   "call": 0,
+   "input": {
+    "pattern": "Jarvis|J\\.A\\.R\\.V\\.I\\.S|Bettany",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.0265,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 17
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_13.jsonl",
+   "question": "musique_13",
+   "call": 1,
+   "input": {
+    "pattern": "married|wife|spouse",
+    "path": "Untitled 154.md",
+    "output_mode": "content",
+    "-o": true,
+    "-C": 0
+   },
+   "seconds": 0.0061,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_14.jsonl",
+   "question": "musique_14",
+   "call": 0,
+   "input": {
+    "pattern": "Caledon",
+    "output_mode": "content"
+   },
+   "seconds": 0.0249,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 6
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_15.jsonl",
+   "question": "musique_15",
+   "call": 0,
+   "input": {
+    "pattern": "Nulla in mundo",
+    "output_mode": "content"
+   },
+   "seconds": 0.0255,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 6
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_15.jsonl",
+   "question": "musique_15",
+   "call": 1,
+   "input": {
+    "pattern": "Vivaldi.{0,100}born|Rialto|Venice.{0,200}bridge",
+    "output_mode": "content"
+   },
+   "seconds": 0.0377,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 6
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_15.jsonl",
+   "question": "musique_15",
+   "call": 2,
+   "input": {
+    "pattern": "Vivaldi",
+    "output_mode": "files_with_matches"
+   },
+   "seconds": 0.0258,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_15.jsonl",
+   "question": "musique_15",
+   "call": 3,
+   "input": {
+    "pattern": "born in|was born",
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-h9a6an09/Untitled 185.md",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0062,
+   "max_rss_kb": 36644,
+   "exit": 1,
+   "lines": 0
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_15.jsonl",
+   "question": "musique_15",
+   "call": 4,
+   "input": {
+    "pattern": "Vivaldi.{0,150}Venice|Venice.{0,150}Vivaldi",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0357,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_16.jsonl",
+   "question": "musique_16",
+   "call": 0,
+   "input": {
+    "pattern": "1946|Rules|midterm",
+    "-i": true,
+    "output_mode": "content",
+    "head_limit": 50
+   },
+   "seconds": 0.0257,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 92
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_16.jsonl",
+   "question": "musique_16",
+   "call": 1,
+   "input": {
+    "pattern": "took control|gained control|took over|control of the (House|Congress|Senate)",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.0276,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 29
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_16.jsonl",
+   "question": "musique_16",
+   "call": 2,
+   "input": {
+    "pattern": "Republican.{0,80}(control|majority).{0,60}House|House.{0,60}(control|majority).{0,40}Republican",
+    "-i": true,
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0445,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_16.jsonl",
+   "question": "musique_16",
+   "call": 3,
+   "input": {
+    "pattern": "Republicans?.{0,100}(control|majority)",
+    "-i": true,
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0424,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 13
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_17.jsonl",
+   "question": "musique_17",
+   "call": 0,
+   "input": {
+    "pattern": "Julius Caesar",
+    "output_mode": "content"
+   },
+   "seconds": 0.0251,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 26
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_17.jsonl",
+   "question": "musique_17",
+   "call": 1,
+   "input": {
+    "pattern": "educat|studied|Clifton|Cambridge|school|college",
+    "path": "Untitled 201.md",
+    "output_mode": "content"
+   },
+   "seconds": 0.0063,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_18.jsonl",
+   "question": "musique_18",
+   "call": 0,
+   "input": {
+    "pattern": "Tarhan",
+    "output_mode": "content"
+   },
+   "seconds": 0.0246,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 5
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_18.jsonl",
+   "question": "musique_18",
+   "call": 1,
+   "input": {
+    "pattern": "Malko Tarnovo",
+    "output_mode": "content"
+   },
+   "seconds": 0.0258,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_19.jsonl",
+   "question": "musique_19",
+   "call": 0,
+   "input": {
+    "pattern": "Heartbeat",
+    "output_mode": "content"
+   },
+   "seconds": 0.0246,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 18
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_19.jsonl",
+   "question": "musique_19",
+   "call": 1,
+   "input": {
+    "pattern": "Nina Sky",
+    "output_mode": "content"
+   },
+   "seconds": 0.0267,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 17
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_19.jsonl",
+   "question": "musique_19",
+   "call": 2,
+   "input": {
+    "pattern": "named",
+    "path": "Untitled 232.md",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0063,
+   "max_rss_kb": 36644,
+   "exit": 1,
+   "lines": 0
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_2.jsonl",
+   "question": "musique_2",
+   "call": 0,
+   "input": {
+    "pattern": "McManaman",
+    "output_mode": "content"
+   },
+   "seconds": 0.0258,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 16
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_2.jsonl",
+   "question": "musique_2",
+   "call": 1,
+   "input": {
+    "pattern": "Whiston",
+    "output_mode": "content"
+   },
+   "seconds": 0.0258,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 13
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_20.jsonl",
+   "question": "musique_20",
+   "call": 0,
+   "input": {
+    "pattern": "Elizabeth and After"
+   },
+   "seconds": 0.025,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_21.jsonl",
+   "question": "musique_21",
+   "call": 0,
+   "input": {
+    "pattern": "Labyrinth"
+   },
+   "seconds": 0.0256,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 6
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_21.jsonl",
+   "question": "musique_21",
+   "call": 1,
+   "input": {
+    "pattern": "Labyrinth",
+    "output_mode": "content"
+   },
+   "seconds": 0.0286,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 13
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_21.jsonl",
+   "question": "musique_21",
+   "call": 2,
+   "input": {
+    "pattern": "Acornsoft",
+    "output_mode": "content"
+   },
+   "seconds": 0.0262,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 22
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_22.jsonl",
+   "question": "musique_22",
+   "call": 0,
+   "input": {
+    "pattern": "(?i)food safety|over-the-counter|prescription",
+    "output_mode": "content",
+    "head_limit": 50
+   },
+   "seconds": 0.028,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 48
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_22.jsonl",
+   "question": "musique_22",
+   "call": 1,
+   "input": {
+    "pattern": "(?i)(FDA|Food and Drug).{0,200}(decide|determin|authority)",
+    "path": "Untitled 269.md",
+    "output_mode": "content"
+   },
+   "seconds": 0.0097,
+   "max_rss_kb": 36644,
+   "exit": 1,
+   "lines": 0
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_22.jsonl",
+   "question": "musique_22",
+   "call": 2,
+   "input": {
+    "pattern": "(?i)FDA",
+    "path": "Untitled 269.md",
+    "output_mode": "content",
+    "-o": true,
+    "head_limit": 5
+   },
+   "seconds": 0.0064,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 8
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_23.jsonl",
+   "question": "musique_23",
+   "call": 0,
+   "input": {
+    "pattern": "Truth and Friendship|Ambelau|president",
+    "output_mode": "content",
+    "-i": true
+   },
+   "seconds": 0.0292,
+   "max_rss_kb": 36644,
+   "exit": 0,
+   "lines": 253
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_23.jsonl",
+   "question": "musique_23",
+   "call": 1,
+   "input": {
+    "pattern": "Truth and Friendship|Ambelau|East Timor|Timor-Leste",
+    "output_mode": "files_with_matches"
+   },
+   "seconds": 0.0243,
+   "max_rss_kb": 36772,
+   "exit": 0,
+   "lines": 11
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_23.jsonl",
+   "question": "musique_23",
+   "call": 2,
+   "input": {
+    "pattern": "Truth and Friendship|Ambelau|[Pp]resident",
+    "output_mode": "content",
+    "glob": "Untitled {444,440,439,329,326,324,280,279,278,276,274}.md"
+   },
+   "seconds": 0.0158,
+   "max_rss_kb": 36772,
+   "exit": 0,
+   "lines": 29
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_23.jsonl",
+   "question": "musique_23",
+   "call": 3,
+   "input": {
+    "pattern": "Truth and Friendship|Ambelau|[Pp]resident",
+    "output_mode": "content",
+    "path": ".",
+    "glob": "Untitled 4[34]*.md"
+   },
+   "seconds": 0.0131,
+   "max_rss_kb": 36772,
+   "exit": 0,
+   "lines": 12
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_23.jsonl",
+   "question": "musique_23",
+   "call": 4,
+   "input": {
+    "pattern": "Truth and Friendship|Ambelau",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0232,
+   "max_rss_kb": 36772,
+   "exit": 0,
+   "lines": 17
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_23.jsonl",
+   "question": "musique_23",
+   "call": 5,
+   "input": {
+    "pattern": "Indonesia|Maluku",
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-az2nlg57/Untitled 279.md",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0059,
+   "max_rss_kb": 36772,
+   "exit": 0,
+   "lines": 27
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_23.jsonl",
+   "question": "musique_23",
+   "call": 6,
+   "input": {
+    "pattern": "[Pp]resident of (East Timor|Timor)|Ramos-Horta|Xanana|Gusm\u00e3o|Taur Matan|Lu Olo|Guterres",
+    "output_mode": "content"
+   },
+   "seconds": 0.026,
+   "max_rss_kb": 36772,
+   "exit": 0,
+   "lines": 9
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_23.jsonl",
+   "question": "musique_23",
+   "call": 7,
+   "input": {
+    "pattern": ".{0,200}([Pp]resident of (East Timor|Timor)|Ramos-Horta|Xanana|Taur Matan|Lu Olo).{0,200}",
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-az2nlg57/Untitled 278.md",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0132,
+   "max_rss_kb": 36772,
+   "exit": 0,
+   "lines": 6
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_24.jsonl",
+   "question": "musique_24",
+   "call": 0,
+   "input": {
+    "pattern": "Mother-in-Law",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.0256,
+   "max_rss_kb": 36772,
+   "exit": 0,
+   "lines": 12
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_24.jsonl",
+   "question": "musique_24",
+   "call": 1,
+   "input": {
+    "pattern": "Pakenham|Ernie K-Doe was born|K-Doe.*born",
+    "output_mode": "content"
+   },
+   "seconds": 0.027,
+   "max_rss_kb": 36772,
+   "exit": 0,
+   "lines": 18
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_24.jsonl",
+   "question": "musique_24",
+   "call": 2,
+   "input": {
+    "pattern": "Ernest Kador|K-Doe \\(",
+    "output_mode": "content"
+   },
+   "seconds": 0.0271,
+   "max_rss_kb": 36772,
+   "exit": 1,
+   "lines": 0
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_24.jsonl",
+   "question": "musique_24",
+   "call": 3,
+   "input": {
+    "pattern": "born.{0,80}New Orleans",
+    "path": "Untitled 115.md",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0107,
+   "max_rss_kb": 36772,
+   "exit": 1,
+   "lines": 0
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_25.jsonl",
+   "question": "musique_25",
+   "call": 0,
+   "input": {
+    "pattern": "Sean Hampton",
+    "output_mode": "content",
+    "-C": 3
+   },
+   "seconds": 0.0258,
+   "max_rss_kb": 36772,
+   "exit": 0,
+   "lines": 8
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_25.jsonl",
+   "question": "musique_25",
+   "call": 1,
+   "input": {
+    "pattern": "born|Florida",
+    "path": "Untitled 292.md",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.006,
+   "max_rss_kb": 36772,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_25.jsonl",
+   "question": "musique_25",
+   "call": 2,
+   "input": {
+    "pattern": ".{0,150}Florida.{0,150}",
+    "path": "Untitled 292.md",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0103,
+   "max_rss_kb": 36772,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_26.jsonl",
+   "question": "musique_26",
+   "call": 0,
+   "input": {
+    "pattern": "Kim Un-yong",
+    "output_mode": "content"
+   },
+   "seconds": 0.0245,
+   "max_rss_kb": 36772,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_26.jsonl",
+   "question": "musique_26",
+   "call": 1,
+   "input": {
+    "pattern": "(?i)president of the (International Olympic|IOC|World Taekwondo)|Choue|Bach",
+    "output_mode": "content"
+   },
+   "seconds": 0.0275,
+   "max_rss_kb": 36772,
+   "exit": 0,
+   "lines": 41
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_27.jsonl",
+   "question": "musique_27",
+   "call": 0,
+   "input": {
+    "pattern": "Grievous Bodily Harm|conscription|Things They Carried",
+    "output_mode": "content"
+   },
+   "seconds": 0.0264,
+   "max_rss_kb": 36772,
+   "exit": 0,
+   "lines": 35
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_27.jsonl",
+   "question": "musique_27",
+   "call": 1,
+   "input": {
+    "pattern": "Vietnam",
+    "path": "Untitled 321.md",
+    "output_mode": "content"
+   },
+   "seconds": 0.006,
+   "max_rss_kb": 36772,
+   "exit": 0,
+   "lines": 6
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_28.jsonl",
+   "question": "musique_28",
+   "call": 0,
+   "input": {
+    "pattern": "Satyo|Truth and Friendship|president",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.0274,
+   "max_rss_kb": 36772,
+   "exit": 0,
+   "lines": 248
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_28.jsonl",
+   "question": "musique_28",
+   "call": 1,
+   "input": {
+    "pattern": "Satyo|Truth and Friendship",
+    "output_mode": "files_with_matches"
+   },
+   "seconds": 0.024,
+   "max_rss_kb": 36772,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_28.jsonl",
+   "question": "musique_28",
+   "call": 2,
+   "input": {
+    "pattern": "Satyo|Truth and Friendship|President",
+    "output_mode": "content",
+    "path": ".",
+    "glob": "Untitled {444,327,324,276}.md"
+   },
+   "seconds": 0.0128,
+   "max_rss_kb": 36772,
+   "exit": 0,
+   "lines": 12
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_28.jsonl",
+   "question": "musique_28",
+   "call": 3,
+   "input": {
+    "pattern": "(East Timor|Timor-Leste|Timor Leste).{0,200}[Pp]resident|[Pp]resident.{0,200}(East Timor|Timor)",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0528,
+   "max_rss_kb": 36772,
+   "exit": 0,
+   "lines": 30
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_29.jsonl",
+   "question": "musique_29",
+   "call": 0,
+   "input": {
+    "pattern": "(?i)queen|spouse|consort|married",
+    "output_mode": "content"
+   },
+   "seconds": 0.0292,
+   "max_rss_kb": 36772,
+   "exit": 0,
+   "lines": 233
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_29.jsonl",
+   "question": "musique_29",
+   "call": 1,
+   "input": {
+    "pattern": "(?i)queen (of england|elizabeth|camilla)|prince philip|duke of edinburgh|queen consort",
+    "output_mode": "content"
+   },
+   "seconds": 0.0312,
+   "max_rss_kb": 36772,
+   "exit": 0,
+   "lines": 15
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_29.jsonl",
+   "question": "musique_29",
+   "call": 2,
+   "input": {
+    "pattern": "(?i)camilla|charles iii|king charles",
+    "output_mode": "content"
+   },
+   "seconds": 0.027,
+   "max_rss_kb": 36772,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_29.jsonl",
+   "question": "musique_29",
+   "call": 3,
+   "input": {
+    "pattern": "(?i).{0,200}(prince philip|duke of edinburgh).{0,200}",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0683,
+   "max_rss_kb": 36772,
+   "exit": 0,
+   "lines": 7
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_3.jsonl",
+   "question": "musique_3",
+   "call": 0,
+   "input": {
+    "pattern": "Bojado|Cabot",
+    "output_mode": "content"
+   },
+   "seconds": 0.024,
+   "max_rss_kb": 36772,
+   "exit": 0,
+   "lines": 84
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_30.jsonl",
+   "question": "musique_30",
+   "call": 0,
+   "input": {
+    "pattern": "Giner|Taifa",
+    "output_mode": "content"
+   },
+   "seconds": 0.024,
+   "max_rss_kb": 36772,
+   "exit": 0,
+   "lines": 52
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_31.jsonl",
+   "question": "musique_31",
+   "call": 0,
+   "input": {
+    "pattern": "Hubbert|April 2010",
+    "output_mode": "content"
+   },
+   "seconds": 0.0271,
+   "max_rss_kb": 36772,
+   "exit": 0,
+   "lines": 32
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_31.jsonl",
+   "question": "musique_31",
+   "call": 1,
+   "input": {
+    "pattern": "April 2010",
+    "output_mode": "content",
+    "path": ".",
+    "glob": "Untitled {356,391,58}.md",
+    "-o": true
+   },
+   "seconds": 0.0139,
+   "max_rss_kb": 36772,
+   "exit": 0,
+   "lines": 5
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_31.jsonl",
+   "question": "musique_31",
+   "call": 2,
+   "input": {
+    "pattern": ".{0,300}April 2010.{0,300}",
+    "output_mode": "content",
+    "glob": "Untitled {356,391}.md",
+    "-o": true
+   },
+   "seconds": 0.0266,
+   "max_rss_kb": 36772,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_31.jsonl",
+   "question": "musique_31",
+   "call": 3,
+   "input": {
+    "pattern": ".{0,300}April 2010.{0,300}",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0472,
+   "max_rss_kb": 36772,
+   "exit": 0,
+   "lines": 7
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_31.jsonl",
+   "question": "musique_31",
+   "call": 4,
+   "input": {
+    "pattern": ".{0,120}April 2010.{0,200}",
+    "output_mode": "content",
+    "-o": true,
+    "path": "Untitled 356.md"
+   },
+   "seconds": 0.0108,
+   "max_rss_kb": 36772,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_32.jsonl",
+   "question": "musique_32",
+   "call": 0,
+   "input": {
+    "pattern": "Sarah|Keturah",
+    "output_mode": "content"
+   },
+   "seconds": 0.0272,
+   "max_rss_kb": 36772,
+   "exit": 0,
+   "lines": 25
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_33.jsonl",
+   "question": "musique_33",
+   "call": 0,
+   "input": {
+    "pattern": "John Phan|S-Fone",
+    "output_mode": "content"
+   },
+   "seconds": 0.0268,
+   "max_rss_kb": 36772,
+   "exit": 0,
+   "lines": 6
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_33.jsonl",
+   "question": "musique_33",
+   "call": 1,
+   "input": {
+    "pattern": "Da Nang.{0,200}(region|Central)|(region|Central).{0,200}Da Nang",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0493,
+   "max_rss_kb": 36772,
+   "exit": 0,
+   "lines": 14
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_34.jsonl",
+   "question": "musique_34",
+   "call": 0,
+   "input": {
+    "pattern": "adult contemporary",
+    "output_mode": "content",
+    "-i": true
+   },
+   "seconds": 0.0255,
+   "max_rss_kb": 36772,
+   "exit": 0,
+   "lines": 45
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_34.jsonl",
+   "question": "musique_34",
+   "call": 1,
+   "input": {
+    "pattern": "(started|began) (out )?(his|their)? ?career",
+    "output_mode": "content",
+    "-i": true,
+    "path": "Untitled 382.md",
+    "-o": true
+   },
+   "seconds": 0.0079,
+   "max_rss_kb": 36772,
+   "exit": 1,
+   "lines": 0
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_34.jsonl",
+   "question": "musique_34",
+   "call": 2,
+   "input": {
+    "pattern": ".{300}(Ne-Yo|Closer).{300}",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0533,
+   "max_rss_kb": 36772,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_34.jsonl",
+   "question": "musique_34",
+   "call": 3,
+   "input": {
+    "pattern": "[^.]*career[^.]*\\.",
+    "output_mode": "content",
+    "-o": true,
+    "path": "Untitled 382.md"
+   },
+   "seconds": 0.0075,
+   "max_rss_kb": 36772,
+   "exit": 1,
+   "lines": 0
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_34.jsonl",
+   "question": "musique_34",
+   "call": 4,
+   "input": {
+    "pattern": "[^.]*(Michael Bubl|Josh Groban|John Mayer|Bubl)[^.]*\\.",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0294,
+   "max_rss_kb": 36772,
+   "exit": 0,
+   "lines": 6
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_34.jsonl",
+   "question": "musique_34",
+   "call": 5,
+   "input": {
+    "pattern": "[^.]*(start|began|launch|debut)[^.]*\\.",
+    "output_mode": "content",
+    "-o": true,
+    "-i": true,
+    "path": "Untitled 382.md"
+   },
+   "seconds": 0.0096,
+   "max_rss_kb": 36772,
+   "exit": 0,
+   "lines": 20
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_35.jsonl",
+   "question": "musique_35",
+   "call": 0,
+   "input": {
+    "pattern": "Live Life Loud"
+   },
+   "seconds": 0.0274,
+   "max_rss_kb": 36772,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_36.jsonl",
+   "question": "musique_36",
+   "call": 0,
+   "input": {
+    "pattern": "Sigrid Eskilsdotter",
+    "output_mode": "content"
+   },
+   "seconds": 0.0261,
+   "max_rss_kb": 36772,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_36.jsonl",
+   "question": "musique_36",
+   "call": 1,
+   "input": {
+    "pattern": "Christina Gyllenstierna",
+    "output_mode": "content"
+   },
+   "seconds": 0.0251,
+   "max_rss_kb": 36772,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_37.jsonl",
+   "question": "musique_37",
+   "call": 0,
+   "input": {
+    "pattern": "Metalworks",
+    "output_mode": "content"
+   },
+   "seconds": 0.0252,
+   "max_rss_kb": 36772,
+   "exit": 0,
+   "lines": 8
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_37.jsonl",
+   "question": "musique_37",
+   "call": 1,
+   "input": {
+    "pattern": "Gil Moore|Triumph",
+    "output_mode": "content"
+   },
+   "seconds": 0.0248,
+   "max_rss_kb": 36772,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_38.jsonl",
+   "question": "musique_38",
+   "call": 0,
+   "input": {
+    "pattern": "Dahsyat|Truth and Friendship|president",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.0296,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 256
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_38.jsonl",
+   "question": "musique_38",
+   "call": 1,
+   "input": {
+    "pattern": "Dahsyat|Truth and Friendship|East Timor.{0,80}President|President of East Timor|Timor-Leste",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0323,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 61
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_38.jsonl",
+   "question": "musique_38",
+   "call": 2,
+   "input": {
+    "pattern": "[Pp]resident",
+    "path": ".",
+    "glob": "Untitled {274,278,280,326,329,439,440}.md",
+    "output_mode": "content"
+   },
+   "seconds": 0.0137,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 12
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 0,
+   "input": {
+    "pattern": "Flora"
+   },
+   "seconds": 0.0236,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 5
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 1,
+   "input": {
+    "pattern": "Flora",
+    "output_mode": "content"
+   },
+   "seconds": 0.0226,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 10
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 2,
+   "input": {
+    "pattern": "plague",
+    "output_mode": "content",
+    "-i": true
+   },
+   "seconds": 0.0251,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 98
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 3,
+   "input": {
+    "pattern": "Venice.{0,200}plague|plague.{0,200}Venice|Titian.{0,300}died",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0501,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 4,
+   "input": {
+    "pattern": "Venice",
+    "output_mode": "files_with_matches"
+   },
+   "seconds": 0.0249,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 14
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 5,
+   "input": {
+    "pattern": "(times|occasions|outbreaks|epidemic).{0,100}",
+    "output_mode": "content",
+    "-o": true,
+    "glob": "Untitled {500,446,301,187,185,85,80,41,35,31}.md"
+   },
+   "seconds": 0.0196,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 6,
+   "input": {
+    "pattern": ".{0,300}(plague|Black Death|pestilence).{0,300}",
+    "output_mode": "content",
+    "-o": true,
+    "-i": true,
+    "glob": "Untitled {500,446,301,187,185,85,80,41,35,31,90,131,197,473,490,499}.md"
+   },
+   "seconds": 0.0844,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 6
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 7,
+   "input": {
+    "pattern": ".{0,300}(plague|Black Death).{0,300}",
+    "output_mode": "content",
+    "-o": true,
+    "-i": true,
+    "glob": "!Untitled {77,447,448}.md"
+   },
+   "seconds": 0.0897,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 7
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 8,
+   "input": {
+    "pattern": ".{0,200}plague.{0,200}",
+    "output_mode": "content",
+    "-o": true,
+    "-i": true,
+    "path": "Untitled 131.md"
+   },
+   "seconds": 0.0121,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 9,
+   "input": {
+    "pattern": ".{0,200}plague.{0,200}",
+    "output_mode": "content",
+    "-o": true,
+    "-i": true,
+    "path": "Untitled 197.md"
+   },
+   "seconds": 0.0125,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 10,
+   "input": {
+    "pattern": ".{0,200}plague.{0,200}",
+    "output_mode": "content",
+    "-o": true,
+    "-i": true,
+    "path": "Untitled 90.md"
+   },
+   "seconds": 0.0115,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 11,
+   "input": {
+    "pattern": ".{0,200}plague.{0,200}",
+    "output_mode": "content",
+    "-o": true,
+    "-i": true,
+    "path": "Untitled 499.md"
+   },
+   "seconds": 0.0113,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 12,
+   "input": {
+    "pattern": ".{0,200}Venice.{0,200}",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0448,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 23
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 13,
+   "input": {
+    "pattern": ".{0,300}recurred ten times",
+    "output_mode": "content",
+    "-o": true,
+    "path": "Untitled 447.md"
+   },
+   "seconds": 0.0104,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 14,
+   "input": {
+    "pattern": ".{0,300}Flora.{0,300}",
+    "output_mode": "content",
+    "-o": true,
+    "glob": "Untitled 2*.md"
+   },
+   "seconds": 0.0368,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 15,
+   "input": {
+    "pattern": ".{0,300}(died|death).{0,300}",
+    "output_mode": "content",
+    "-o": true,
+    "path": "Untitled 451.md"
+   },
+   "seconds": 0.0136,
+   "max_rss_kb": 36900,
+   "exit": 1,
+   "lines": 0
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 16,
+   "input": {
+    "pattern": ".{0,200}\\b(times|recurr\\w*|returned)\\b.{0,200}",
+    "output_mode": "content",
+    "-o": true,
+    "path": "Untitled 447.md"
+   },
+   "seconds": 0.0238,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 7
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_4.jsonl",
+   "question": "musique_4",
+   "call": 0,
+   "input": {
+    "pattern": "Hannibal",
+    "output_mode": "content"
+   },
+   "seconds": 0.0253,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 34
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_4.jsonl",
+   "question": "musique_4",
+   "call": 1,
+   "input": {
+    "pattern": "(Peppard|Neeson).{0,200}(married|wife|spouse)|(married|wife|spouse).{0,200}(Peppard|Neeson)",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0485,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_4.jsonl",
+   "question": "musique_4",
+   "call": 2,
+   "input": {
+    "pattern": "(married|wife|spouse|Elizabeth Ashley|Natasha Richardson|Laura Taylor)",
+    "output_mode": "content",
+    "path": "Untitled 46.md"
+   },
+   "seconds": 0.0071,
+   "max_rss_kb": 36900,
+   "exit": 1,
+   "lines": 0
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_4.jsonl",
+   "question": "musique_4",
+   "call": 3,
+   "input": {
+    "pattern": "His then wife.{0,200}",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0326,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_4.jsonl",
+   "question": "musique_4",
+   "call": 4,
+   "input": {
+    "pattern": "(Peppard|Neeson)",
+    "output_mode": "content",
+    "path": "Untitled 46.md",
+    "-o": true
+   },
+   "seconds": 0.008,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 6
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_40.jsonl",
+   "question": "musique_40",
+   "call": 0,
+   "input": {
+    "pattern": "Valley New School"
+   },
+   "seconds": 0.0249,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_40.jsonl",
+   "question": "musique_40",
+   "call": 1,
+   "input": {
+    "pattern": "Outagamie|Appleton",
+    "output_mode": "content"
+   },
+   "seconds": 0.0263,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 16
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_40.jsonl",
+   "question": "musique_40",
+   "call": 2,
+   "input": {
+    "pattern": "county seat|Green Bay|Shawano County",
+    "output_mode": "content",
+    "glob": "Untitled 4[5-9]*.md"
+   },
+   "seconds": 0.0142,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 7
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_40.jsonl",
+   "question": "musique_40",
+   "call": 3,
+   "input": {
+    "pattern": "Shawano|Brown County|Green Bay",
+    "output_mode": "files_with_matches"
+   },
+   "seconds": 0.0245,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_40.jsonl",
+   "question": "musique_40",
+   "call": 4,
+   "input": {
+    "pattern": "Shawano|Brown County|Green Bay",
+    "output_mode": "content",
+    "glob": "Untitled 4[69]8.md"
+   },
+   "seconds": 0.0152,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_40.jsonl",
+   "question": "musique_40",
+   "call": 5,
+   "input": {
+    "pattern": "Shawano|Brown|Green Bay",
+    "output_mode": "content",
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-odm5pyik",
+    "glob": "*{468,498}.md"
+   },
+   "seconds": 0.0128,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_41.jsonl",
+   "question": "musique_41",
+   "call": 0,
+   "input": {
+    "pattern": "Dell",
+    "output_mode": "content"
+   },
+   "seconds": 0.0272,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 92
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_41.jsonl",
+   "question": "musique_41",
+   "call": 1,
+   "input": {
+    "pattern": "(sixth|6th)[^.]*revenue|revenue[^.]*(sixth|6th)",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0265,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_41.jsonl",
+   "question": "musique_41",
+   "call": 2,
+   "input": {
+    "pattern": "highest (city|incorporated)|highest[^.]{0,60}city",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0318,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_41.jsonl",
+   "question": "musique_41",
+   "call": 3,
+   "input": {
+    "pattern": "(elevation|highest|altitude)[^.]*Texas|Texas[^.]*(elevation|highest|altitude)",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0269,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_42.jsonl",
+   "question": "musique_42",
+   "call": 0,
+   "input": {
+    "pattern": "daughter|girlfriend|Marlene",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.0268,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 149
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_42.jsonl",
+   "question": "musique_42",
+   "call": 1,
+   "input": {
+    "pattern": "McFly|Back to the Future|Michael J. Fox",
+    "output_mode": "content"
+   },
+   "seconds": 0.029,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 109
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_42.jsonl",
+   "question": "musique_42",
+   "call": 2,
+   "input": {
+    "pattern": "Marlene|girlfriend",
+    "path": "Untitled 477.md",
+    "output_mode": "content"
+   },
+   "seconds": 0.0061,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_42.jsonl",
+   "question": "musique_42",
+   "call": 3,
+   "input": {
+    "pattern": "Michael J. Fox",
+    "output_mode": "files_with_matches"
+   },
+   "seconds": 0.0262,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_42.jsonl",
+   "question": "musique_42",
+   "call": 4,
+   "input": {
+    "pattern": "girlfriend|Pollan|Fox",
+    "path": ".",
+    "glob": "Untitled 4{78,81}.md",
+    "output_mode": "content"
+   },
+   "seconds": 0.0131,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 7
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_42.jsonl",
+   "question": "musique_42",
+   "call": 5,
+   "input": {
+    "pattern": "Pollan|Ellen Reed|Michael J\\. Fox's",
+    "output_mode": "content"
+   },
+   "seconds": 0.0261,
+   "max_rss_kb": 36900,
+   "exit": 1,
+   "lines": 0
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_42.jsonl",
+   "question": "musique_42",
+   "call": 6,
+   "input": {
+    "pattern": "Michael J. Fox",
+    "glob": "Untitled 4{78,81}.md",
+    "output_mode": "content"
+   },
+   "seconds": 0.0141,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 7
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_43.jsonl",
+   "question": "musique_43",
+   "call": 0,
+   "input": {
+    "pattern": "skin of (your|his|my) teeth|Mary",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.028,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 250
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_43.jsonl",
+   "question": "musique_43",
+   "call": 1,
+   "input": {
+    "pattern": "skin of|Book of Job|\\bJob\\b",
+    "output_mode": "content",
+    "-i": true
+   },
+   "seconds": 0.0281,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 39
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_43.jsonl",
+   "question": "musique_43",
+   "call": 2,
+   "input": {
+    "pattern": "(Book of Job|Job \\d|Job's|Job,|Job\\.)",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0254,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_43.jsonl",
+   "question": "musique_43",
+   "call": 3,
+   "input": {
+    "pattern": "Job.*Mary|Mary.*Job",
+    "output_mode": "content"
+   },
+   "seconds": 0.0244,
+   "max_rss_kb": 36900,
+   "exit": 1,
+   "lines": 0
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_43.jsonl",
+   "question": "musique_43",
+   "call": 4,
+   "input": {
+    "pattern": "\\b\\d{1,3}:\\d{1,3}\\b.*|Redeemer",
+    "output_mode": "files_with_matches"
+   },
+   "seconds": 0.0291,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 45
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_44.jsonl",
+   "question": "musique_44",
+   "call": 0,
+   "input": {
+    "pattern": "Hayes",
+    "output_mode": "content"
+   },
+   "seconds": 0.025,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 11
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_44.jsonl",
+   "question": "musique_44",
+   "call": 1,
+   "input": {
+    "pattern": "Outagamie|Appleton",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0268,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 26
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_44.jsonl",
+   "question": "musique_44",
+   "call": 2,
+   "input": {
+    "pattern": "county seat|seat of",
+    "output_mode": "content",
+    "-i": true
+   },
+   "seconds": 0.0268,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 22
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_45.jsonl",
+   "question": "musique_45",
+   "call": 0,
+   "input": {
+    "pattern": "Venus with a Mirror"
+   },
+   "seconds": 0.0255,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_45.jsonl",
+   "question": "musique_45",
+   "call": 1,
+   "input": {
+    "pattern": "Venus|Titian|plague",
+    "output_mode": "content",
+    "-i": true
+   },
+   "seconds": 0.0262,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 121
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_45.jsonl",
+   "question": "musique_45",
+   "call": 2,
+   "input": {
+    "pattern": "Venice[^.]*(times|\\d+ times)|times[^.]*Venice|Venus with a Mirror|died[^.]*Venice",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0373,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_45.jsonl",
+   "question": "musique_45",
+   "call": 3,
+   "input": {
+    "pattern": ".{0,200}(Venice|Venus).{0,200}",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0652,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 32
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_45.jsonl",
+   "question": "musique_45",
+   "call": 4,
+   "input": {
+    "pattern": ".{0,300}recurred ten times",
+    "path": "Untitled 447.md",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0109,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_45.jsonl",
+   "question": "musique_45",
+   "call": 5,
+   "input": {
+    "pattern": ".{0,200}\\b(\\d+|ten|twenty[- ]\\w+|several) times.{0,100}",
+    "path": "Untitled 447.md",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0139,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_45.jsonl",
+   "question": "musique_45",
+   "call": 6,
+   "input": {
+    "pattern": ".{0,200}(Venetian|Venezia|1361 and 1528|22 times).{0,200}",
+    "path": "Untitled 447.md",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0119,
+   "max_rss_kb": 36900,
+   "exit": 1,
+   "lines": 0
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_45.jsonl",
+   "question": "musique_45",
+   "call": 7,
+   "input": {
+    "pattern": ".{0,200}(Italy|Italian).{0,200}",
+    "path": "Untitled 447.md",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0137,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 11
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_45.jsonl",
+   "question": "musique_45",
+   "call": 8,
+   "input": {
+    "pattern": ".{0,300}(recur|returned|outbreaks).{0,300}",
+    "path": "Untitled 447.md",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0174,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 15
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_45.jsonl",
+   "question": "musique_45",
+   "call": 9,
+   "input": {
+    "pattern": "1528|1576",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.026,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_46.jsonl",
+   "question": "musique_46",
+   "call": 0,
+   "input": {
+    "pattern": "Orlam",
+    "output_mode": "content"
+   },
+   "seconds": 0.025,
+   "max_rss_kb": 36900,
+   "exit": 1,
+   "lines": 0
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_46.jsonl",
+   "question": "musique_46",
+   "call": 1,
+   "input": {
+    "pattern": "Oorlam|Namibia|Orange River",
+    "output_mode": "content",
+    "-i": true
+   },
+   "seconds": 0.0271,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 170
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_46.jsonl",
+   "question": "musique_46",
+   "call": 2,
+   "input": {
+    "pattern": "Oorlam[^.]*\\.[^.]*",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0262,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 6
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_47.jsonl",
+   "question": "musique_47",
+   "call": 0,
+   "input": {
+    "pattern": "Common Sense",
+    "output_mode": "content",
+    "-C": 3
+   },
+   "seconds": 0.0277,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 32
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_47.jsonl",
+   "question": "musique_47",
+   "call": 1,
+   "input": {
+    "pattern": "Rights of Man|Paine|common sense",
+    "output_mode": "content",
+    "-i": true,
+    "-C": 3
+   },
+   "seconds": 0.0278,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 188
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_47.jsonl",
+   "question": "musique_47",
+   "call": 2,
+   "input": {
+    "pattern": "Common Sense",
+    "output_mode": "content",
+    "-i": true,
+    "-o": true
+   },
+   "seconds": 0.0253,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 24
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_47.jsonl",
+   "question": "musique_47",
+   "call": 3,
+   "input": {
+    "pattern": "Thomas Paine",
+    "output_mode": "files_with_matches"
+   },
+   "seconds": 0.025,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_48.jsonl",
+   "question": "musique_48",
+   "call": 0,
+   "input": {
+    "pattern": "Larkin",
+    "output_mode": "content"
+   },
+   "seconds": 0.0243,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 33
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_48.jsonl",
+   "question": "musique_48",
+   "call": 1,
+   "input": {
+    "pattern": "Poplarville",
+    "output_mode": "content"
+   },
+   "seconds": 0.0274,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 10
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_49.jsonl",
+   "question": "musique_49",
+   "call": 0,
+   "input": {
+    "pattern": "Crime School",
+    "output_mode": "content"
+   },
+   "seconds": 0.0257,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 5
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_49.jsonl",
+   "question": "musique_49",
+   "call": 1,
+   "input": {
+    "pattern": "(?i)crime school|Bogart|Oscar|Academy Award",
+    "output_mode": "content"
+   },
+   "seconds": 0.0265,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 111
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_49.jsonl",
+   "question": "musique_49",
+   "call": 2,
+   "input": {
+    "pattern": "(?i)dead end kids|African Queen|crime school|Bowery Boys",
+    "output_mode": "content"
+   },
+   "seconds": 0.0269,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 13
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_5.jsonl",
+   "question": "musique_5",
+   "call": 0,
+   "input": {
+    "pattern": "Peter Till|1894|Aston Villa",
+    "output_mode": "content"
+   },
+   "seconds": 0.0236,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 64
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_6.jsonl",
+   "question": "musique_6",
+   "call": 0,
+   "input": {
+    "pattern": "Green Ice",
+    "output_mode": "content"
+   },
+   "seconds": 0.0272,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_6.jsonl",
+   "question": "musique_6",
+   "call": 1,
+   "input": {
+    "pattern": "Ryan O'Neal",
+    "output_mode": "content"
+   },
+   "seconds": 0.0243,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 8
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_6.jsonl",
+   "question": "musique_6",
+   "call": 2,
+   "input": {
+    "pattern": "(daughter|son|child)\\b.*O'Neal|O'Neal.*(daughter|father|son)\\b",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0307,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 11
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_6.jsonl",
+   "question": "musique_6",
+   "call": 3,
+   "input": {
+    "pattern": "O'Neal",
+    "path": "Untitled 67.md",
+    "output_mode": "content"
+   },
+   "seconds": 0.0063,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 0,
+   "input": {
+    "pattern": "Silvia"
+   },
+   "seconds": 0.0243,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 1,
+   "input": {
+    "pattern": "plague",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.0251,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 98
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 2,
+   "input": {
+    "pattern": "(Vivaldi was born|born in Venice|Venice.{0,200}plague|plague.{0,200}Venice)",
+    "-i": true,
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0521,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 3,
+   "input": {
+    "pattern": "Vivaldi.{0,300}",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0362,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 21
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 4,
+   "input": {
+    "pattern": "(Venice|Venetian).{0,400}(plague|epidemic)|(plague|epidemic).{0,400}Venice",
+    "-i": true,
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0713,
+   "max_rss_kb": 48044,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 5,
+   "input": {
+    "pattern": "(times|occasions|outbreaks).{0,100}(plague)|plague.{0,150}\\b(times|occasions)\\b",
+    "-i": true,
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.052,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 17
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 6,
+   "input": {
+    "pattern": ".{0,300}times before 1400",
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-is07l9wq/Untitled 77.md",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0108,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 7,
+   "input": {
+    "pattern": ".{0,300}Venice.{0,300}",
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-is07l9wq/Untitled 77.md",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0148,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 8,
+   "input": {
+    "pattern": ".{0,200}(Ital|Venic|Vene).{0,200}",
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-is07l9wq",
+    "glob": "Untitled {77,447,448,131,197,473,490,499,90}.md",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0335,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 28
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 9,
+   "input": {
+    "pattern": ".{0,200}(Ital|Venic|Vene).{0,200}",
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-is07l9wq/Untitled 77.md",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0143,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 12
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 10,
+   "input": {
+    "pattern": ".{0,300}plague.{0,300}",
+    "-i": true,
+    "glob": "Untitled {131,197,473,490,499,90}.md",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0347,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 6
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 11,
+   "input": {
+    "pattern": ".{0,300}[Pp]lague.{0,300}",
+    "glob": "Untitled [14]*[0-9].md",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0567,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 104
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 12,
+   "input": {
+    "pattern": ".{0,300}[Pp]lague.{0,300}",
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-is07l9wq/Untitled 131.md",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0145,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 13,
+   "input": {
+    "pattern": ".{0,300}[Pp]lague.{0,300}",
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-is07l9wq/Untitled 197.md",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0141,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 14,
+   "input": {
+    "pattern": ".{0,300}[Pp]lague.{0,300}",
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-is07l9wq/Untitled 90.md",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.014,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 15,
+   "input": {
+    "pattern": ".{0,300}[Pp]lague.{0,300}",
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-is07l9wq/Untitled 499.md",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0138,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 16,
+   "input": {
+    "pattern": ".{0,200}[Pp]lague.{0,300}",
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-is07l9wq/Untitled 197.md",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0126,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 17,
+   "input": {
+    "pattern": ".{0,200}[Pp]lague.{0,200}",
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-is07l9wq/Untitled 473.md",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0116,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 18,
+   "input": {
+    "pattern": ".{0,200}[Pp]lague.{0,200}",
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-is07l9wq/Untitled 490.md",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0115,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_8.jsonl",
+   "question": "musique_8",
+   "call": 0,
+   "input": {
+    "pattern": "Alcala",
+    "output_mode": "content"
+   },
+   "seconds": 0.0252,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 16
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_8.jsonl",
+   "question": "musique_8",
+   "call": 1,
+   "input": {
+    "pattern": "(military|ROTC).*(University of the Philippines|UP)|(University of the Philippines|UP).*(military|ROTC)",
+    "output_mode": "content"
+   },
+   "seconds": 0.0293,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_8.jsonl",
+   "question": "musique_8",
+   "call": 2,
+   "input": {
+    "pattern": "[^.]*military (instruction|training)[^.]*\\.",
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-pt25w1pw/Untitled 90.md",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.009,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_9.jsonl",
+   "question": "musique_9",
+   "call": 0,
+   "input": {
+    "pattern": "INSAT-4CR|forerunner|experimental satellite",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.029,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 16
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_9.jsonl",
+   "question": "musique_9",
+   "call": 1,
+   "input": {
+    "pattern": "APPLE|experimental communication",
+    "output_mode": "content"
+   },
+   "seconds": 0.027,
+   "max_rss_kb": 36900,
+   "exit": 1,
+   "lines": 0
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq2/transcripts/grep/musique_9.jsonl",
+   "question": "musique_9",
+   "call": 2,
+   "input": {
+    "pattern": "ISRO|Indian Space Research",
+    "output_mode": "content",
+    "-i": true
+   },
+   "seconds": 0.0272,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 7
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_0.jsonl",
+   "question": "musique_0",
+   "call": 0,
+   "input": {
+    "pattern": "Here Comes the Boom|Grown Ups",
+    "output_mode": "content"
+   },
+   "seconds": 0.0247,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 14
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_0.jsonl",
+   "question": "musique_0",
+   "call": 1,
+   "input": {
+    "pattern": "Bello|Sally",
+    "output_mode": "content"
+   },
+   "seconds": 0.0249,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 28
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_0.jsonl",
+   "question": "musique_0",
+   "call": 2,
+   "input": {
+    "pattern": "Bello",
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-0edrlq7u/Untitled.md",
+    "output_mode": "content",
+    "-o": true,
+    "-C": 0
+   },
+   "seconds": 0.0062,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_1.jsonl",
+   "question": "musique_1",
+   "call": 0,
+   "input": {
+    "pattern": "neutron",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.0263,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 58
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_10.jsonl",
+   "question": "musique_10",
+   "call": 0,
+   "input": {
+    "pattern": "Khayat|first African American|first black",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.0281,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 21
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_10.jsonl",
+   "question": "musique_10",
+   "call": 1,
+   "input": {
+    "pattern": "Meredith|first (African|black)[^.]*(Mississippi|Ole Miss)",
+    "-i": true,
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0291,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 65
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_11.jsonl",
+   "question": "musique_11",
+   "call": 0,
+   "input": {
+    "pattern": "Lectures on Jurisprudence|Adam Smith",
+    "output_mode": "content"
+   },
+   "seconds": 0.0253,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 9
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_11.jsonl",
+   "question": "musique_11",
+   "call": 1,
+   "input": {
+    "pattern": "Adam Smith (Prize|Award)",
+    "output_mode": "content"
+   },
+   "seconds": 0.0257,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_12.jsonl",
+   "question": "musique_12",
+   "call": 0,
+   "input": {
+    "pattern": "Broderip|Frances Freeling",
+    "output_mode": "content"
+   },
+   "seconds": 0.0264,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 10
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_13.jsonl",
+   "question": "musique_13",
+   "call": 0,
+   "input": {
+    "pattern": "Jarvis|J.A.R.V.I.S",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.0266,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 7
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_13.jsonl",
+   "question": "musique_13",
+   "call": 1,
+   "input": {
+    "pattern": "married|wife|spouse|Connelly",
+    "path": "Untitled 154.md",
+    "output_mode": "content",
+    "-o": true,
+    "-C": 0
+   },
+   "seconds": 0.0062,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 7
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_14.jsonl",
+   "question": "musique_14",
+   "call": 0,
+   "input": {
+    "pattern": "Caledon",
+    "output_mode": "content"
+   },
+   "seconds": 0.0242,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 6
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_15.jsonl",
+   "question": "musique_15",
+   "call": 0,
+   "input": {
+    "pattern": "Nulla in mundo",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.0257,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 6
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_15.jsonl",
+   "question": "musique_15",
+   "call": 1,
+   "input": {
+    "pattern": "Vivaldi.{0,200}born|born.{0,100}Venice|Rialto|Bridge of Sighs",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.0404,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 7
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_15.jsonl",
+   "question": "musique_15",
+   "call": 2,
+   "input": {
+    "pattern": "Vivaldi",
+    "output_mode": "files_with_matches"
+   },
+   "seconds": 0.0263,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_15.jsonl",
+   "question": "musique_15",
+   "call": 3,
+   "input": {
+    "pattern": "(born|Venice)",
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-ru8vpncv/Untitled 185.md",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0067,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_16.jsonl",
+   "question": "musique_16",
+   "call": 0,
+   "input": {
+    "pattern": "1946|Rules|House",
+    "output_mode": "content"
+   },
+   "seconds": 0.0266,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 227
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_16.jsonl",
+   "question": "musique_16",
+   "call": 1,
+   "input": {
+    "pattern": "(midterm|Republican).{0,200}(1946|1947)|(1946|1947).{0,200}(Republican|midterm)",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0489,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_16.jsonl",
+   "question": "musique_16",
+   "call": 2,
+   "input": {
+    "pattern": "took control|take control|gained control|Rules of its Proceedings|80th",
+    "output_mode": "content"
+   },
+   "seconds": 0.0273,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 10
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_16.jsonl",
+   "question": "musique_16",
+   "call": 3,
+   "input": {
+    "pattern": "took control|take control|gained control|Rules of its Proceedings|80th",
+    "output_mode": "content",
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-m4fnylw1/Untitled 279.md"
+   },
+   "seconds": 0.0068,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_16.jsonl",
+   "question": "musique_16",
+   "call": 4,
+   "input": {
+    "pattern": "took control|take control|gained control|Rules of its Proceedings|80th",
+    "output_mode": "content",
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-m4fnylw1/Untitled 356.md"
+   },
+   "seconds": 0.006,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_16.jsonl",
+   "question": "musique_16",
+   "call": 5,
+   "input": {
+    "pattern": "rules of the (House|proceedings)|determine the rules",
+    "output_mode": "content",
+    "-i": true
+   },
+   "seconds": 0.0284,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_17.jsonl",
+   "question": "musique_17",
+   "call": 0,
+   "input": {
+    "pattern": "Julius Caesar"
+   },
+   "seconds": 0.0255,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 10
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_17.jsonl",
+   "question": "musique_17",
+   "call": 1,
+   "input": {
+    "pattern": "Julius Caesar",
+    "output_mode": "content"
+   },
+   "seconds": 0.0252,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 26
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_17.jsonl",
+   "question": "musique_17",
+   "call": 2,
+   "input": {
+    "pattern": "(educat|stud|school|college|universit|work)",
+    "path": "Untitled 201.md",
+    "output_mode": "content",
+    "-i": true
+   },
+   "seconds": 0.0081,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 14
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_18.jsonl",
+   "question": "musique_18",
+   "call": 0,
+   "input": {
+    "pattern": "Tarhan",
+    "output_mode": "content"
+   },
+   "seconds": 0.0251,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 5
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_18.jsonl",
+   "question": "musique_18",
+   "call": 1,
+   "input": {
+    "pattern": "Malko Tarnovo",
+    "output_mode": "content"
+   },
+   "seconds": 0.024,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_19.jsonl",
+   "question": "musique_19",
+   "call": 0,
+   "input": {
+    "pattern": "Heartbeat",
+    "output_mode": "content"
+   },
+   "seconds": 0.0245,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 18
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_19.jsonl",
+   "question": "musique_19",
+   "call": 1,
+   "input": {
+    "pattern": "Nina Sky",
+    "output_mode": "content"
+   },
+   "seconds": 0.0269,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 17
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_19.jsonl",
+   "question": "musique_19",
+   "call": 2,
+   "input": {
+    "pattern": "named",
+    "path": "Untitled 232.md",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0059,
+   "max_rss_kb": 36900,
+   "exit": 1,
+   "lines": 0
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_2.jsonl",
+   "question": "musique_2",
+   "call": 0,
+   "input": {
+    "pattern": "McManaman",
+    "output_mode": "content"
+   },
+   "seconds": 0.0251,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 16
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_2.jsonl",
+   "question": "musique_2",
+   "call": 1,
+   "input": {
+    "pattern": "Whiston",
+    "output_mode": "content"
+   },
+   "seconds": 0.0236,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 13
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_20.jsonl",
+   "question": "musique_20",
+   "call": 0,
+   "input": {
+    "pattern": "Elizabeth and After"
+   },
+   "seconds": 0.0243,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_21.jsonl",
+   "question": "musique_21",
+   "call": 0,
+   "input": {
+    "pattern": "Labyrinth"
+   },
+   "seconds": 0.0248,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 6
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_21.jsonl",
+   "question": "musique_21",
+   "call": 1,
+   "input": {
+    "pattern": "Labyrinth|publish",
+    "output_mode": "content"
+   },
+   "seconds": 0.0284,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 191
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_21.jsonl",
+   "question": "musique_21",
+   "call": 2,
+   "input": {
+    "pattern": "Labyrinth",
+    "output_mode": "content"
+   },
+   "seconds": 0.025,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 13
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_21.jsonl",
+   "question": "musique_21",
+   "call": 3,
+   "input": {
+    "pattern": "Acornsoft",
+    "output_mode": "content"
+   },
+   "seconds": 0.0235,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 22
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_22.jsonl",
+   "question": "musique_22",
+   "call": 0,
+   "input": {
+    "pattern": "(?i)food safety|prescription|over-the-counter|OTC",
+    "output_mode": "content",
+    "head_limit": 60
+   },
+   "seconds": 0.0252,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 93
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_22.jsonl",
+   "question": "musique_22",
+   "call": 1,
+   "input": {
+    "pattern": "(?i)FDA.{0,200}(decide|determin|authority)",
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-n1o3trfh/Untitled 269.md",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0091,
+   "max_rss_kb": 36900,
+   "exit": 1,
+   "lines": 0
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_22.jsonl",
+   "question": "musique_22",
+   "call": 2,
+   "input": {
+    "pattern": "(?i).{0,150}(Food and Drug Administration|FDA).{0,150}",
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-n1o3trfh/Untitled 269.md",
+    "output_mode": "content",
+    "-o": true,
+    "head_limit": 5
+   },
+   "seconds": 0.0195,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 7
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_23.jsonl",
+   "question": "musique_23",
+   "call": 0,
+   "input": {
+    "pattern": "Ambelau|Truth and Friendship|president",
+    "output_mode": "content",
+    "-i": true
+   },
+   "seconds": 0.0264,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 253
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_23.jsonl",
+   "question": "musique_23",
+   "call": 1,
+   "input": {
+    "pattern": "Ambelau|Truth and Friendship|East Timor|Timor-Leste",
+    "output_mode": "files_with_matches"
+   },
+   "seconds": 0.0257,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 11
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_23.jsonl",
+   "question": "musique_23",
+   "call": 2,
+   "input": {
+    "pattern": "Ambelau|Truth and Friendship|[Pp]resident",
+    "output_mode": "content",
+    "glob": "Untitled {444,440,439,329,326,324,280,279,278,276,274}.md"
+   },
+   "seconds": 0.0132,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 29
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_23.jsonl",
+   "question": "musique_23",
+   "call": 3,
+   "input": {
+    "pattern": "Ambelau|Truth and Friendship|[Pp]resident",
+    "output_mode": "content",
+    "glob": "Untitled 2[78]*.md"
+   },
+   "seconds": 0.014,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 29
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_23.jsonl",
+   "question": "musique_23",
+   "call": 4,
+   "input": {
+    "pattern": "Ambelau|Truth and Friendship|resident",
+    "output_mode": "content",
+    "path": "Untitled 274.md"
+   },
+   "seconds": 0.0058,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_23.jsonl",
+   "question": "musique_23",
+   "call": 5,
+   "input": {
+    "pattern": "Ambelau",
+    "output_mode": "content"
+   },
+   "seconds": 0.0239,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 8
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_23.jsonl",
+   "question": "musique_23",
+   "call": 6,
+   "input": {
+    "pattern": "Truth and Friendship",
+    "output_mode": "files_with_matches"
+   },
+   "seconds": 0.0241,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_23.jsonl",
+   "question": "musique_23",
+   "call": 7,
+   "input": {
+    "pattern": "[Pp]resident",
+    "output_mode": "content",
+    "path": "Untitled 276.md"
+   },
+   "seconds": 0.0059,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_23.jsonl",
+   "question": "musique_23",
+   "call": 8,
+   "input": {
+    "pattern": "[Pp]resident",
+    "output_mode": "content",
+    "path": "Untitled 444.md"
+   },
+   "seconds": 0.0057,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_23.jsonl",
+   "question": "musique_23",
+   "call": 9,
+   "input": {
+    "pattern": "[Pp]resident",
+    "output_mode": "content",
+    "path": "Untitled 324.md"
+   },
+   "seconds": 0.0058,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_23.jsonl",
+   "question": "musique_23",
+   "call": 10,
+   "input": {
+    "pattern": "do Amaral|Xanana|Ramos-Horta|Ramos Horta|declared independence",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0279,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 26
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_24.jsonl",
+   "question": "musique_24",
+   "call": 0,
+   "input": {
+    "pattern": "Mother-in-Law",
+    "output_mode": "content"
+   },
+   "seconds": 0.0251,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 7
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_24.jsonl",
+   "question": "musique_24",
+   "call": 1,
+   "input": {
+    "pattern": "Battle of New Orleans|K-Doe.*born|British (general|commander)",
+    "output_mode": "content"
+   },
+   "seconds": 0.0276,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 15
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_24.jsonl",
+   "question": "musique_24",
+   "call": 2,
+   "input": {
+    "pattern": "Ernie K-Doe.*(born|New Orleans)",
+    "output_mode": "content",
+    "glob": "!Untitled 28[15].md"
+   },
+   "seconds": 0.0252,
+   "max_rss_kb": 36900,
+   "exit": 1,
+   "lines": 0
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_24.jsonl",
+   "question": "musique_24",
+   "call": 3,
+   "input": {
+    "pattern": "Ernest Kador|K-Doe \\(",
+    "output_mode": "content"
+   },
+   "seconds": 0.0241,
+   "max_rss_kb": 36900,
+   "exit": 1,
+   "lines": 0
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_24.jsonl",
+   "question": "musique_24",
+   "call": 4,
+   "input": {
+    "pattern": "Pakenham",
+    "output_mode": "content",
+    "-o": true,
+    "head_limit": 5
+   },
+   "seconds": 0.0249,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 25
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_24.jsonl",
+   "question": "musique_24",
+   "call": 5,
+   "input": {
+    "pattern": ".{0,40}Edward Pakenham.{0,40}",
+    "output_mode": "content",
+    "-o": true,
+    "head_limit": 3
+   },
+   "seconds": 0.0318,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_25.jsonl",
+   "question": "musique_25",
+   "call": 0,
+   "input": {
+    "pattern": "Hampton",
+    "output_mode": "content"
+   },
+   "seconds": 0.0243,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 22
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_26.jsonl",
+   "question": "musique_26",
+   "call": 0,
+   "input": {
+    "pattern": "Kim Un-yong",
+    "output_mode": "content"
+   },
+   "seconds": 0.0249,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_26.jsonl",
+   "question": "musique_26",
+   "call": 1,
+   "input": {
+    "pattern": "(president|President).{0,80}(Olympic|Taekwondo|WTF)|Choue",
+    "output_mode": "files_with_matches"
+   },
+   "seconds": 0.0353,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_27.jsonl",
+   "question": "musique_27",
+   "call": 0,
+   "input": {
+    "pattern": "conscription|Grievous Bodily Harm|Things They Carried",
+    "output_mode": "content",
+    "-i": true
+   },
+   "seconds": 0.0258,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 39
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_27.jsonl",
+   "question": "musique_27",
+   "call": 1,
+   "input": {
+    "pattern": "Vietnam|1964|1965",
+    "path": "Untitled 321.md",
+    "output_mode": "content"
+   },
+   "seconds": 0.0065,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 6
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_28.jsonl",
+   "question": "musique_28",
+   "call": 0,
+   "input": {
+    "pattern": "Satyo Husodo|Truth and Friendship",
+    "output_mode": "content"
+   },
+   "seconds": 0.0271,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 9
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_28.jsonl",
+   "question": "musique_28",
+   "call": 1,
+   "input": {
+    "pattern": "[Pp]resident of (East Timor|Timor)",
+    "output_mode": "content"
+   },
+   "seconds": 0.026,
+   "max_rss_kb": 36900,
+   "exit": 1,
+   "lines": 0
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_28.jsonl",
+   "question": "musique_28",
+   "call": 2,
+   "input": {
+    "pattern": "(East Timor|Timor-Leste|Timor Leste).{0,200}[Pp]resident|[Pp]resident.{0,200}(East Timor|Timor-Leste|Timor Leste)",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.051,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 24
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_28.jsonl",
+   "question": "musique_28",
+   "call": 3,
+   "input": {
+    "pattern": "Guterres.{0,400}",
+    "path": "Untitled 278.md",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0115,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_29.jsonl",
+   "question": "musique_29",
+   "call": 0,
+   "input": {
+    "pattern": "(?i)queen|spouse|consort|husband|married",
+    "output_mode": "content"
+   },
+   "seconds": 0.0287,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 285
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_29.jsonl",
+   "question": "musique_29",
+   "call": 1,
+   "input": {
+    "pattern": "(?i)queen (of|elizabeth|camilla)|prince philip|duke of edinburgh|king charles",
+    "output_mode": "content"
+   },
+   "seconds": 0.0282,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 27
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_29.jsonl",
+   "question": "musique_29",
+   "call": 2,
+   "input": {
+    "pattern": "(?i)philip|camilla|charles III",
+    "output_mode": "content",
+    "path": "Untitled 332.md",
+    "-o": true
+   },
+   "seconds": 0.0073,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 31
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_3.jsonl",
+   "question": "musique_3",
+   "call": 0,
+   "input": {
+    "pattern": "Bojado|Cabot",
+    "output_mode": "content"
+   },
+   "seconds": 0.0273,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 84
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_30.jsonl",
+   "question": "musique_30",
+   "call": 0,
+   "input": {
+    "pattern": "Giner|Taifa",
+    "output_mode": "content"
+   },
+   "seconds": 0.0246,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 52
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_31.jsonl",
+   "question": "musique_31",
+   "call": 0,
+   "input": {
+    "pattern": "Hubbert|April 2010",
+    "output_mode": "content"
+   },
+   "seconds": 0.0252,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 32
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_31.jsonl",
+   "question": "musique_31",
+   "call": 1,
+   "input": {
+    "pattern": "2010",
+    "output_mode": "content",
+    "glob": "*.md",
+    "-i": false,
+    "path": ".",
+    "head_limit": 0
+   },
+   "seconds": 0.0255,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 242
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_31.jsonl",
+   "question": "musique_31",
+   "call": 2,
+   "input": {
+    "pattern": "April 2010|In April, 2010|2010.{0,40}Shell|Shell.{0,200}2010",
+    "output_mode": "files_with_matches"
+   },
+   "seconds": 0.0366,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 5
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_31.jsonl",
+   "question": "musique_31",
+   "call": 3,
+   "input": {
+    "pattern": "2010",
+    "output_mode": "content",
+    "path": "Untitled 356.md",
+    "-o": false
+   },
+   "seconds": 0.0059,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_31.jsonl",
+   "question": "musique_31",
+   "call": 4,
+   "input": {
+    "pattern": ".{0,300}April 2010.{0,300}",
+    "output_mode": "content",
+    "path": "Untitled 356.md",
+    "-o": true
+   },
+   "seconds": 0.0138,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_31.jsonl",
+   "question": "musique_31",
+   "call": 5,
+   "input": {
+    "pattern": ".{0,150}April 2010.{0,200}",
+    "output_mode": "content",
+    "path": "Untitled 356.md",
+    "-o": true
+   },
+   "seconds": 0.0123,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_32.jsonl",
+   "question": "musique_32",
+   "call": 0,
+   "input": {
+    "pattern": "Keturah|Sarah",
+    "output_mode": "content"
+   },
+   "seconds": 0.0228,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 25
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_33.jsonl",
+   "question": "musique_33",
+   "call": 0,
+   "input": {
+    "pattern": "John Phan|S-Fone",
+    "output_mode": "content"
+   },
+   "seconds": 0.023,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 6
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_33.jsonl",
+   "question": "musique_33",
+   "call": 1,
+   "input": {
+    "pattern": "Da Nang.*(region|Central|coast)|(region|Central).*Da Nang",
+    "output_mode": "content"
+   },
+   "seconds": 0.0273,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 11
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_34.jsonl",
+   "question": "musique_34",
+   "call": 0,
+   "input": {
+    "pattern": "adult contemporary",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.0253,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 45
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_34.jsonl",
+   "question": "musique_34",
+   "call": 1,
+   "input": {
+    "pattern": "started (out )?(his|their|her) career|got (his|their) start|launched",
+    "-i": true,
+    "output_mode": "content",
+    "path": "Untitled 382.md"
+   },
+   "seconds": 0.008,
+   "max_rss_kb": 36900,
+   "exit": 1,
+   "lines": 0
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_34.jsonl",
+   "question": "musique_34",
+   "call": 2,
+   "input": {
+    "pattern": "career",
+    "-i": true,
+    "output_mode": "content",
+    "path": "Untitled 382.md"
+   },
+   "seconds": 0.0061,
+   "max_rss_kb": 36900,
+   "exit": 1,
+   "lines": 0
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_34.jsonl",
+   "question": "musique_34",
+   "call": 3,
+   "input": {
+    "pattern": "Ne-Yo|Closer|Michael Bubl|Josh Groban|John Mayer|Mraz|Mayer",
+    "output_mode": "content",
+    "path": "Untitled 382.md",
+    "-o": true
+   },
+   "seconds": 0.0057,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 7
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_34.jsonl",
+   "question": "musique_34",
+   "call": 4,
+   "input": {
+    "pattern": "began|start|debut|breakthrough",
+    "-i": true,
+    "output_mode": "content",
+    "path": "Untitled 382.md"
+   },
+   "seconds": 0.0069,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 11
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_34.jsonl",
+   "question": "musique_34",
+   "call": 5,
+   "input": {
+    "pattern": "Closer",
+    "output_mode": "content"
+   },
+   "seconds": 0.0246,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_35.jsonl",
+   "question": "musique_35",
+   "call": 0,
+   "input": {
+    "pattern": "Live Life Loud",
+    "output_mode": "content"
+   },
+   "seconds": 0.0244,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 9
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_35.jsonl",
+   "question": "musique_35",
+   "call": 1,
+   "input": {
+    "pattern": "signed",
+    "output_mode": "content",
+    "path": "Untitled 401.md"
+   },
+   "seconds": 0.0058,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_35.jsonl",
+   "question": "musique_35",
+   "call": 2,
+   "input": {
+    "pattern": ".{0,150}signed.{0,150}",
+    "output_mode": "content",
+    "path": "Untitled 401.md",
+    "-o": true
+   },
+   "seconds": 0.0108,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_36.jsonl",
+   "question": "musique_36",
+   "call": 0,
+   "input": {
+    "pattern": "Sigrid Eskilsdotter",
+    "output_mode": "content"
+   },
+   "seconds": 0.0252,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_36.jsonl",
+   "question": "musique_36",
+   "call": 1,
+   "input": {
+    "pattern": "Christina Gyllenstierna|Cecilia M\u00e5nsdotter",
+    "output_mode": "content"
+   },
+   "seconds": 0.0254,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_37.jsonl",
+   "question": "musique_37",
+   "call": 0,
+   "input": {
+    "pattern": "Metalworks",
+    "output_mode": "content"
+   },
+   "seconds": 0.025,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 8
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_37.jsonl",
+   "question": "musique_37",
+   "call": 1,
+   "input": {
+    "pattern": "Gil Moore|Triumph",
+    "output_mode": "content"
+   },
+   "seconds": 0.0254,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_38.jsonl",
+   "question": "musique_38",
+   "call": 0,
+   "input": {
+    "pattern": "Dahsyat|Truth and Friendship|president",
+    "output_mode": "content",
+    "-i": true
+   },
+   "seconds": 0.0271,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 256
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_38.jsonl",
+   "question": "musique_38",
+   "call": 1,
+   "input": {
+    "pattern": "Dahsyat|Truth and Friendship|East Timor.*President|President of (East Timor|Timor)",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0271,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 30
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_38.jsonl",
+   "question": "musique_38",
+   "call": 2,
+   "input": {
+    "pattern": "[Pp]resident",
+    "path": "Untitled 278.md",
+    "output_mode": "content"
+   },
+   "seconds": 0.0063,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_38.jsonl",
+   "question": "musique_38",
+   "call": 3,
+   "input": {
+    "pattern": "[Pp]resident[^.]{0,200}",
+    "path": "Untitled 278.md",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0103,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 15
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_38.jsonl",
+   "question": "musique_38",
+   "call": 4,
+   "input": {
+    "pattern": "[^.]{0,150}20 May 2022[^.]{0,100}",
+    "path": "Untitled 278.md",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0097,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 0,
+   "input": {
+    "pattern": "Flora"
+   },
+   "seconds": 0.025,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 5
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 1,
+   "input": {
+    "pattern": "Flora",
+    "output_mode": "content"
+   },
+   "seconds": 0.0241,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 10
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 2,
+   "input": {
+    "pattern": "plague",
+    "output_mode": "content",
+    "-i": true,
+    "-o": true
+   },
+   "seconds": 0.0268,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 282
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 3,
+   "input": {
+    "pattern": "Venice[^.]*plague|plague[^.]*Venice|\\d+ times",
+    "output_mode": "content",
+    "-o": true,
+    "-i": true
+   },
+   "seconds": 0.0341,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 14
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 4,
+   "input": {
+    "pattern": "Venice",
+    "output_mode": "content",
+    "glob": "Untitled {447,448,77,131,197,473,490,499,451,250,279}.md"
+   },
+   "seconds": 0.0136,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 5,
+   "input": {
+    "pattern": "Titian",
+    "output_mode": "files_with_matches"
+   },
+   "seconds": 0.0242,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 6,
+   "input": {
+    "pattern": "Venice",
+    "output_mode": "files_with_matches"
+   },
+   "seconds": 0.0237,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 14
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 7,
+   "input": {
+    "pattern": "Venice",
+    "output_mode": "content",
+    "path": ".",
+    "glob": "Untitled {447,448,77,446,500}.md",
+    "-o": false
+   },
+   "seconds": 0.0136,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 5
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 8,
+   "input": {
+    "pattern": ".{0,200}Venice.{0,200}",
+    "output_mode": "content",
+    "-o": true,
+    "path": "Untitled 447.md"
+   },
+   "seconds": 0.0113,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 9,
+   "input": {
+    "pattern": ".{0,200}(Titian|died).{0,200}",
+    "output_mode": "content",
+    "-o": true,
+    "path": "Untitled 446.md"
+   },
+   "seconds": 0.012,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 10,
+   "input": {
+    "pattern": ".{0,300}(Titian|Venice).{0,300}",
+    "output_mode": "content",
+    "-o": true,
+    "path": "Untitled 500.md"
+   },
+   "seconds": 0.0142,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 11,
+   "input": {
+    "pattern": ".{0,300}Venice.{0,300}",
+    "output_mode": "content",
+    "-o": true,
+    "path": "Untitled 448.md"
+   },
+   "seconds": 0.0165,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 12,
+   "input": {
+    "pattern": ".{0,400}Venice.{0,400}",
+    "output_mode": "content",
+    "-o": true,
+    "path": "Untitled 448.md",
+    "allow_large": "true"
+   },
+   "seconds": 0.0163,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 13,
+   "input": {
+    "pattern": ".{0,150}Venice.{0,150}",
+    "output_mode": "content",
+    "-o": true,
+    "path": "Untitled 448.md"
+   },
+   "seconds": 0.0107,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 14,
+   "input": {
+    "pattern": ".{0,200}(pestilence|epidemic|Black Death|1361|outbreak).{0,200}",
+    "output_mode": "content",
+    "-o": true,
+    "glob": "Untitled {301,187,185,85,80,41,35,31}.md"
+   },
+   "seconds": 0.0271,
+   "max_rss_kb": 36900,
+   "exit": 1,
+   "lines": 0
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 15,
+   "input": {
+    "pattern": "(pestilence|epidemic|Black Death|1361|outbreak|Titian)",
+    "output_mode": "files_with_matches"
+   },
+   "seconds": 0.0228,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 26
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 16,
+   "input": {
+    "pattern": ".{0,300}(times|occurred|recurr).{0,200}",
+    "output_mode": "content",
+    "-o": true,
+    "path": "Untitled 447.md"
+   },
+   "seconds": 0.0142,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 12
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 17,
+   "input": {
+    "pattern": ".{0,120}\\b(\\d+|ten|twenty[- ]\\w+|twelve) times.{0,120}",
+    "output_mode": "content",
+    "-o": true,
+    "path": "Untitled 447.md"
+   },
+   "seconds": 0.0112,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 18,
+   "input": {
+    "pattern": ".{0,200}(Italy|Italian|Venetian).{0,200}",
+    "output_mode": "content",
+    "-o": true,
+    "path": "Untitled 447.md"
+   },
+   "seconds": 0.0135,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 11
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_39.jsonl",
+   "question": "musique_39",
+   "call": 19,
+   "input": {
+    "pattern": ".{0,150}(twenty-two|22 times|1528).{0,150}",
+    "output_mode": "content",
+    "-o": true,
+    "-i": true
+   },
+   "seconds": 0.0506,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 6
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_4.jsonl",
+   "question": "musique_4",
+   "call": 0,
+   "input": {
+    "pattern": "Hannibal|spouse|married|wife",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.026,
+   "max_rss_kb": 36900,
+   "exit": 0,
+   "lines": 284
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_4.jsonl",
+   "question": "musique_4",
+   "call": 1,
+   "input": {
+    "pattern": "Hannibal|A-Team|Peppard|Liam Neeson",
+    "output_mode": "content"
+   },
+   "seconds": 0.0259,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 37
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_4.jsonl",
+   "question": "musique_4",
+   "call": 2,
+   "input": {
+    "pattern": "Peppard|Neeson|Richardson",
+    "output_mode": "files_with_matches"
+   },
+   "seconds": 0.0235,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 8
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_4.jsonl",
+   "question": "musique_4",
+   "call": 3,
+   "input": {
+    "pattern": "Peppard|Neeson|Richardson",
+    "output_mode": "content",
+    "glob": "Untitled {432,158,155,152,58,57,46}.md"
+   },
+   "seconds": 0.0149,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 11
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_40.jsonl",
+   "question": "musique_40",
+   "call": 0,
+   "input": {
+    "pattern": "Valley New School"
+   },
+   "seconds": 0.0234,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_40.jsonl",
+   "question": "musique_40",
+   "call": 1,
+   "input": {
+    "pattern": "Outagamie|Appleton|county seat",
+    "output_mode": "content"
+   },
+   "seconds": 0.0245,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 26
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_40.jsonl",
+   "question": "musique_40",
+   "call": 2,
+   "input": {
+    "pattern": "Green Bay|Brown County",
+    "output_mode": "content"
+   },
+   "seconds": 0.0228,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 6
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_41.jsonl",
+   "question": "musique_41",
+   "call": 0,
+   "input": {
+    "pattern": "Dell",
+    "output_mode": "content"
+   },
+   "seconds": 0.025,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 92
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_41.jsonl",
+   "question": "musique_41",
+   "call": 1,
+   "input": {
+    "pattern": "(highest|sixth).{0,80}(Texas|city|elevation)|Texas.{0,80}(highest|sixth)",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0353,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 5
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_42.jsonl",
+   "question": "musique_42",
+   "call": 0,
+   "input": {
+    "pattern": "Marlene|daughter|girlfriend",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.0262,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 149
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_42.jsonl",
+   "question": "musique_42",
+   "call": 1,
+   "input": {
+    "pattern": "Marlene|Michael J. Fox|Pollan",
+    "output_mode": "content"
+   },
+   "seconds": 0.0237,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 19
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_42.jsonl",
+   "question": "musique_42",
+   "call": 2,
+   "input": {
+    "pattern": "Jennifer Parker|Elisabeth Shue|Claudia Wells",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0225,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 18
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_43.jsonl",
+   "question": "musique_43",
+   "call": 0,
+   "input": {
+    "pattern": "skin of",
+    "-i": true,
+    "output_mode": "content",
+    "-C": 5
+   },
+   "seconds": 0.0249,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 16
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_43.jsonl",
+   "question": "musique_43",
+   "call": 1,
+   "input": {
+    "pattern": "Mary",
+    "output_mode": "content"
+   },
+   "seconds": 0.0224,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 107
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_43.jsonl",
+   "question": "musique_43",
+   "call": 2,
+   "input": {
+    "pattern": "\\bJob\\b",
+    "output_mode": "content",
+    "-o": true,
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-3c90q6xa"
+   },
+   "seconds": 0.0227,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_43.jsonl",
+   "question": "musique_43",
+   "call": 3,
+   "input": {
+    "pattern": ".{300}\\bJob.{300}",
+    "output_mode": "content",
+    "-o": true,
+    "glob": "Untitled 48*.md"
+   },
+   "seconds": 0.0271,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_43.jsonl",
+   "question": "musique_43",
+   "call": 4,
+   "input": {
+    "pattern": ".{0,200}(Job|Book of).{0,200}",
+    "output_mode": "content",
+    "-o": true,
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-3c90q6xa/Untitled 484.md"
+   },
+   "seconds": 0.0118,
+   "max_rss_kb": 37180,
+   "exit": 1,
+   "lines": 0
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_43.jsonl",
+   "question": "musique_43",
+   "call": 5,
+   "input": {
+    "pattern": ".{0,200}(Bible|Genesis|Luke|Gospel|Testament|Scripture).{0,200}",
+    "output_mode": "content",
+    "-o": true,
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-3c90q6xa/Untitled 484.md"
+   },
+   "seconds": 0.0128,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 9
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_44.jsonl",
+   "question": "musique_44",
+   "call": 0,
+   "input": {
+    "pattern": "Hayes"
+   },
+   "seconds": 0.0237,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 6
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_44.jsonl",
+   "question": "musique_44",
+   "call": 1,
+   "input": {
+    "pattern": "Hayes",
+    "output_mode": "content"
+   },
+   "seconds": 0.024,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 11
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_44.jsonl",
+   "question": "musique_44",
+   "call": 2,
+   "input": {
+    "pattern": "Outagamie|Appleton",
+    "output_mode": "content"
+   },
+   "seconds": 0.0267,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 16
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_44.jsonl",
+   "question": "musique_44",
+   "call": 3,
+   "input": {
+    "pattern": "county seat|seat is",
+    "output_mode": "content",
+    "-i": true
+   },
+   "seconds": 0.0254,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 11
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_45.jsonl",
+   "question": "musique_45",
+   "call": 0,
+   "input": {
+    "pattern": "Venus with a Mirror|plague",
+    "output_mode": "content",
+    "-i": true
+   },
+   "seconds": 0.0241,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 102
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_45.jsonl",
+   "question": "musique_45",
+   "call": 1,
+   "input": {
+    "pattern": ".{0,200}(Venus with a Mirror|Venice).{0,200}",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0643,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 26
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_45.jsonl",
+   "question": "musique_45",
+   "call": 2,
+   "input": {
+    "pattern": ".{0,300}(Titian|Venus).{0,300}",
+    "output_mode": "content",
+    "-o": true,
+    "head_limit": 30
+   },
+   "seconds": 0.046,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 25
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_45.jsonl",
+   "question": "musique_45",
+   "call": 3,
+   "input": {
+    "pattern": ".{0,200}(times between|Venice|Italy).{0,200}",
+    "path": "Untitled 447.md",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0143,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 7
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_45.jsonl",
+   "question": "musique_45",
+   "call": 4,
+   "input": {
+    "pattern": ".{0,200}\\btimes\\b.{0,200}",
+    "path": "Untitled 447.md",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0144,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_45.jsonl",
+   "question": "musique_45",
+   "call": 5,
+   "input": {
+    "pattern": ".{0,300}(1361|1528|1576).{0,300}",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.048,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 5
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_46.jsonl",
+   "question": "musique_46",
+   "call": 0,
+   "input": {
+    "pattern": "Orlam",
+    "output_mode": "content"
+   },
+   "seconds": 0.0233,
+   "max_rss_kb": 37180,
+   "exit": 1,
+   "lines": 0
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_46.jsonl",
+   "question": "musique_46",
+   "call": 1,
+   "input": {
+    "pattern": "Namibia|Oorlam|Orange River",
+    "output_mode": "content",
+    "-i": true
+   },
+   "seconds": 0.024,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 170
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_46.jsonl",
+   "question": "musique_46",
+   "call": 2,
+   "input": {
+    "pattern": "clans|crossed",
+    "path": "Untitled 490.md",
+    "output_mode": "content",
+    "-o": true,
+    "-C": 0
+   },
+   "seconds": 0.0058,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_46.jsonl",
+   "question": "musique_46",
+   "call": 3,
+   "input": {
+    "pattern": ".{0,200}(Orlam|Oorlam|Orange River).{0,200}",
+    "path": "Untitled 490.md",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0294,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_47.jsonl",
+   "question": "musique_47",
+   "call": 0,
+   "input": {
+    "pattern": "Common Sense|Rights of Man",
+    "output_mode": "content",
+    "-C": 3
+   },
+   "seconds": 0.0264,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 105
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_47.jsonl",
+   "question": "musique_47",
+   "call": 1,
+   "input": {
+    "pattern": "Common Sense",
+    "output_mode": "content",
+    "-o": true,
+    "-C": 0
+   },
+   "seconds": 0.0246,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 20
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_47.jsonl",
+   "question": "musique_47",
+   "call": 2,
+   "input": {
+    "pattern": "(?i)common sense|thomas paine",
+    "output_mode": "files_with_matches"
+   },
+   "seconds": 0.0245,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_48.jsonl",
+   "question": "musique_48",
+   "call": 0,
+   "input": {
+    "pattern": "Larkin",
+    "output_mode": "content"
+   },
+   "seconds": 0.0244,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 33
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_48.jsonl",
+   "question": "musique_48",
+   "call": 1,
+   "input": {
+    "pattern": "Poplarville",
+    "output_mode": "content"
+   },
+   "seconds": 0.0239,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 10
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_49.jsonl",
+   "question": "musique_49",
+   "call": 0,
+   "input": {
+    "pattern": "Crime School|Oscar|Academy Award",
+    "output_mode": "content"
+   },
+   "seconds": 0.0237,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 58
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_49.jsonl",
+   "question": "musique_49",
+   "call": 1,
+   "input": {
+    "pattern": "Crime School|Bogart|Dead End Kids",
+    "output_mode": "content",
+    "-i": true
+   },
+   "seconds": 0.0258,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 65
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_49.jsonl",
+   "question": "musique_49",
+   "call": 2,
+   "input": {
+    "pattern": "African Queen",
+    "output_mode": "content"
+   },
+   "seconds": 0.0231,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 5
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_5.jsonl",
+   "question": "musique_5",
+   "call": 0,
+   "input": {
+    "pattern": "Peter Till|1894|FA Cup",
+    "output_mode": "content"
+   },
+   "seconds": 0.022,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 62
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_6.jsonl",
+   "question": "musique_6",
+   "call": 0,
+   "input": {
+    "pattern": "Green Ice"
+   },
+   "seconds": 0.0205,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_6.jsonl",
+   "question": "musique_6",
+   "call": 1,
+   "input": {
+    "pattern": "Ryan O'Neal",
+    "output_mode": "content"
+   },
+   "seconds": 0.0204,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 8
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_6.jsonl",
+   "question": "musique_6",
+   "call": 2,
+   "input": {
+    "pattern": "(daughter|son) .{0,40}Ryan O'Neal|Ryan O'Neal.{0,40}(daughter|son)",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.032,
+   "max_rss_kb": 37180,
+   "exit": 1,
+   "lines": 0
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 0,
+   "input": {
+    "pattern": "Silvia"
+   },
+   "seconds": 0.0228,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 1,
+   "input": {
+    "pattern": "plague",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.0219,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 98
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 2,
+   "input": {
+    "pattern": "Vivaldi.{0,100}born|born.{0,100}Venice|Venice.{0,200}plague|plague.{0,200}Venice",
+    "-i": true,
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0485,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 3,
+   "input": {
+    "pattern": "Vivaldi",
+    "output_mode": "files_with_matches"
+   },
+   "seconds": 0.0234,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 4,
+   "input": {
+    "pattern": "Venice",
+    "output_mode": "count"
+   },
+   "seconds": 0.0222,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 14
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 5,
+   "input": {
+    "pattern": "Venice",
+    "output_mode": "content",
+    "glob": "Untitled {185,187,301,31,35,446,500,80}.md"
+   },
+   "seconds": 0.0128,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 13
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 6,
+   "input": {
+    "pattern": "Venice",
+    "output_mode": "content",
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-1oaafc14",
+    "glob": "Untitled 3*.md"
+   },
+   "seconds": 0.0152,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 6
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 7,
+   "input": {
+    "pattern": "Venice|plague|epidemic",
+    "output_mode": "content",
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-1oaafc14/Untitled 187.md"
+   },
+   "seconds": 0.0058,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 8,
+   "input": {
+    "pattern": ".{0,300}Venice.{0,300}",
+    "output_mode": "content",
+    "-o": true,
+    "glob": "Untitled [35]0[01].md"
+   },
+   "seconds": 0.023,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 9,
+   "input": {
+    "pattern": ".{0,300}Venice.{0,300}",
+    "output_mode": "content",
+    "-o": true,
+    "glob": "Untitled 31.md"
+   },
+   "seconds": 0.0193,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 10,
+   "input": {
+    "pattern": ".{0,300}(Venice|plague).{0,300}",
+    "output_mode": "content",
+    "-o": true,
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-1oaafc14/Untitled 301.md"
+   },
+   "seconds": 0.0139,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 11,
+   "input": {
+    "pattern": ".{0,300}(Venice|plague).{0,300}",
+    "output_mode": "content",
+    "-o": true,
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-1oaafc14/Untitled 500.md"
+   },
+   "seconds": 0.0132,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 12,
+   "input": {
+    "pattern": ".{0,300}(Venice|plague).{0,300}",
+    "output_mode": "content",
+    "-o": true,
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-1oaafc14/Untitled 187.md"
+   },
+   "seconds": 0.0142,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 13,
+   "input": {
+    "pattern": ".{0,200}(plague).{0,200}",
+    "output_mode": "content",
+    "-o": true,
+    "-i": true,
+    "glob": "!Untitled 4[47]*.md"
+   },
+   "seconds": 0.0467,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 93
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 14,
+   "input": {
+    "pattern": ".{0,250}plague.{0,250}",
+    "output_mode": "content",
+    "-o": true,
+    "-i": true,
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-1oaafc14/Untitled 131.md"
+   },
+   "seconds": 0.0126,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 15,
+   "input": {
+    "pattern": ".{0,250}plague.{0,250}",
+    "output_mode": "content",
+    "-o": true,
+    "-i": true,
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-1oaafc14/Untitled 197.md"
+   },
+   "seconds": 0.0122,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 16,
+   "input": {
+    "pattern": ".{0,250}plague.{0,250}",
+    "output_mode": "content",
+    "-o": true,
+    "-i": true,
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-1oaafc14/Untitled 473.md"
+   },
+   "seconds": 0.0125,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 17,
+   "input": {
+    "pattern": ".{0,250}plague.{0,250}",
+    "output_mode": "content",
+    "-o": true,
+    "-i": true,
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-1oaafc14/Untitled 490.md"
+   },
+   "seconds": 0.0127,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 18,
+   "input": {
+    "pattern": ".{0,250}plague.{0,250}",
+    "output_mode": "content",
+    "-o": true,
+    "-i": true,
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-1oaafc14/Untitled 499.md"
+   },
+   "seconds": 0.0118,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 19,
+   "input": {
+    "pattern": ".{0,250}plague.{0,250}",
+    "output_mode": "content",
+    "-o": true,
+    "-i": true,
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-1oaafc14/Untitled 90.md"
+   },
+   "seconds": 0.012,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 20,
+   "input": {
+    "pattern": ".{0,40}plague.{0,40}",
+    "output_mode": "content",
+    "-o": true,
+    "-i": true,
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-1oaafc14/Untitled 197.md"
+   },
+   "seconds": 0.0122,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 21,
+   "input": {
+    "pattern": ".{0,40}plague.{0,40}",
+    "output_mode": "content",
+    "-o": true,
+    "-i": true,
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-1oaafc14/Untitled 473.md"
+   },
+   "seconds": 0.011,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 22,
+   "input": {
+    "pattern": ".{0,300}(Venice|Venetian|Italy).{0,300}",
+    "output_mode": "content",
+    "-o": true,
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-1oaafc14/Untitled 447.md"
+   },
+   "seconds": 0.0144,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 6
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 23,
+   "input": {
+    "pattern": ".{0,150}(Venice|Venetian|\\btimes\\b).{0,150}",
+    "output_mode": "content",
+    "-o": true,
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-1oaafc14/Untitled 447.md"
+   },
+   "seconds": 0.0117,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 5
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 24,
+   "input": {
+    "pattern": ".{0,200}(recurr|outbreaks? in|times between).{0,200}",
+    "output_mode": "content",
+    "-o": true,
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-1oaafc14/Untitled 447.md"
+   },
+   "seconds": 0.0123,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 10
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 25,
+   "input": {
+    "pattern": ".{0,200}Second plague pandemic.{0,600}",
+    "output_mode": "content",
+    "-o": true,
+    "-A": 2,
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-1oaafc14/Untitled 447.md"
+   },
+   "seconds": 0.0142,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 6
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_7.jsonl",
+   "question": "musique_7",
+   "call": 26,
+   "input": {
+    "pattern": ".{0,300}(Ital|Venic).{0,300}",
+    "output_mode": "content",
+    "-o": true,
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-1oaafc14/Untitled 447.md",
+    "offset": 0
+   },
+   "seconds": 0.0146,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 11
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_8.jsonl",
+   "question": "musique_8",
+   "call": 0,
+   "input": {
+    "pattern": "Alcala|military",
+    "output_mode": "content",
+    "-i": true
+   },
+   "seconds": 0.0232,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 159
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_8.jsonl",
+   "question": "musique_8",
+   "call": 1,
+   "input": {
+    "pattern": "University of the Philippines|UP ",
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-4lbzibnb/Untitled 90.md",
+    "output_mode": "content"
+   },
+   "seconds": 0.0062,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_9.jsonl",
+   "question": "musique_9",
+   "call": 0,
+   "input": {
+    "pattern": "INSAT-4CR|forerunner|experimental satellite",
+    "output_mode": "content",
+    "-i": true
+   },
+   "seconds": 0.0227,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 16
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_9.jsonl",
+   "question": "musique_9",
+   "call": 1,
+   "input": {
+    "pattern": "APPLE|experimental communication",
+    "output_mode": "content"
+   },
+   "seconds": 0.0212,
+   "max_rss_kb": 37180,
+   "exit": 1,
+   "lines": 0
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_9.jsonl",
+   "question": "musique_9",
+   "call": 2,
+   "input": {
+    "pattern": "experimental",
+    "output_mode": "content",
+    "-i": true,
+    "-o": true,
+    "-C": 0
+   },
+   "seconds": 0.025,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 31
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_9.jsonl",
+   "question": "musique_9",
+   "call": 3,
+   "input": {
+    "pattern": ".{200}(forerunner|experimental satellite).{200}",
+    "output_mode": "content",
+    "-i": true,
+    "-o": true
+   },
+   "seconds": 0.0538,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_9.jsonl",
+   "question": "musique_9",
+   "call": 4,
+   "input": {
+    "pattern": "ISRO|Indian Space Research",
+    "output_mode": "files_with_matches"
+   },
+   "seconds": 0.0241,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_9.jsonl",
+   "question": "musique_9",
+   "call": 5,
+   "input": {
+    "pattern": ".{300}(ISRO|Indian Space Research).{300}",
+    "output_mode": "content",
+    "-o": true,
+    "glob": "Untitled 10[04].md"
+   },
+   "seconds": 0.0417,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_9.jsonl",
+   "question": "musique_9",
+   "call": 6,
+   "input": {
+    "pattern": ".{0,300}(ISRO|Indian Space Research).{0,300}",
+    "output_mode": "content",
+    "-o": true,
+    "glob": "Untitled 99.md"
+   },
+   "seconds": 0.0541,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/musique/eq3/transcripts/grep/musique_9.jsonl",
+   "question": "musique_9",
+   "call": 7,
+   "input": {
+    "pattern": ".{0,300}ISRO.{0,300}",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0439,
+   "max_rss_kb": 37180,
+   "exit": 0,
+   "lines": 7
+  }
+ ]
+}

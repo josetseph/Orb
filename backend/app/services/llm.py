@@ -14,7 +14,7 @@ from typing import Optional
 
 from app.core.config import settings
 from app.core.log import get_logger
-from app.services import model_output, trace
+from app.services import model_output, stage_clock, trace
 from app.services.credentials import (
     InvalidEndpointError,
     credentials,
@@ -62,6 +62,7 @@ ANTHROPIC_MAX_OUTPUT_TOKENS = 64000  # streamed; on current Claude models thinki
 _CLAUDE_JSON_ONLY = "Reply with the JSON object alone: no Markdown code fences and no text before or after it."
 
 
+@stage_clock.timing("llm")
 def _anthropic_message(client, **kwargs):
     """One streamed Claude request (a high max_tokens needs streaming) with the reply text and usage.
 

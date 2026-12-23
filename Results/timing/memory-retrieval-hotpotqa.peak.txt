@@ -1,0 +1,7 @@
+PEAK total 7741 MB over 1241 samples
+  run.py                  4711 MB
+  llama-server            1401 MB
+  qdrant                  1315 MB
+  rg                       417 MB
+  meilisearch              373 MB
+  retrieval_eval            63 MB

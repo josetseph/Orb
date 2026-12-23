@@ -7,6 +7,7 @@ from pathlib import Path
 
 from app.core.config import settings
 from app.core.log import get_logger
+from app.services.stage_clock import timing
 
 logger = get_logger("EmbeddingService")
 
@@ -101,6 +102,7 @@ class EmbeddingService:
         self.is_qwen3 = "qwen3" in model_name_lower
         self.is_gemma = "embeddinggemma" in model_name_lower
 
+    @timing("embed")
     def embed_query(
         self, text: str, custom_instruction: str | None = None
     ) -> list[float]:
@@ -121,6 +123,7 @@ class EmbeddingService:
         return _truncate(cached("embed_query", [model() if settings.LLM_CALL_CACHE_DIR else None, text],
                                 lambda: self.embeddings.embed_query(text)))
 
+    @timing("embed")
     def embed_documents(self, texts: list[str]) -> list[list[float]]:
         """Embed documents/passages; no prefix except EmbeddingGemma's document prompt."""
         if self.is_gemma:

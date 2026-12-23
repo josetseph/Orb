@@ -1,0 +1,3189 @@
+{
+ "summary": {
+  "ripgrep": "ripgrep 14.1.0",
+  "machine": "Linux-4.19.0-gvisor-x86_64-with-glibc2.39",
+  "calls": 236,
+  "failed": 0,
+  "questions": 150,
+  "call_seconds_median": 0.0256,
+  "question_seconds_median": 0.0333,
+  "question_seconds_max": 0.17909999999999998,
+  "peak_rss_mb": 36.7
+ },
+ "calls": [
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5a722b8655429971e9dc9329.jsonl",
+   "question": "5a722b8655429971e9dc9329",
+   "call": 0,
+   "input": {
+    "pattern": "Boots|2007",
+    "output_mode": "content"
+   },
+   "seconds": 0.0337,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 36
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5a7320565542991f9a20c61d.jsonl",
+   "question": "5a7320565542991f9a20c61d",
+   "call": 0,
+   "input": {
+    "pattern": "Bostic|Glanville",
+    "output_mode": "content",
+    "-i": true
+   },
+   "seconds": 0.0283,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 14
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5a7320565542991f9a20c61d.jsonl",
+   "question": "5a7320565542991f9a20c61d",
+   "call": 1,
+   "input": {
+    "pattern": "born|\\(\\w* ?\\d{4}|\\d{4}\\)",
+    "output_mode": "content",
+    "glob": "Untitled 3{66,68,72}.md",
+    "-o": false
+   },
+   "seconds": 0.0204,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5a74106b55429979e288289e.jsonl",
+   "question": "5a74106b55429979e288289e",
+   "call": 0,
+   "input": {
+    "pattern": "Sachin Warrier",
+    "output_mode": "content"
+   },
+   "seconds": 0.0253,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 5
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5a74106b55429979e288289e.jsonl",
+   "question": "5a74106b55429979e288289e",
+   "call": 1,
+   "input": {
+    "pattern": "Tata Consultancy Services.{0,200}headquarter|headquarter.{0,200}Tata Consultancy",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0402,
+   "max_rss_kb": 37620,
+   "exit": 1,
+   "lines": 0
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5a74106b55429979e288289e.jsonl",
+   "question": "5a74106b55429979e288289e",
+   "call": 2,
+   "input": {
+    "pattern": "Tata Consultancy",
+    "output_mode": "files_with_matches"
+   },
+   "seconds": 0.0255,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5a7571135542992d0ec05f98.jsonl",
+   "question": "5a7571135542992d0ec05f98",
+   "call": 0,
+   "input": {
+    "pattern": "Hefferline",
+    "output_mode": "content"
+   },
+   "seconds": 0.0253,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5a7571135542992d0ec05f98.jsonl",
+   "question": "5a7571135542992d0ec05f98",
+   "call": 1,
+   "input": {
+    "pattern": "Columbia University",
+    "output_mode": "content"
+   },
+   "seconds": 0.0238,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5a760ab65542994ccc918697.jsonl",
+   "question": "5a760ab65542994ccc918697",
+   "call": 0,
+   "input": {
+    "pattern": "Balk|Minority Groups",
+    "output_mode": "content"
+   },
+   "seconds": 0.0214,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5a77152355429966f1a36c2e.jsonl",
+   "question": "5a77152355429966f1a36c2e",
+   "call": 0,
+   "input": {
+    "pattern": "Roud",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.0229,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 9
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5a77152355429966f1a36c2e.jsonl",
+   "question": "5a77152355429966f1a36c2e",
+   "call": 1,
+   "input": {
+    "pattern": "Little Girls Made Of",
+    "output_mode": "content"
+   },
+   "seconds": 0.021,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5a77724455429972597f153e.jsonl",
+   "question": "5a77724455429972597f153e",
+   "call": 0,
+   "input": {
+    "pattern": "500",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.0254,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 16
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5a79311755429970f5fffe67.jsonl",
+   "question": "5a79311755429970f5fffe67",
+   "call": 0,
+   "input": {
+    "pattern": "Ichitaka|Katsura|born",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.0272,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 79
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5a79311755429970f5fffe67.jsonl",
+   "question": "5a79311755429970f5fffe67",
+   "call": 1,
+   "input": {
+    "pattern": "Seto",
+    "output_mode": "content"
+   },
+   "seconds": 0.0253,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5a7a0e1e5542990783324e1a.jsonl",
+   "question": "5a7a0e1e5542990783324e1a",
+   "call": 0,
+   "input": {
+    "pattern": "Gordon|Irish Setter",
+    "output_mode": "content"
+   },
+   "seconds": 0.0312,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 7
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5a7be2595542997c3ec972ac.jsonl",
+   "question": "5a7be2595542997c3ec972ac",
+   "call": 0,
+   "input": {
+    "pattern": "Emma Bull|Virginia Woolf|born",
+    "output_mode": "content",
+    "-i": true
+   },
+   "seconds": 0.0266,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 87
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5a7cc50e554299452d57ba3e.jsonl",
+   "question": "5a7cc50e554299452d57ba3e",
+   "call": 0,
+   "input": {
+    "pattern": "Letters to Cleo|Screaming Trees",
+    "output_mode": "content"
+   },
+   "seconds": 0.0251,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 14
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5a7d54165542995f4f402256.jsonl",
+   "question": "5a7d54165542995f4f402256",
+   "call": 0,
+   "input": {
+    "pattern": "Dirleton",
+    "output_mode": "content"
+   },
+   "seconds": 0.024,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 9
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5a80721b554299485f5985ef.jsonl",
+   "question": "5a80721b554299485f5985ef",
+   "call": 0,
+   "input": {
+    "pattern": "Livesey|60 million",
+    "output_mode": "content"
+   },
+   "seconds": 0.0267,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5a80721b554299485f5985ef.jsonl",
+   "question": "5a80721b554299485f5985ef",
+   "call": 1,
+   "input": {
+    "pattern": "60 million",
+    "output_mode": "content",
+    "-o": true,
+    "path": "Untitled 172.md"
+   },
+   "seconds": 0.0066,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5a80840f554299485f59863b.jsonl",
+   "question": "5a80840f554299485f59863b",
+   "call": 0,
+   "input": {
+    "pattern": "McGowan|WB|supernatural",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.0262,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 23
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5a828c8355429966c78a6a50.jsonl",
+   "question": "5a828c8355429966c78a6a50",
+   "call": 0,
+   "input": {
+    "pattern": "Kaiser|shipbuilding",
+    "output_mode": "content"
+   },
+   "seconds": 0.025,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 14
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5a8361b65542992ef85e22a0.jsonl",
+   "question": "5a8361b65542992ef85e22a0",
+   "call": 0,
+   "input": {
+    "pattern": "Hall of Fame|Phillips",
+    "output_mode": "content"
+   },
+   "seconds": 0.0249,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 6
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5a85fb085542994775f606de.jsonl",
+   "question": "5a85fb085542994775f606de",
+   "call": 0,
+   "input": {
+    "pattern": "Goldsmith",
+    "output_mode": "content"
+   },
+   "seconds": 0.0254,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 9
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5a85fb085542994775f606de.jsonl",
+   "question": "5a85fb085542994775f606de",
+   "call": 1,
+   "input": {
+    "pattern": "executive produc",
+    "output_mode": "files_with_matches"
+   },
+   "seconds": 0.0244,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5a85fb085542994775f606de.jsonl",
+   "question": "5a85fb085542994775f606de",
+   "call": 2,
+   "input": {
+    "pattern": "executive produc",
+    "output_mode": "content",
+    "-o": true,
+    "glob": "Untitled {409,412,443}.md",
+    "-C": 0
+   },
+   "seconds": 0.0154,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5a87c13f5542996e4f30890c.jsonl",
+   "question": "5a87c13f5542996e4f30890c",
+   "call": 0,
+   "input": {
+    "pattern": "(?i)prince of tenors|puccini",
+    "output_mode": "content"
+   },
+   "seconds": 0.0259,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 12
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5a87c13f5542996e4f30890c.jsonl",
+   "question": "5a87c13f5542996e4f30890c",
+   "call": 1,
+   "input": {
+    "pattern": "(?i)prince of tenors|principe dei tenori",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0246,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5a87c13f5542996e4f30890c.jsonl",
+   "question": "5a87c13f5542996e4f30890c",
+   "call": 2,
+   "input": {
+    "pattern": "Franco Corelli",
+    "output_mode": "files_with_matches"
+   },
+   "seconds": 0.0245,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5a8a3e745542996c9b8d5e70.jsonl",
+   "question": "5a8a3e745542996c9b8d5e70",
+   "call": 0,
+   "input": {
+    "pattern": "Tunnels|St\\. Andre",
+    "output_mode": "content",
+    "-C": 3
+   },
+   "seconds": 0.0246,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 35
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5a8a3e745542996c9b8d5e70.jsonl",
+   "question": "5a8a3e745542996c9b8d5e70",
+   "call": 1,
+   "input": {
+    "pattern": "adventure",
+    "output_mode": "content",
+    "glob": "Untitled {88,90,91,93,94}.md"
+   },
+   "seconds": 0.0137,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5a8a3e745542996c9b8d5e70.jsonl",
+   "question": "5a8a3e745542996c9b8d5e70",
+   "call": 2,
+   "input": {
+    "pattern": "adventure for",
+    "output_mode": "content"
+   },
+   "seconds": 0.0253,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5a8a43eb5542996c9b8d5e82.jsonl",
+   "question": "5a8a43eb5542996c9b8d5e82",
+   "call": 0,
+   "input": {
+    "pattern": "1838|Prime Minister|boarding",
+    "output_mode": "content"
+   },
+   "seconds": 0.0257,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 11
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5a8b20335542996c9b8d5fb3.jsonl",
+   "question": "5a8b20335542996c9b8d5fb3",
+   "call": 0,
+   "input": {
+    "pattern": "Sting",
+    "output_mode": "content"
+   },
+   "seconds": 0.0239,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5a8e068b5542995085b37384.jsonl",
+   "question": "5a8e068b5542995085b37384",
+   "call": 0,
+   "input": {
+    "pattern": "Ferocactus|Silene",
+    "output_mode": "content"
+   },
+   "seconds": 0.0248,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 20
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5a8e1027554299653c1aa15f.jsonl",
+   "question": "5a8e1027554299653c1aa15f",
+   "call": 0,
+   "input": {
+    "pattern": "2\u20136|2-6|14th season"
+   },
+   "seconds": 0.0257,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5a8e1027554299653c1aa15f.jsonl",
+   "question": "5a8e1027554299653c1aa15f",
+   "call": 1,
+   "input": {
+    "pattern": "2\u20136|2-6|14th season|Colorado",
+    "output_mode": "content"
+   },
+   "seconds": 0.0257,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 21
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5a8ef2a75542995a26add583.jsonl",
+   "question": "5a8ef2a75542995a26add583",
+   "call": 0,
+   "input": {
+    "pattern": "France|Rovelli|Seven Brief",
+    "output_mode": "content"
+   },
+   "seconds": 0.0247,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 15
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5a8f4c8d554299458435d5a3.jsonl",
+   "question": "5a8f4c8d554299458435d5a3",
+   "call": 0,
+   "input": {
+    "pattern": "Parkin|countries",
+    "output_mode": "content"
+   },
+   "seconds": 0.0251,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 12
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5ab2d3df554299194fa9352c.jsonl",
+   "question": "5ab2d3df554299194fa9352c",
+   "call": 0,
+   "input": {
+    "pattern": "Arimondi|Adwa|Adowa",
+    "output_mode": "content",
+    "-C": 2
+   },
+   "seconds": 0.0263,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 27
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5ab51dae5542991779162d82.jsonl",
+   "question": "5ab51dae5542991779162d82",
+   "call": 0,
+   "input": {
+    "pattern": "Elko|Gerald R. Ford",
+    "output_mode": "content"
+   },
+   "seconds": 0.0252,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 9
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5ab84bf555429916710eb01f.jsonl",
+   "question": "5ab84bf555429916710eb01f",
+   "call": 0,
+   "input": {
+    "pattern": "Euromarch|hypermarkets",
+    "output_mode": "content"
+   },
+   "seconds": 0.0246,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 7
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5ab859a955429934fafe6d7b.jsonl",
+   "question": "5ab859a955429934fafe6d7b",
+   "call": 0,
+   "input": {
+    "pattern": "tombstone|Back to Mono",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.0254,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5ab96ab755429970cfb8eacd.jsonl",
+   "question": "5ab96ab755429970cfb8eacd",
+   "call": 0,
+   "input": {
+    "pattern": "Delirium",
+    "output_mode": "content"
+   },
+   "seconds": 0.0264,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 9
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5ab96ab755429970cfb8eacd.jsonl",
+   "question": "5ab96ab755429970cfb8eacd",
+   "call": 1,
+   "input": {
+    "pattern": "written|writ",
+    "output_mode": "content",
+    "glob": "Untitled 33*.md"
+   },
+   "seconds": 0.0136,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 7
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5aba7cfe554299232ef4a2fd.jsonl",
+   "question": "5aba7cfe554299232ef4a2fd",
+   "call": 0,
+   "input": {
+    "pattern": "Wigan|sponsorship|Carabao|League Cup",
+    "output_mode": "content",
+    "-i": true
+   },
+   "seconds": 0.0246,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 19
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5aba7cfe554299232ef4a2fd.jsonl",
+   "question": "5aba7cfe554299232ef4a2fd",
+   "call": 1,
+   "input": {
+    "pattern": "(Carabao|EFL Cup|sponsorship reasons)",
+    "output_mode": "content",
+    "-o": true,
+    "-i": true
+   },
+   "seconds": 0.028,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 6
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5aba7cfe554299232ef4a2fd.jsonl",
+   "question": "5aba7cfe554299232ef4a2fd",
+   "call": 2,
+   "input": {
+    "pattern": ".{0,200}Carabao.{0,100}",
+    "output_mode": "content",
+    "-o": true,
+    "path": "Untitled 485.md"
+   },
+   "seconds": 0.0108,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5abbf698554299114383a0b5.jsonl",
+   "question": "5abbf698554299114383a0b5",
+   "call": 0,
+   "input": {
+    "pattern": "(?i)jet|bomber|South West Pacific",
+    "output_mode": "content"
+   },
+   "seconds": 0.0268,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 14
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5abbf698554299114383a0b5.jsonl",
+   "question": "5abbf698554299114383a0b5",
+   "call": 1,
+   "input": {
+    "pattern": "(?i)canberra|first-generation|medium bomber",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.025,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 10
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5abc0a5d5542993f40c73c64.jsonl",
+   "question": "5abc0a5d5542993f40c73c64",
+   "call": 0,
+   "input": {
+    "pattern": "Freakonomics|Realm of the Hackers",
+    "output_mode": "content"
+   },
+   "seconds": 0.0244,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 8
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5abd259d55429924427fcf1a.jsonl",
+   "question": "5abd259d55429924427fcf1a",
+   "call": 0,
+   "input": {
+    "pattern": "Dictyosperma|Huernia",
+    "output_mode": "content"
+   },
+   "seconds": 0.0231,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5abd259d55429924427fcf1a.jsonl",
+   "question": "5abd259d55429924427fcf1a",
+   "call": 1,
+   "input": {
+    "pattern": "genus",
+    "output_mode": "content",
+    "glob": "Untitled 7[12].md",
+    "-o": true
+   },
+   "seconds": 0.0129,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 7
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5abf63f15542997ec76fd3ea.jsonl",
+   "question": "5abf63f15542997ec76fd3ea",
+   "call": 0,
+   "input": {
+    "pattern": "Kerensky|civil war|Civil War",
+    "output_mode": "content"
+   },
+   "seconds": 0.0238,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 15
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5ac23ff0554299636651994d.jsonl",
+   "question": "5ac23ff0554299636651994d",
+   "call": 0,
+   "input": {
+    "pattern": "Shut Up, Make Love",
+    "output_mode": "content",
+    "-C": 2
+   },
+   "seconds": 0.023,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 7
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5ac2acff55429921a00ab02b.jsonl",
+   "question": "5ac2acff55429921a00ab02b",
+   "call": 0,
+   "input": {
+    "pattern": "Hard Easy"
+   },
+   "seconds": 0.0228,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5ac2acff55429921a00ab02b.jsonl",
+   "question": "5ac2acff55429921a00ab02b",
+   "call": 1,
+   "input": {
+    "pattern": "Doyle-Murray|younger brother",
+    "output_mode": "content"
+   },
+   "seconds": 0.0226,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5adc53f75542996e6852530a.jsonl",
+   "question": "5adc53f75542996e6852530a",
+   "call": 0,
+   "input": {
+    "pattern": "(?i)cypress|ajuga",
+    "output_mode": "content"
+   },
+   "seconds": 0.0229,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 14
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5add61d65542995b365fab21.jsonl",
+   "question": "5add61d65542995b365fab21",
+   "call": 0,
+   "input": {
+    "pattern": "(?i)forum",
+    "output_mode": "content"
+   },
+   "seconds": 0.0261,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5add61d65542995b365fab21.jsonl",
+   "question": "5add61d65542995b365fab21",
+   "call": 1,
+   "input": {
+    "pattern": "(?i).{300}forum.{300}",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.041,
+   "max_rss_kb": 37620,
+   "exit": 1,
+   "lines": 0
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5adddccd5542997dc7907069.jsonl",
+   "question": "5adddccd5542997dc7907069",
+   "call": 0,
+   "input": {
+    "pattern": "Apple Remote|Front Row"
+   },
+   "seconds": 0.0222,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 5
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5adddccd5542997dc7907069.jsonl",
+   "question": "5adddccd5542997dc7907069",
+   "call": 1,
+   "input": {
+    "pattern": "Apple Remote|Front Row",
+    "output_mode": "content"
+   },
+   "seconds": 0.0261,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 8
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5adf37a95542995ec70e8f97.jsonl",
+   "question": "5adf37a95542995ec70e8f97",
+   "call": 0,
+   "input": {
+    "pattern": "founded|1838|1968",
+    "output_mode": "content"
+   },
+   "seconds": 0.0246,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 25
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5adf37a95542995ec70e8f97.jsonl",
+   "question": "5adf37a95542995ec70e8f97",
+   "call": 1,
+   "input": {
+    "pattern": "Virginia Commonwealth",
+    "output_mode": "content"
+   },
+   "seconds": 0.0228,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 11
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5ae0361155429925eb1afc2c.jsonl",
+   "question": "5ae0361155429925eb1afc2c",
+   "call": 0,
+   "input": {
+    "pattern": "Oiseau Blanc",
+    "output_mode": "content",
+    "-C": 2
+   },
+   "seconds": 0.0232,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 11
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5ae2070a5542994d89d5b313.jsonl",
+   "question": "5ae2070a5542994d89d5b313",
+   "call": 0,
+   "input": {
+    "pattern": "Badly Drawn Boy|Wolf Alice",
+    "output_mode": "content",
+    "-C": 5
+   },
+   "seconds": 0.0262,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 39
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5ae22b8d554299234fd0440f.jsonl",
+   "question": "5ae22b8d554299234fd0440f",
+   "call": 0,
+   "input": {
+    "pattern": "IFFHS|Schmeichel",
+    "output_mode": "content"
+   },
+   "seconds": 0.023,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 9
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5ae32e125542991a06ce9946.jsonl",
+   "question": "5ae32e125542991a06ce9946",
+   "call": 0,
+   "input": {
+    "pattern": "Kirton End"
+   },
+   "seconds": 0.0226,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5ae32e125542991a06ce9946.jsonl",
+   "question": "5ae32e125542991a06ce9946",
+   "call": 1,
+   "input": {
+    "pattern": "2001",
+    "output_mode": "content"
+   },
+   "seconds": 0.026,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 24
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5ae4a3265542995ad6573de5.jsonl",
+   "question": "5ae4a3265542995ad6573de5",
+   "call": 0,
+   "input": {
+    "pattern": "Buck-Tick",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.0249,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 5
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5ae6050f55429929b0807a5e.jsonl",
+   "question": "5ae6050f55429929b0807a5e",
+   "call": 0,
+   "input": {
+    "pattern": "Blustery|hedgehog",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.026,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 12
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5ae6050f55429929b0807a5e.jsonl",
+   "question": "5ae6050f55429929b0807a5e",
+   "call": 1,
+   "input": {
+    "pattern": "Jim Cummings",
+    "output_mode": "files_with_matches"
+   },
+   "seconds": 0.0245,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5ae73acb5542991e8301cc07.jsonl",
+   "question": "5ae73acb5542991e8301cc07",
+   "call": 0,
+   "input": {
+    "pattern": "D1NZ",
+    "-C": 3,
+    "output_mode": "content"
+   },
+   "seconds": 0.0226,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5ae7a8175542993210983ed8.jsonl",
+   "question": "5ae7a8175542993210983ed8",
+   "call": 0,
+   "input": {
+    "pattern": "podium",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.025,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5ae7ba7a5542993210983f12.jsonl",
+   "question": "5ae7ba7a5542993210983f12",
+   "call": 0,
+   "input": {
+    "pattern": "Confessions|eight consecutive",
+    "output_mode": "content"
+   },
+   "seconds": 0.0236,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 7
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5ae7ba7a5542993210983f12.jsonl",
+   "question": "5ae7ba7a5542993210983f12",
+   "call": 1,
+   "input": {
+    "pattern": ".{300}(lead single from|eight consecutive).{300}",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0542,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r2/transcripts/grep/5ae7ba7a5542993210983f12.jsonl",
+   "question": "5ae7ba7a5542993210983f12",
+   "call": 2,
+   "input": {
+    "pattern": ".{0,200}(lead single from|eight consecutive).{0,200}",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0451,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 10
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5a722b8655429971e9dc9329.jsonl",
+   "question": "5a722b8655429971e9dc9329",
+   "call": 0,
+   "input": {
+    "pattern": "Boots Are Made",
+    "output_mode": "content"
+   },
+   "seconds": 0.0236,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 8
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5a722b8655429971e9dc9329.jsonl",
+   "question": "5a722b8655429971e9dc9329",
+   "call": 1,
+   "input": {
+    "pattern": "Hazlewood.*2007|2007.*Hazlewood",
+    "output_mode": "content"
+   },
+   "seconds": 0.0249,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5a7320565542991f9a20c61d.jsonl",
+   "question": "5a7320565542991f9a20c61d",
+   "call": 0,
+   "input": {
+    "pattern": "Bostic|Glanville",
+    "output_mode": "content",
+    "-i": true
+   },
+   "seconds": 0.0263,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 14
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5a74106b55429979e288289e.jsonl",
+   "question": "5a74106b55429979e288289e",
+   "call": 0,
+   "input": {
+    "pattern": "Sachin Warrier",
+    "output_mode": "content"
+   },
+   "seconds": 0.022,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 5
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5a74106b55429979e288289e.jsonl",
+   "question": "5a74106b55429979e288289e",
+   "call": 1,
+   "input": {
+    "pattern": "headquartered|headquarters",
+    "output_mode": "content",
+    "-i": true
+   },
+   "seconds": 0.0237,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5a7571135542992d0ec05f98.jsonl",
+   "question": "5a7571135542992d0ec05f98",
+   "call": 0,
+   "input": {
+    "pattern": "Hefferline",
+    "output_mode": "content"
+   },
+   "seconds": 0.0246,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5a7571135542992d0ec05f98.jsonl",
+   "question": "5a7571135542992d0ec05f98",
+   "call": 1,
+   "input": {
+    "pattern": "Columbia University",
+    "output_mode": "content"
+   },
+   "seconds": 0.0215,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5a760ab65542994ccc918697.jsonl",
+   "question": "5a760ab65542994ccc918697",
+   "call": 0,
+   "input": {
+    "pattern": "Balk|Minority Groups",
+    "output_mode": "content"
+   },
+   "seconds": 0.0236,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5a77152355429966f1a36c2e.jsonl",
+   "question": "5a77152355429966f1a36c2e",
+   "call": 0,
+   "input": {
+    "pattern": "Roud",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.0227,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 9
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5a77152355429966f1a36c2e.jsonl",
+   "question": "5a77152355429966f1a36c2e",
+   "call": 1,
+   "input": {
+    "pattern": "Little Girls Made Of",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.0264,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5a77724455429972597f153e.jsonl",
+   "question": "5a77724455429972597f153e",
+   "call": 0,
+   "input": {
+    "pattern": "500",
+    "output_mode": "content",
+    "-i": true
+   },
+   "seconds": 0.0246,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 16
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5a79311755429970f5fffe67.jsonl",
+   "question": "5a79311755429970f5fffe67",
+   "call": 0,
+   "input": {
+    "pattern": "Ichitaka|Seto|born",
+    "output_mode": "content"
+   },
+   "seconds": 0.0245,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 75
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5a79311755429970f5fffe67.jsonl",
+   "question": "5a79311755429970f5fffe67",
+   "call": 1,
+   "input": {
+    "pattern": "Ichitaka",
+    "output_mode": "files_with_matches"
+   },
+   "seconds": 0.0246,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5a7a0e1e5542990783324e1a.jsonl",
+   "question": "5a7a0e1e5542990783324e1a",
+   "call": 0,
+   "input": {
+    "pattern": "Setter",
+    "output_mode": "content"
+   },
+   "seconds": 0.021,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5a7be2595542997c3ec972ac.jsonl",
+   "question": "5a7be2595542997c3ec972ac",
+   "call": 0,
+   "input": {
+    "pattern": "Emma Bull|Virginia Woolf",
+    "output_mode": "content"
+   },
+   "seconds": 0.023,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 13
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5a7cc50e554299452d57ba3e.jsonl",
+   "question": "5a7cc50e554299452d57ba3e",
+   "call": 0,
+   "input": {
+    "pattern": "Letters to Cleo|Screaming Trees",
+    "output_mode": "content"
+   },
+   "seconds": 0.0251,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 14
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5a7d54165542995f4f402256.jsonl",
+   "question": "5a7d54165542995f4f402256",
+   "call": 0,
+   "input": {
+    "pattern": "Dirleton",
+    "output_mode": "content"
+   },
+   "seconds": 0.0223,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 9
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5a80721b554299485f5985ef.jsonl",
+   "question": "5a80721b554299485f5985ef",
+   "call": 0,
+   "input": {
+    "pattern": "Livesey",
+    "output_mode": "content"
+   },
+   "seconds": 0.0217,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5a80721b554299485f5985ef.jsonl",
+   "question": "5a80721b554299485f5985ef",
+   "call": 1,
+   "input": {
+    "pattern": "60 million|million casualties|deadliest",
+    "output_mode": "content"
+   },
+   "seconds": 0.0218,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5a80840f554299485f59863b.jsonl",
+   "question": "5a80840f554299485f59863b",
+   "call": 0,
+   "input": {
+    "pattern": "McGowan|Charmed|WB",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.0248,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 25
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5a828c8355429966c78a6a50.jsonl",
+   "question": "5a828c8355429966c78a6a50",
+   "call": 0,
+   "input": {
+    "pattern": "Kaiser|shipbuilding",
+    "output_mode": "content"
+   },
+   "seconds": 0.0226,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 14
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5a8361b65542992ef85e22a0.jsonl",
+   "question": "5a8361b65542992ef85e22a0",
+   "call": 0,
+   "input": {
+    "pattern": "Phillips|Hall of Fame",
+    "output_mode": "content"
+   },
+   "seconds": 0.023,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 6
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5a85fb085542994775f606de.jsonl",
+   "question": "5a85fb085542994775f606de",
+   "call": 0,
+   "input": {
+    "pattern": "Goldsmith",
+    "output_mode": "content"
+   },
+   "seconds": 0.0247,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 9
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5a85fb085542994775f606de.jsonl",
+   "question": "5a85fb085542994775f606de",
+   "call": 1,
+   "input": {
+    "pattern": "executive produc",
+    "output_mode": "files_with_matches"
+   },
+   "seconds": 0.0238,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5a87c13f5542996e4f30890c.jsonl",
+   "question": "5a87c13f5542996e4f30890c",
+   "call": 0,
+   "input": {
+    "pattern": "Prince of tenors|Puccini",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.0248,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 12
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5a87c13f5542996e4f30890c.jsonl",
+   "question": "5a87c13f5542996e4f30890c",
+   "call": 1,
+   "input": {
+    "pattern": "Prince of tenors|prince of",
+    "-i": true,
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.026,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5a8a3e745542996c9b8d5e70.jsonl",
+   "question": "5a8a3e745542996c9b8d5e70",
+   "call": 0,
+   "input": {
+    "pattern": "Tunnels",
+    "-i": true,
+    "output_mode": "content",
+    "-C": 3
+   },
+   "seconds": 0.0264,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 23
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5a8a43eb5542996c9b8d5e82.jsonl",
+   "question": "5a8a43eb5542996c9b8d5e82",
+   "call": 0,
+   "input": {
+    "pattern": "1838|Prime Minister|London",
+    "output_mode": "content"
+   },
+   "seconds": 0.0247,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 15
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5a8b20335542996c9b8d5fb3.jsonl",
+   "question": "5a8b20335542996c9b8d5fb3",
+   "call": 0,
+   "input": {
+    "pattern": "Sting",
+    "output_mode": "content"
+   },
+   "seconds": 0.0246,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5a8b20335542996c9b8d5fb3.jsonl",
+   "question": "5a8b20335542996c9b8d5fb3",
+   "call": 1,
+   "input": {
+    "pattern": ".{0,300}Sting.{0,300}",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.046,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5a8e068b5542995085b37384.jsonl",
+   "question": "5a8e068b5542995085b37384",
+   "call": 0,
+   "input": {
+    "pattern": "Ferocactus|Silene",
+    "output_mode": "content"
+   },
+   "seconds": 0.0242,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 20
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5a8e1027554299653c1aa15f.jsonl",
+   "question": "5a8e1027554299653c1aa15f",
+   "call": 0,
+   "input": {
+    "pattern": "2\u20136|2-6|14th season",
+    "output_mode": "content"
+   },
+   "seconds": 0.025,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5a8ef2a75542995a26add583.jsonl",
+   "question": "5a8ef2a75542995a26add583",
+   "call": 0,
+   "input": {
+    "pattern": "Rovelli|Seven Brief|France",
+    "output_mode": "content"
+   },
+   "seconds": 0.0268,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 15
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5a8f4c8d554299458435d5a3.jsonl",
+   "question": "5a8f4c8d554299458435d5a3",
+   "call": 0,
+   "input": {
+    "pattern": "Parkin|countries",
+    "output_mode": "content"
+   },
+   "seconds": 0.0257,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 12
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5ab2d3df554299194fa9352c.jsonl",
+   "question": "5ab2d3df554299194fa9352c",
+   "call": 0,
+   "input": {
+    "pattern": "Arimondi|Adwa|Adowa",
+    "output_mode": "content"
+   },
+   "seconds": 0.032,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 9
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5ab51dae5542991779162d82.jsonl",
+   "question": "5ab51dae5542991779162d82",
+   "call": 0,
+   "input": {
+    "pattern": "Elko|Gerald R. Ford",
+    "output_mode": "content"
+   },
+   "seconds": 0.027,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 9
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5ab84bf555429916710eb01f.jsonl",
+   "question": "5ab84bf555429916710eb01f",
+   "call": 0,
+   "input": {
+    "pattern": "Euromarch|hypermarkets",
+    "output_mode": "content"
+   },
+   "seconds": 0.0309,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 7
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5ab859a955429934fafe6d7b.jsonl",
+   "question": "5ab859a955429934fafe6d7b",
+   "call": 0,
+   "input": {
+    "pattern": "tombstone|Back to Mono",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.0292,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5ab859a955429934fafe6d7b.jsonl",
+   "question": "5ab859a955429934fafe6d7b",
+   "call": 1,
+   "input": {
+    "pattern": ".{0,300}(tombstone|first track|disc one).{0,300}",
+    "-i": true,
+    "-o": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.0922,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5ab96ab755429970cfb8eacd.jsonl",
+   "question": "5ab96ab755429970cfb8eacd",
+   "call": 0,
+   "input": {
+    "pattern": "Delirium",
+    "output_mode": "content"
+   },
+   "seconds": 0.0334,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 9
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5aba7cfe554299232ef4a2fd.jsonl",
+   "question": "5aba7cfe554299232ef4a2fd",
+   "call": 0,
+   "input": {
+    "pattern": "Wigan|sponsorship",
+    "output_mode": "content"
+   },
+   "seconds": 0.0306,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 18
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5aba7cfe554299232ef4a2fd.jsonl",
+   "question": "5aba7cfe554299232ef4a2fd",
+   "call": 1,
+   "input": {
+    "pattern": "Carabao|EFL Cup.{0,100}(known|sponsor)",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0508,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5aba7cfe554299232ef4a2fd.jsonl",
+   "question": "5aba7cfe554299232ef4a2fd",
+   "call": 2,
+   "input": {
+    "pattern": "currently known.{0,120}",
+    "path": "Untitled 485.md",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0147,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5abbf698554299114383a0b5.jsonl",
+   "question": "5abbf698554299114383a0b5",
+   "call": 0,
+   "input": {
+    "pattern": "(?i)jet|bomber|South West Pacific",
+    "output_mode": "content"
+   },
+   "seconds": 0.0662,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 14
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5abbf698554299114383a0b5.jsonl",
+   "question": "5abbf698554299114383a0b5",
+   "call": 1,
+   "input": {
+    "pattern": "(?i)british.{0,200}(jet|bomber)|(jet|bomber).{0,200}british|Canberra",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0894,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 6
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5abbf698554299114383a0b5.jsonl",
+   "question": "5abbf698554299114383a0b5",
+   "call": 2,
+   "input": {
+    "pattern": ".{0,300}Canberra.{0,300}",
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-2qk8n16p/Untitled 283.md",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0235,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5abc0a5d5542993f40c73c64.jsonl",
+   "question": "5abc0a5d5542993f40c73c64",
+   "call": 0,
+   "input": {
+    "pattern": "Freakonomics|Realm of the Hackers",
+    "output_mode": "content"
+   },
+   "seconds": 0.031,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 8
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5abd259d55429924427fcf1a.jsonl",
+   "question": "5abd259d55429924427fcf1a",
+   "call": 0,
+   "input": {
+    "pattern": "Dictyosperma|Huernia",
+    "output_mode": "content"
+   },
+   "seconds": 0.0433,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5abd259d55429924427fcf1a.jsonl",
+   "question": "5abd259d55429924427fcf1a",
+   "call": 1,
+   "input": {
+    "pattern": "genus",
+    "output_mode": "content",
+    "glob": "Untitled 7[12].md",
+    "-o": true
+   },
+   "seconds": 0.0273,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 7
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5abf63f15542997ec76fd3ea.jsonl",
+   "question": "5abf63f15542997ec76fd3ea",
+   "call": 0,
+   "input": {
+    "pattern": "civil war|Kerensky",
+    "output_mode": "content",
+    "-i": true
+   },
+   "seconds": 0.0509,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 15
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5ac23ff0554299636651994d.jsonl",
+   "question": "5ac23ff0554299636651994d",
+   "call": 0,
+   "input": {
+    "pattern": "Shut Up, Make Love",
+    "output_mode": "content",
+    "-C": 3
+   },
+   "seconds": 0.043,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 7
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5ac2acff55429921a00ab02b.jsonl",
+   "question": "5ac2acff55429921a00ab02b",
+   "call": 0,
+   "input": {
+    "pattern": "Hard Easy",
+    "output_mode": "content"
+   },
+   "seconds": 0.0317,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5ac2acff55429921a00ab02b.jsonl",
+   "question": "5ac2acff55429921a00ab02b",
+   "call": 1,
+   "input": {
+    "pattern": "younger brother|Doyle-Murray",
+    "output_mode": "content"
+   },
+   "seconds": 0.0307,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5adc53f75542996e6852530a.jsonl",
+   "question": "5adc53f75542996e6852530a",
+   "call": 0,
+   "input": {
+    "pattern": "(?i)cypress|ajuga",
+    "output_mode": "content"
+   },
+   "seconds": 0.0249,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 14
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5add61d65542995b365fab21.jsonl",
+   "question": "5add61d65542995b365fab21",
+   "call": 0,
+   "input": {
+    "pattern": "(?i)soviet|gorbachev|forum",
+    "output_mode": "content"
+   },
+   "seconds": 0.0256,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 19
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5add61d65542995b365fab21.jsonl",
+   "question": "5add61d65542995b365fab21",
+   "call": 1,
+   "input": {
+    "pattern": "(?i)gorbachev.{0,300}forum|forum.{0,300}gorbachev|initiat",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0429,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5adddccd5542997dc7907069.jsonl",
+   "question": "5adddccd5542997dc7907069",
+   "call": 0,
+   "input": {
+    "pattern": "Apple Remote|Front Row",
+    "output_mode": "content"
+   },
+   "seconds": 0.0261,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 8
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5adf37a95542995ec70e8f97.jsonl",
+   "question": "5adf37a95542995ec70e8f97",
+   "call": 0,
+   "input": {
+    "pattern": "founded",
+    "output_mode": "content"
+   },
+   "seconds": 0.028,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 13
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5adf37a95542995ec70e8f97.jsonl",
+   "question": "5adf37a95542995ec70e8f97",
+   "call": 1,
+   "input": {
+    "pattern": "Virginia Commonwealth",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0327,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 12
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5adf37a95542995ec70e8f97.jsonl",
+   "question": "5adf37a95542995ec70e8f97",
+   "call": 2,
+   "input": {
+    "pattern": "(VCU|Virginia Commonwealth).{0,300}(founded|established|\\b1[78]\\d\\d\\b)",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0731,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5ae0361155429925eb1afc2c.jsonl",
+   "question": "5ae0361155429925eb1afc2c",
+   "call": 0,
+   "input": {
+    "pattern": "Oiseau Blanc",
+    "output_mode": "content",
+    "-C": 2
+   },
+   "seconds": 0.0475,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 11
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5ae0361155429925eb1afc2c.jsonl",
+   "question": "5ae0361155429925eb1afc2c",
+   "call": 1,
+   "input": {
+    "pattern": "ace pilot and adventurer",
+    "output_mode": "content"
+   },
+   "seconds": 0.0359,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5ae2070a5542994d89d5b313.jsonl",
+   "question": "5ae2070a5542994d89d5b313",
+   "call": 0,
+   "input": {
+    "pattern": "Badly Drawn Boy|Wolf Alice",
+    "output_mode": "content",
+    "-C": 5
+   },
+   "seconds": 0.0395,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 39
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5ae22b8d554299234fd0440f.jsonl",
+   "question": "5ae22b8d554299234fd0440f",
+   "call": 0,
+   "input": {
+    "pattern": "IFFHS|Schmeichel",
+    "output_mode": "content"
+   },
+   "seconds": 0.0343,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 9
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5ae32e125542991a06ce9946.jsonl",
+   "question": "5ae32e125542991a06ce9946",
+   "call": 0,
+   "input": {
+    "pattern": "Kirton End",
+    "output_mode": "content"
+   },
+   "seconds": 0.0353,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5ae32e125542991a06ce9946.jsonl",
+   "question": "5ae32e125542991a06ce9946",
+   "call": 1,
+   "input": {
+    "pattern": "2001",
+    "output_mode": "content"
+   },
+   "seconds": 0.0316,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 24
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5ae4a3265542995ad6573de5.jsonl",
+   "question": "5ae4a3265542995ad6573de5",
+   "call": 0,
+   "input": {
+    "pattern": "Buck-Tick",
+    "output_mode": "content",
+    "-i": true
+   },
+   "seconds": 0.0479,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 5
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5ae6050f55429929b0807a5e.jsonl",
+   "question": "5ae6050f55429929b0807a5e",
+   "call": 0,
+   "input": {
+    "pattern": "Blustery|hedgehog",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.0389,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 12
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5ae6050f55429929b0807a5e.jsonl",
+   "question": "5ae6050f55429929b0807a5e",
+   "call": 1,
+   "input": {
+    "pattern": "Cummings.{0,300}|hedgehog.{0,200}",
+    "-i": true,
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0534,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5ae73acb5542991e8301cc07.jsonl",
+   "question": "5ae73acb5542991e8301cc07",
+   "call": 0,
+   "input": {
+    "pattern": "D1NZ",
+    "output_mode": "content",
+    "-C": 2
+   },
+   "seconds": 0.0363,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5ae7a8175542993210983ed8.jsonl",
+   "question": "5ae7a8175542993210983ed8",
+   "call": 0,
+   "input": {
+    "pattern": "podium",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.0312,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5ae7ba7a5542993210983f12.jsonl",
+   "question": "5ae7ba7a5542993210983f12",
+   "call": 0,
+   "input": {
+    "pattern": "Confessions",
+    "output_mode": "content"
+   },
+   "seconds": 0.029,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5ae7ba7a5542993210983f12.jsonl",
+   "question": "5ae7ba7a5542993210983f12",
+   "call": 1,
+   "input": {
+    "pattern": "eight consecutive|Yeah!",
+    "output_mode": "content"
+   },
+   "seconds": 0.0251,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 8
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5ae7ba7a5542993210983f12.jsonl",
+   "question": "5ae7ba7a5542993210983f12",
+   "call": 2,
+   "input": {
+    "pattern": ".{300}(eight consecutive|Yeah!).{300}",
+    "output_mode": "content",
+    "glob": "Untitled 46*.md"
+   },
+   "seconds": 0.0384,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5ae7ba7a5542993210983f12.jsonl",
+   "question": "5ae7ba7a5542993210983f12",
+   "call": 3,
+   "input": {
+    "pattern": ".{0,300}(eight consecutive|Yeah!).{0,300}",
+    "output_mode": "content",
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-kkavnxpv/Untitled 470.md"
+   },
+   "seconds": 0.0193,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/r3/transcripts/grep/5ae7ba7a5542993210983f12.jsonl",
+   "question": "5ae7ba7a5542993210983f12",
+   "call": 4,
+   "input": {
+    "pattern": "Usher",
+    "output_mode": "files_with_matches"
+   },
+   "seconds": 0.0319,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5a722b8655429971e9dc9329.jsonl",
+   "question": "5a722b8655429971e9dc9329",
+   "call": 0,
+   "input": {
+    "pattern": "Boots|2007",
+    "output_mode": "content"
+   },
+   "seconds": 0.0638,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 36
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5a7320565542991f9a20c61d.jsonl",
+   "question": "5a7320565542991f9a20c61d",
+   "call": 0,
+   "input": {
+    "pattern": "Bostic|Glanville",
+    "output_mode": "content"
+   },
+   "seconds": 0.0387,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 14
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5a7320565542991f9a20c61d.jsonl",
+   "question": "5a7320565542991f9a20c61d",
+   "call": 1,
+   "input": {
+    "pattern": "born[^.]*",
+    "output_mode": "content",
+    "-o": true,
+    "glob": "Untitled 3{66,68,72}.md"
+   },
+   "seconds": 0.0245,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5a7320565542991f9a20c61d.jsonl",
+   "question": "5a7320565542991f9a20c61d",
+   "call": 2,
+   "input": {
+    "pattern": "\\(.{0,60}\\d{4}.{0,40}\\)",
+    "output_mode": "content",
+    "-o": true,
+    "glob": "Untitled 3{66,68,72}.md"
+   },
+   "seconds": 0.0621,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5a74106b55429979e288289e.jsonl",
+   "question": "5a74106b55429979e288289e",
+   "call": 0,
+   "input": {
+    "pattern": "Sachin Warrier"
+   },
+   "seconds": 0.0385,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5a74106b55429979e288289e.jsonl",
+   "question": "5a74106b55429979e288289e",
+   "call": 1,
+   "input": {
+    "pattern": "Sachin Warrier|headquarter",
+    "output_mode": "content"
+   },
+   "seconds": 0.0359,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 7
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5a74106b55429979e288289e.jsonl",
+   "question": "5a74106b55429979e288289e",
+   "call": 2,
+   "input": {
+    "pattern": "Tata Consultancy",
+    "output_mode": "files_with_matches"
+   },
+   "seconds": 0.0334,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5a7571135542992d0ec05f98.jsonl",
+   "question": "5a7571135542992d0ec05f98",
+   "call": 0,
+   "input": {
+    "pattern": "Hefferline",
+    "output_mode": "content"
+   },
+   "seconds": 0.0408,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5a7571135542992d0ec05f98.jsonl",
+   "question": "5a7571135542992d0ec05f98",
+   "call": 1,
+   "input": {
+    "pattern": "Columbia University",
+    "output_mode": "content"
+   },
+   "seconds": 0.0331,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5a760ab65542994ccc918697.jsonl",
+   "question": "5a760ab65542994ccc918697",
+   "call": 0,
+   "input": {
+    "pattern": "Balk|Committee on the Employment",
+    "output_mode": "content"
+   },
+   "seconds": 0.0355,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5a77152355429966f1a36c2e.jsonl",
+   "question": "5a77152355429966f1a36c2e",
+   "call": 0,
+   "input": {
+    "pattern": "Roud|Little Girls Made Of",
+    "output_mode": "content"
+   },
+   "seconds": 0.0496,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 11
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5a77724455429972597f153e.jsonl",
+   "question": "5a77724455429972597f153e",
+   "call": 0,
+   "input": {
+    "pattern": "500",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.0292,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 16
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5a79311755429970f5fffe67.jsonl",
+   "question": "5a79311755429970f5fffe67",
+   "call": 0,
+   "input": {
+    "pattern": "Ichitaka|Katsura|born"
+   },
+   "seconds": 0.0393,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 75
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5a79311755429970f5fffe67.jsonl",
+   "question": "5a79311755429970f5fffe67",
+   "call": 1,
+   "input": {
+    "pattern": "Ichitaka|Katsura|I''s",
+    "output_mode": "content"
+   },
+   "seconds": 0.041,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5a79311755429970f5fffe67.jsonl",
+   "question": "5a79311755429970f5fffe67",
+   "call": 2,
+   "input": {
+    "pattern": "Ichitaka.{0,200}",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0585,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5a79311755429970f5fffe67.jsonl",
+   "question": "5a79311755429970f5fffe67",
+   "call": 3,
+   "input": {
+    "pattern": "^.{0,300}",
+    "path": "Untitled 222.md",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.015,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5a7a0e1e5542990783324e1a.jsonl",
+   "question": "5a7a0e1e5542990783324e1a",
+   "call": 0,
+   "input": {
+    "pattern": "Gordon|Irish Setter",
+    "output_mode": "content",
+    "-i": true
+   },
+   "seconds": 0.0297,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 7
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5a7be2595542997c3ec972ac.jsonl",
+   "question": "5a7be2595542997c3ec972ac",
+   "call": 0,
+   "input": {
+    "pattern": "Emma Bull|Virginia Woolf",
+    "output_mode": "content"
+   },
+   "seconds": 0.0251,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 13
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5a7cc50e554299452d57ba3e.jsonl",
+   "question": "5a7cc50e554299452d57ba3e",
+   "call": 0,
+   "input": {
+    "pattern": "Letters to Cleo|Screaming Trees",
+    "output_mode": "content",
+    "-C": 3
+   },
+   "seconds": 0.0243,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 39
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5a7d54165542995f4f402256.jsonl",
+   "question": "5a7d54165542995f4f402256",
+   "call": 0,
+   "input": {
+    "pattern": "Dirleton",
+    "output_mode": "content"
+   },
+   "seconds": 0.0333,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 9
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5a80721b554299485f5985ef.jsonl",
+   "question": "5a80721b554299485f5985ef",
+   "call": 0,
+   "input": {
+    "pattern": "Livesey",
+    "output_mode": "content"
+   },
+   "seconds": 0.0282,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5a80721b554299485f5985ef.jsonl",
+   "question": "5a80721b554299485f5985ef",
+   "call": 1,
+   "input": {
+    "pattern": "60 million|million (casualties|deaths|people)",
+    "output_mode": "content"
+   },
+   "seconds": 0.031,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5a80721b554299485f5985ef.jsonl",
+   "question": "5a80721b554299485f5985ef",
+   "call": 2,
+   "input": {
+    "pattern": ".{0,200}(60 million).{0,100}",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0471,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5a80840f554299485f59863b.jsonl",
+   "question": "5a80840f554299485f59863b",
+   "call": 0,
+   "input": {
+    "pattern": "McGowan|Charmed|WB",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.0281,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 25
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5a828c8355429966c78a6a50.jsonl",
+   "question": "5a828c8355429966c78a6a50",
+   "call": 0,
+   "input": {
+    "pattern": "Kaiser|shipbuilding",
+    "output_mode": "content"
+   },
+   "seconds": 0.0285,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 14
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5a8361b65542992ef85e22a0.jsonl",
+   "question": "5a8361b65542992ef85e22a0",
+   "call": 0,
+   "input": {
+    "pattern": "Hall of Fame|Vince Phillips",
+    "output_mode": "content"
+   },
+   "seconds": 0.0244,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 5
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5a85fb085542994775f606de.jsonl",
+   "question": "5a85fb085542994775f606de",
+   "call": 0,
+   "input": {
+    "pattern": "Goldsmith",
+    "output_mode": "content"
+   },
+   "seconds": 0.0256,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 9
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5a85fb085542994775f606de.jsonl",
+   "question": "5a85fb085542994775f606de",
+   "call": 1,
+   "input": {
+    "pattern": "executive produc",
+    "output_mode": "content"
+   },
+   "seconds": 0.0244,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5a85fb085542994775f606de.jsonl",
+   "question": "5a85fb085542994775f606de",
+   "call": 2,
+   "input": {
+    "pattern": ".{0,200}executive produc.{0,200}",
+    "output_mode": "content",
+    "-o": true,
+    "glob": "Untitled 4{09,12,43}.md"
+   },
+   "seconds": 0.0236,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5a87c13f5542996e4f30890c.jsonl",
+   "question": "5a87c13f5542996e4f30890c",
+   "call": 0,
+   "input": {
+    "pattern": "Prince of tenors|Puccini",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.0265,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 12
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5a87c13f5542996e4f30890c.jsonl",
+   "question": "5a87c13f5542996e4f30890c",
+   "call": 1,
+   "input": {
+    "pattern": "Prince|Corelli",
+    "output_mode": "files_with_matches"
+   },
+   "seconds": 0.0259,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 10
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5a87c13f5542996e4f30890c.jsonl",
+   "question": "5a87c13f5542996e4f30890c",
+   "call": 2,
+   "input": {
+    "pattern": "prince of tenors|Franco Corelli",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.0271,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5a8a3e745542996c9b8d5e70.jsonl",
+   "question": "5a8a3e745542996c9b8d5e70",
+   "call": 0,
+   "input": {
+    "pattern": "Tunnels|Trolls|St\\. Andre",
+    "output_mode": "content",
+    "-i": true
+   },
+   "seconds": 0.0267,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 16
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5a8a3e745542996c9b8d5e70.jsonl",
+   "question": "5a8a3e745542996c9b8d5e70",
+   "call": 1,
+   "input": {
+    "pattern": "adventure",
+    "output_mode": "content",
+    "glob": "Untitled {88,90,91}.md"
+   },
+   "seconds": 0.017,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5a8a43eb5542996c9b8d5e82.jsonl",
+   "question": "5a8a43eb5542996c9b8d5e82",
+   "call": 0,
+   "input": {
+    "pattern": "1838|Prime Minister",
+    "output_mode": "content"
+   },
+   "seconds": 0.0247,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 6
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5a8b20335542996c9b8d5fb3.jsonl",
+   "question": "5a8b20335542996c9b8d5fb3",
+   "call": 0,
+   "input": {
+    "pattern": "Sting",
+    "output_mode": "content"
+   },
+   "seconds": 0.0243,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5a8b20335542996c9b8d5fb3.jsonl",
+   "question": "5a8b20335542996c9b8d5fb3",
+   "call": 1,
+   "input": {
+    "pattern": ".{0,300}Sting.{0,300}",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0455,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5a8e068b5542995085b37384.jsonl",
+   "question": "5a8e068b5542995085b37384",
+   "call": 0,
+   "input": {
+    "pattern": "Ferocactus|Silene",
+    "output_mode": "content"
+   },
+   "seconds": 0.0245,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 20
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5a8e1027554299653c1aa15f.jsonl",
+   "question": "5a8e1027554299653c1aa15f",
+   "call": 0,
+   "input": {
+    "pattern": "2\u20136|2-6|14th season"
+   },
+   "seconds": 0.024,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5a8e1027554299653c1aa15f.jsonl",
+   "question": "5a8e1027554299653c1aa15f",
+   "call": 1,
+   "input": {
+    "pattern": "Colorado|14th season|2\u20136|2-6",
+    "output_mode": "content"
+   },
+   "seconds": 0.0256,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 21
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5a8ef2a75542995a26add583.jsonl",
+   "question": "5a8ef2a75542995a26add583",
+   "call": 0,
+   "input": {
+    "pattern": "France|Rovelli|Seven Brief",
+    "output_mode": "content"
+   },
+   "seconds": 0.0255,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 15
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5a8f4c8d554299458435d5a3.jsonl",
+   "question": "5a8f4c8d554299458435d5a3",
+   "call": 0,
+   "input": {
+    "pattern": "Parkin|countries",
+    "output_mode": "content"
+   },
+   "seconds": 0.0247,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 12
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5ab2d3df554299194fa9352c.jsonl",
+   "question": "5ab2d3df554299194fa9352c",
+   "call": 0,
+   "input": {
+    "pattern": "Arimondi|Adwa|Adowa",
+    "output_mode": "content"
+   },
+   "seconds": 0.025,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 9
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5ab51dae5542991779162d82.jsonl",
+   "question": "5ab51dae5542991779162d82",
+   "call": 0,
+   "input": {
+    "pattern": "Elko|Gerald R. Ford",
+    "output_mode": "content"
+   },
+   "seconds": 0.0254,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 9
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5ab84bf555429916710eb01f.jsonl",
+   "question": "5ab84bf555429916710eb01f",
+   "call": 0,
+   "input": {
+    "pattern": "Euromarch|hypermarkets",
+    "output_mode": "content"
+   },
+   "seconds": 0.0246,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 7
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5ab859a955429934fafe6d7b.jsonl",
+   "question": "5ab859a955429934fafe6d7b",
+   "call": 0,
+   "input": {
+    "pattern": "tombstone|Back to Mono",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.0265,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5ab96ab755429970cfb8eacd.jsonl",
+   "question": "5ab96ab755429970cfb8eacd",
+   "call": 0,
+   "input": {
+    "pattern": "Delirium",
+    "output_mode": "content"
+   },
+   "seconds": 0.0239,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 9
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5aba7cfe554299232ef4a2fd.jsonl",
+   "question": "5aba7cfe554299232ef4a2fd",
+   "call": 0,
+   "input": {
+    "pattern": "Wigan|Carabao|League Cup",
+    "output_mode": "content"
+   },
+   "seconds": 0.0265,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 18
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5aba7cfe554299232ef4a2fd.jsonl",
+   "question": "5aba7cfe554299232ef4a2fd",
+   "call": 1,
+   "input": {
+    "pattern": "EFL Cup|sponsorship",
+    "output_mode": "content"
+   },
+   "seconds": 0.0252,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 5
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5abbf698554299114383a0b5.jsonl",
+   "question": "5abbf698554299114383a0b5",
+   "call": 0,
+   "input": {
+    "pattern": "(?i)jet|bomber|South West Pacific",
+    "output_mode": "content"
+   },
+   "seconds": 0.0257,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 14
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5abbf698554299114383a0b5.jsonl",
+   "question": "5abbf698554299114383a0b5",
+   "call": 1,
+   "input": {
+    "pattern": "(?i)canberra|first-generation",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.024,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 6
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5abbf698554299114383a0b5.jsonl",
+   "question": "5abbf698554299114383a0b5",
+   "call": 2,
+   "input": {
+    "pattern": "(?i).{0,200}canberra.{0,200}",
+    "path": "/private/var/folders/7s/9br4ff1j1zj77dx4zg_hjk0m0000gn/T/orb-arm-rwgl1aht/Untitled 283.md",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0139,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5abc0a5d5542993f40c73c64.jsonl",
+   "question": "5abc0a5d5542993f40c73c64",
+   "call": 0,
+   "input": {
+    "pattern": "Freakonomics|Realm of the Hackers",
+    "output_mode": "content"
+   },
+   "seconds": 0.0239,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 8
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5abd259d55429924427fcf1a.jsonl",
+   "question": "5abd259d55429924427fcf1a",
+   "call": 0,
+   "input": {
+    "pattern": "Dictyosperma|Huernia",
+    "output_mode": "content"
+   },
+   "seconds": 0.0243,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5abd259d55429924427fcf1a.jsonl",
+   "question": "5abd259d55429924427fcf1a",
+   "call": 1,
+   "input": {
+    "pattern": "genus",
+    "output_mode": "content",
+    "glob": "Untitled 7[12].md",
+    "-o": true
+   },
+   "seconds": 0.0135,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 7
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5abf63f15542997ec76fd3ea.jsonl",
+   "question": "5abf63f15542997ec76fd3ea",
+   "call": 0,
+   "input": {
+    "pattern": "civil war|Kerensky",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.0278,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 15
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5ac23ff0554299636651994d.jsonl",
+   "question": "5ac23ff0554299636651994d",
+   "call": 0,
+   "input": {
+    "pattern": "Shut Up, Make Love",
+    "output_mode": "content",
+    "-C": 3
+   },
+   "seconds": 0.0247,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 7
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5ac2acff55429921a00ab02b.jsonl",
+   "question": "5ac2acff55429921a00ab02b",
+   "call": 0,
+   "input": {
+    "pattern": "Hard Easy"
+   },
+   "seconds": 0.0248,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5ac2acff55429921a00ab02b.jsonl",
+   "question": "5ac2acff55429921a00ab02b",
+   "call": 1,
+   "input": {
+    "pattern": "Doyle-Murray|younger brother",
+    "output_mode": "content"
+   },
+   "seconds": 0.0264,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 3
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5adc53f75542996e6852530a.jsonl",
+   "question": "5adc53f75542996e6852530a",
+   "call": 0,
+   "input": {
+    "pattern": "Cypress|Ajuga",
+    "output_mode": "content"
+   },
+   "seconds": 0.0243,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 9
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5add61d65542995b365fab21.jsonl",
+   "question": "5add61d65542995b365fab21",
+   "call": 0,
+   "input": {
+    "pattern": "(?i)soviet|gorbachev|forum",
+    "output_mode": "content"
+   },
+   "seconds": 0.0264,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 19
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5add61d65542995b365fab21.jsonl",
+   "question": "5add61d65542995b365fab21",
+   "call": 1,
+   "input": {
+    "pattern": "(?i)gorbachev[^.]*(initiat|forum)|(initiat|forum)[^.]*gorbachev",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0281,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5adddccd5542997dc7907069.jsonl",
+   "question": "5adddccd5542997dc7907069",
+   "call": 0,
+   "input": {
+    "pattern": "Apple Remote|Front Row",
+    "output_mode": "content"
+   },
+   "seconds": 0.0263,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 8
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5adf37a95542995ec70e8f97.jsonl",
+   "question": "5adf37a95542995ec70e8f97",
+   "call": 0,
+   "input": {
+    "pattern": "founded|established|1838",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.0253,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 30
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5adf37a95542995ec70e8f97.jsonl",
+   "question": "5adf37a95542995ec70e8f97",
+   "call": 1,
+   "input": {
+    "pattern": "Virginia Commonwealth",
+    "output_mode": "content"
+   },
+   "seconds": 0.0238,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 11
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5ae0361155429925eb1afc2c.jsonl",
+   "question": "5ae0361155429925eb1afc2c",
+   "call": 0,
+   "input": {
+    "pattern": "Oiseau Blanc",
+    "output_mode": "content",
+    "-i": true
+   },
+   "seconds": 0.0275,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5ae0361155429925eb1afc2c.jsonl",
+   "question": "5ae0361155429925eb1afc2c",
+   "call": 1,
+   "input": {
+    "pattern": "ace pilot and adventurer",
+    "output_mode": "content",
+    "-o": true,
+    "-C": 0
+   },
+   "seconds": 0.0248,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5ae0361155429925eb1afc2c.jsonl",
+   "question": "5ae0361155429925eb1afc2c",
+   "call": 2,
+   "input": {
+    "pattern": "^.{0,200}ace pilot and adventurer",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0307,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5ae2070a5542994d89d5b313.jsonl",
+   "question": "5ae2070a5542994d89d5b313",
+   "call": 0,
+   "input": {
+    "pattern": "Badly Drawn Boy|Wolf Alice",
+    "output_mode": "content",
+    "-C": 15
+   },
+   "seconds": 0.0238,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 39
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5ae22b8d554299234fd0440f.jsonl",
+   "question": "5ae22b8d554299234fd0440f",
+   "call": 0,
+   "input": {
+    "pattern": "IFFHS",
+    "output_mode": "content"
+   },
+   "seconds": 0.0258,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 6
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5ae22b8d554299234fd0440f.jsonl",
+   "question": "5ae22b8d554299234fd0440f",
+   "call": 1,
+   "input": {
+    "pattern": "Kasper",
+    "output_mode": "content"
+   },
+   "seconds": 0.0336,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 8
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5ae32e125542991a06ce9946.jsonl",
+   "question": "5ae32e125542991a06ce9946",
+   "call": 0,
+   "input": {
+    "pattern": "Kirton End"
+   },
+   "seconds": 0.0323,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 1
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5ae32e125542991a06ce9946.jsonl",
+   "question": "5ae32e125542991a06ce9946",
+   "call": 1,
+   "input": {
+    "pattern": "2001",
+    "output_mode": "content",
+    "-i": true
+   },
+   "seconds": 0.053,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 24
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5ae32e125542991a06ce9946.jsonl",
+   "question": "5ae32e125542991a06ce9946",
+   "call": 2,
+   "input": {
+    "pattern": "Boston",
+    "output_mode": "files_with_matches"
+   },
+   "seconds": 0.0402,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 5
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5ae4a3265542995ad6573de5.jsonl",
+   "question": "5ae4a3265542995ad6573de5",
+   "call": 0,
+   "input": {
+    "pattern": "Buck-Tick",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.0406,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 5
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5ae6050f55429929b0807a5e.jsonl",
+   "question": "5ae6050f55429929b0807a5e",
+   "call": 0,
+   "input": {
+    "pattern": "Blustery"
+   },
+   "seconds": 0.0432,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 8
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5ae6050f55429929b0807a5e.jsonl",
+   "question": "5ae6050f55429929b0807a5e",
+   "call": 1,
+   "input": {
+    "pattern": "Blustery|hedgehog",
+    "output_mode": "content",
+    "-i": true
+   },
+   "seconds": 0.0369,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 12
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5ae6050f55429929b0807a5e.jsonl",
+   "question": "5ae6050f55429929b0807a5e",
+   "call": 2,
+   "input": {
+    "pattern": "Cummings",
+    "output_mode": "files_with_matches"
+   },
+   "seconds": 0.0438,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5ae73acb5542991e8301cc07.jsonl",
+   "question": "5ae73acb5542991e8301cc07",
+   "call": 0,
+   "input": {
+    "pattern": "D1NZ",
+    "output_mode": "content"
+   },
+   "seconds": 0.0568,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5ae7a8175542993210983ed8.jsonl",
+   "question": "5ae7a8175542993210983ed8",
+   "call": 0,
+   "input": {
+    "pattern": "podium",
+    "-i": true,
+    "output_mode": "content"
+   },
+   "seconds": 0.0251,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 2
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5ae7ba7a5542993210983f12.jsonl",
+   "question": "5ae7ba7a5542993210983f12",
+   "call": 0,
+   "input": {
+    "pattern": "Confessions|eight consecutive",
+    "output_mode": "content"
+   },
+   "seconds": 0.047,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 7
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5ae7ba7a5542993210983f12.jsonl",
+   "question": "5ae7ba7a5542993210983f12",
+   "call": 1,
+   "input": {
+    "pattern": ".{300}(Confessions|eight consecutive).{300}",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0639,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 4
+  },
+  {
+   "transcript": "/root/transcripts/hotpotqa/transcripts/grep/5ae7ba7a5542993210983f12.jsonl",
+   "question": "5ae7ba7a5542993210983f12",
+   "call": 2,
+   "input": {
+    "pattern": ".{0,150}(Confessions|eight consecutive).{0,150}",
+    "output_mode": "content",
+    "-o": true
+   },
+   "seconds": 0.0497,
+   "max_rss_kb": 37620,
+   "exit": 0,
+   "lines": 7
+  }
+ ]
+}
